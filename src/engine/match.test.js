@@ -51,3 +51,18 @@ test("rejects expired turns, invalid moves, and malformed teams", () => {
   assert.throws(()=>resolveMatchTurn(match,[[{type:"move",actorSlot:0,moveName:"fake"}],[{type:"move",actorSlot:0,moveName:"fake"}]],{now:1}),/supported damaging move/);
   assert.throws(()=>resolveMatchTurn(match,[[{type:"move",actorSlot:0,moveName:"Devitalize"}],[{type:"move",actorSlot:0,moveName:"Mini Fireball"}]],{now:61001}),/deadline/);
 });
+
+test("a knocked-out active Eleon can be replaced with a forced switch", () => {
+  const teams=[makeTeam(),makeTeam(2)];
+  const match=createMatch({teams});
+  const fainted=structuredClone(match);
+  fainted.sides[0].team[0].hp=0;
+  const choices=legalActions(fainted,0);
+  assert.ok(choices.length>0);
+  assert.ok(choices.every(choice=>choice.type==="switch"));
+  const next=resolveMatchTurn(fainted,[
+    [{type:"switch",actorSlot:0,benchSlot:1}],
+    [{type:"move",actorSlot:0,moveName:"Mini Fireball"}]
+  ]);
+  assert.equal(next.sides[0].active[0],1);
+});

@@ -276,7 +276,7 @@
     {
       "name": "Shock",
       "effect": "Contact attackers have a 30% chance to be Paralyzed.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Slasher",
@@ -291,12 +291,12 @@
     {
       "name": "Snowfall",
       "effect": "Sets Icy terrain for 5 turns on entry.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Snowmend",
       "effect": "Restores 1/16 maximum HP each turn on Icy terrain.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Soft Served",
@@ -341,7 +341,7 @@
     {
       "name": "Unfiltered",
       "effect": "Ignores opponent item effects.",
-      "implementation": "implemented"
+      "implementation": "catalogued-not-implemented"
     },
     {
       "name": "Unflappable",
@@ -351,7 +351,7 @@
     {
       "name": "Unnerving",
       "effect": "Lowers adjacent opponents' Magic Attack by 1 stage on entry.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Versatile",
@@ -361,7 +361,7 @@
     {
       "name": "Victory Lap",
       "effect": "Raises Speed by 1 stage after defeating an opponent.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Weasel Out",

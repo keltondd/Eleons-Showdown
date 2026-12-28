@@ -469,7 +469,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const targetSide = actorSide === "left" ? "right" : "left";
   const actor = state[actorSide].team[state[actorSide].activeIndex];
   const target = state[targetSide].team[state[targetSide].activeIndex];
-  if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || move.pp <= 0) return;
+  if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || (move.pp <= 0 && actor.chargingMove !== move.name)) return;
   if (/cannot be used twice in a row/i.test(move.effect ?? "") && actor.lastMove === move.name) {
     state.log.push(actor.name + " cannot use " + move.name + " twice in a row!");
     return;

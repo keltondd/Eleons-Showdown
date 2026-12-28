@@ -10,6 +10,7 @@ import passiveData from "./data/passives.json";
 import { TYPES, TYPE_CHART, typeEffectiveness } from "./data/typeChart.js";
 import { resolveSimpleTurn } from "./engine/eleonDamage.js";
 import { createShowdownBattle, resolveShowdownTurn, getActiveMember } from "./engine/showdownBattle.js";
+import { parseShowdownTeamText } from "./engine/teamFormat.js";
 
 const NAV = [
   { id: "home", label: "Overview", icon: Activity },
@@ -288,28 +289,9 @@ function App() {
     setTeamName(importedName || "Imported Team");
     setTeamImportMessage("Imported " + imported.length + " Eleons. Moves and abilities were validated against the local data.");
   }
-  function parseTeamText(value) {
-    const sets = [];
-    let current = null;
-    for (const raw of value.split(/\r?\n/)) {
-      const line = raw.trim();
-      if (!line || line.startsWith("#") || line.startsWith("//")) { if (!line && current) { sets.push(current); current = null; } continue; }
-      if (/^[-*]\\s*/.test(line) && current) { current.moves.push(line.replace(/^[-*]\\s*/, "").trim()); continue; }
-      if (/^ability\\s*:/i.test(line) && current) { current.ability = line.split(":").slice(1).join(":").trim(); continue; }
-      if (/^item\\s*:/i.test(line) && current) { current.item = line.split(":").slice(1).join(":").trim(); continue; }
-      if (/^(level|tera type|nature|evs|ivs)\\s*:/i.test(line)) continue;
-      if (!current) current = { moves: [] };
-      else { sets.push(current); current = { moves: [] }; }
-      const parts = line.split("@");
-      current.name = parts[0].trim();
-      if (parts[1]) current.item = parts.slice(1).join("@").trim();
-    }
-    if (current) sets.push(current);
-    return sets;
-  }
   function importTeamTextBlock() {
     try {
-      importTeamSets(parseTeamText(teamImportText));
+      importTeamSets(parseShowdownTeamText(teamImportText));
     } catch (error) { setTeamImportMessage(error.message || "Could not import that team."); }
   }
   function importTeamFile(event) {
@@ -326,7 +308,7 @@ function App() {
             importTeamSets(sets, parsed.name);
           } else if (Array.isArray(parsed.team)) importTeamSets(parsed.team, parsed.name);
           else throw new Error("This JSON is not an Eleons Showdown team export.");
-        } else importTeamSets(parseTeamText(raw));
+        } else importTeamSets(parseShowdownTeamText(raw));
         setTeamImportText(raw);
       } catch (error) { setTeamImportMessage(error.message || "Could not read that team file."); }
     };

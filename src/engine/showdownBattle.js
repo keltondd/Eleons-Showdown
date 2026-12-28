@@ -725,7 +725,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   if (!suppressSecondaryEffects && target.hp > 0 && move.name === "Hurl") forceSwitchSide(state, targetSide, "Hurl");
   if (!suppressSecondaryEffects && target.hp > 0 && ["Round Trip","Vanishing Strike","Circuit"].includes(move.name)) forceSwitchSide(state, actorSide, move.name);
-  if (target.hp > 0 && targetPassive === "Abrasive" && move.category === "physical") {
+  if (target.hp > 0 && targetPassive === "Abrasive" && actor.passive !== "Arcane Veil" && move.category === "physical") {
     const chip = Math.max(1, Math.floor(actor.maxHp / 8));
     actor.hp = Math.max(0, actor.hp - chip);
     state.log.push(actor.name + " took " + chip + " contact damage from Abrasive!");

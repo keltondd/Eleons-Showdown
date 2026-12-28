@@ -163,7 +163,7 @@ function applyRecordedEffect(state, actor, target, move) {
     state.log.push(`${recipient.name} restored ${amount} HP!`);
     matched = true;
   }
-  const terrain = effect.match(/(?:Makes|sets?|floods?) (?:the battlefield )?(Overgrown|Flooded|Burning|Icy)(?: terrain)? for (\d+) turns/i);
+  const terrain = effect.match(/(?:Makes|sets?|floods?) (?:the battlefield )?(Overgrown|Flooded|Burning|Icy|Rocky)(?: terrain)? for (\d+) turns/i);
   if (terrain) {
     state.field = { terrain: terrain[1], turns: Number(terrain[2]) };
     state.log.push("The battlefield became " + terrain[1] + " for " + terrain[2] + " turns!");
@@ -199,6 +199,11 @@ function applyRecordedEffect(state, actor, target, move) {
     const delta = /lower|reduce/i.test(secondaryChange[1]) ? -Number(secondaryChange[3]) : Number(secondaryChange[3]);
     if (secondaryChange[2] === "Accuracy") recipient.stages.accuracy = Math.max(-6, Math.min(6, (recipient.stages.accuracy ?? 0) + delta));
     else applyStatChange(state, recipient, secondaryChange[2], delta, move.name);
+    matched = true;
+  }
+  if (/reflects? incoming Special skills/i.test(effect)) {
+    actor.magicMirrorTurns = 1;
+    state.log.push(actor.name + " raised a Magic Mirror for the next Special skill!");
     matched = true;
   }
   if (/restores? (?:their|the user's) lowered stats|clears? negative volatile conditions|removes? (?:the user's )?status ailments and negative stat stages/i.test(effect)) {
@@ -261,6 +266,7 @@ function applyEndTurnEffects(state) {
       member.hp += healing;
       if (healing > 0) state.log.push(member.name + "'s Snowmend restored " + healing + " HP!");
     }
+    if (member.magicMirrorTurns > 0) member.magicMirrorTurns -= 1;
     if (member.tauntTurns > 0) {
       member.tauntTurns -= 1;
       if (member.tauntTurns === 0) state.log.push(member.name + " is no longer taunted.");

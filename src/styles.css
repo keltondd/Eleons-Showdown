@@ -93,3 +93,7 @@
 .battle-log-scroll p:last-child{border:0}
 @media(max-width:760px){.showdown-field{grid-template-columns:1fr 34px 1fr;gap:4px;padding:15px 9px;min-height:250px}.showdown-side{flex-direction:column;align-items:stretch}.showdown-side.player-side{flex-direction:column-reverse}.showdown-active-card{width:100%;padding:9px}.showdown-sprite{width:100%;height:100px}.showdown-vs{font-size:17px}.showdown-team-strip{gap:7px}.showdown-team-strip>div{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}.showdown-actions{grid-template-columns:1fr}.showdown-command-head{align-items:flex-start;flex-direction:column}}
 @media(max-width:430px){.showdown-moves{grid-template-columns:1fr 1fr}.showdown-move{padding:9px 7px}.showdown-move b{font-size:10px}.showdown-move span,.showdown-move small{font-size:8px}.team-chip span{font-size:8px}}
+
+.showdown-sprite.battle-attack{animation:eleonAttack .62s ease-in-out}
+.showdown-sprite.battle-hit{animation:eleonHit .62s ease-in-out}
+.showdown-field.battle-impact-active:after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;border:2px solid #d7c5ff;border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none;box-shadow:0 0 18px #a47aff,0 0 42px #6bc9ef;animation:impactBurst .58s ease-out}

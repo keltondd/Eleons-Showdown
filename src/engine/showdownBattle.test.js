@@ -542,3 +542,14 @@ test("CPU uses Struggle rather than skipping its action when out of PP", () => {
   const next = resolveShowdownTurn(battle, { type: "move", move: battle.left.team[0].moves[0].name }, 50, 1, () => 0.99);
   assert.ok(next.log.some(line => line.includes("used Struggle")));
 });
+
+test("Taunt allows Struggle when the user has no usable attacking move", () => {
+  const quiet = { ...vinuki, learnset: [{ name: "Rest", type: "Basic", category: "status", power: null, accuracy: null, uses: 3, effect: "" }] };
+  const battle = createShowdownBattle([{ eleon: quiet, moves: ["Rest"] }], [scoraptor]);
+  battle.left.team[0].tauntTurns = 2;
+  const before = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "struggle" }, 50, 1, () => 0.99);
+  assert.ok(next.right.team[0].hp < before);
+  assert.ok(next.log.some(line => line.includes("used Struggle")));
+});
+

@@ -57,8 +57,8 @@ test("status moves apply recorded stat boosts", () => {
 });
 
 test("status moves can lower opponent stats", () => {
-  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Bellow"] }], [cascub]);
-  const next = resolveShowdownTurn(battle, { type: "move", move: "Bellow" });
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Bully"] }], [cascub]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bully" });
   assert.equal(next.right.team[0].stages.attack, -1);
 });
 
@@ -133,6 +133,6 @@ test("Unflappable prevents opponent stat drops", () => {
   const defender = { ...cascub, passive: "Unflappable" };
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Bellow"] }], [defender]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Bellow" }, 50, 1, () => 0.99);
-  assert.equal(next.right.team[0].stages.attack, 0);
+  assert.equal(next.right.team[0].stages.defense, 0);
   assert.ok(next.log.some(line => line.includes("Unflappable prevented")));
 });

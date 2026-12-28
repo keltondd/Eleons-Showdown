@@ -322,7 +322,9 @@ function applyEndTurnEffects(state) {
 }
 
 function movePriorityValue(move, user) {
-  return (/usually goes first|usually moves first|before it can react|explosive speed|always goes first/i.test(move?.effect ?? "") || (user?.passive === "Quick Wit" && move?.category === "status")) ? 1 : 0;
+  const normal = /usually goes first|usually moves first|before it can react|explosive speed|always goes first/i.test(move?.effect ?? "") || (user?.passive === "Quick Wit" && move?.category === "status") ? 1 : 0;
+  const berry = itemActive(user, "Dragon Berry") && user.hp <= user.maxHp * 0.25 ? 2 : 0;
+  return Math.max(normal, berry);
 }
 
 function useMove(state, actorSide, move, level, roll, rng) {
@@ -468,6 +470,14 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (actor.passive === "Amplifier" && soundMove) result.damage = Math.floor(result.damage * 1.3);
   if (mastery) result.damage *= 2;
   if (actor.passive === "Enlighten" && effectiveType === "Fairy") result.damage = Math.floor(result.damage * 1.3);
+  if (itemActive(actor, "Power Hammer")) result.damage = Math.floor(result.damage * 1.3);
+  if (itemActive(actor, "Boom-horn") && soundMove) result.damage = Math.floor(result.damage * 1.25);
+  if (itemActive(actor, "Gym Weight") && /punch|jab/i.test(move.name)) result.damage = Math.floor(result.damage * 1.25);
+  if (itemActive(actor, "Shiv of Overkill") && result.effectiveness > 1) result.damage = Math.floor(result.damage * 1.2);
+  if (itemActive(actor, "Running Watch") && /kick|roundhouse/i.test(move.name)) result.damage = Math.floor(result.damage * 1.25);
+  if (itemActive(actor, "Fourfold Shard") && /hits multiple times|hits 2 to 5 times/i.test(move.effect ?? "")) result.damage = Math.floor(result.damage * 4.5);
+  const amulet = heldItemCatalog.items.find(item => item.name === actor.heldItem && item.category === "amulet");
+  if (amulet?.type === effectiveType) result.damage = Math.floor(result.damage * 1.2);
   if (actor.passive === "Two Heads") result.damage = Math.floor(result.damage * 1.25);
   if (actor.adrenalineBoost > 1) { result.damage = Math.floor(result.damage * actor.adrenalineBoost); actor.adrenalineBoost = 1; }
   if (sharpTeeth || slugger) result.damage = Math.floor(result.damage * 1.3);
@@ -485,6 +495,9 @@ function useMove(state, actorSide, move, level, roll, rng) {
     return;
   }
   let finalDamage = result.damage;
+  const multiHit = /hits multiple times|hits 2 to 5 times/i.test(move.effect ?? "");
+  const hitCount = multiHit ? (itemActive(actor, "Fourfold Shard") ? 4 + Math.floor(rng() * 2) : 2 + Math.floor(rng() * 4)) : 1;
+  if (multiHit && !itemActive(actor, "Fourfold Shard")) finalDamage = Math.floor(finalDamage * hitCount);
   if (targetPassive === "Celestial Veil" && target.hp === target.maxHp) finalDamage = Math.floor(finalDamage * 0.5);
   if (targetPassive === "Chunky" && ["Fire", "Frost"].includes(move.type)) finalDamage = Math.floor(finalDamage * 0.5);
   if (result.effectiveness > 1 && targetPassive === "Solid") finalDamage = Math.floor(finalDamage * 0.75);
@@ -587,9 +600,8 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     if (!move) return battle;
     const enemy = next.right.team[next.right.activeIndex];
     const enemyMove = enemy.moves.filter(item => item.pp > 0).sort((a, b) => Number(b.power ?? 0) - Number(a.power ?? 0))[0];
-    const movePriority = (item, user) => (/usually goes first|usually moves first|before it can react|explosive speed|always goes first/i.test(item?.effect ?? "") || (user.passive === "Quick Wit" && item?.category === "status")) ? 1 : 0;
-    const playerPriority = movePriority(move, player);
-    const enemyPriority = movePriority(enemyMove, enemy);
+    const playerPriority = movePriorityValue(move, player);
+    const enemyPriority = movePriorityValue(enemyMove, enemy);
     const playerFirst = playerPriority !== enemyPriority
       ? playerPriority > enemyPriority
       : stageStat(player, "speed", next.field) >= stageStat(enemy, "speed", next.field);

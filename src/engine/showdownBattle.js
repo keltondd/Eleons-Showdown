@@ -194,7 +194,7 @@ function applyRecordedEffect(state, actor, target, move) {
     else applyStatChange(state, recipient, secondaryChange[2], delta, move.name);
     matched = true;
   }
-  if (/restores? (?:their|the user's) lowered stats|clears? negative volatile conditions/i.test(effect)) {
+  if (/restores? (?:their|the user's) lowered stats|clears? negative volatile conditions|removes? (?:the user's )?status ailments and negative stat stages/i.test(effect)) {
     for (const key of Object.keys(actor.stages)) if (actor.stages[key] < 0) actor.stages[key] = 0;
     actor.status = null;
     actor.tauntTurns = 0;
@@ -238,6 +238,13 @@ function applyEndTurnEffects(state) {
       member.hp += healing;
       if (healing > 0) state.log.push(member.name + "'s Rehydrate restored " + healing + " HP!");
     }
+    if (member.leechSeededBy && member.hp > 0) {
+      const drain = Math.max(1, Math.floor(member.maxHp / 16));
+      member.hp = Math.max(0, member.hp - drain);
+      const source = state[member.leechSeededBy].team[state[member.leechSeededBy].activeIndex];
+      if (source && source.hp > 0) source.hp = Math.min(source.maxHp, source.hp + drain);
+      state.log.push(member.name + " lost " + drain + " HP to Leech Seed!");
+    }
     if (state.field?.terrain === "Icy" && member.passive === "Snowmend") {
       const healing = Math.min(member.maxHp - member.hp, Math.max(1, Math.floor(member.maxHp / 16)));
       member.hp += healing;
@@ -266,7 +273,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(actor.name + " is stunned and cannot move!");
     return;
   }
-  if (actor.status === "Sleep") {
+  if (actor.status === "Sleep" && move.name !== "Somniloquy") {
     actor.statusTurns = Math.max(0, actor.statusTurns - 1);
     state.log.push(actor.name + " is asleep and cannot move!");
     if (actor.statusTurns === 0) { actor.status = null; state.log.push(actor.name + " woke up!"); }
@@ -366,10 +373,11 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const rawPower = actor.passive === "Raw Power";
   const mastery = actor.passive === "Mastery" && (actor.eleon.types ?? []).includes(move.type);
   const sharpTeeth = actor.passive === "Sharp Teeth" && /bite|chomp|fang|maw/i.test(move.name);
+  const slugger = actor.passive === "Slugger" && /punch|jab/i.test(move.name);
   if (rawPower) result.damage = Math.floor(result.damage * 1.3);
   if (actor.passive === "Amplifier" && soundMove) result.damage = Math.floor(result.damage * 1.3);
   if (mastery) result.damage *= 2;
-  if (sharpTeeth) result.damage = Math.floor(result.damage * 1.3);
+  if (sharpTeeth || slugger) result.damage = Math.floor(result.damage * 1.3);
   const slashing = actor.passive === "Slasher" && /slash|cleave|splitter/i.test(move.name);
   const savage = actor.passive === "Savage" && move.category === "physical";
   if (slashing || savage) result.damage = Math.floor(result.damage * 1.3);
@@ -413,6 +421,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   if (target.hp > 0 && target.passive === "Shock" && move.category === "physical" && rng() < 0.3) {
     applyAilment(state, actor, "Stun", target.name + "'s Shock");
+  }
+  if (target.hp > 0 && /drains? 1\/16 of (?:the opposing|opposing) Eleons'? maximum Health each turn/i.test(move.effect ?? "")) {
+    target.leechSeededBy = actorSide;
+    state.log.push(target.name + " was seeded and will lose HP each turn!");
   }
   if (target.hp > 0 && move.effect && /chance to (?:lower|raise)/i.test(move.effect)) {
     const chance = Number(move.effect.match(/(\d+)% chance/i)?.[1] ?? 0);

@@ -1013,8 +1013,8 @@ test("PvP switching is synchronized and the opposing move targets the new Eleon"
     [{ eleon: scoraptor, moves: ["Bulk"] }],
     { isPvP: true }
   );
-  const next = resolveShowdownPvPTurn(battle, { type: "switch", index: 1 }, { type: "move", move: "Bulk" });
+  const next = resolveShowdownPvPTurn(battle, { type: "switch", index: 1 }, { type: "move", move: "Bully" });
   assert.equal(getActiveMember(next.left).name, "Cascub");
-  assert.equal(next.left.team[1].stages.defense, 1);
+  assert.equal(next.left.team[1].stages.defense, -1);
   assert.equal(next.turn, 2);
 });

@@ -179,9 +179,10 @@ function applyRecordedEffect(state, actor, target, move) {
       matched = true;
     }
   }
-  const secondaryChange = effect.match(/but (raises?|boosts?|lowers?|reduces?) (?:its|the user's|their|the target's) (Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy) by (\d+)/i);
+  const extraEffectText = multiStat ? effect.slice(effect.indexOf(multiStat[0]) + multiStat[0].length) : effect;
+  const secondaryChange = extraEffectText.match(/(?:but|,|and)?\s*(raises?|boosts?|lowers?|reduces?)\s+(?:(?:its|the user's|their|the target's)\s+)?(Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy)\s+by\s+(\\d+)/i);
   if (secondaryChange) {
-    const recipient = /target's/i.test(secondaryChange[0]) ? target : actor;
+    const recipient = /target's|opponent/i.test(secondaryChange[0]) ? target : actor;
     const delta = /lower|reduce/i.test(secondaryChange[1]) ? -Number(secondaryChange[3]) : Number(secondaryChange[3]);
     if (secondaryChange[2] === "Accuracy") recipient.stages.accuracy = Math.max(-6, Math.min(6, (recipient.stages.accuracy ?? 0) + delta));
     else applyStatChange(state, recipient, secondaryChange[2], delta, move.name);

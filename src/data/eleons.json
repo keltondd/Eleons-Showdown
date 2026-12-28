@@ -36638,12 +36638,61 @@
       },
       "passive": "Crystal Clear",
       "hiddenPassive": "",
-      "learnset": [],
-      "source": "https://bloxinformer.com/wikis/eleons/durgeode/",
+      "learnset": [
+        {
+          "name": "Aid",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "Restores 50% of an ally's maximum HP.",
+          "source": "https://eleonadventure.com/skills",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Crystal Claw",
+          "type": "Earth",
+          "category": "physical",
+          "power": 65,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "Lowers the target's Defense by 1.",
+          "source": "https://eleonadventure.com/skills",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Bulk",
+          "type": "Martial",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 40,
+          "effect": "Raises the user's Defense by 1.",
+          "source": "https://eleonadventure.com/skills",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Hold Back",
+          "type": "Basic",
+          "category": "physical",
+          "power": 50,
+          "accuracy": 100,
+          "uses": 20,
+          "effect": "Does not faint the target, leaving it with at least 1 HP.",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
+        }
+      ],
+      "source": "https://bloxinformer.com/wikis/eleons/dwarvert/",
       "verified": false,
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
       "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
-      "dataStatus": "community-recorded-stats-passive-only",
+      "dataStatus": "provisional-inherited-skill-list-unverified",
       "form": "Passion"
     },
     {
@@ -37001,12 +37050,73 @@
       },
       "passive": "Crystal Clear",
       "hiddenPassive": "",
-      "learnset": [],
-      "source": "https://bloxinformer.com/wikis/eleons/durgeode/",
+      "learnset": [
+        {
+          "name": "Gravelrocks",
+          "type": "Earth",
+          "category": "physical",
+          "power": 15,
+          "accuracy": 90,
+          "uses": 20,
+          "effect": "",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Body Bash",
+          "type": "Basic",
+          "category": "physical",
+          "power": 45,
+          "accuracy": 100,
+          "uses": 30,
+          "effect": "",
+          "source": "https://eleonadventure.com/skills",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Mudball",
+          "type": "Earth",
+          "category": "special",
+          "power": 35,
+          "accuracy": 100,
+          "uses": 25,
+          "effect": "",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Bulk",
+          "type": "Martial",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 40,
+          "effect": "Raises the user's Defense by 1.",
+          "source": "https://eleonadventure.com/skills",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Stone Wall",
+          "type": "Metal",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 15,
+          "effect": "Raises the user's Defense by 2 tiers.",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
+        }
+      ],
+      "source": "https://bloxinformer.com/wikis/eleons/dwarvert/",
       "verified": false,
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
       "spriteSource": "Eleon game artwork via Eleon Wiki; original art belongs to Eleon Co.",
-      "dataStatus": "community-recorded-stats-passive-only"
+      "dataStatus": "provisional-inherited-skill-list-unverified"
     },
     {
       "id": "durgeode-happiness",
@@ -37027,12 +37137,85 @@
       },
       "passive": "Crystal Clear",
       "hiddenPassive": "",
-      "learnset": [],
-      "source": "https://bloxinformer.com/wikis/eleons/durgeode/",
+      "learnset": [
+        {
+          "name": "Gravelrocks",
+          "type": "Earth",
+          "category": "physical",
+          "power": 15,
+          "accuracy": 90,
+          "uses": 20,
+          "effect": "",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Body Bash",
+          "type": "Basic",
+          "category": "physical",
+          "power": 45,
+          "accuracy": 100,
+          "uses": 30,
+          "effect": "",
+          "source": "https://eleonadventure.com/skills",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Mudball",
+          "type": "Earth",
+          "category": "special",
+          "power": 35,
+          "accuracy": 100,
+          "uses": 25,
+          "effect": "",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Bulk",
+          "type": "Martial",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 40,
+          "effect": "Raises the user's Defense by 1.",
+          "source": "https://eleonadventure.com/skills",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Pixie Dust",
+          "type": "Fairy",
+          "category": "special",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 30,
+          "effect": "Hits all opponents.",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Stone Wall",
+          "type": "Metal",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 15,
+          "effect": "Raises the user's Defense by 2 tiers.",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
+        }
+      ],
+      "source": "https://bloxinformer.com/wikis/eleons/dwarvert/",
       "verified": false,
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
       "spriteSource": "Eleon game artwork via Eleon Wiki; original art belongs to Eleon Co.",
-      "dataStatus": "community-recorded-stats-passive-only"
+      "dataStatus": "provisional-inherited-skill-list-unverified"
     },
     {
       "id": "durgeode-disgust",
@@ -37053,12 +37236,85 @@
       },
       "passive": "Crystal Clear",
       "hiddenPassive": "",
-      "learnset": [],
-      "source": "https://bloxinformer.com/wikis/eleons/durgeode/",
+      "learnset": [
+        {
+          "name": "Gravelrocks",
+          "type": "Earth",
+          "category": "physical",
+          "power": 15,
+          "accuracy": 90,
+          "uses": 20,
+          "effect": "",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Body Bash",
+          "type": "Basic",
+          "category": "physical",
+          "power": 45,
+          "accuracy": 100,
+          "uses": 30,
+          "effect": "",
+          "source": "https://eleonadventure.com/skills",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Mudball",
+          "type": "Earth",
+          "category": "special",
+          "power": 35,
+          "accuracy": 100,
+          "uses": 25,
+          "effect": "",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Bulk",
+          "type": "Martial",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 40,
+          "effect": "Raises the user's Defense by 1.",
+          "source": "https://eleonadventure.com/skills",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Bad Vibes",
+          "type": "Dark",
+          "category": "special",
+          "power": 45,
+          "accuracy": 100,
+          "uses": 25,
+          "effect": "15% chance to lower Magic Defense by 1.",
+          "source": "https://eleonadventure.com/skills",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Stone Wall",
+          "type": "Metal",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 15,
+          "effect": "Raises the user's Defense by 2 tiers.",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
+        }
+      ],
+      "source": "https://bloxinformer.com/wikis/eleons/dwarvert/",
       "verified": false,
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
       "spriteSource": "Eleon game artwork via Eleon Wiki; original art belongs to Eleon Co.",
-      "dataStatus": "community-recorded-stats-passive-only"
+      "dataStatus": "provisional-inherited-skill-list-unverified"
     },
     {
       "id": "durgeode-sadness",
@@ -37079,12 +37335,61 @@
       },
       "passive": "Crystal Clear",
       "hiddenPassive": "",
-      "learnset": [],
-      "source": "https://bloxinformer.com/wikis/eleons/durgeode/",
+      "learnset": [
+        {
+          "name": "Bad Vibes",
+          "type": "Dark",
+          "category": "special",
+          "power": 45,
+          "accuracy": 100,
+          "uses": 25,
+          "effect": "15% chance to lower Magic Defense by 1.",
+          "source": "https://eleonadventure.com/skills",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Crystal Claw",
+          "type": "Earth",
+          "category": "physical",
+          "power": 65,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "Lowers the target's Defense by 1.",
+          "source": "https://eleonadventure.com/skills",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Bulk",
+          "type": "Martial",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 40,
+          "effect": "Raises the user's Defense by 1.",
+          "source": "https://eleonadventure.com/skills",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Hold Back",
+          "type": "Basic",
+          "category": "physical",
+          "power": 50,
+          "accuracy": 100,
+          "uses": 20,
+          "effect": "Does not faint the target, leaving it with at least 1 HP.",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
+        }
+      ],
+      "source": "https://bloxinformer.com/wikis/eleons/dwarvert/",
       "verified": false,
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
       "spriteSource": "Eleon game artwork via Eleon Wiki; original art belongs to Eleon Co.",
-      "dataStatus": "community-recorded-stats-passive-only"
+      "dataStatus": "provisional-inherited-skill-list-unverified"
     }
   ]
 }

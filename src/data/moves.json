@@ -226,7 +226,7 @@
     "power": 65,
     "accuracy": 95,
     "uses": 25,
-    "effect": "Hits every opponent.",
+    "effect": "",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -1139,18 +1139,18 @@
     "power": 120,
     "accuracy": 100,
     "uses": 5,
-    "effect": "The user takes half the damage dealt as recoil.",
+    "effect": "",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
     "name": "Hiss",
-    "type": "Dark",
+    "type": "Toxic",
     "category": "status",
     "power": null,
     "accuracy": 100,
     "uses": 25,
-    "effect": "Lowers the target's Attack by 1 tier.",
+    "effect": "Lowers the target's Accuracy by 1 tier.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1596,12 +1596,12 @@
   },
   {
     "name": "Onslaught",
-    "type": "Martial",
+    "type": "Basic",
     "category": "physical",
     "power": 120,
     "accuracy": 100,
     "uses": 5,
-    "effect": "Lowers the user's Defense and Magic Defense by 1 tier.",
+    "effect": "",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1722,18 +1722,18 @@
     "power": null,
     "accuracy": null,
     "uses": 5,
-    "effect": "Makes the battlefield Burning for 5 turns. Fire skills are stronger, Flora skills weaker, and non-Fire Eleons take 1/16 max HP each turn.",
+    "effect": "Sets the battlefield Burning for 5 turns.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
     "name": "Sickle Wind",
     "type": "Air",
-    "category": "physical",
+    "category": "special",
     "power": 80,
     "accuracy": 100,
-    "uses": 15,
-    "effect": "Ignores the target's defensive boosts.",
+    "uses": null,
+    "effect": "",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1827,12 +1827,12 @@
   },
   {
     "name": "Great Vibration",
-    "type": "Earth",
+    "type": "Basic",
     "category": "special",
     "power": 90,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "Hits all grounded Eleons.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2201,12 +2201,12 @@
   },
   {
     "name": "Now or Never",
-    "type": "Martial",
+    "type": "Fire",
     "category": "status",
     "power": null,
     "accuracy": null,
     "uses": 5,
-    "effect": "",
+    "effect": "Raises all of the user's stats by 1 tier; the user can no longer switch out.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2476,12 +2476,12 @@
   },
   {
     "name": "Toughen Up",
-    "type": "Flora",
+    "type": "Basic",
     "category": "status",
     "power": null,
     "accuracy": null,
     "uses": 20,
-    "effect": "Raises the user's Defense by 1 tier.",
+    "effect": "Raises the user's Defense and Magic Defense by 1 tier.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3505,6 +3505,17 @@
     "accuracy": 100,
     "uses": 10,
     "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Elemental Fury",
+    "type": "Mystic",
+    "category": "special",
+    "power": 70,
+    "accuracy": 100,
+    "uses": 15,
+    "effect": "No type can resist this skill.",
     "source": "https://bloxinformer.com/wikis/eleons/skills/",
     "dataStatus": "community-recorded"
   }

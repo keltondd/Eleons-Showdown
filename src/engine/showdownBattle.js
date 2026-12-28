@@ -14,6 +14,8 @@ function makeMember(entry) {
   return {
     eleon,
     name: eleon.name,
+    passive: eleon.passive ?? "",
+    hiddenPassive: eleon.hiddenPassive ?? "",
     hp: Number(eleon.baseStats.hp),
     maxHp: Number(eleon.baseStats.hp),
     status: null,
@@ -187,6 +189,9 @@ function useMove(state, actorSide, move, level, roll, rng) {
     move, level, roll: roll ?? (0.85 + rng() * 0.15)
   });
   if (critical) result.damage = Math.floor(result.damage * 1.5);
+  const passive = String(actor.passive ?? "");
+  const lowHealthBoost = actor.hp <= actor.maxHp * 0.25 && ((passive === "Grow" && move.type === "Flora") || (passive === "Drench" && move.type === "Water") || (passive === "Scorch" && move.type === "Fire"));
+  if (lowHealthBoost) result.damage = Math.floor(result.damage * 1.5);
   if (!result.ok) {
     state.log.push(result.reason);
     return;
@@ -197,7 +202,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.hp += healing;
     if (healing > 0) state.log.push(actor.name + " drained " + healing + " HP!");
   }
-  state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""} ${result.damage} damage (${(result.damage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
+  state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""}${lowHealthBoost ? " " + passive + " boosted the attack!" : ""} ${result.damage} damage (${(result.damage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
   const ailment = move.effect?.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze)/i);
   if (target.hp > 0 && ailment && rng() * 100 < Number(ailment[1])) applyAilment(state, target, ailment[2] === "Paralyze" ? "Stun" : ailment[2], move.name);
   if (target.hp > 0 && move.effect && /chance to (?:lower|raise)/i.test(move.effect)) {

@@ -11,6 +11,7 @@ import { TYPES, TYPE_CHART, typeEffectiveness } from "./data/typeChart.js";
 import { resolveSimpleTurn } from "./engine/eleonDamage.js";
 import { createShowdownBattle, resolveShowdownTurn, getActiveMember } from "./engine/showdownBattle.js";
 import { parseShowdownTeamText } from "./engine/teamFormat.js";
+import { NATURES, getNatureMultiplier, getNatureDescription } from "./data/natures.js";
 
 const NAV = [
   { id: "home", label: "Overview", icon: Activity },
@@ -86,6 +87,21 @@ function Notice({ children }) {
 function EmptyState({ title, body }) {
   return <div className="empty-state"><div className="empty-icon"><Sparkles size={22}/></div><h3>{title}</h3><p>{body}</p></div>;
 }
+function SearchableSelect({ value, options, onChange, placeholder = "Search or select…", className = "" }) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const selected = options.find(option => option.value === value);
+  const filtered = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    return (term ? options.filter(option => (option.label + " " + (option.detail || "")).toLowerCase().includes(term)) : options).slice(0, 80);
+  }, [options, query]);
+  function choose(option) { onChange(option.value); setQuery(""); setOpen(false); }
+  return <div className={`searchable-select ${className}`}>
+    <div className="searchable-select-input-wrap"><input role="combobox" aria-autocomplete="list" aria-expanded={open} value={open ? query : (selected?.label || "")} placeholder={placeholder} onFocus={() => { setOpen(true); setQuery(""); }} onClick={() => setOpen(true)} onChange={event => { setQuery(event.target.value); setOpen(true); }} onBlur={() => window.setTimeout(() => setOpen(false), 140)} onKeyDown={event => { if (event.key === "Escape") setOpen(false); if (event.key === "Enter" && filtered[0]) { event.preventDefault(); choose(filtered[0]); } if (event.key === "ArrowDown") setOpen(true); }} />
+      <button type="button" aria-label="Show options" onMouseDown={event => event.preventDefault()} onClick={() => { setOpen(current => !current); setQuery(""); }}><ChevronRight size={15}/></button></div>
+    {open && <div className="searchable-select-menu" role="listbox">{filtered.length ? filtered.map(option => <button type="button" role="option" aria-selected={option.value === value} key={option.value} className={`searchable-select-option ${option.value === value ? "selected" : ""}`} onMouseDown={event => event.preventDefault()} onClick={() => choose(option)}>{option.image && <img src={option.image} alt=""/>}<span><b>{option.label}</b>{option.detail && <small>{option.detail}</small>}</span></button>) : <div className="searchable-select-empty">No matches found</div>}</div>}
+  </div>;
+}
 
 function App() {
   const [page, setPage] = useState("home");
@@ -154,6 +170,8 @@ function App() {
   const [calcAttackerId, setCalcAttackerId] = useState(starterData.eleons.find(e=>e.name==="Vinuki")?.id ?? starterData.eleons[0].id);
   const [calcDefenderId, setCalcDefenderId] = useState(starterData.eleons.find(e=>e.name==="Scoraptor")?.id ?? starterData.eleons[1]?.id);
   const [calcMoveNames, setCalcMoveNames] = useState(["","","",""]);
+  const [calcAttackerNature, setCalcAttackerNature] = useState("Hardy");
+  const [calcDefenderNature, setCalcDefenderNature] = useState("Hardy");
   const [calcLevel, setCalcLevel] = useState(50);
   const [calcHp, setCalcHp] = useState(100);
   const [calcAtkStage, setCalcAtkStage] = useState(0);
@@ -236,8 +254,10 @@ function App() {
   const resultRows = useMemo(()=>calcMoveNames.filter(Boolean).map(name=>{
     const m=(calcAttacker?.learnset??[]).find(x=>x.name===name); if(!m)return null;
     const special=m.category==="magic"||m.category==="special";
-    const atk=Number(calcAttacker?.baseStats?.[special?"magicAttack":"attack"])||1;
-    const def=Number(calcDefender?.baseStats?.[special?"magicDefense":"defense"])||1;
+    const attackKey=special?"magicAttack":"attack";
+    const defenseKey=special?"magicDefense":"defense";
+    const atk=(Number(calcAttacker?.baseStats?.[attackKey])||1)*getNatureMultiplier(calcAttackerNature,attackKey);
+    const def=(Number(calcDefender?.baseStats?.[defenseKey])||1)*getNatureMultiplier(calcDefenderNature,defenseKey);
     const stage=s=>s>=0?(2+s)/2:2/(2-s);
     const stab=(calcAttacker?.types??[]).includes(m.type)?1.5:1;
     const eff=typeEffectiveness(m.type,calcDefender?.types??[]);
@@ -246,7 +266,7 @@ function App() {
     const rolls=Array.from({length:16},(_,i)=>Math.floor(base*stab*eff*terrain*(calcCrit?1.5:1)*(.85+i*.01)));
     const min=Math.min(...rolls),max=Math.max(...rolls),hp=Math.max(1,Number(calcDefender?.baseStats?.hp)||1);
     return {m,min,max,minPct:min/hp*100,maxPct:max/hp*100,hits:max?Math.ceil(hp*calcHp/100/max):Infinity,stab,eff,rolls};
-  }).filter(Boolean),[calcMoveNames,calcAttacker,calcDefender,calcLevel,calcHp,calcAtkStage,calcDefStage,calcTerrain,calcCrit]);
+  }).filter(Boolean),[calcMoveNames,calcAttacker,calcDefender,calcLevel,calcHp,calcAtkStage,calcDefStage,calcTerrain,calcCrit,calcAttackerNature,calcDefenderNature]);
 
   function changePage(id) { setPage(id); setMobileNav(false); }
   function createTeam() {
@@ -294,7 +314,7 @@ function App() {
     }
   }
   function updateSlot(slot, eleon) {
-    setTeam(old => old.map(s => s.slot === slot ? { ...s, eleon, moves: s.eleon?.id === eleon?.id ? (s.moves ?? []) : [] } : s));
+    setTeam(old => old.map(s => s.slot === slot ? { ...s, eleon: eleon ? { ...eleon, nature: s.eleon?.id === eleon.id ? (s.eleon.nature || "Hardy") : "Hardy" } : null, moves: s.eleon?.id === eleon?.id ? (s.moves ?? []) : [] } : s));
     setEditingSlot(null);
   }
   function updateMoveset(slotNumber, moveIndex, moveName) {
@@ -310,6 +330,9 @@ function App() {
     setTeam(old => old.map(slot => slot.slot === slotNumber && slot.eleon
       ? { ...slot, eleon: { ...slot.eleon, passive: passiveName } }
       : slot));
+  }
+  function updateNature(slotNumber, natureName) {
+    setTeam(old => old.map(slot => slot.slot === slotNumber && slot.eleon ? { ...slot, eleon: { ...slot.eleon, nature: natureName } } : slot));
   }
   function updateHeldItem(slotNumber, itemName) {
     setTeam(old => old.map(slot => slot.slot === slotNumber && slot.eleon
@@ -369,6 +392,7 @@ function App() {
       const eleon = slot.eleon;
       const lines = [eleon.name + (eleon.heldItem ? " @ " + eleon.heldItem : "")];
       if (eleon.passive) lines.push("Ability: " + eleon.passive);
+      lines.push("Nature: " + (eleon.nature || "Hardy"));
       (slot.moves ?? []).filter(Boolean).forEach(name => lines.push("- " + name));
       return lines.join("\n");
     }).join("\n\n");
@@ -412,7 +436,7 @@ function App() {
       const requestedItem = set.item ?? source.heldItem ?? "";
       const item = requestedItem ? heldItemData.items.find(entry => entry.name.toLowerCase() === String(requestedItem).toLowerCase())?.name : "";
       if (requestedItem && !item) throw new Error("Unknown held item: " + requestedItem);
-      return { slot: index + 1, eleon: { ...eleon, passive: ability, heldItem: item || "" }, moves };
+      return { slot: index + 1, eleon: { ...eleon, passive: ability, heldItem: item || "", nature: NATURES.some(entry => entry.name === (set.nature ?? source.nature)) ? (set.nature ?? source.nature) : "Hardy" }, moves };
     });
     setTeam([...imported, ...EMPTY_TEAM.slice(imported.length)]);
     setTeamName(importedName || "Imported Team");
@@ -560,7 +584,7 @@ function App() {
 
         {page === "calculator" && <section className="page damage-calculator-page">
           <div className="page-title"><div><span className="eyebrow">COMPETITIVE THEORYCRAFTING</span><h1>Damage Calculator</h1><p>Build both sides of a matchup and compare up to four attacks.</p></div><span className="status-pill warning">ESTIMATES · NOT OFFICIAL</span></div>
-          <div className="calc-toolbar panel"><div><b>MATCHUP SETUP</b><small>Species stats and learnsets load from the Eleon database.</small></div><label>Level<input type="number" min="1" max="100" value={calcLevel} onChange={e=>setCalcLevel(Math.max(1,Math.min(100,Number(e.target.value)||1)))}/></label><button className="btn secondary" onClick={()=>{setCalcMoveNames(["","","",""]);setCalcAtkStage(0);setCalcDefStage(0);setCalcHp(100);setCalcCrit(false);setCalcTerrain("None");}}>Reset</button></div>
+          <div className="calc-toolbar panel"><div><b>MATCHUP SETUP</b><small>Species stats and learnsets load from the Eleon database.</small></div><label>Level<input type="number" min="1" max="100" value={calcLevel} onChange={e=>setCalcLevel(Math.max(1,Math.min(100,Number(e.target.value)||1)))}/></label><button className="btn secondary" onClick={()=>{setCalcMoveNames(["","","",""]);setCalcAttackerNature("Hardy");setCalcDefenderNature("Hardy");setCalcAtkStage(0);setCalcDefStage(0);setCalcHp(100);setCalcCrit(false);setCalcTerrain("None");}}>Reset</button></div>
           <div className="calc-matchup-grid">
             <div className="panel calc-side"><div className="panel-title"><span>01 · ATTACKER</span><Zap size={17}/></div><label>Eleon<select value={calcAttackerId} onChange={e=>{setCalcAttackerId(e.target.value);setCalcMoveNames(["","","",""]);}}>{roster.filter(e=>e.baseStats).map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select></label><div className="calc-eleon-identity"><div className="calc-eleon-art">{calcAttacker?.sprite?<img src={calcAttacker.sprite} alt=""/>:<Sparkles/>}</div><div><h3>{calcAttacker?.name}</h3><div className="type-row">{(calcAttacker?.types??[]).map(t=><span className={`type-chip type-${t.toLowerCase()}`} key={t}>{t}</span>)}</div><small>BST {getBaseStatTotal(calcAttacker)??"—"}</small></div></div><div className="calc-stat-table">{[["Attack","attack"],["Magic Attack","magicAttack"],["Speed","speed"]].map(([n,k])=><div key={k}><span>{n}</span><b>{calcAttacker?.baseStats?.[k]??"—"}</b></div>)}</div><label>Attack stage<select value={calcAtkStage} onChange={e=>setCalcAtkStage(Number(e.target.value))}>{Array.from({length:13},(_,i)=>i-6).map(v=><option key={v} value={v}>{v>0?"+":""}{v}</option>)}</select></label><div className="calc-moves-heading"><b>MOVE SET</b><small>Recorded learnset · 4 slots</small></div>{[0,1,2,3].map(i=><label className="calc-move-slot" key={i}><span>{i+1}</span><select value={calcMoveNames[i]} onChange={e=>setCalcMoveNames(old=>old.map((v,j)=>i===j?e.target.value:v))}><option value="">Choose a move…</option>{(calcAttacker?.learnset??[]).filter(m=>Number(m.power)>0).map(m=><option key={m.name} value={m.name}>{m.name} · {m.type} · {m.power??"—"}</option>)}</select></label>)}</div>
             <div className="panel calc-side"><div className="panel-title"><span>02 · DEFENDER</span><Shield size={17}/></div><label>Eleon<select value={calcDefenderId} onChange={e=>setCalcDefenderId(e.target.value)}>{roster.filter(e=>e.baseStats).map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select></label><div className="calc-eleon-identity"><div className="calc-eleon-art">{calcDefender?.sprite?<img src={calcDefender.sprite} alt=""/>:<Sparkles/>}</div><div><h3>{calcDefender?.name}</h3><div className="type-row">{(calcDefender?.types??[]).map(t=><span className={`type-chip type-${t.toLowerCase()}`} key={t}>{t}</span>)}</div><small>BST {getBaseStatTotal(calcDefender)??"—"}</small></div></div><div className="calc-stat-table">{[["HP","hp"],["Defense","defense"],["Magic Defense","magicDefense"]].map(([n,k])=><div key={k}><span>{n}</span><b>{calcDefender?.baseStats?.[k]??"—"}</b></div>)}</div><label>Defense stage<select value={calcDefStage} onChange={e=>setCalcDefStage(Number(e.target.value))}>{Array.from({length:13},(_,i)=>i-6).map(v=><option key={v} value={v}>{v>0?"+":""}{v}</option>)}</select></label><label>Current HP · {calcHp}%<input type="range" min="1" max="100" value={calcHp} onChange={e=>setCalcHp(Number(e.target.value))}/></label><div className="calc-defender-hp"><i><em style={{width:calcHp+"%"}}/></i></div></div>

@@ -197,3 +197,25 @@
 .roster-stat-line i{font-style:normal;font-size:8px;color:#7f8aa0}
 .roster-stat-line b{font-size:10px;color:#dce4f5;font-variant-numeric:tabular-nums}
 .roster-stat-line>strong{margin-left:auto;font-size:9px;color:#c4aaff;white-space:nowrap}
+
+
+/* Element type colors for the Eleon roster */
+.roster-type-row .type-chip{border-width:1px;border-style:solid;text-transform:uppercase}
+.roster-type-row .type-flora{background:#173c2b;color:#a8efb9;border-color:#397b50}
+.roster-type-row .type-psychic{background:#392044;color:#f0b2fa;border-color:#814b91}
+.roster-type-row .type-water{background:#183653;color:#a8d8ff;border-color:#3975a7}
+.roster-type-row .type-metal{background:#303847;color:#d5e0ef;border-color:#697b91}
+.roster-type-row .type-fire{background:#48251e;color:#ffc0a1;border-color:#a9563d}
+.roster-type-row .type-electric{background:#453b17;color:#ffe58c;border-color:#9e842d}
+.roster-type-row .type-soul{background:#34244b;color:#d9b8ff;border-color:#7853a8}
+.roster-type-row .type-basic{background:#343238;color:#e2dce8;border-color:#77717f}
+.roster-type-row .type-earth{background:#40301d;color:#e9c79a;border-color:#8d6737}
+.roster-type-row .type-bug{background:#303b1a;color:#d5ed9b;border-color:#718d39}
+.roster-type-row .type-air{background:#1c3940;color:#a9e8ef;border-color:#478b97}
+.roster-type-row .type-fairy{background:#49263b;color:#ffc2df;border-color:#a4537e}
+.roster-type-row .type-frost{background:#1e3b46;color:#b8f1ff;border-color:#4d91a4}
+.roster-type-row .type-toxic{background:#392044;color:#e3b1ef;border-color:#89509a}
+.roster-type-row .type-mystic{background:#252d50;color:#c4ccff;border-color:#5968a9}
+.roster-type-row .type-martial{background:#48251f;color:#ffc0b0;border-color:#a85a4b}
+.roster-type-row .type-dark{background:#272735;color:#c6c2df;border-color:#625f80}
+@media(max-width:560px){.roster-results{max-height:54vh}.roster-result{gap:7px;padding:8px}.roster-result .result-avatar{flex-basis:40px;width:40px;height:40px}.roster-stat-line{gap:7px}.roster-stat-line>strong{margin-left:0}}

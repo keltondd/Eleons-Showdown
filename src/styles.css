@@ -801,3 +801,68 @@
 .showdown-field .showdown-hp-track i,.team-chip i b{transition:width .58s cubic-bezier(.2,.7,.25,1)}
 @media(max-width:760px){.team-file-actions{width:100%;justify-content:flex-start}.team-file-actions .btn{flex:1}.team-import-actions>*{flex:1;justify-content:center}.battle-action-banner{font-size:10px;max-width:88%;padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){.showdown-sprite.battle-windup,.showdown-sprite.battle-switch-out,.showdown-sprite.battle-switch-in,.battle-action-banner{animation:none!important}.showdown-field .showdown-hp-track i,.team-chip i b{transition:none}}
+
+
+/* Clean, consistent six-stat presentation across team cards and database */
+.team-base-stats{padding:12px;background:linear-gradient(145deg,#101725,#111927);border-color:#303b50}
+.team-base-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}
+.team-base-stat{display:grid;grid-template-columns:42px 30px minmax(24px,1fr);align-items:center;gap:7px;margin:0;padding:5px 6px;border-radius:6px;background:#151e2d}
+.team-base-stat span{font-size:9px;letter-spacing:.04em}
+.team-base-stat>b{font-size:11px}
+.team-base-stat>i{height:5px}
+
+/* Database cards are interactive encyclopedia entries */
+.database-card-button{width:100%;min-width:0;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:border-color .16s ease,background .16s ease,transform .16s ease}
+.database-card-button:hover{border-color:#8c72d0;background:#192235;transform:translateY(-2px)}
+.database-card-button:focus-visible{outline:2px solid #bba4ff;outline-offset:3px}
+.database-card-button .database-art img{width:100%;height:100%;object-fit:contain}
+.database-card-arrow{align-self:center;color:#a99ad1;flex:none}
+.dex-card-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.dex-card-stats span{display:flex;justify-content:space-between;gap:4px;padding:4px 6px;border-radius:5px;background:#0e1521}
+.dex-card-stats i{font-style:normal;color:#8491a8;font-size:8px;font-weight:800}
+.dex-card-stats b{font-size:10px;color:#e3e7f2;font-variant-numeric:tabular-nums}
+.dex-card-stats strong{grid-column:1/-1;text-align:right;color:#c9b4ff;font-size:10px;padding:3px 5px}
+.dex-detail-backdrop{z-index:70}
+.dex-detail-modal{width:min(780px,100%);max-height:90vh;overflow:auto;padding:22px}
+.dex-detail-modal .modal-head{position:sticky;top:-22px;z-index:2;background:#111622;padding:8px 0 12px;margin:0 0 14px}
+.dex-detail-identity{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;padding:12px;border:1px solid #30394c;border-radius:10px;background:#171f2e}
+.dex-detail-art{height:116px;display:grid;place-items:center;background:radial-gradient(circle,#3b4560,#1a2231);border-radius:9px;overflow:hidden}
+.dex-detail-art img{width:100%;height:100%;object-fit:contain}
+.dex-detail-identity .type-row{justify-content:flex-start}
+.dex-detail-identity p{font-size:11px;color:#aeb8ca;margin:9px 0 4px}
+.dex-detail-identity small{font-size:9px;color:#818da3}
+.dex-detail-section{margin-top:17px;padding-top:13px;border-top:1px solid #30394c}
+.dex-detail-section h3{font:700 19px 'Barlow Condensed';margin:0 0 10px;color:#eeeafa}
+.dex-detail-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dex-detail-section-head strong{font-size:11px;color:#c8b4ff;font-variant-numeric:tabular-nums}
+.dex-detail-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dex-detail-stat{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:9px 10px;border-radius:7px;background:#171f2d}
+.dex-detail-stat span{font-size:10px;color:#9ca9bd}
+.dex-detail-stat b{font-size:12px;color:#f0effa;font-variant-numeric:tabular-nums}
+.dex-detail-stat i{grid-column:1/-1;height:5px;border-radius:5px;background:#2b3547;overflow:hidden}
+.dex-detail-stat i em{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#7865c7,#65c6b5)}
+.dex-ability-row{padding:10px 0;border-top:1px solid #283346}
+.dex-ability-row>div{display:flex;align-items:center;gap:10px}
+.dex-ability-row>div span{font-size:8px;letter-spacing:.08em;color:#9b8bc4;min-width:88px}
+.dex-ability-row>div b{font-size:12px;color:#f0effa}
+.dex-ability-row p{font-size:11px;line-height:1.5;color:#b0bacb;margin:6px 0}
+.dex-ability-row small{font-size:9px;color:#7f8da4}
+.dex-detail-move-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.dex-detail-move{min-width:0;padding:9px;border:1px solid #303b50;border-radius:7px;background:#171f2d}
+.dex-detail-move>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px}
+.dex-detail-move>div>b{font-size:11px;color:#e8eafa}
+.dex-detail-move .type-chip{font-size:8px;padding:3px 6px}
+.dex-detail-move small{grid-column:1/-1;color:#91a0b7;font-size:9px}
+.dex-detail-move p{font-size:10px;line-height:1.45;color:#b3bed0;margin:7px 0 0}
+.dex-detail-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.dex-detail-actions>a{font-size:10px;color:#bba4ff}
+@media(max-width:600px){
+ .team-base-stat-grid{gap:5px}
+ .team-base-stat{grid-template-columns:36px 25px minmax(18px,1fr);gap:5px;padding:5px 4px}
+ .dex-detail-modal{padding:15px}
+ .dex-detail-modal .modal-head{top:-15px}
+ .dex-detail-identity{grid-template-columns:90px minmax(0,1fr);gap:10px}
+ .dex-detail-art{height:90px}
+ .dex-detail-stat-grid,.dex-detail-move-list{grid-template-columns:1fr}
+ .dex-card-stats{gap:4px}
+}

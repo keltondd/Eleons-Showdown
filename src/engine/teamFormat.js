@@ -19,7 +19,11 @@ export function parseShowdownTeamText(value) {
       current.item = line.split(":").slice(1).join(":").trim();
       continue;
     }
-    if (/^(level|tera type|nature|evs|ivs)\s*:/i.test(line)) continue;
+    if (/^nature\s*:/i.test(line) && current) {
+      current.nature = line.split(":").slice(1).join(":").trim();
+      continue;
+    }
+    if (/^(level|tera type|evs|ivs)\s*:/i.test(line)) continue;
     if (current) sets.push(current);
     current = { moves: [] };
     const parts = line.split("@");

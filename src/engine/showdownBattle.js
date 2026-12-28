@@ -100,13 +100,23 @@ function applyStatChange(state, member, statLabel, amount, source) {
 function applyRecordedEffect(state, actor, target, move) {
   const effect = String(move.effect ?? "");
   if (!effect) return;
-  let matched = /Taunts the target for \d+ turns/i.test(effect);
+  let matched = /Taunts the target for \d+ turns|burn|paralyz|poison|freeze|sleep|panic/i.test(effect);
   const multiStat = effect.match(/(Raises|Lowers) (?:(?:the user's|the target's|an opponent's) )?(Attack|Defense|Magic Attack|Magic Defense|Speed) and (Attack|Defense|Magic Attack|Magic Defense|Speed) by (\d+)/i);
   if (multiStat) {
     const recipient = /user's/i.test(effect) ? actor : target;
     const amount = (multiStat[1].toLowerCase() === "raises" ? 1 : -1) * Number(multiStat[4]);
     matched = applyStatChange(state, recipient, multiStat[2], amount, move.name) || matched;
     matched = applyStatChange(state, recipient, multiStat[3], amount, move.name) || matched;
+  }
+  if (/raises? (?:both )?Attack and Magic Attack sharply/i.test(effect)) {
+    applyStatChange(state, actor, "Attack", 2, move.name);
+    applyStatChange(state, actor, "Magic Attack", 2, move.name);
+    matched = true;
+  }
+  if (/lowers? (?:both defenses|its Defense and Magic Defense)/i.test(effect)) {
+    applyStatChange(state, actor, "Defense", -1, move.name);
+    applyStatChange(state, actor, "Magic Defense", -1, move.name);
+    matched = true;
   }
   const statChange = effect.match(/(Raises|Lowers) (?:(?:the user's|the target's|an opponent's) )?(Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy) by (\d+)/i);
   if (statChange && !multiStat) {
@@ -158,6 +168,21 @@ function applyRecordedEffect(state, actor, target, move) {
       } else applyStatChange(state, recipient, change[2], delta, move.name);
       matched = true;
     }
+  }
+  const secondaryChange = effect.match(/but (raises?|boosts?|lowers?|reduces?) (?:its|the user's|their|the target's) (Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy) by (\d+)/i);
+  if (secondaryChange) {
+    const recipient = /target's/i.test(secondaryChange[0]) ? target : actor;
+    const delta = /lower|reduce/i.test(secondaryChange[1]) ? -Number(secondaryChange[3]) : Number(secondaryChange[3]);
+    if (secondaryChange[2] === "Accuracy") recipient.stages.accuracy = Math.max(-6, Math.min(6, (recipient.stages.accuracy ?? 0) + delta));
+    else applyStatChange(state, recipient, secondaryChange[2], delta, move.name);
+    matched = true;
+  }
+  if (/restores? (?:their|the user's) lowered stats|clears? negative volatile conditions/i.test(effect)) {
+    for (const key of Object.keys(actor.stages)) if (actor.stages[key] < 0) actor.stages[key] = 0;
+    actor.status = null;
+    actor.tauntTurns = 0;
+    state.log.push(actor.name + "'s negative conditions were cleared!");
+    matched = true;
   }
   if (!matched && move.category === "status") {
     state.log.push(`The recorded effect for ${move.name} is not implemented yet.`);

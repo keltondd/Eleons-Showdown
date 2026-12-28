@@ -16,6 +16,12 @@ npm run build
 npm run preview
 ```
 
+Run the engine utility test suite:
+
+```bash
+npm test
+```
+
 ## Current features
 
 - Responsive application shell and navigation.
@@ -25,6 +31,8 @@ npm run preview
 - Configurable percentage damage preview calculator.
 - Local battle sandbox.
 - Competitive mode preview for planned Singles and Doubles ladders.
+- Tested battle/competitive primitives: HP and damage percentages, damage ranges, team validation, Elo updates, and widening matchmaking search windows.
+- GitHub Actions CI runs the tests and production build on pushes and pull requests.
 
 ## Important accuracy and status notes
 
@@ -34,7 +42,8 @@ This is an early client foundation, not a completed online game.
 - The Battle Lab uses generic demonstration damage and is not an authoritative Eleons battle implementation.
 - Imported records are marked unverified unless the importer receives `verified: true`.
 - Do not use unverified records or preview damage for ranked competitive play.
-- Ranked matchmaking, accounts, profiles, ELO, seasonal systems, server-authoritative battles, and WebSocket reconnect handling require a backend and are not implemented in this client.
+- The engine utilities are generic building blocks; they do not claim to reproduce official Eleons mechanics.
+- Ranked matchmaking, accounts, profiles, ELO persistence, seasonal systems, server-authoritative battles, and WebSocket reconnect handling require a backend and are not implemented in this client.
 
 ## Import data
 

@@ -434,7 +434,8 @@ test("Solid reduces super-effective damage by 25 percent", () => {
 });
 
 test("Arcane Veil prevents residual Poison and Leech Seed damage", () => {
-  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Bulk"] }], [cascub]);
+  const passiveEnemy = { ...cascub, learnset: [{ name: "Bulk", type: "Basic", category: "status", power: null, accuracy: null, uses: 20, effect: "" }], moves: ["Bulk"] };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Bulk"] }], [passiveEnemy]);
   const member = battle.left.team[0];
   member.passive = "Arcane Veil";
   member.status = "Poison";
@@ -445,7 +446,8 @@ test("Arcane Veil prevents residual Poison and Leech Seed damage", () => {
 });
 
 test("Extremophile ignores Burning battlefield damage", () => {
-  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Bulk"] }], [cascub]);
+  const passiveEnemy = { ...cascub, learnset: [{ name: "Bulk", type: "Basic", category: "status", power: null, accuracy: null, uses: 20, effect: "" }], moves: ["Bulk"] };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Bulk"] }], [passiveEnemy]);
   battle.left.team[0].passive = "Extremophile";
   battle.field = { terrain: "Burning", turns: 3 };
   const before = battle.left.team[0].hp;

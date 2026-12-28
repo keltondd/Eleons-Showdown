@@ -777,3 +777,14 @@ test("Detonate damages the opponent and knocks out its user", () => {
   assert.ok(next.finished);
 });
 
+
+test("CPU avoids self-knockout Detonate when the target is healthy", () => {
+  const cpu = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 1 }, learnset: [
+    { name: "Detonate", type: "Basic", category: "special", power: 300, accuracy: 100, uses: 1, effect: "Hits the whole field and knocks out the user." },
+    { name: "Fireball", type: "Fire", category: "special", power: 110, accuracy: 100, uses: 5, effect: "" }
+  ] };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Bulk"] }], [{ eleon: cpu, moves: ["Detonate", "Fireball"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0.99);
+  assert.ok(next.log.some(line => line.includes("used Fireball!")), next.log.join("\n"));
+  assert.ok(next.right.team[0].hp > 0);
+});

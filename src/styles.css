@@ -709,9 +709,7 @@
   box-shadow:0 12px 26px #02050a66,inset 0 1px #ffffff12;
   backdrop-filter:blur(8px);
 }
-  text-shadow:0 2px 3px #070b16,0 0 24px #a78bfa99;
-}
-.arena-verdant{
+ .arena-verdant{
   background-image:
     radial-gradient(ellipse at 18% 77%,#6b9a5a55,transparent 28%),
     radial-gradient(ellipse at 82% 75%,#326f5c66,transparent 34%),

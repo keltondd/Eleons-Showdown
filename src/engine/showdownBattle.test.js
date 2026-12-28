@@ -705,7 +705,7 @@ test("Clear Landing removes all entry hazards from the user's side", () => {
 });
 
 test("Dispose damages the target and clears all hazards plus binding and draining from the user's side", () => {
-  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Dispose"] }, cascub], [scoraptor]);
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Dispose"] }, cascub], [cascub]);
   battle.hazards.left = { caltrops: 3, poisonShards: true, toxicMist: true, tripwire: true, windBarrier: true };
   const active = battle.left.team[0];
   active.bindTurns = 3;

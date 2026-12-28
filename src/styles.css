@@ -1137,3 +1137,8 @@
 .battle-card-hazard.caltrops-counter{border-color:#d8b36b88}
 .battle-card-hazard.poison-counter{border-color:#9b79c988;color:#d8c4ff}
 @media(max-width:640px){.battle-card-hazards{gap:3px;margin-top:5px}.battle-card-hazard{padding:2px 5px;font-size:8px}.battle-card-hazard b{font-size:9px}}
+
+
+/* Quick navigation between a live match and the damage calculator. */
+.battle-page-actions,.calc-page-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+@media(max-width:640px){.battle-page-actions,.calc-page-actions{width:100%;justify-content:flex-start}.battle-page-actions .btn{flex:1}.calc-page-actions .status-pill{font-size:9px}}

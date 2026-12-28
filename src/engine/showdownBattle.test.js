@@ -153,3 +153,20 @@ test("entry passives establish battlefield terrain", () => {
   assert.equal(battle.field.terrain, "Burning");
   assert.equal(battle.field.turns, 5);
 });
+
+test("Meditation applies its boosts and Speed drawback", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Meditation"] }], [cascub]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Meditation" });
+  assert.equal(next.left.team[0].stages.magicAttack, 1);
+  assert.equal(next.left.team[0].stages.magicDefense, 1);
+  assert.equal(next.left.team[0].stages.speed, -1);
+});
+
+test("All Out raises both Attack stats and lowers both defenses", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["All Out"] }], [cascub]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "All Out" });
+  assert.equal(next.left.team[0].stages.attack, 2);
+  assert.equal(next.left.team[0].stages.magicAttack, 2);
+  assert.equal(next.left.team[0].stages.defense, -1);
+  assert.equal(next.left.team[0].stages.magicDefense, -1);
+});

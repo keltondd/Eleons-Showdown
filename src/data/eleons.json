@@ -6011,6 +6011,18 @@
           "level": null
         },
         {
+          "name": "Doze Off",
+          "type": "Basic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "The user restores 95% of its maximum Health, cures its status condition, then falls asleep for 2 turns.",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
           "name": "Heavy Impact",
           "type": "Basic",
           "category": "physical",
@@ -6242,6 +6254,18 @@
           "level": null
         },
         {
+          "name": "Doze Off",
+          "type": "Basic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "The user restores 95% of its maximum Health, cures its status condition, then falls asleep for 2 turns.",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
           "name": "Boulder Crash",
           "type": "Earth",
           "category": "physical",
@@ -6298,6 +6322,18 @@
           "uses": 10,
           "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skills",
+          "dataStatus": "community-recorded",
+          "level": null
+        },
+        {
+          "name": "Envenomate",
+          "type": "Toxic",
+          "category": "status",
+          "power": null,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "Poisons the target; the poison grows more damaging each turn.",
+          "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
         },

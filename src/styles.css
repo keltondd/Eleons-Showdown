@@ -989,3 +989,24 @@
 @media(min-width:1100px) and (min-height:760px){.damage-calculator-page{height:calc(100vh - 112px);overflow:visible}.damage-calculator-page .calc-matchup-grid{flex:0 0 auto}}
 @media(max-width:900px){.damage-calculator-page .calc-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.damage-calculator-page{height:auto;overflow:visible}.damage-calculator-page .calc-matchup-grid{grid-template-columns:1fr}.damage-calculator-page .calc-result-grid{grid-template-columns:1fr}.calc-ko-detail{align-items:flex-start;flex-direction:column;gap:3px}}
+
+
+/* Entry hazards are rendered as arena-floor props after their move resolves. */
+.battle-hazard-lanes{z-index:2;inset:auto 5% 3% 5%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10%;align-items:end;perspective:600px}
+.battle-hazard-lane{position:relative;min-width:0;min-height:76px;display:flex;align-items:flex-end;justify-content:center;gap:10px;flex-wrap:wrap;transform:rotateX(18deg);transform-origin:bottom}
+.battle-hazard-lane.has-hazards{padding:5px 7px 3px}
+.hazard-ground-tripwire,.hazard-ground-caltrops,.hazard-ground-poison{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:4px 8px;border-radius:7px;background:linear-gradient(180deg,#101722c9,#080b12a8);box-shadow:0 5px 12px #0009,inset 0 1px #ffffff16;transform:skewX(-8deg);white-space:nowrap}
+.hazard-ground-tripwire{border:1px solid #c5aa6577;color:#f0d99b}
+.hazard-ground-tripwire i{display:block;width:23px;height:2px;background:#d7bd79;box-shadow:0 0 5px #e6c87899;transform:rotate(-28deg)}
+.hazard-ground-tripwire i:nth-child(2){transform:rotate(28deg)}
+.hazard-ground-tripwire i:nth-child(3){transform:rotate(-28deg)}
+.hazard-ground-tripwire span{font-size:8px;font-weight:900;letter-spacing:.08em}
+.hazard-ground-caltrops{border:1px solid #aeb8ca88;color:#e2e8f3}
+.hazard-ground-poison{border:1px solid #b28bdc99;color:#e2cafa}
+.hazard-ground-props{display:flex;align-items:center;gap:2px;min-width:35px;justify-content:center}
+.hazard-ground-props i{font-style:normal;font-size:22px;line-height:1;color:#d4dce9;text-shadow:0 0 7px #b7c8e899;transform:rotate(-12deg)}
+.hazard-ground-props i:nth-child(even){transform:rotate(18deg) scale(.82)}
+.hazard-ground-poison .hazard-ground-props i{color:#c79aef;text-shadow:0 0 9px #a36bdc}
+.hazard-ground-caltrops>b,.hazard-ground-poison>b{font-size:8px;letter-spacing:.03em}
+.hazard-ground-caltrops>small,.hazard-ground-poison>small{font-size:8px;color:#c2b5d8}
+@media(max-width:640px){.battle-hazard-lanes{inset:auto 1% 2% 1%;gap:2%}.battle-hazard-lane{min-height:58px;gap:4px}.hazard-ground-tripwire,.hazard-ground-caltrops,.hazard-ground-poison{gap:3px;padding:3px 5px;min-height:30px}.hazard-ground-props i{font-size:17px}.hazard-ground-caltrops>b,.hazard-ground-poison>b,.hazard-ground-tripwire span{font-size:7px}}

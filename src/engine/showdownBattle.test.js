@@ -565,3 +565,35 @@ test("taunted CPU uses Struggle when its only recorded move is a status move", (
   assert.ok(next.left.team[0].hp < before);
 });
 
+
+test("multi-hit moves resolve each strike separately and stop at the selected hit count", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, speed: 1 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Pellet Pelt"] }], [target]);
+  const rng = (() => { let calls = 0; return () => calls++ < 2 ? 0 : 0.99; })();
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Pellet Pelt" }, 50, 1, rng);
+  assert.equal(next.log.filter(line => /^Hit \d+ dealt \d+ damage!$/.test(line)).length, 5, next.log.join("\n"));
+  assert.ok(next.log.some(line => line.includes("The attack hit 5 times!")));
+  assert.ok(next.right.team[0].hp < battle.right.team[0].hp);
+});
+
+test("fixed two-hit moves always strike exactly twice", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, speed: 1 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Double Sting"] }], [target]);
+  const rng = (() => { let calls = 0; return () => calls++ === 0 ? 0 : 0.99; })();
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Double Sting" }, 50, 1, rng);
+  assert.equal(next.log.filter(line => /^Hit \d+ dealt \d+ damage!$/.test(line)).length, 2);
+  assert.ok(next.log.some(line => line.includes("The attack hit 2 times!")));
+});
+
+test("multi-hit attacks stop immediately when the first strike knocks out the target", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, attack: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 1, defense: 1, speed: 1 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Pellet Pelt"] }], [target]);
+  const rng = (() => { let calls = 0; return () => calls++ < 2 ? 0 : 0.99; })();
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Pellet Pelt" }, 50, 1, rng);
+  assert.equal(next.log.filter(line => /^Hit \d+ dealt \d+ damage!$/.test(line)).length, 1, next.log.join("\n"));
+  assert.ok(next.log.some(line => line.includes("The attack hit 1 time!")));
+  assert.equal(next.right.team[0].hp, 0);
+});

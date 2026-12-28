@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "./lib/supabase.js";
-import { Users, Trophy, Swords, LogIn, LogOut, UserPlus, Copy, RefreshCw, ShieldCheck, Wifi, DoorOpen, CheckCircle2, Clock3 } from "lucide-react";
+import { Users, Trophy, Swords, LogIn, LogOut, UserPlus, Copy, RefreshCw, ShieldCheck, Wifi, DoorOpen, CheckCircle2, Clock3, ArrowLeftRight, Heart } from "lucide-react";
+import { createShowdownBattle, resolveShowdownPvPTurn, getActiveMember } from "./engine/showdownBattle.js";
 
 const ROOM_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function makeRoomCode() {
@@ -55,6 +56,11 @@ function OnlinePlay({ team, teamName }) {
       const { data } = await supabase.from("es_profiles").select("id,username,rating_singles,rating_doubles,wins,losses").in("id", friendIds).order("username");
       setFriends(data || []);
     } else setFriends([]);
+    const { data: memberships } = await supabase.from("es_room_players").select("room_id,joined_at").eq("user_id", userId).order("joined_at", { ascending: false }).limit(1);
+    if (memberships?.[0]?.room_id) {
+      const { data: currentRoom } = await supabase.from("es_battle_rooms").select("*").eq("id", memberships[0].room_id).in("status", ["waiting","active","completed"]).maybeSingle();
+      if (currentRoom) setRoom(currentRoom);
+    }
     const senderIds = [...new Set((requestRows || []).map(row => row.sender_id))];
     let senders = [];
     if (senderIds.length) {
@@ -259,9 +265,14 @@ function OnlinePlay({ team, teamName }) {
   async function startFriendly() {
     if (!room || room.host_id !== session?.user?.id || roomPlayers.length !== 2 || !roomPlayers.every(player => player.ready)) return;
     setBusy(true); setError("");
-    const { error: startError } = await supabase.from("es_battle_rooms").update({ status: "active", updated_at: new Date().toISOString() }).eq("id", room.id).eq("host_id", session.user.id);
-    if (startError) setError(startError.message);
-    else { await refreshRoom(room.id); setMessage("Both players are ready. Room marked active."); }
+    try {
+      const orderedPlayers = [...roomPlayers].sort((a,b) => a.seat - b.seat);
+      const initialBattle = createShowdownBattle(orderedPlayers[0].team, orderedPlayers[1].team, { isPvP: true });
+      const { error: startError } = await supabase.rpc("es_start_room_battle", { p_room_id: room.id, p_battle_state: initialBattle });
+      if (startError) throw startError;
+      await refreshRoom(room.id);
+      setMessage("Battle started! Choose a move each turn.");
+    } catch (e) { setError(e.message || "Could not start the battle."); }
     setBusy(false);
   }
 
@@ -334,11 +345,98 @@ function OnlinePlay({ team, teamName }) {
         <button className="btn primary online-wide" onClick={createRoom} disabled={busy || !!room}><Swords size={16}/> Create private room</button>
         <div className="online-or"><span>OR JOIN A FRIEND</span></div>
         <form className="online-inline-form room-join-form" onSubmit={joinRoom}><input value={roomCode} onChange={e=>setRoomCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6))} placeholder="6-character room code" maxLength={6}/><button className="btn secondary small" disabled={busy || roomCode.length!==6 || !!room}>Join</button></form>
-        {room && <div className="online-room-card"><div className="online-room-head"><div><small>ROOM CODE</small><strong>{room.room_code}</strong></div><button className="icon-button" onClick={()=>navigator.clipboard?.writeText(room.room_code)} title="Copy room code"><Copy size={16}/></button></div><div className="online-room-status"><span className={room.status==="active"?"active":""}/>{room.status==="waiting"?"Waiting for players":room.status==="active"?"Room active":room.status}</div><div className="online-room-players">{roomPlayers.map(player=><div className="online-room-player" key={player.user_id}><span className="online-seat">P{player.seat}</span><b>{player.profile?.username || "Player"}</b><span className={player.ready?"ready":"not-ready"}>{player.ready?"READY":"NOT READY"}</span></div>)}</div><div className="online-room-actions">{room.status==="waiting" && <button className="btn primary small" onClick={()=>setReady(!mySeat?.ready)} disabled={busy}>{mySeat?.ready?"Cancel ready":"I'm ready"}</button>}{roomIsHost && room.status==="waiting" && <button className="btn secondary small" onClick={startFriendly} disabled={busy || !roomReady}>Start room</button>}<button className="btn secondary small" onClick={leaveRoom} disabled={busy}>Leave room</button></div>{room.status==="active" && <p className="online-feedback">Both players are connected. Live turn-by-turn battle controls are the next integration step.</p>}</div>}
+        {room && <div className="online-room-card"><div className="online-room-head"><div><small>ROOM CODE</small><strong>{room.room_code}</strong></div><button className="icon-button" onClick={()=>navigator.clipboard?.writeText(room.room_code)} title="Copy room code"><Copy size={16}/></button></div><div className="online-room-status"><span className={room.status==="active"?"active":""}/>{room.status==="waiting"?"Waiting for players":room.status==="active"?"Room active":room.status}</div><div className="online-room-players">{roomPlayers.map(player=><div className="online-room-player" key={player.user_id}><span className="online-seat">P{player.seat}</span><b>{player.profile?.username || "Player"}</b><span className={player.ready?"ready":"not-ready"}>{player.ready?"READY":"NOT READY"}</span></div>)}</div><div className="online-room-actions">{room.status==="waiting" && <button className="btn primary small" onClick={()=>setReady(!mySeat?.ready)} disabled={busy}>{mySeat?.ready?"Cancel ready":"I'm ready"}</button>}{roomIsHost && room.status==="waiting" && <button className="btn secondary small" onClick={startFriendly} disabled={busy || !roomReady}>Start room</button>}<button className="btn secondary small" onClick={leaveRoom} disabled={busy}>Leave room</button></div></div>}
+        {room.battle_state && <OnlineBattle room={room} roomPlayers={roomPlayers} userId={session.user.id} refreshRoom={refreshRoom}/ >}
       </div>
     </div>}
     {tab==="ranked" && <div className="panel online-ranked-panel"><div className="online-ranked-copy"><div className="online-icon"><Trophy/></div><div><span className="eyebrow">COMPETITIVE LADDER</span><h2>Find your next opponent.</h2><p>Ranked matchmaking pairs players in the same format, prioritizing close ratings. Your team and rating are saved with the match.</p></div></div><div className="online-ranked-controls"><label>QUEUE FORMAT<select value={format} onChange={e=>setFormat(e.target.value)}><option value="singles">Ranked Singles</option><option value="doubles">Ranked Doubles</option></select></label><div className="online-team-ready"><span>Eligible team</span><b>{teamName} · {teamCount}/6 Eleons</b></div>{queueState==="idle" && <button className="btn primary" onClick={joinQueue} disabled={busy}><Swords size={16}/> Find match</button>}{queueState==="queued" && <button className="btn secondary" onClick={cancelQueue}><RefreshCw size={16}/> Searching · Cancel</button>}{rankedMatch && <div className="online-match-found"><CheckCircle2/><div><b>Opponent found</b><span>Match {String(rankedMatch.id).slice(0,8).toUpperCase()} · {format.toUpperCase()}</span></div><span className="status-pill warning">READY</span></div>}</div><div className="online-ranked-note"><ShieldCheck size={16}/> Ranked currently pairs accounts and records the match shell. Turn-by-turn server-authoritative battle resolution and rating updates are being integrated separately; no rating is changed until a verified result is recorded.</div></div>}
     {(error || message) && <div className={error?"online-feedback error":"online-feedback"}>{error || message}</div>}
   </section>;
 }
+
+function OnlineBattle({ room, roomPlayers, userId, refreshRoom }) {
+  const [actionBusy, setActionBusy] = useState(false);
+  const [battleError, setBattleError] = useState("");
+  const resolvingTurn = React.useRef(null);
+  const battle = room.battle_state;
+  const players = [...roomPlayers].sort((a,b) => a.seat - b.seat);
+  const myPlayer = players.find(player => player.user_id === userId);
+  const mySide = myPlayer?.seat === 1 ? "left" : "right";
+  const opponentSide = mySide === "left" ? "right" : "left";
+  const ownBattleSide = battle?.[mySide];
+  const opposingBattleSide = battle?.[opponentSide];
+  const active = ownBattleSide ? getActiveMember(ownBattleSide) : null;
+  const opposing = opposingBattleSide ? getActiveMember(opposingBattleSide) : null;
+  const submitted = Boolean(room.pending_actions?.[userId]);
+  const submittedCount = Object.keys(room.pending_actions || {}).length;
+  const isHost = room.host_id === userId;
+
+  useEffect(() => {
+    if (!isHost || room.status !== "active" || !battle || players.length !== 2 || submittedCount !== 2) return;
+    const turn = Number(room.current_turn || battle.turn || 1);
+    if (resolvingTurn.current === turn) return;
+    resolvingTurn.current = turn;
+    const leftId = players[0].user_id;
+    const rightId = players[1].user_id;
+    const leftAction = room.pending_actions?.[leftId];
+    const rightAction = room.pending_actions?.[rightId];
+    if (!leftAction || !rightAction) { resolvingTurn.current = null; return; }
+    const nextBattle = resolveShowdownPvPTurn(battle, leftAction, rightAction);
+    let alive = true;
+    (async () => {
+      const { error: advanceError } = await supabase.rpc("es_advance_room_battle", {
+        p_room_id: room.id,
+        p_turn: turn,
+        p_battle_state: nextBattle,
+        p_finished: Boolean(nextBattle.finished)
+      });
+      if (!alive) return;
+      if (advanceError) {
+        if (!String(advanceError.message || "").toLowerCase().includes("already been resolved")) setBattleError(advanceError.message);
+      } else {
+        setBattleError("");
+        await refreshRoom(room.id);
+      }
+      resolvingTurn.current = null;
+    })();
+    return () => { alive = false; };
+  }, [isHost, room.id, room.status, room.current_turn, room.pending_actions, room.battle_state, submittedCount, players.length, players[0]?.user_id, players[1]?.user_id, refreshRoom]);
+
+  async function submitAction(action) {
+    if (submitted || actionBusy || room.status !== "active") return;
+    setActionBusy(true); setBattleError("");
+    const { error: submitError } = await supabase.rpc("es_submit_room_action", {
+      p_room_id: room.id,
+      p_turn: Number(room.current_turn || battle.turn || 1),
+      p_action: action
+    });
+    if (submitError) setBattleError(submitError.message);
+    else await refreshRoom(room.id);
+    setActionBusy(false);
+  }
+
+  if (!battle || !active || !opposing) return <div className="online-battle panel"><p>Preparing the shared battle…</p></div>;
+  const ownTeam = ownBattleSide.team || [];
+  const enemyTeam = opposingBattleSide.team || [];
+  const resultText = battle.finished ? (ownTeam.some(member => member.hp > 0) ? "Victory!" : "Defeat") : "";
+  return <div className="online-battle panel">
+    <div className="online-battle-header"><div><span className="eyebrow">LIVE FRIENDLY BATTLE</span><h2>Turn {battle.turn}</h2><p>{players[0]?.profile?.username || "Player 1"} vs {players[1]?.profile?.username || "Player 2"}</p></div><span className={room.status === "completed" ? "status-pill success" : "status-pill warning"}>{room.status === "completed" ? "COMPLETED" : "LIVE"}</span></div>
+    <div className="online-battle-field">
+      <div className="online-battle-active enemy"><div className="online-battle-eleon"><small>OPPONENT</small><b>{opposing.name}</b><span>{opposing.eleon.types?.join(" / ")}</span><div className="online-hp-track"><i style={{width: Math.max(0, opposing.hp / opposing.maxHp * 100) + "%"}}/></div><small>{opposing.hp} / {opposing.maxHp} HP</small></div>{opposing.eleon.sprite && <img src={opposing.eleon.sprite} alt={opposing.name}/>}</div>
+      <div className="online-battle-active own">{active.eleon.sprite && <img src={active.eleon.sprite} alt={active.name}/>}<div className="online-battle-eleon"><small>YOUR ELEON</small><b>{active.name}</b><span>{active.eleon.types?.join(" / ")}</span><div className="online-hp-track"><i style={{width: Math.max(0, active.hp / active.maxHp * 100) + "%"}}/></div><small>{active.hp} / {active.maxHp} HP</small></div></div>
+    </div>
+    <div className="online-battle-rosters">
+      <div><small>YOUR TEAM</small>{ownTeam.map((member,index)=><div className="online-roster-member" key={member.name+index}><span>{member.name}</span><b>{member.hp}/{member.maxHp}</b></div>)}</div>
+      <div><small>OPPONENT TEAM</small>{enemyTeam.map((member,index)=><div className="online-roster-member" key={member.name+index}><span>{member.name}</span><b>{member.hp}/{member.maxHp}</b></div>)}</div>
+    </div>
+    {battle.finished || room.status === "completed" ? <div className="online-battle-result"><Trophy/><b>{resultText || "Battle complete"}</b></div> : <div className="online-battle-controls">
+      <div className="online-battle-control-head"><b>{submitted ? "Action submitted" : "Choose your action"}</b><span>{submitted ? "Waiting for opponent…" : submittedCount ? "Opponent has submitted" : "Both players choose once per turn"}</span></div>
+      <div className="online-move-grid">{active.moves.map((item,index)=><button key={item.name+index} className="online-move-button" disabled={submitted || actionBusy || item.pp <= 0} onClick={()=>submitAction({type:"move",move:item.name})}><b>{item.name}</b><span>{item.type} · {item.category}</span><small>{item.pp}/{item.maxPp} PP</small></button>)}</div>
+      <div className="online-switch-row"><span><ArrowLeftRight size={14}/> SWITCH ELEON</span>{ownTeam.map((member,index)=>index!==ownBattleSide.activeIndex && <button key={member.name+index} disabled={submitted || actionBusy || member.hp<=0} onClick={()=>submitAction({type:"switch",index})}>{member.name} · {member.hp} HP</button>)}</div>
+      {battleError && <div className="online-feedback error">{battleError}</div>}
+    </div>}
+    <div className="online-battle-log"><small>BATTLE LOG</small>{(battle.log || []).slice(-7).map((line,index)=><p key={index}>{line}</p>)}</div>
+  </div>;
+}
+
 export default OnlinePlay;

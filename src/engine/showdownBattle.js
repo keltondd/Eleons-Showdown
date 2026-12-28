@@ -2,6 +2,7 @@ import { resolveSimpleTurn } from "./eleonDamage.js";
 import starterData from "../data/eleons.json" with { type: "json" };
 import heldItemCatalog from "../data/items.json" with { type: "json" };
 import { typeEffectiveness } from "../data/typeChart.js";
+import { getNatureMultiplier } from "../data/natures.js";
 
 
 
@@ -164,7 +165,7 @@ function stageStat(member, key, field = null) {
   const terrain = member.passive === "Hydrodynamic" && key === "speed" && field?.terrain === "Flooded" ? 2 : 1;
   const overgrown = field?.terrain === "Overgrown" && key === "defense" && (member.eleon.types ?? []).some(t => ["Flora", "Toxic"].includes(t)) ? 1.25 : 1;
   const geo = member.passive === "Geospeed" && key === "speed" && field?.terrain === "Rocky" ? 2 : 1;
-  return Number(member.eleon.baseStats[key]) * stageMultiplier(member.stages[key] ?? 0) * shell * terrain * geo * overgrown;
+  return Number(member.eleon.baseStats[key]) * getNatureMultiplier(member.eleon.nature || "Hardy", key) * stageMultiplier(member.stages[key] ?? 0) * shell * terrain * geo * overgrown;
 }
 
 function applyStatChange(state, member, statLabel, amount, source) {

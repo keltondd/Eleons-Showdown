@@ -371,7 +371,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     const taunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\d+) turns|(?:Aggravated for) (\d+) turns/i);
     if (taunt) { target.tauntTurns = Number(taunt[1] ?? taunt[2]) + 1; state.log.push(target.name + " was taunted!"); }
     const effectText = String(move.effect ?? "");
-    const guaranteed = /burn/i.test(effectText) ? "Burn" : /paralyz/i.test(effectText) ? "Stun" : /poison/i.test(effectText) ? "Poison" : /freeze/i.test(effectText) ? "Freeze" : /sleep/i.test(effectText) ? "Sleep" : /panic/i.test(effectText) ? "Panic" : null;
+    const guaranteed = /burn/i.test(effectText) ? "Burn" : /paralys|paralyz/i.test(effectText) ? "Stun" : /poison/i.test(effectText) ? "Poison" : /freeze/i.test(effectText) ? "Freeze" : /sleep/i.test(effectText) ? "Sleep" : /panic/i.test(effectText) ? "Panic" : null;
     if (guaranteed && target.passive !== "Crystal Clear") applyAilment(state, target, guaranteed, move.name);
     return;
   }

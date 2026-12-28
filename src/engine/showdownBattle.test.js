@@ -424,8 +424,9 @@ test("Firepower converts Basic skills to Fire and boosts their damage", () => {
 
 test("Solid reduces super-effective damage by 25 percent", () => {
   const fast = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
-  const normalBattle = createShowdownBattle([{ eleon: fast, moves: ["Fireball"] }], [vinuki]);
-  const solidBattle = createShowdownBattle([{ eleon: fast, moves: ["Fireball"] }], [{ ...vinuki, passive: "Solid" }]);
+  const floraTarget = { ...vinuki, types: ["Flora"] };
+  const normalBattle = createShowdownBattle([{ eleon: fast, moves: ["Fireball"] }], [floraTarget]);
+  const solidBattle = createShowdownBattle([{ eleon: fast, moves: ["Fireball"] }], [{ ...floraTarget, passive: "Solid" }]);
   const normalBefore = normalBattle.right.team[0].hp;
   const solidBefore = solidBattle.right.team[0].hp;
   const normal = resolveShowdownTurn(normalBattle, { type: "move", move: "Fireball" }, 50, 1, () => 0);

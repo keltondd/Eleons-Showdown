@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createShowdownBattle, resolveShowdownTurn, getActiveMember } from "./showdownBattle.js";
+import { createShowdownBattle, resolveShowdownTurn, resolveShowdownPvPTurn, getActiveMember } from "./showdownBattle.js";
 import starterData from "../data/eleons.json" with { type: "json" };
 import moveCatalog from "../data/moves.json" with { type: "json" };
 import passiveData from "../data/passives.json" with { type: "json" };
@@ -992,4 +992,29 @@ test("Showdown-style team text parser reads Eleons, abilities, held items, and m
   assert.deepEqual(parsed[0].moves, ["Surprise Attack", "Bulk"]);
   assert.equal(parsed[1].name, "Tynooki");
   assert.deepEqual(parsed[1].moves, ["Guard"]);
+});
+
+test("PvP resolves both players' selected moves into one shared turn", () => {
+  const battle = createShowdownBattle(
+    [{ eleon: vinuki, moves: ["Bulk"] }],
+    [{ eleon: cascub, moves: ["Bulk"] }],
+    { isPvP: true }
+  );
+  const next = resolveShowdownPvPTurn(battle, { type: "move", move: "Bulk" }, { type: "move", move: "Bulk" });
+  assert.equal(next.turn, 2);
+  assert.equal(next.left.team[0].stages.defense, 1);
+  assert.equal(next.right.team[0].stages.defense, 1);
+  assert.ok(next.log.some(line => line.includes("used Bulk")));
+});
+
+test("PvP switching is synchronized and the opposing move targets the new Eleon", () => {
+  const battle = createShowdownBattle(
+    [{ eleon: vinuki, moves: ["Bulk"] }, { eleon: cascub, moves: ["Bulk"] }],
+    [{ eleon: scoraptor, moves: ["Bulk"] }],
+    { isPvP: true }
+  );
+  const next = resolveShowdownPvPTurn(battle, { type: "switch", index: 1 }, { type: "move", move: "Bulk" });
+  assert.equal(getActiveMember(next.left).name, "Cascub");
+  assert.equal(next.left.team[1].stages.defense, 1);
+  assert.equal(next.turn, 2);
 });

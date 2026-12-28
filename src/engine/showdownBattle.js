@@ -28,6 +28,7 @@ function makeMember(entry) {
     statusProtectedTurns: 0,
     shieldTurns: 0,
     magicShieldTurns: 0,
+    thermalShieldTurns: 0,
     hp: Number(eleon.baseStats.hp),
     maxHp: Number(eleon.baseStats.hp),
     status: null,
@@ -109,7 +110,7 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
     finished: false,
     needsSwitch: false,
     field: { terrain: null, turns: 0 },
-    hazards: { left: { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false }, right: { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false } },
+    hazards: { left: { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: false }, right: { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: false } },
     log: [`Battle started! ${left.length} vs ${right.length}. ${left[0].name} entered the battle!`, `The opposing ${right[0].name} appeared!`]
   };
   activateEntryPassive(battle, left[0]);
@@ -500,6 +501,11 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(target.name + "'s Mystic Shield blocked " + move.name + "!");
     return;
   }
+  if (move.category !== "status" && move.power != null && effectiveType === "Fire" && target.thermalShieldTurns > 0) {
+    target.thermalShieldTurns = 0;
+    state.log.push(target.name + "'s Thermal Shield blocked " + move.name + "!");
+    return;
+  }
   const absorbType = ["Hydrate","Hydro Absorber"].includes(targetPassive) ? "Water" : targetPassive === "Flame Absorber" ? "Fire" : targetPassive === "Growth Absorber" ? "Flora" : null;
   if (absorbType && effectiveType === absorbType) {
     const healing = Math.min(target.maxHp - target.hp, Math.max(1, Math.floor(target.maxHp * 0.25)));
@@ -539,6 +545,12 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const cofoSureHit = itemActive(actor, "Cofo Bean") || actor.sureHit;
   const galeAccuracy = actor.passive === "Gale Storm" && effectiveType === "Air";
   const protectedByGale = (state.field?.terrain === "Gale Storm" && state.field.sourceSide === targetSide || targetPassive === "Mirage") && movePriorityValue(move, actor) > 0;
+  const protectedByWindBarrier = state.hazards?.[targetSide]?.windBarrier && movePriorityValue(move, actor) > 0;
+  if (protectedByWindBarrier) {
+    state.hazards[targetSide].windBarrier = false;
+    state.log.push(target.name + "'s Wind Barrier blocked " + move.name + "!");
+    return;
+  }
   if (protectedByGale) {
     state.log.push(target.name + " was protected from the priority skill by Gale Storm!");
     return;
@@ -577,7 +589,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
       state.log.push("Tripwire was placed on the opposing side!");
     }
     if (["Clear Landing", "Blow Away", "Dispose"].includes(move.name)) {
-      state.hazards[actorSide] = { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false };
+      state.hazards[actorSide] = { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: false };
       state.log.push(actor.name + " cleared the entry hazards from its side!");
     }
     if (["Blow Away", "Dispose"].includes(move.name)) {
@@ -615,6 +627,21 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (move.name === "Mystic Shield") {
     actor.magicShieldTurns = 1;
     state.log.push(actor.name + " is protected from the next Special skill!");
+  }
+  if (move.name === "Thermal Shield") {
+    actor.thermalShieldTurns = 1;
+    state.log.push(actor.name + " is protected from the next Fire skill!");
+  }
+  if (move.name === "Wind Barrier") {
+    state.hazards[actorSide].windBarrier = true;
+    state.log.push(actor.name + " raised a Wind Barrier against opposing priority skills!");
+  }
+  if (move.name === "Devastation") {
+    target.shieldTurns = 0;
+    target.magicShieldTurns = 0;
+    target.thermalShieldTurns = 0;
+    state.hazards[targetSide].windBarrier = false;
+    state.log.push(move.name + " destroyed the opposing protective barriers!");
   }
   if (move.name === "Doze Off") {
       actor.status = null;

@@ -151,7 +151,7 @@ function applyRecordedEffect(state, actor, target, move) {
     state.log.push(`${recipient.name} restored ${amount} HP!`);
     matched = true;
   }
-  const terrain = effect.match(/(?:Makes|sets?|floods?) the battlefield (Overgrown|Flooded|Burning) for (\d+) turns/i);
+  const terrain = effect.match(/(?:Makes|sets?|floods?) (?:the battlefield )?(Overgrown|Flooded|Burning|Icy)(?: terrain)? for (\d+) turns/i);
   if (terrain) {
     state.field = { terrain: terrain[1], turns: Number(terrain[2]) };
     state.log.push("The battlefield became " + terrain[1] + " for " + terrain[2] + " turns!");

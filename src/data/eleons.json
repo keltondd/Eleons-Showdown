@@ -84,7 +84,9 @@
         }
       ],
       "source": "https://eleonsatlas.com/eleons/vinuki/",
-      "verified": true
+      "verified": true,
+      "sprite": "https://eleonsatlas.com/art/s/vinuki.webp?v=ac50d12e",
+      "spriteSource": "Eleons Atlas (unofficial fan reference)"
     },
     {
       "id": "cascub",
@@ -170,7 +172,9 @@
         }
       ],
       "source": "https://eleonsatlas.com/eleons/cascub/",
-      "verified": true
+      "verified": true,
+      "sprite": "https://eleonsatlas.com/art/s/cascub.webp?v=2560e0ca",
+      "spriteSource": "Eleons Atlas (unofficial fan reference)"
     },
     {
       "id": "scoraptor",
@@ -247,7 +251,9 @@
         }
       ],
       "source": "https://eleonsatlas.com/eleons/scoraptor/",
-      "verified": true
+      "verified": true,
+      "sprite": "https://eleonsatlas.com/art/s/scoraptor.webp?v=b7f1980a",
+      "spriteSource": "Eleons Atlas (unofficial fan reference)"
     }
   ]
 }

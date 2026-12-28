@@ -775,6 +775,25 @@ function useMove(state, actorSide, move, level, roll, rng) {
     }
   }
 }
+function chooseCpuMove(member, target) {
+  const available = (member?.moves ?? []).filter(move => move.pp > 0);
+  if (!available.length) return null;
+  return available.map(move => {
+    if (move.category === "status" || move.power == null) {
+      const useful = !target?.status && !member?.status ? 18 : 4;
+      return { move, score: useful + (Number(move.accuracy) || 100) / 100 };
+    }
+    const special = move.category === "special" || move.category === "magic";
+    const offense = Number(member.eleon.baseStats[special ? "magicAttack" : "attack"]) || 1;
+    const defense = Number(target?.eleon.baseStats[special ? "magicDefense" : "defense"]) || 1;
+    const effectiveness = typeEffectiveness(move.type, target?.eleon.types ?? []);
+    const stab = (member.eleon.types ?? []).includes(move.type) ? 1.5 : 1;
+    const accuracy = move.accuracy == null ? 1 : Math.max(0, Number(move.accuracy)) / 100;
+    const score = Number(move.power) * accuracy * effectiveness * stab * offense / Math.max(1, defense);
+    return { move, score };
+  }).sort((a, b) => b.score - a.score)[0]?.move ?? null;
+}
+
 export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng = Math.random) {
   if (battle.finished) return battle;
   const next = structuredClone(battle);
@@ -801,14 +820,14 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
       return next;
     }
     const enemy = next.right.team[next.right.activeIndex];
-    const enemyMove = enemy.moves.filter(move => move.pp > 0).sort((a, b) => Number(b.power ?? 0) - Number(a.power ?? 0))[0];
+    const enemyMove = chooseCpuMove(enemy, next.left.team[next.left.activeIndex]);
     if (enemyMove) useMove(next, "right", enemyMove, level, roll, rng);
   } else {
     if (battle.needsSwitch) return battle;
     const move = player.moves.find(item => item.name === requested.move);
     if (!move) return battle;
     const enemy = next.right.team[next.right.activeIndex];
-    const enemyMove = enemy.moves.filter(item => item.pp > 0).sort((a, b) => Number(b.power ?? 0) - Number(a.power ?? 0))[0];
+    const enemyMove = chooseCpuMove(enemy, player);
     const playerPriority = movePriorityValue(move, player);
     const enemyPriority = movePriorityValue(enemyMove, enemy);
     const playerFirst = playerPriority !== enemyPriority

@@ -1409,3 +1409,19 @@
 .online-lead-member>span>small{font-size:8px;color:#9eb1c6}
 .online-lead-member>em{font-size:8px;font-style:normal;font-weight:900;letter-spacing:.07em;color:#a9d7ff}
 @media(max-width:600px){.online-lead-columns{grid-template-columns:1fr}.online-lead-preview{padding:11px}}
+
+
+/* Show a knockout, recall gap, and send-out beat instead of swapping sprites instantly. */
+.battle-faint{animation:eleon-faint-out .72s ease-in forwards;pointer-events:none}
+.battle-switch-in{animation:eleon-send-in .78s cubic-bezier(.18,.72,.22,1) both}
+@keyframes eleon-faint-out{
+  0%{opacity:1;transform:translateY(0) scale(1);filter:grayscale(0) drop-shadow(0 14px 12px #0008)}
+  45%{opacity:.72;transform:translateY(-8px) scale(.94);filter:grayscale(.65) brightness(1.2)}
+  100%{opacity:0;transform:translateY(28px) scale(.72);filter:grayscale(1) brightness(.55)}
+}
+@keyframes eleon-send-in{
+  0%{opacity:0;transform:translate(34px,18px) scale(.72);filter:blur(5px) brightness(1.7)}
+  55%{opacity:1;transform:translate(-5px,-3px) scale(1.05);filter:blur(0) brightness(1.25)}
+  100%{opacity:1;transform:translate(0,0) scale(1);filter:drop-shadow(0 14px 12px #0008)}
+}
+@media(prefers-reduced-motion:reduce){.battle-faint,.battle-switch-in{animation:none!important}}

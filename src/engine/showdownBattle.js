@@ -77,7 +77,7 @@ function applyStatChange(state, member, statLabel, amount, source) {
 function applyRecordedEffect(state, actor, target, move) {
   const effect = String(move.effect ?? "");
   if (!effect) return;
-  let matched = /Taunts the target for \\d+ turns/i.test(effect);
+  let matched = /Taunts the target for \d+ turns/i.test(effect);
   const multiStat = effect.match(/(Raises|Lowers) (?:(?:the user's|the target's|an opponent's) )?(Attack|Defense|Magic Attack|Magic Defense|Speed) and (Attack|Defense|Magic Attack|Magic Defense|Speed) by (\d+)/i);
   if (multiStat) {
     const recipient = /user's/i.test(effect) ? actor : target;
@@ -166,18 +166,24 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (move.category === "status" || move.power == null) {
     state.log.push(`${actor.name} used ${move.name}!`);
     applyRecordedEffect(state, actor, target, move);
-    const taunt = move.effect?.match(/Taunts the target for (\\d+) turns/i);
+    const taunt = move.effect?.match(/Taunts the target for (\d+) turns/i);
     if (taunt) { target.tauntTurns = Number(taunt[1]) + 1; state.log.push(target.name + " was taunted!"); }
     return;
   }
   const special = move.category === "special" || move.category === "magic";
   const attack = stageStat(actor, special ? "magicAttack" : "attack");
   const defense = stageStat(target, special ? "magicDefense" : "defense");
+  const criticalChance = /high critical-hit chance/i.test(move.effect ?? "") ? 0.25 : 1 / 24;
+  const critical = rng() < criticalChance;
+  const ignoresBoosts = /ignores the target's (?:Defense|Magic Defense) boosts/i.test(move.effect ?? "");
+  const baseDefense = Number(target.eleon.baseStats[special ? "magicDefense" : "defense"]);
+  const effectiveDefense = ignoresBoosts ? baseDefense : defense;
   const result = resolveSimpleTurn({
     attacker: { ...actor.eleon, baseStats: { ...actor.eleon.baseStats, [special ? "magicAttack" : "attack"]: attack } },
-    defender: { ...target.eleon, baseStats: { ...target.eleon.baseStats, [special ? "magicDefense" : "defense"]: defense } },
+    defender: { ...target.eleon, baseStats: { ...target.eleon.baseStats, [special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },
     move, level, roll: roll ?? (0.85 + rng() * 0.15)
   });
+  if (critical) result.damage = Math.floor(result.damage * 1.5);
   if (!result.ok) {
     state.log.push(result.reason);
     return;
@@ -188,8 +194,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.hp += healing;
     if (healing > 0) state.log.push(actor.name + " drained " + healing + " HP!");
   }
-  state.log.push(`${actor.name} used ${move.name}! ${result.damage} damage (${(result.damage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
-  const ailment = move.effect?.match(/(\\d+)% chance to (Burn|Poison|Stun|Paralyze)/i);
+  state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""} ${result.damage} damage (${(result.damage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
+  const ailment = move.effect?.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze)/i);
   if (target.hp > 0 && ailment && rng() * 100 < Number(ailment[1])) applyAilment(state, target, ailment[2] === "Paralyze" ? "Stun" : ailment[2], move.name);
   if (target.hp > 0 && move.effect && /chance to (?:lower|raise)/i.test(move.effect)) {
     const chance = Number(move.effect.match(/(\d+)% chance/i)?.[1] ?? 0);

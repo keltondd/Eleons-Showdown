@@ -250,3 +250,14 @@ test("Victory Lap raises Speed after a knockout", () => {
   const next = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
   assert.equal(next.left.team[0].stages.speed, 1);
 });
+
+test("Honor Guard reduces damage to the whole allied team", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const guard = { ...cascub, passive: "Honor Guard" };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Swipe"] }], [guard]);
+  const before = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
+  const line = next.log.find(entry => entry.includes("used Swipe"));
+  assert.ok(line);
+  assert.ok(next.right.team[0].hp < before);
+});

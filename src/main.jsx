@@ -169,9 +169,10 @@ function App() {
     save("es-team-name", teamName);
     save("es-active-team-id", activeTeamId);
     setSavedTeams(current => {
-      const exists = current.some(item => item.id === activeTeamId);
+      // Autosave may update an existing team, but must never recreate a deleted one.
+      if (!current.some(item => item.id === activeTeamId)) return current;
       const snapshot = { id: activeTeamId, name: teamName, slots: team };
-      return exists ? current.map(item => item.id === activeTeamId ? snapshot : item) : [...current, snapshot];
+      return current.map(item => item.id === activeTeamId ? snapshot : item);
     });
   }, [team, teamName, activeTeamId]);
   React.useEffect(() => save("es-teams", savedTeams), [savedTeams]);
@@ -233,8 +234,15 @@ function App() {
 
   function changePage(id) { setPage(id); setMobileNav(false); }
   function createTeam() {
-    const next = { id: "team-" + Date.now(), name: "New Team", slots: EMPTY_TEAM.map(slot => ({ ...slot })) };
-    setSavedTeams(current => [...current, { id: activeTeamId, name: teamName, slots: team }, next]);
+    const next = { id: "team-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8), name: "New Team", slots: EMPTY_TEAM.map(slot => ({ ...slot })) };
+    setSavedTeams(current => {
+      const withoutDuplicateIds = current.filter((item, index, list) => list.findIndex(candidate => candidate.id === item.id) === index);
+      const hasActive = withoutDuplicateIds.some(item => item.id === activeTeamId);
+      const updated = hasActive
+        ? withoutDuplicateIds.map(item => item.id === activeTeamId ? { ...item, name: teamName, slots: team } : item)
+        : withoutDuplicateIds;
+      return [...updated, next];
+    });
     setActiveTeamId(next.id);
     setTeam(next.slots);
     setTeamName(next.name);

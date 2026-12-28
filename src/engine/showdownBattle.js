@@ -214,6 +214,11 @@ function applyRecordedEffect(state, actor, target, move) {
   if (!effect) return;
   let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paralyz|poison|freeze|sleep|panic/i.test(effect);
   const sourceFor = recipient => recipient === target && recipient !== actor ? move.name + " from opponent" : move.name;
+  if (move.name === "Cultivate") {
+    state.field = { terrain: "Overgrown", turns: 5 };
+    state.log.push("Cultivate made the battlefield Overgrown for 5 turns! Flora skills were strengthened, Water skills weakened, and Flora/Toxic Eleons became sturdier.");
+    matched = true;
+  }
   if (move.name === "Clear Mist" || move.name === "Blight") {
     const affected = ["left", "right"]
       .map(side => state[side].team[state[side].activeIndex])
@@ -710,6 +715,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   let attack = stageStat(actor, special ? "magicAttack" : "attack");
   const defense = stageStat(target, usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense");
   if (actor.passive === "Floromancy" && special && state.field?.terrain === "Overgrown") attack *= 1.3;
+  if (state.field?.terrain === "Overgrown" && effectiveType === "Flora") attack *= 1.25;
+  if (state.field?.terrain === "Overgrown" && effectiveType === "Water") attack *= 0.75;
   if (actor.passive === "Thermal Power" && !special && state.field?.terrain === "Burning") attack *= 1.3;
   if (actor.passive === "Gale Storm" && effectiveType === "Air") attack *= 1.5;
   if (actor.passive === "Incendiary" && effectiveType === "Fire") attack *= actor.incendiaryBoost ?? 1;

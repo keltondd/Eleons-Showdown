@@ -477,7 +477,7 @@ test("Thousand Cuts doubles its power each time the user repeats it", () => {
   const firstDamage = battle.right.team[0].hp - first.right.team[0].hp;
   const second = resolveShowdownTurn(first, { type: "move", move: "Thousand Cuts" }, 50, 1, () => 0.1);
   const secondDamage = first.right.team[0].hp - second.right.team[0].hp;
-  assert.ok(secondDamage > firstDamage);
+  assert.ok(secondDamage > firstDamage, JSON.stringify({ firstDamage, secondDamage, count: second.left.team[0].moveUseCounts, firstLog: first.log.slice(-4), secondLog: second.log.slice(-5) }));
 });
 
 

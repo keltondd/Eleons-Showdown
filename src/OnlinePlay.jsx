@@ -170,7 +170,7 @@ function OnlinePlay({ team, teamName }) {
     setBusy(false);
   }
 
-  async function createRoom() {
+  async function createRoom(challengedFriend = null) {
     if (!session?.user?.id) return;
     const payload = teamPayload(team);
     if (!payload.length) { setError("Add at least one Eleon to your team before creating a friendly room."); return; }
@@ -187,7 +187,7 @@ function OnlinePlay({ team, teamName }) {
       const { error: seatError } = await supabase.from("es_room_players").insert({ room_id: created.id, user_id: session.user.id, seat: 1, team: payload });
       if (seatError) { await supabase.from("es_battle_rooms").delete().eq("id", created.id); throw seatError; }
       setRoom(created); setRoomCode(created.room_code); await refreshRoom(created.id);
-      setMessage("Friendly room created. Share the code with your friend.");
+      setMessage(challengedFriend ? "Room created for " + challengedFriend.username + ". Send them code " + created.room_code + "." : "Friendly room created. Share the code with your friend.");
     } catch (e) { setError(e.message || "Could not create room."); }
     finally { setBusy(false); }
   }
@@ -284,7 +284,7 @@ function OnlinePlay({ team, teamName }) {
     {tab==="friendly" && <div className="online-social-grid">
       <div className="panel online-panel"><div className="online-panel-head"><div><span className="eyebrow">SOCIAL</span><h2>Your friends</h2></div><span className="online-count">{friends.length}</span></div>
         <form className="online-inline-form" onSubmit={addFriend}><input value={friendQuery} onChange={e=>setFriendQuery(e.target.value)} placeholder="Exact player username"/><button className="btn primary small" disabled={busy || !friendQuery.trim()}><UserPlus size={14}/> Add</button></form>
-        {friends.length ? <div className="online-friend-list">{friends.map(friend=><div className="online-friend" key={friend.id}><div className="online-player-avatar small">{friend.username.slice(0,1).toUpperCase()}</div><div><b>{friend.username}</b><small>{friend.wins||0} W · {friend.losses||0} L</small></div><span className="online-friend-rating">{friend.rating_singles||1000} ELO</span></div>)}</div> : <p className="online-empty">No friends added yet. Search by exact username to send a request.</p>}
+        {friends.length ? <div className="online-friend-list">{friends.map(friend=><div className="online-friend" key={friend.id}><div className="online-player-avatar small">{friend.username.slice(0,1).toUpperCase()}</div><div><b>{friend.username}</b><small>{friend.wins||0} W · {friend.losses||0} L</small></div><span className="online-friend-rating">{friend.rating_singles||1000} ELO</span><button className="btn secondary small" onClick={()=>createRoom(friend)} disabled={busy || !!room}>Challenge</button></div>)}</div> : <p className="online-empty">No friends added yet. Search by exact username to send a request.</p>}
         {requests.length>0 && <div className="online-requests"><h3>Incoming requests</h3>{requests.map(request=><div className="online-request" key={request.id}><span>{request.sender?.username || "Player"}</span><button className="btn primary small" onClick={()=>answerRequest(request.id,"accepted")} disabled={busy}>Accept</button><button className="btn secondary small" onClick={()=>answerRequest(request.id,"declined")} disabled={busy}>Decline</button></div>)}</div>}
       </div>
       <div className="panel online-panel"><div className="online-panel-head"><div><span className="eyebrow">PRIVATE MATCH</span><h2>Friendly battle room</h2></div><DoorOpen/></div>

@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import records from "../data/eleons.json" with { type: "json" };
 import { createPracticeBattle, resolvePracticeTurn } from "./practiceBattle.js";
 
-const [vinuki, cascub, scoraptor] = records.eleons;
+const vinuki = records.eleons.find(e => e.name === "Vinuki");
+const cascub = records.eleons.find(e => e.name === "Cascub");
+const scoraptor = records.eleons.find(e => e.name === "Scoraptor");
 
 test("creates a practice battle with the chosen matchup", () => {
   const battle = createPracticeBattle(cascub, vinuki);

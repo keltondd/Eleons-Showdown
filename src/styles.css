@@ -219,3 +219,14 @@
 .roster-type-row .type-martial{background:#48251f;color:#ffc0b0;border-color:#a85a4b}
 .roster-type-row .type-dark{background:#272735;color:#c6c2df;border-color:#625f80}
 @media(max-width:560px){.roster-results{max-height:54vh}.roster-result{gap:7px;padding:8px}.roster-result .result-avatar{flex-basis:40px;width:40px;height:40px}.roster-stat-line{gap:7px}.roster-stat-line>strong{margin-left:0}}
+
+
+.roster-stat-line span{min-width:31px;gap:2px}
+.roster-stat-line span>em{display:block;height:3px;width:100%;border-radius:5px;background:#252d3d;overflow:hidden}
+.roster-stat-line span>em>u{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#8066d8,#63c8bb);text-decoration:none}
+.roster-stat-line span:nth-child(1)>em>u{background:#54c98d}
+.roster-stat-line span:nth-child(2)>em>u{background:#e18a68}
+.roster-stat-line span:nth-child(3)>em>u{background:#d5bd72}
+.roster-stat-line span:nth-child(4)>em>u{background:#9c83e8}
+.roster-stat-line span:nth-child(5)>em>u{background:#6dbbd5}
+.roster-stat-line span:nth-child(6)>em>u{background:#e1a4ce}

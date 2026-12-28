@@ -150,7 +150,7 @@ function activateEntryPassive(state, member) {
 
 const STAT_KEYS = {
   "attack": "attack", "defense": "defense", "magic attack": "magicAttack",
-  "magic defense": "magicDefense", "speed": "speed"
+  "magic defense": "magicDefense", "speed": "speed", "accuracy": "accuracy"
 };
 
 function stageMultiplier(stage) {

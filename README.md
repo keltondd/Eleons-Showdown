@@ -1,0 +1,79 @@
+# ELEONS SHOWDOWN
+
+A community-built Eleons battle companion and competitive simulator foundation.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Create a production build with:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Current features
+
+- Responsive application shell and navigation.
+- Local six-slot team builder with browser persistence.
+- Team export as JSON.
+- JSON roster import and searchable local encyclopedia.
+- Configurable percentage damage preview calculator.
+- Local battle sandbox.
+- Competitive mode preview for planned Singles and Doubles ladders.
+
+## Important accuracy and status notes
+
+This is an early client foundation, not a completed online game.
+
+- The calculator is a configurable preview and is not certified against the live Eleons battle engine.
+- The Battle Lab uses generic demonstration damage and is not an authoritative Eleons battle implementation.
+- Imported records are marked unverified unless the importer receives `verified: true`.
+- Do not use unverified records or preview damage for ranked competitive play.
+- Ranked matchmaking, accounts, profiles, ELO, seasonal systems, server-authoritative battles, and WebSocket reconnect handling require a backend and are not implemented in this client.
+
+## Import data
+
+The Database page accepts a JSON array of Eleon objects, or an object with an `eleons` array. A record can contain:
+
+- `id`, `number`, `name`
+- `types`, `rarity`
+- `baseStats`
+- `passive`, `hiddenPassive`
+- `learnset`
+- `source`, `verified`
+
+Example:
+
+```json
+[
+  {
+    "id": "example",
+    "number": 1,
+    "name": "Example",
+    "types": ["Flora"],
+    "rarity": "Unverified",
+    "baseStats": null,
+    "learnset": [],
+    "source": "Add source URL",
+    "verified": false
+  }
+]
+```
+
+## Roadmap
+
+1. Import and validate source-backed Eleon, move, ability, and type chart datasets.
+2. Replace preview calculator with a tested rules engine.
+3. Implement authoritative Singles and Doubles turn resolution.
+4. Add account, team, match, and rating persistence.
+5. Add matchmaking queues, WebSocket battles, reconnects, and anti-cheat.
+6. Add separate Singles/Doubles ELO, profiles, leaderboards, and seasons.
+
+## Data attribution
+
+Before shipping imported EleonStrat, EleonDB, or wiki data, verify the relevant source's current reuse terms and include the required attribution. Preserve source URLs and verification metadata in the imported dataset.

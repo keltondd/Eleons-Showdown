@@ -1091,3 +1091,40 @@
   .battle-hazard-ground small{font-size:8px}
   .hazard-ground-props i{font-size:14px}
 }
+
+
+/* Place each hazard counter on the actual side it affects:
+   left = player's side; right = opposing side. */
+.battle-hazard-lanes{
+  inset:0;
+  display:block;
+  perspective:none;
+}
+.battle-hazard-lane{
+  position:absolute;
+  width:min(42%,260px);
+  min-height:46px;
+  align-items:center;
+  transform:none;
+}
+.battle-hazard-lane.hazard-lane-left{
+  left:2%;
+  bottom:9%;
+  justify-content:flex-start;
+  transform:rotate(-5deg);
+}
+.battle-hazard-lane.hazard-lane-right{
+  right:2%;
+  top:9%;
+  bottom:auto;
+  justify-content:flex-end;
+  transform:rotate(5deg);
+}
+.hazard-lane-left .hazard-layer-indicator{left:-13px;right:auto}
+.hazard-lane-right .hazard-layer-indicator{right:-13px;left:auto}
+@media(max-width:640px){
+  .battle-hazard-lane{width:46%;gap:4px}
+  .battle-hazard-lane.hazard-lane-left{left:1%;bottom:7%}
+  .battle-hazard-lane.hazard-lane-right{right:1%;top:7%}
+  .battle-hazard-ground{min-width:76px;padding:4px 7px;font-size:8px}
+}

@@ -834,8 +834,12 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (multiHit) state.log.push("The attack hit " + landedHits + " time" + (landedHits === 1 ? "" : "s") + "!");
   if (move.struggle) {
     const recoil = Math.max(1, Math.floor(finalDamage / 4));
-    actor.hp = Math.max(0, actor.hp - recoil);
-    state.log.push(actor.name + " was hurt by Struggle recoil (" + recoil + " HP)!");
+    if (itemActive(actor, "Impact Shell")) {
+      state.log.push(actor.name + "'s Impact Shell prevented Struggle recoil!");
+    } else {
+      actor.hp = Math.max(0, actor.hp - recoil);
+      state.log.push(actor.name + " was hurt by Struggle recoil (" + recoil + " HP)!");
+    }
   }
   if (target.hp > 0 && targetPassive === "Natures Aura" && !target.naturesAuraActivated && target.hp <= target.maxHp * 0.5) {
     target.naturesAuraActivated = true;
@@ -872,10 +876,14 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   const recoilText = String(move.effect ?? "").match(/takes (half|33%|10%) (?:of )?(?:the )?damage dealt(?: as recoil)?/i);
   if (recoilText && finalDamage > 0) {
-    const fraction = /half/i.test(recoilText[1]) ? 0.5 : Number(recoilText[1].replace("%", "")) / 100;
-    const recoil = Math.max(1, Math.floor(finalDamage * fraction));
-    actor.hp = Math.max(0, actor.hp - recoil);
-    state.log.push(actor.name + " took " + recoil + " recoil damage!");
+    if (itemActive(actor, "Impact Shell")) {
+      state.log.push(actor.name + "'s Impact Shell prevented recoil from " + move.name + "!");
+    } else {
+      const fraction = /half/i.test(recoilText[1]) ? 0.5 : Number(recoilText[1].replace("%", "")) / 100;
+      const recoil = Math.max(1, Math.floor(finalDamage * fraction));
+      actor.hp = Math.max(0, actor.hp - recoil);
+      state.log.push(actor.name + " took " + recoil + " recoil damage!");
+    }
   }
   const ailment = move.effect?.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze)/i);
   if (target.hp > 0 && ailment && rng() * 100 < Number(ailment[1])) applyAilment(state, target, ailment[2] === "Paralyze" ? "Stun" : ailment[2], move.name);

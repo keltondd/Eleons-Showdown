@@ -81,7 +81,7 @@ function forceSwitchSide(state, side, source) {
   if (replacement < 0) return false;
   if (active?.cannotSwitch || active?.bindTurns > 0 || active?.soulBoundBy) { state.log.push(active.name + " cannot switch out!"); return false; }
   if (active) { active.chargingMove = null; active.chargeTurnsRemaining = 0; }
-  if (side === "left") {
+  if (side === "left" && !state.isPvP) {
     state.needsSwitch = true;
     state.log.push(active.name + " was forced to switch by " + source + "!");
   } else {
@@ -1210,7 +1210,7 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
       : (next.field?.terrain === "Temporal Warp" ? leftSpeed < rightSpeed : leftSpeed > rightSpeed);
     const order = leftFirst ? [["left", leftMove], ["right", rightMove]] : [["right", rightMove], ["left", leftMove]];
     for (const [side, chosen] of order) {
-      if (next.finished) break;
+      if (next.finished || next.needsSwitch || next.needsSwitchRight) break;
       const opposingSide = side === "left" ? "right" : "left";
       const active = next[side].team[next[side].activeIndex];
       const opposing = next[opposingSide].team[next[opposingSide].activeIndex];

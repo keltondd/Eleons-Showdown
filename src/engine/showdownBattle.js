@@ -167,16 +167,13 @@ function applyStatChange(state, member, statLabel, amount, source) {
     state.log.push(member.name + "'s Agile prevented its Speed from falling!");
     return true;
   }
-  if (member.passive === "Unflappable" && amount < 0) {
-    state.log.push(member.name + "'s Unflappable prevented the stat drop!");
-    return true;
-  }
   if (member.passive === "Incompatible") amount *= -1;
   const key = STAT_KEYS[String(statLabel).toLowerCase()];
   if (!key) return false;
   const before = member.stages[key] ?? 0;
   const after = Math.max(-6, Math.min(6, before + amount));
   member.stages[key] = after;
+  if (after < before && member.passive === "Resentment" && String(source).includes("from opponent")) applyStatChange(state, member, "Attack", 2, "Resentment");
   if (after < before && itemActive(member, "Aguant Berry")) {
     for (const stage of Object.keys(member.stages)) if (member.stages[stage] < 0) member.stages[stage] = 0;
     consumeHeldItem(state, member, "cleared negative stat stages");
@@ -275,8 +272,8 @@ function applyRecordedEffect(state, actor, target, move) {
   if (secondaryMulti) {
     const recipient = /target's|opponent/i.test(secondaryMulti[0]) ? target : actor;
     const delta = /lower|reduce/i.test(secondaryMulti[1]) ? -Number(secondaryMulti[4]) : Number(secondaryMulti[4]);
-    applyStatChange(state, recipient, secondaryMulti[2], delta, move.name);
-    applyStatChange(state, recipient, secondaryMulti[3], delta, move.name);
+    applyStatChange(state, recipient, secondaryMulti[2], delta, sourceFor(recipient));
+    applyStatChange(state, recipient, secondaryMulti[3], delta, sourceFor(recipient));
     matched = true;
   } else {
     const secondaryChange = extraEffectText.match(/(?:but|,|and)?\s*(raises?|boosts?|lowers?|reduces?)\s+(?:(?:its|the user's|their|the target's)\s+)?(Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy)\s+by\s+(\d+)/i);
@@ -284,7 +281,7 @@ function applyRecordedEffect(state, actor, target, move) {
       const recipient = /target's|opponent/i.test(secondaryChange[0]) ? target : actor;
       const delta = /lower|reduce/i.test(secondaryChange[1]) ? -Number(secondaryChange[3]) : Number(secondaryChange[3]);
       if (secondaryChange[2] === "Accuracy") recipient.stages.accuracy = Math.max(-6, Math.min(6, (recipient.stages.accuracy ?? 0) + delta));
-      else applyStatChange(state, recipient, secondaryChange[2], delta, move.name);
+      else applyStatChange(state, recipient, secondaryChange[2], delta, sourceFor(recipient));
       matched = true;
     }
   }

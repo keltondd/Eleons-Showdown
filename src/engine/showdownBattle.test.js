@@ -809,7 +809,7 @@ test("Vine Bind ends when its user switches out", () => {
 
 
 test("Fairy Swarm charges for one turn, then strikes without spending PP twice", () => {
-  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Fairy Swarm"] }], [{ ...cascub, learnset: [] }]);
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Fairy Swarm"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
   const startingHp = battle.right.team[0].hp;
   const first = resolveShowdownTurn(battle, { type: "move", move: "Fairy Swarm" }, 50, 1, () => 0);
   assert.equal(first.left.team[0].chargingMove, "Fairy Swarm");
@@ -823,7 +823,7 @@ test("Fairy Swarm charges for one turn, then strikes without spending PP twice",
 });
 
 test("Premeditate waits two full turns before striking", () => {
-  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Premeditate"] }], [{ ...cascub, learnset: [] }]);
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Premeditate"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
   const startingHp = battle.right.team[0].hp;
   const first = resolveShowdownTurn(battle, { type: "move", move: "Premeditate" }, 50, 1, () => 0);
   assert.equal(first.left.team[0].chargeTurnsRemaining, 2);
@@ -836,7 +836,7 @@ test("Premeditate waits two full turns before striking", () => {
 });
 
 test("a charging Eleon is locked into its charge move until it releases", () => {
-  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Fairy Swarm", "Bulk"] }], [{ ...cascub, learnset: [] }]);
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Fairy Swarm", "Bulk"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
   const first = resolveShowdownTurn(battle, { type: "move", move: "Fairy Swarm" }, 50, 1, () => 0);
   const second = resolveShowdownTurn(first, { type: "move", move: "Bulk" }, 50, 1, () => 0);
   assert.equal(second.left.team[0].stages.defense, 0);

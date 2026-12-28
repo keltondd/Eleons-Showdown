@@ -502,3 +502,10 @@ test("CPU selects a super-effective move instead of blindly choosing the highest
   const next = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0.99);
   assert.ok(next.log.some(line => line.includes("used Fireball!")), next.log.join("\\n"));
 });
+
+test("rejects moves that are not in the selected Eleon's own learnset", () => {
+  const foreignMove = cascub.learnset[0].name;
+  assert.ok(!vinuki.learnset.some(move => move.name === foreignMove));
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: [foreignMove] }], [scoraptor]);
+  assert.deepEqual(battle.left.team[0].moves, []);
+});

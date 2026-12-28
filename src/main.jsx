@@ -21,9 +21,9 @@ const NAV = [
 const EMPTY_TEAM = Array.from({ length: 6 }, (_, i) => ({ slot: i + 1, eleon: null }));
 const DEFAULT_MOVE = { name: "Custom move", power: 50, category: "physical", type: "Basic", accuracy: 100 };
 
-function createStarterBattle() {
+function createStarterBattle(player = starterData.eleons[0], enemy = starterData.eleons[2]) {
   const make = (eleon) => ({ eleon, name: eleon.name, hp: eleon.baseStats.hp, maxHp: eleon.baseStats.hp });
-  return { left: make(starterData.eleons[0]), right: make(starterData.eleons[2]), log: ["Local starter battle ready. Each side uses its first damaging level-up move."], turn: 1, finished: false };
+  return { left: make(player), right: make(enemy), log: [`Local practice battle: ${player.name} vs ${enemy.name}. Choose a move each turn.`], turn: 1, finished: false };
 }
 
 function readSaved(key, fallback) {
@@ -60,6 +60,8 @@ function App() {
   const [move, setMove] = useState({ ...DEFAULT_MOVE });
   const [mods, setMods] = useState({ stab: 1.5, effectiveness: 1, other: 1, critical: 1 });
   const [battle, setBattle] = useState(() => createStarterBattle());
+  const [battlePlayerId, setBattlePlayerId] = useState(starterData.eleons[0].id);
+  const [battleEnemyId, setBattleEnemyId] = useState(starterData.eleons[2].id);
   const [selectedBattleMove, setSelectedBattleMove] = useState(() => starterData.eleons[0].learnset.find(m => Number(m.power) > 0)?.name ?? "");
 
   React.useEffect(() => save("es-roster", roster), [roster]);
@@ -132,8 +134,10 @@ function App() {
     for (const actor of actors) {
       const target = actor === next.left ? next.right : next.left;
       if (actor.hp <= 0 || target.hp <= 0) continue;
-      const move = actor.eleon.learnset.find(m => m.power > 0);
-      if (!move) { next.log.push(`${actor.name} has no supported damaging move.`); continue; }
+      const move = actor === next.left
+        ? actor.eleon.learnset.find(m => m.name === selectedBattleMove && Number(m.power) > 0)
+        : actor.eleon.learnset.filter(m => Number(m.power) > 0).sort((a, b) => Number(b.power) - Number(a.power))[0];
+      if (!move) { next.log.push(`${actor.name} has no selected supported damaging move.`); continue; }
       const result = resolveSimpleTurn({ attacker: actor.eleon, defender: target.eleon, move, level: 50, roll: 0.92 });
       if (!result.ok) { next.log.push(result.reason); continue; }
       target.hp = Math.max(0, target.hp - result.damage);
@@ -141,10 +145,15 @@ function App() {
       if (target.hp === 0) next.log.push(`${actor.name} wins the local battle!`);
     }
     next.finished = next.left.hp === 0 || next.right.hp === 0;
-    next.turn += 1;
+    if (!next.finished) next.turn += 1;
     setBattle(next);
   }
-  function resetBattle() { setBattle(createStarterBattle()); }
+  function resetBattle() {
+    const player = roster.find(x => x.id === battlePlayerId) ?? starterData.eleons[0];
+    const enemy = roster.find(x => x.id === battleEnemyId) ?? starterData.eleons[2];
+    setBattle(createStarterBattle(player, enemy));
+    setSelectedBattleMove(player.learnset?.find(m => Number(m.power) > 0)?.name ?? "");
+  }
 
   const title = NAV.find(n => n.id === page)?.label ?? "Overview";
 

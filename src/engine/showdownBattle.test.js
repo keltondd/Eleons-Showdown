@@ -630,25 +630,35 @@ test("Abyssal Edge pierces Forcefield and never misses", () => {
   assert.ok(next.log.some(line => line.includes("used Abyssal Edge!")));
 });
 
-test("Vine Bind traps a target, prevents switching, and deals residual damage", () => {
+test("Vine Bind traps the target and deals residual damage", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const target = { ...cascub, learnset: [] };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Vine Bind"] }, cascub], [{ eleon: target, moves: ["Bulk"] }]);
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Vine Bind"] }], [{ eleon: target, moves: ["Bulk"] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Vine Bind" }, 50, 1, () => 0);
   assert.equal(next.right.team[0].bindTurns, 2);
   assert.ok(next.right.team[0].hp < battle.right.team[0].hp);
-  const attemptedSwitch = resolveShowdownTurn(next, { type: "switch", index: 1 }, 50, 1, () => 0.99);
-  assert.equal(attemptedSwitch.right.activeIndex, 0);
+  assert.ok(next.log.some(line => line.includes("trapped by Vine Bind")));
+});
+
+test("a Vine Bind target cannot switch out", () => {
+  const battle = createShowdownBattle([vinuki, cascub], [scoraptor]);
+  battle.left.team[0].bindTurns = 2;
+  const attemptedSwitch = resolveShowdownTurn(battle, { type: "switch", index: 1 }, 50, 1, () => 0.99);
+  assert.equal(attemptedSwitch.left.activeIndex, 0);
   assert.ok(attemptedSwitch.log.some(line => line.includes("cannot switch out")));
 });
 
-test("Tripwire lowers Speed when an opposing Eleon enters", () => {
-  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const target = { ...cascub, learnset: [] };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Tripwire"] }], [{ eleon: target, moves: ["Bulk"] }, scoraptor]);
-  const laid = resolveShowdownTurn(battle, { type: "move", move: "Tripwire" }, 50, 1, () => 0.99);
-  const switched = resolveShowdownTurn(laid, { type: "switch", index: 1 }, 50, 1, () => 0.99);
-  assert.equal(switched.right.team[1].stages.speed, -1);
+test("Tripwire is placed on the opposing side", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Tripwire"] }], [cascub]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Tripwire" }, 50, 1, () => 0.99);
+  assert.equal(next.hazards.right.tripwire, true);
+});
+
+test("Tripwire lowers Speed when a member enters its affected side", () => {
+  const battle = createShowdownBattle([vinuki, cascub], [scoraptor]);
+  battle.hazards.left.tripwire = true;
+  const next = resolveShowdownTurn(battle, { type: "switch", index: 1 }, 50, 1, () => 0.99);
+  assert.equal(next.left.team[1].stages.speed, -1);
 });
 
 test("Clear Landing removes all entry hazards from the user's side", () => {

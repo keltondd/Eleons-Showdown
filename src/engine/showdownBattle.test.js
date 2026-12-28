@@ -704,6 +704,39 @@ test("Clear Landing removes all entry hazards from the user's side", () => {
   assert.deepEqual(next.hazards.left, { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: false });
 });
 
+test("Dispose damages the target and clears all hazards plus binding and draining from the user's side", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Dispose"] }, cascub], [scoraptor]);
+  battle.hazards.left = { caltrops: 3, poisonShards: true, toxicMist: true, tripwire: true, windBarrier: true };
+  const active = battle.left.team[0];
+  active.bindTurns = 3;
+  active.bindSource = "right";
+  active.soulBoundBy = "right";
+  active.leechSeededBy = "right";
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Dispose" }, 50, 1, () => 0.99);
+  assert.equal(next.left.team[0].hp < next.left.team[0].maxHp, true);
+  assert.deepEqual(
+    { ...next.hazards.left, windBarrier: undefined },
+    { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: undefined }
+  );
+  assert.equal(next.hazards.left.windBarrier, true);
+  assert.equal(next.left.team[0].bindTurns, 0);
+  assert.equal(next.left.team[0].bindSource, null);
+  assert.equal(next.left.team[0].soulBoundBy, null);
+  assert.equal(next.left.team[0].leechSeededBy, null);
+  assert.ok(next.log.some(line => line.includes("cleared all entry hazards")));
+});
+
+test("Blow Away clears hazards and binding effects", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Blow Away"] }], [cascub]);
+  battle.hazards.left = { caltrops: 1, poisonShards: true, toxicMist: false, tripwire: true, windBarrier: false };
+  battle.left.team[0].bindTurns = 2;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Blow Away" }, 50, 1, () => 0.99);
+  assert.equal(next.hazards.left.caltrops, 0);
+  assert.equal(next.hazards.left.poisonShards, false);
+  assert.equal(next.hazards.left.tripwire, false);
+  assert.equal(next.left.team[0].bindTurns, 0);
+});
+
 test("Thermal Shield blocks the next Fire attack", () => {
   const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000, magicDefense: 9999 } };

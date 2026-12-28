@@ -19,7 +19,7 @@ test("indexed Eleons use recorded sprites, sources and community base stats", ()
       assert.equal(Object.values(eleon.baseStats).reduce((sum, value) => sum + value, 0), eleon.baseStatTotal);
     }
   }
-  assert.equal(withStats, 129);
+  assert.equal(withStats, 131);
 });
 
 test("known starters remain in the index", () => {

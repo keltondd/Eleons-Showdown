@@ -303,3 +303,38 @@
 .roster-detail{max-height:min(76vh,820px);overflow-y:auto}
 @media(min-width:1100px){.roster-picker-layout{grid-template-columns:minmax(0,2fr) minmax(280px,.68fr)}}
 @media(max-width:760px){.roster-picker-layout{grid-template-columns:1fr}.roster-results{max-height:52vh}.roster-detail{max-height:none}.roster-result{min-height:76px}.roster-result .result-avatar{width:46px;height:46px}}
+
+
+/* Spacious Eleon selection modal: give the roster room instead of squeezing it. */
+.modal-backdrop:has(.roster-picker-modal){padding:clamp(8px,2vw,24px)}
+.roster-picker-modal{width:min(1280px,calc(100vw - 48px));max-width:none;max-height:92vh;padding:clamp(16px,2vw,26px);overflow:auto}
+.roster-picker-modal .modal-head{margin-bottom:20px}
+.roster-picker-modal .roster-toolbar{grid-template-columns:minmax(260px,1fr) 160px 150px auto;gap:12px;margin-bottom:14px}
+.roster-picker-modal .roster-picker-layout{grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:18px}
+.roster-picker-modal .roster-results{max-height:calc(92vh - 190px);margin-top:0;gap:9px;padding-right:8px}
+.roster-picker-modal .roster-result{min-height:104px;padding:14px 16px;gap:16px}
+.roster-picker-modal .roster-result .result-avatar{width:64px;height:64px;flex-basis:64px}
+.roster-picker-modal .roster-result-heading b{font-size:14px}
+.roster-picker-modal .roster-stat-line{gap:clamp(8px,1.1vw,16px)}
+.roster-picker-modal .roster-stat-line span{min-width:34px}
+.roster-picker-modal .roster-detail{max-height:calc(92vh - 190px);padding:18px;gap:15px}
+.roster-picker-modal .roster-detail-art{height:190px}
+@media(max-width:900px){
+  .roster-picker-modal{width:min(760px,calc(100vw - 24px))}
+  .roster-picker-modal .roster-picker-layout{grid-template-columns:minmax(0,1fr) 270px;gap:12px}
+  .roster-picker-modal .roster-toolbar{grid-template-columns:minmax(0,1fr) 130px 125px}
+  .roster-picker-modal .roster-toolbar>span{display:none}
+  .roster-picker-modal .roster-result{gap:9px;padding:10px}
+  .roster-picker-modal .roster-result .result-avatar{width:48px;height:48px;flex-basis:48px}
+  .roster-picker-modal .roster-stat-line{gap:6px}
+  .roster-picker-modal .roster-stat-line span{min-width:26px}
+}
+@media(max-width:680px){
+  .roster-picker-modal{width:calc(100vw - 16px);max-height:94vh;padding:14px}
+  .roster-picker-modal .roster-toolbar{grid-template-columns:1fr 1fr;gap:8px}
+  .roster-picker-modal .roster-toolbar .search-box{grid-column:1/-1}
+  .roster-picker-modal .roster-picker-layout{grid-template-columns:1fr}
+  .roster-picker-modal .roster-results{max-height:48vh}
+  .roster-picker-modal .roster-detail{position:static;max-height:none}
+  .roster-picker-modal .roster-detail-art{height:130px}
+}

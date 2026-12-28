@@ -186,3 +186,28 @@ test("Readjust prevents the same skill from missing twice consecutively", () => 
   assert.equal(repeated.left.team[0].lastMoveMissed, false);
   assert.ok(repeated.log.some(line => line.includes("used Wave Breaker!") && !line.includes("missed")));
 });
+
+test("Blistering can Burn an Eleon that makes contact", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const defender = { ...cascub, passive: "Blistering" };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Swipe"] }], [defender]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0);
+  assert.equal(next.left.team[0].status, "Burn");
+});
+
+test("Sound Veil blocks sound-based skills", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const defender = { ...cascub, passive: "Sound Veil" };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Shriek"] }], [defender]);
+  const before = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Shriek" }, 50, 1, () => 0.99);
+  assert.equal(next.right.team[0].hp, before);
+  assert.ok(next.log.some(line => line.includes("Sound Veil nullified")));
+});
+
+test("Savage boosts physical skill damage", () => {
+  const attacker = { ...vinuki, passive: "Savage", baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Swipe"] }], [cascub]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
+  assert.ok(next.log.some(line => line.includes("Savage boosted contact damage")));
+});

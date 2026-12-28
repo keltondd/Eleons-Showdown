@@ -547,19 +547,19 @@ function useMove(state, actorSide, move, level, roll, rng) {
     return;
   }
   const special = move.category === "special" || move.category === "magic";
+  const usePhysicalDefense = move.name === "Psycho Reversal";
   let attack = stageStat(actor, special ? "magicAttack" : "attack");
-  const defense = stageStat(target, special ? "magicDefense" : "defense");
+  const defense = stageStat(target, usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense");
   if (actor.passive === "Floromancy" && special && state.field?.terrain === "Overgrown") attack *= 1.3;
   if (actor.passive === "Thermal Power" && !special && state.field?.terrain === "Burning") attack *= 1.3;
   if (actor.passive === "Gale Storm" && effectiveType === "Air") attack *= 1.5;
   if (actor.passive === "Incendiary" && effectiveType === "Fire") attack *= actor.incendiaryBoost ?? 1;
-  if (actor.passive === "Floromancy" && state.field?.terrain === "Overgrown" && special) attack *= 1.3;
   if (actor.passive === "Hydrodynamic" && state.field?.terrain === "Flooded" && effectiveType === "Water") attack *= 1.3;
   if (actor.passive === "Tenacity" && actor.status) attack *= 1.5;
   const criticalChance = /high critical-hit chance/i.test(move.effect ?? "") ? 0.25 : 1 / 24;
   const critical = rng() < criticalChance;
   const ignoresBoosts = /ignores the target's (?:Defense|Magic Defense) boosts/i.test(move.effect ?? "");
-  const baseDefense = Number(target.eleon.baseStats[special ? "magicDefense" : "defense"]);
+  const baseDefense = Number(target.eleon.baseStats[usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]);
   const effectiveDefense = ignoresBoosts ? baseDefense : defense;
   const effectiveMove = effectiveType === move.type ? move : { ...move, type: effectiveType };
   const effectiveAttacker = actor.passive === "Versatile" ? { ...actor.eleon, types: [effectiveType] } : actor.eleon;

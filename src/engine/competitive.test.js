@@ -31,7 +31,7 @@ test("provisional games use K=48 then standard K=32", () => {
   assert.equal(p.ratings.singles.rating, 1024);
   p.ratings.singles.games = 10;
   p = recordRankedResult(p, "singles", 1000, 1);
-  assert.equal(p.ratings.singles.rating, 1040);
+  assert.equal(p.ratings.singles.rating, 1039);
 });
 
 test("season reset softens ratings toward baseline without erasing peak", () => {

@@ -835,7 +835,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     const hasUsableMove = availableMoves.some(item => !(player.tauntTurns > 0 && (item.category === "status" || item.power == null)));
     const move = requested.type === "struggle" && !hasUsableMove
       ? { name: "Struggle", type: "Basic", category: "physical", power: 50, accuracy: 100, pp: 1, maxPp: 1, effect: "A last-resort attack. The user takes recoil damage.", struggle: true }
-      : player.moves.find(item => item.name === requested.move && item.pp > 0 && !(player.tauntTurns > 0 && (item.category === "status" || item.power == null)));
+      : player.moves.find(item => item.name === requested.move && item.pp > 0);
     if (!move) return battle;
     const enemy = next.right.team[next.right.activeIndex];
     const enemyMove = chooseCpuMove(enemy, player);

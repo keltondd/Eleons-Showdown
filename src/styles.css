@@ -657,3 +657,124 @@
 .held-item-catalog p b{color:#e5ddff}
 .held-item-catalog p span{color:#aebbd0}
 @media(max-width:640px){.held-item-catalog p{grid-template-columns:1fr;gap:3px}}
+
+
+/* Raised battle stage polish: creature plinths, ground contact and arena depth. */
+.showdown-field{
+  border-color:#71809a88;
+  box-shadow:inset 0 1px #ffffff16,inset 0 -28px 60px #05091466,0 14px 34px #05081255;
+  background-size:cover,cover,cover;
+}
+.showdown-field::after{
+  height:43%;
+  bottom:-9%;
+  opacity:.68;
+  transform:perspective(260px) rotateX(17deg);
+  background:
+    radial-gradient(ellipse at 50% 42%,#d8e7ff18,transparent 62%),
+    linear-gradient(180deg,transparent,#080e1c44),
+    repeating-linear-gradient(0deg,#dbe8ff12 0 1px,transparent 1px 32px),
+    repeating-linear-gradient(90deg,#dbe8ff0e 0 1px,transparent 1px 52px);
+  mask-image:linear-gradient(transparent 0%,#000 40%,#000 100%);
+}
+.showdown-side{position:relative;z-index:2}
+.showdown-side .showdown-sprite{
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  filter:drop-shadow(0 13px 12px #02050b99);
+}
+.showdown-side .showdown-sprite::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:-13%;
+  right:-13%;
+  bottom:5%;
+  height:31%;
+  border-radius:50%;
+  transform:perspective(100px) rotateX(18deg);
+  background:
+    radial-gradient(ellipse at 50% 38%,#f7fbff45 0%,#dce8ff22 27%,transparent 68%),
+    linear-gradient(180deg,#65758d,#27364d 48%,#111b2b 80%);
+  border:1px solid #dce8ff5c;
+  box-shadow:0 13px 15px #02050a99,inset 0 2px 3px #ffffff65,inset 0 -7px 10px #050a16aa;
+}
+.showdown-side .showdown-sprite::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:-7%;
+  right:-7%;
+  bottom:1%;
+  height:24%;
+  border-radius:50%;
+  border:2px solid #e5efff55;
+  box-shadow:0 0 0 4px #9db6df18,0 0 20px #b9d4ff33;
+  transform:perspective(100px) rotateX(18deg);
+}
+.showdown-side .showdown-sprite img{
+  position:relative;
+  z-index:1;
+  filter:drop-shadow(0 7px 6px #02050a88);
+}
+.showdown-side .showdown-sprite svg{position:relative;z-index:1}
+.showdown-active-card{
+  border-color:#a8b8d044;
+  background:linear-gradient(145deg,#111b2bF2,#0a101bdc);
+  box-shadow:0 12px 26px #02050a66,inset 0 1px #ffffff12;
+  backdrop-filter:blur(8px);
+}
+.showdown-vs{
+  text-shadow:0 2px 3px #070b16,0 0 24px #a78bfa99;
+}
+.arena-verdant{
+  background-image:
+    radial-gradient(ellipse at 18% 77%,#6b9a5a55,transparent 28%),
+    radial-gradient(ellipse at 82% 75%,#326f5c66,transparent 34%),
+    linear-gradient(180deg,#193c3a 0%,#24483d 46%,#172b2d 72%,#0d1824 100%);
+}
+.arena-volcanic{
+  background-image:
+    radial-gradient(ellipse at 50% 92%,#f17a3555,transparent 36%),
+    radial-gradient(ellipse at 12% 62%,#a93b2c66,transparent 34%),
+    linear-gradient(180deg,#40252c 0%,#4a2928 42%,#281c24 72%,#111722 100%);
+}
+.arena-glacial{
+  background-image:
+    radial-gradient(ellipse at 50% 82%,#d6f5ff44,transparent 35%),
+    linear-gradient(180deg,#294c61 0%,#42758a 43%,#23465b 72%,#111e30 100%);
+}
+.arena-ruins{
+  background-image:
+    radial-gradient(ellipse at 50% 78%,#c5ad7044,transparent 36%),
+    linear-gradient(180deg,#55503c 0%,#666044 42%,#3b4436 72%,#17212a 100%);
+}
+.arena-crystal{
+  background-image:
+    radial-gradient(ellipse at 50% 78%,#a9a2ff55,transparent 34%),
+    radial-gradient(ellipse at 12% 34%,#4ec6d455,transparent 27%),
+    linear-gradient(180deg,#32365d 0%,#45416d 45%,#282b4b 74%,#101a2b 100%);
+}
+.arena-coastal{
+  background-image:
+    radial-gradient(ellipse at 50% 82%,#c6f6ed44,transparent 36%),
+    linear-gradient(180deg,#477b8c 0%,#478d9a 42%,#286477 70%,#102436 100%);
+}
+.arena-sky{
+  background-image:
+    radial-gradient(ellipse at 50% 78%,#c8d6ff44,transparent 32%),
+    linear-gradient(180deg,#536a9a 0%,#6377a5 44%,#35456e 72%,#121d36 100%);
+}
+.arena-abyss{
+  background-image:
+    radial-gradient(ellipse at 50% 78%,#b27bdb44,transparent 35%),
+    linear-gradient(180deg,#302747 0%,#49315c 44%,#292342 72%,#0d1425 100%);
+}
+@media(max-width:760px){
+  .showdown-side .showdown-sprite::before{left:-8%;right:-8%;height:28%}
+  .showdown-side .showdown-sprite::after{left:-4%;right:-4%}
+}
+@media(prefers-reduced-motion:reduce){
+  .showdown-side .showdown-sprite{will-change:auto}
+}

@@ -595,3 +595,30 @@
   .showdown-page>.battle-log{padding:5px 8px}
   .showdown-page>.battle-log .battle-log-scroll{max-height:78px}
 }
+
+
+/* Randomized battle arenas: each match receives a distinct environment. */
+.showdown-field{isolation:isolate;background-size:cover;background-position:center;transition:background .35s ease}
+.showdown-field::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.9;background:radial-gradient(ellipse at 50% 5%,#ffffff18,transparent 55%),linear-gradient(180deg,transparent 45%,#080d17a8 100%)}
+.showdown-field::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-8%;height:38%;z-index:0;pointer-events:none;opacity:.35;transform:perspective(220px) rotateX(16deg);transform-origin:bottom;background:repeating-linear-gradient(0deg,#dbe8ff16 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,#dbe8ff12 0 1px,transparent 1px 44px);mask-image:linear-gradient(transparent,#000)}
+.showdown-field>.showdown-side,.showdown-field>.showdown-vs{position:relative;z-index:2}
+.battlefield-label{position:absolute;left:14px;top:10px;z-index:4;display:flex;align-items:baseline;gap:9px;padding:6px 10px;border:1px solid #ffffff28;border-radius:7px;background:#080e19b8;box-shadow:0 4px 18px #0004;backdrop-filter:blur(6px)}
+.battlefield-label b{font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:#f1f4ff}
+.battlefield-label span{font-size:9px;color:#c2cada}
+.arena-verdant{background-image:radial-gradient(ellipse at 12% 18%,#3f794f99,transparent 42%),radial-gradient(ellipse at 88% 78%,#1f634f99,transparent 45%),linear-gradient(145deg,#142b28,#1a3b35 52%,#101d25)}
+.arena-verdant::before{background:radial-gradient(ellipse at 10% 100%,#79b75b55,transparent 38%),radial-gradient(ellipse at 88% 0%,#9acb6a35,transparent 36%),repeating-linear-gradient(112deg,transparent 0 68px,#b1d58a0b 69px 71px)}
+.arena-volcanic{background-image:radial-gradient(ellipse at 16% 85%,#ed612d88,transparent 38%),radial-gradient(ellipse at 83% 16%,#9c3a2c88,transparent 42%),linear-gradient(135deg,#351d22,#241922 55%,#11151d)}
+.arena-volcanic::before{background:radial-gradient(ellipse at 50% 100%,#ff8a3d44,transparent 55%),repeating-linear-gradient(155deg,transparent 0 45px,#ff8a3d12 46px 48px)}
+.arena-glacial{background-image:radial-gradient(ellipse at 12% 12%,#a8e7f788,transparent 42%),radial-gradient(ellipse at 88% 80%,#4d90c688,transparent 44%),linear-gradient(145deg,#1a3548,#1b4052 52%,#142335)}
+.arena-glacial::before{background:linear-gradient(115deg,transparent 25%,#d9f7ff22 26%,transparent 27% 63%,#d9f7ff18 64%,transparent 65%),radial-gradient(ellipse at 50% 0%,#efffff44,transparent 45%)}
+.arena-ruins{background-image:radial-gradient(ellipse at 15% 18%,#a78b4c66,transparent 42%),radial-gradient(ellipse at 88% 86%,#55724d77,transparent 42%),linear-gradient(145deg,#30312a,#343629 54%,#171e20)}
+.arena-ruins::before{background:repeating-linear-gradient(90deg,transparent 0 95px,#d4c28b14 96px 102px),linear-gradient(0deg,#9ca66a22,transparent 50%)}
+.arena-crystal{background-image:radial-gradient(ellipse at 18% 18%,#a88bff88,transparent 38%),radial-gradient(ellipse at 82% 76%,#3bc5d888,transparent 42%),linear-gradient(140deg,#20213c,#27234a 55%,#121c2c)}
+.arena-crystal::before{background:repeating-linear-gradient(125deg,transparent 0 72px,#b9a5ff1b 73px 76px),repeating-linear-gradient(55deg,transparent 0 90px,#69e9e51a 91px 94px)}
+.arena-coastal{background-image:radial-gradient(ellipse at 10% 80%,#54b8ba88,transparent 42%),radial-gradient(ellipse at 88% 16%,#8ac5d788,transparent 40%),linear-gradient(145deg,#193d51,#245d70 56%,#172b3b)}
+.arena-coastal::before{background:repeating-linear-gradient(175deg,transparent 0 30px,#d1f8ff13 31px 34px),radial-gradient(ellipse at 50% 100%,#a5e5e855,transparent 50%)}
+.arena-sky{background-image:radial-gradient(ellipse at 50% 0%,#8aa4db88,transparent 44%),radial-gradient(ellipse at 80% 70%,#665bb688,transparent 45%),linear-gradient(145deg,#1c2b48,#303d62 54%,#151e35)}
+.arena-sky::before{background:repeating-linear-gradient(0deg,transparent 0 58px,#dce9ff10 59px 61px),radial-gradient(ellipse at 15% 20%,#e9f2ff2b,transparent 26%)}
+.arena-abyss{background-image:radial-gradient(ellipse at 12% 20%,#6b397f88,transparent 40%),radial-gradient(ellipse at 90% 85%,#3c2b6e99,transparent 43%),linear-gradient(145deg,#17182c,#241c39 58%,#0c1220)}
+.arena-abyss::before{background:radial-gradient(ellipse at 50% 50%,#bd77ff1c,transparent 52%),repeating-linear-gradient(135deg,transparent 0 80px,#b783ff10 81px 83px)}
+@media(max-width:760px){.battlefield-label{left:8px;top:7px;gap:6px;padding:5px 7px}.battlefield-label b{font-size:8px}.battlefield-label span{font-size:7px}}

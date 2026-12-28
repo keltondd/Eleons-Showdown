@@ -3207,3 +3207,5 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .damage-calculator-page .calc-move-slot .searchable-select-options,
 .damage-calculator-page .calc-move-slot .searchable-select-menu {z-index:1000!important}
 .damage-calculator-page .calc-counter-results {margin-top:0!important}
+
+.damage-calculator-page .calc-counter-results .calc-results-heading h2 {overflow-wrap:anywhere!important;}

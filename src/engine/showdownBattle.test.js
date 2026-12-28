@@ -737,8 +737,8 @@ test("Explosive Fury cannot be used on consecutive turns", () => {
 test("Acid Crash, Reckless Charge, and Head Bash apply their recorded recoil percentages", () => {
   for (const [moveName, fraction] of [["Acid Crash", 0.5], ["Reckless Charge", 0.33], ["Head Bash", 0.1]]) {
     const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, attack: 999 } };
-    const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, speed: 1 }, learnset: [] };
-    const battle = createShowdownBattle([{ eleon: attacker, moves: [moveName] }], [target]);
+    const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, speed: 1 } };
+    const battle = createShowdownBattle([{ eleon: attacker, moves: [moveName] }], [{ eleon: target, moves: ["Bulk"] }]);
     const before = battle.left.team[0].hp;
     const next = resolveShowdownTurn(battle, { type: "move", move: moveName }, 50, 1, () => 0.99);
     const recoilLine = next.log.find(line => line.includes("recoil damage"));

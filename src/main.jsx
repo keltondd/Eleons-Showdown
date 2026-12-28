@@ -279,11 +279,15 @@ function App() {
         return legal.name;
       });
       if (new Set(moves).size !== moves.length) throw new Error(eleon.name + " has a duplicate move.");
-      const ability = set.ability ?? source.passive ?? "";
-      if (ability && ability !== eleon.passive && ability !== eleon.hiddenPassive) throw new Error(ability + " is not a recorded ability for " + eleon.name + ".");
-      const item = set.item ?? source.heldItem ?? "";
-      if (item && !ITEM_LOOKUP.has(item)) throw new Error("Unknown held item: " + item);
-      return { slot: index + 1, eleon: { ...eleon, passive: ability || eleon.passive || "", heldItem: item || "" }, moves };
+      const requestedAbility = set.ability ?? source.passive ?? "";
+      const ability = requestedAbility
+        ? [eleon.passive, eleon.hiddenPassive].find(name => name && name.toLowerCase() === String(requestedAbility).toLowerCase())
+        : eleon.passive || "";
+      if (requestedAbility && !ability) throw new Error(requestedAbility + " is not a recorded ability for " + eleon.name + ".");
+      const requestedItem = set.item ?? source.heldItem ?? "";
+      const item = requestedItem ? heldItemData.items.find(entry => entry.name.toLowerCase() === String(requestedItem).toLowerCase())?.name : "";
+      if (requestedItem && !item) throw new Error("Unknown held item: " + requestedItem);
+      return { slot: index + 1, eleon: { ...eleon, passive: ability, heldItem: item || "" }, moves };
     });
     setTeam([...imported, ...EMPTY_TEAM.slice(imported.length)]);
     setTeamName(importedName || "Imported Team");

@@ -98,19 +98,22 @@ function applyRecordedEffect(state, actor, target, move) {
       matched = applyStatChange(state, recipient, statChange[2], (statChange[1].toLowerCase() === "raises" ? 1 : -1) * Number(statChange[3]), move.name) || matched;
     }
   }
-  const heal = effect.match(/heals? (?:the user by )?(half|one third|25%|50%) of (?:the user's )?max(?:imum)? HP/i);
+  const heal = effect.match(/heals? (?:the user by )?(half|one third|25%|50%) of (?:the user's |an ally's |the target's )?max(?:imum)? HP/i);
   if (heal) {
     const fraction = /half|50%/i.test(heal[1]) ? 0.5 : /one third/i.test(heal[1]) ? 1 / 3 : 0.25;
-    const amount = Math.min(actor.maxHp - actor.hp, Math.max(1, Math.floor(actor.maxHp * fraction)));
-    actor.hp += amount;
-    state.log.push(`${actor.name} restored ${amount} HP!`);
+    const recipient = /ally's|target's/i.test(heal[0]) ? target : actor;
+    const amount = Math.min(recipient.maxHp - recipient.hp, Math.max(1, Math.floor(recipient.maxHp * fraction)));
+    recipient.hp += amount;
+    state.log.push(`${recipient.name} restored ${amount} HP!`);
     matched = true;
   }
   if (/clears? (?:all |every )?(?:of the user's )?stat changes|resets? every Eleon's stat changes/i.test(effect)) {
+    const clearOthers = /every other Eleon/i.test(effect);
     for (const side of ["left", "right"]) for (const member of state[side].team) {
+      if (clearOthers && member === actor) continue;
       Object.keys(member.stages).forEach(key => { member.stages[key] = 0; });
     }
-    state.log.push("All stat changes were reset!");
+    state.log.push(clearOthers ? "Stat changes on every other Eleon were cleared!" : "All stat changes were reset!");
     matched = true;
   }
   if (!matched && move.category === "status") {

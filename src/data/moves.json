@@ -1582,5 +1582,93 @@
     "effect": "Ignores the target's defensive boosts.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Scuttle",
+    "type": "Bug",
+    "category": "status",
+    "power": null,
+    "accuracy": null,
+    "uses": 20,
+    "effect": "Raises the user's Speed by 1 tier.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Onslaught",
+    "type": "Martial",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100,
+    "uses": 5,
+    "effect": "Lowers the user's Defense and Magic Defense by 1 tier.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Reckless Charge",
+    "type": "Basic",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100,
+    "uses": 10,
+    "effect": "The user takes 33% of the damage dealt as recoil.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Guard Up",
+    "type": "Basic",
+    "category": "status",
+    "power": null,
+    "accuracy": null,
+    "uses": 25,
+    "effect": "Raises the user's Defense by 1 tier.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Endear",
+    "type": "Basic",
+    "category": "status",
+    "power": null,
+    "accuracy": null,
+    "uses": 25,
+    "effect": "Lowers the target's Defense by 1 tier.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Drain Seed",
+    "type": "Flora",
+    "category": "status",
+    "power": null,
+    "accuracy": 95,
+    "uses": 20,
+    "effect": "Drains 1/16 of opposing Eleons' maximum Health each turn.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Flora Blast",
+    "type": "Flora",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100,
+    "uses": 10,
+    "effect": "10% chance to lower the target's Magic Defense by 1 tier.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Spirit Burst",
+    "type": "Soul",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100,
+    "uses": 10,
+    "effect": "",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
   }
 ]

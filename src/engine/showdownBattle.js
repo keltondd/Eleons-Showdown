@@ -73,14 +73,14 @@ function applyRecordedEffect(state, actor, target, move) {
   const effect = String(move.effect ?? "");
   if (!effect) return;
   let matched = false;
-  const multiStat = effect.match(/(Raises|Lowers) (?:the user's|the target's|an opponent's) (Attack|Defense|Magic Attack|Magic Defense|Speed) and (Attack|Defense|Magic Attack|Magic Defense|Speed) by (\d+)/i);
+  const multiStat = effect.match(/(Raises|Lowers) (?:(?:the user's|the target's|an opponent's) )?(Attack|Defense|Magic Attack|Magic Defense|Speed) and (Attack|Defense|Magic Attack|Magic Defense|Speed) by (\d+)/i);
   if (multiStat) {
     const recipient = /user's/i.test(effect) ? actor : target;
     const amount = (multiStat[1].toLowerCase() === "raises" ? 1 : -1) * Number(multiStat[4]);
     matched = applyStatChange(state, recipient, multiStat[2], amount, move.name) || matched;
     matched = applyStatChange(state, recipient, multiStat[3], amount, move.name) || matched;
   }
-  const statChange = effect.match(/(Raises|Lowers) (?:the user's|the target's|an opponent's) (Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy) by (\d+)/i);
+  const statChange = effect.match(/(Raises|Lowers) (?:(?:the user's|the target's|an opponent's) )?(Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy) by (\d+)/i);
   if (statChange) {
     const recipient = /user's/i.test(effect) ? actor : target;
     const stat = statChange[2].toLowerCase();

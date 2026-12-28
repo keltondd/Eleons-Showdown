@@ -36,6 +36,8 @@ function OnlinePlay({ team, teamName }) {
   const [rankedMatch, setRankedMatch] = useState(null);
   const [rating, setRating] = useState(1000);
   const [profileName, setProfileName] = useState("");
+  const [pendingConfirmation, setPendingConfirmation] = useState(false);
+  const [confirmationEmail, setConfirmationEmail] = useState("");
 
   const refreshSocial = useCallback(async (userId) => {
     const [{ data: profileData }, { data: friendRows }, { data: requestRows }] = await Promise.all([
@@ -128,20 +130,48 @@ function OnlinePlay({ team, teamName }) {
     event.preventDefault(); setBusy(true); setError(""); setMessage("");
     try {
       if (authMode === "signup") {
+        const cleanEmail = email.trim();
         const { data, error: authError } = await supabase.auth.signUp({
-          email: email.trim(), password,
+          email: cleanEmail, password,
           options: { data: { username: username.trim() }, emailRedirectTo: window.location.origin + window.location.pathname }
         });
         if (authError) throw authError;
-        if (!data.session) setMessage("Account created. Check your email to confirm your address, then sign in.");
+        setConfirmationEmail(cleanEmail);
+        setPendingConfirmation(!data.session);
+        if (!data.session) setMessage("Signup request received. Check your inbox and spam folder for the confirmation link. If you already tried signing up, try signing in before creating another account.");
         else setMessage("Account created. Welcome to Eleon Showdown!");
       } else {
         const { error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (authError) throw authError;
+        setPendingConfirmation(false);
         setMessage("Signed in successfully.");
       }
-    } catch (e) { setError(e.message || "Unable to authenticate."); }
-    finally { setBusy(false); }
+    } catch (e) {
+      const detail = String(e?.message || "").toLowerCase();
+      if (detail.includes("rate limit") || detail.includes("too many requests")) {
+        setPendingConfirmation(true);
+        setConfirmationEmail(email.trim());
+        setError("Supabase has temporarily rate-limited confirmation emails. Stop retrying for now. If you may already have registered, switch to Sign in. A dedicated email sender is required to prevent this from recurring.");
+      } else if (detail.includes("already registered") || detail.includes("user already")) {
+        setError("An account may already exist for this email. Switch to Sign in, or use password recovery if you forgot the password.");
+      } else setError(e.message || "Unable to authenticate.");
+    } finally { setBusy(false); }
+  }
+
+  async function resendConfirmation() {
+    if (!confirmationEmail) return;
+    setBusy(true); setError(""); setMessage("");
+    const { error: resendError } = await supabase.auth.resend({
+      type: "signup", email: confirmationEmail,
+      options: { emailRedirectTo: window.location.origin + window.location.pathname }
+    });
+    if (resendError) {
+      const detail = String(resendError.message || "").toLowerCase();
+      setError(detail.includes("rate limit") || detail.includes("too many requests")
+        ? "Confirmation email is still rate-limited. Please wait before requesting another email."
+        : resendError.message || "Could not resend the confirmation email.");
+    } else setMessage("Confirmation email requested. Check your inbox and spam folder.");
+    setBusy(false);
   }
 
   async function signOut() {
@@ -280,6 +310,7 @@ function OnlinePlay({ team, teamName }) {
           <label>PASSWORD<input type="password" value={password} onChange={e=>setPassword(e.target.value)} minLength={8} placeholder="At least 8 characters" required/></label>
           <button className="btn primary online-submit" disabled={busy}>{busy ? "PLEASE WAIT…" : authMode === "signin" ? <><LogIn size={16}/> Sign in</> : <><UserPlus size={16}/> Create account</>}</button>
         </form>
+        {pendingConfirmation && <button className="btn secondary online-submit" type="button" onClick={resendConfirmation} disabled={busy || !confirmationEmail}>{busy ? "PLEASE WAIT…" : "Resend confirmation email"}</button>}
         <button className="text-button online-auth-switch" onClick={()=>{setAuthMode(authMode==="signin"?"signup":"signin");setError("");setMessage("");}}>{authMode==="signin"?"Need an account? Create one":"Already registered? Sign in"}</button>
       </div>
       <div className="online-feature-panel"><span className="eyebrow">ONLINE FEATURES</span><h2>Battle beyond your browser.</h2><div className="online-feature"><Trophy/><div><b>Ranked Singles & Doubles</b><p>Separate ratings and live opponent search.</p></div></div><div className="online-feature"><Users/><div><b>Friends & private rooms</b><p>Send friend requests and invite players with a room code.</p></div></div><div className="online-feature"><Wifi/><div><b>Live room updates</b><p>Player presence, ready checks, and synchronized room status.</p></div></div></div>

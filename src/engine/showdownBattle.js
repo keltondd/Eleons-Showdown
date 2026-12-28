@@ -62,7 +62,7 @@ function applyEntryHazards(state, side, member) {
   const hazards = state.hazards?.[side];
   if (!hazards || !member || member.hp <= 0) return;
   const grounded = !(member.eleon.types ?? []).includes("Air");
-  if (grounded && hazards.caltrops > 0) {
+  if (grounded && hazards.caltrops > 0 && !["Extremophile","Arcane Veil"].includes(member.passive)) {
     const damage = Math.max(1, Math.floor(member.maxHp * (hazards.caltrops / 8)));
     member.hp = Math.max(0, member.hp - damage);
     state.log.push(member.name + " took " + damage + " damage from Caltrops!");
@@ -402,7 +402,7 @@ function applyEndTurnEffects(state, rng = Math.random) {
       member.hp += healing;
       if (healing > 0) state.log.push(member.name + "'s Rehydrate restored " + healing + " HP!");
     }
-    if (member.leechSeededBy && member.hp > 0) {
+    if (member.leechSeededBy && member.hp > 0 && member.passive !== "Arcane Veil") {
       const drain = Math.max(1, Math.floor(member.maxHp / 16));
       member.hp = Math.max(0, member.hp - drain);
       const source = state[member.leechSeededBy].team[state[member.leechSeededBy].activeIndex];
@@ -577,7 +577,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (actor.passive === "Thermal Power" && !special && state.field?.terrain === "Burning") attack *= 1.3;
   if (actor.passive === "Gale Storm" && effectiveType === "Air") attack *= 1.5;
   if (actor.passive === "Incendiary" && effectiveType === "Fire") attack *= actor.incendiaryBoost ?? 1;
-  if (actor.passive === "Tenacity" && actor.status) attack *= 1.5;
+  if (actor.passive === "Tenacity" && actor.status && !special) attack *= 1.5;
   if (actor.passive === "Firepower" && move.type === "Basic" && move.category !== "status") {
     attack *= 1.3;
     state.log.push(actor.name + "'s Firepower turned the skill into Fire and boosted its damage!");
@@ -718,7 +718,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
       state.log.push(target.name + " lost its " + removed + " to Disarm!");
     }
   }
-  if (target.hp > 0 && targetPassive === "Ricochet" && /blast|beam|burst|cannon|wave|surge|ball|bolt|laser|shock|spark|vibration/i.test(move.name)) {
+  if (target.hp > 0 && targetPassive === "Ricochet" && actor.passive !== "Arcane Veil" && /blast|beam|burst|cannon|wave|surge|ball|bolt|laser|shock|spark|vibration/i.test(move.name)) {
     const recoil = Math.max(1, Math.floor(actor.maxHp / 8));
     actor.hp = Math.max(0, actor.hp - recoil);
     state.log.push(actor.name + " lost " + recoil + " HP to " + target.name + "'s Ricochet!");

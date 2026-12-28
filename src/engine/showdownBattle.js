@@ -249,6 +249,14 @@ function applyRecordedEffect(state, actor, target, move) {
   }
   let heal = effect.match(/(?:heals?|restores?|recovers?) (?:the user by |the user |an ally by |the target by )?(half|one third|25%|50%|95%) of (?:the user's |its |an ally's |the target's )?max(?:imum)? (?:HP|Health)/i) || (effect.includes("1/3") ? [effect, "one third"] : effect.includes("1/4") ? [effect, "25%"] : effect.includes("1/2") ? [effect, "half"] : null);
   if (/when used on an ally|if used on an ally/i.test(effect)) heal = null;
+  if (move.name === "Deluge Heal") {
+    const fraction = state.field?.terrain === "Flooded" ? 0.5 : 0.25;
+    const amount = Math.min(actor.maxHp - actor.hp, Math.max(1, Math.floor(actor.maxHp * fraction)));
+    actor.hp += amount;
+    if (amount > 0) state.log.push(actor.name + " restored " + amount + " HP with Deluge Heal!");
+    matched = true;
+    heal = null;
+  }
   if (heal) {
     const fraction = /half|50%/i.test(heal[1]) ? 0.5 : /one third/i.test(heal[1]) ? 1 / 3 : /95%/i.test(heal[1]) ? 0.95 : 0.25;
     const recipient = /ally's|target's/i.test(heal[0]) ? target : actor;
@@ -476,6 +484,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(target.name + "'s Sound Veil nullified the sound skill!");
     return;
   }
+  if (actor.sleepyTurns > 0) {
+    actor.sleepyTurns = 0;
+    applyAilment(state, actor, "Sleep", "Drowsy Spell");
+  }
   if (actor.status === "Stun") {
     actor.status = null;
     state.log.push(actor.name + " is stunned and cannot move!");
@@ -605,6 +617,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
       return;
     }
     applyRecordedEffect(state, actor, target, move);
+    if (move.name === "Drowsy Spell" && target.hp > 0) {
+      target.sleepyTurns = 1;
+      state.log.push(target.name + " became Sleepy and will fall asleep next turn unless it switches!");
+    }
     if (move.name === "Caltrops") { state.hazards[targetSide].caltrops = Math.min(3, state.hazards[targetSide].caltrops + 1); state.log.push("Caltrops were scattered on the opposing side!"); }
     if (move.name === "Tripwire") {
       state.hazards[targetSide].tripwire = true;
@@ -948,6 +964,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     if (!replacement || replacement.hp <= 0 || Number(requested.index) === next.left.activeIndex) return battle;
     next.left.activeIndex = Number(requested.index);
     if (player.chargeMove) { player.chargeMove = null; player.chargeTurns = 0; }
+    if (player.sleepyTurns > 0) player.sleepyTurns = 0;
     const boundOpponent = next.right.team[next.right.activeIndex];
     if (boundOpponent?.soulBoundBy === "left") boundOpponent.soulBoundBy = null;
     applyEntryHazards(next, "left", next.left.team[next.left.activeIndex]);

@@ -29,6 +29,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   const [friendQuery, setFriendQuery] = useState("");
   const [friends, setFriends] = useState([]);
   const [requests, setRequests] = useState([]);
+  const [invites, setInvites] = useState([]);
   const [roomCode, setRoomCode] = useState("");
   const [room, setRoom] = useState(null);
   const [roomPlayers, setRoomPlayers] = useState([]);
@@ -42,10 +43,11 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   const [confirmationEmail, setConfirmationEmail] = useState("");
 
   const refreshSocial = useCallback(async (userId) => {
-    const [{ data: profileData }, { data: friendRows }, { data: requestRows }] = await Promise.all([
+    const [{ data: profileData }, { data: friendRows }, { data: requestRows }, { data: inviteRows }] = await Promise.all([
       supabase.from("es_profiles").select("*").eq("id", userId).maybeSingle(),
       supabase.from("es_friendships").select("friend_id").eq("user_id", userId),
-      supabase.from("es_friend_requests").select("*").eq("recipient_id", userId).eq("status", "pending").order("created_at", { ascending: false })
+      supabase.from("es_friend_requests").select("*").eq("recipient_id", userId).eq("status", "pending").order("created_at", { ascending: false }),
+      supabase.from("es_room_invites").select("id,room_id,sender_id,created_at").eq("recipient_id", userId).eq("status", "pending").order("created_at", { ascending: false })
     ]);
     if (profileData) {
       setProfile(profileData);
@@ -62,13 +64,14 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
       const { data: currentRoom } = await supabase.from("es_battle_rooms").select("*").eq("id", memberships[0].room_id).in("status", ["waiting","active","completed"]).maybeSingle();
       if (currentRoom) setRoom(currentRoom);
     }
-    const senderIds = [...new Set((requestRows || []).map(row => row.sender_id))];
+    const senderIds = [...new Set([...(requestRows || []).map(row => row.sender_id), ...(inviteRows || []).map(row => row.sender_id)])];
     let senders = [];
     if (senderIds.length) {
       const { data } = await supabase.from("es_profiles").select("id,username").in("id", senderIds);
       senders = data || [];
     }
     setRequests((requestRows || []).map(row => ({ ...row, sender: senders.find(player => player.id === row.sender_id) })));
+    setInvites((inviteRows || []).map(row => ({ ...row, sender: senders.find(player => player.id === row.sender_id) })));
   }, []);
 
   useEffect(() => {
@@ -80,7 +83,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
       if (nextSession?.user?.id) refreshSocial(nextSession.user.id);
-      else { setProfile(null); setFriends([]); setRequests([]); setRoom(null); setRoomPlayers([]); }
+      else { setProfile(null); setFriends([]); setRequests([]); setInvites([]); setRoom(null); setRoomPlayers([]); }
     });
     return () => { alive = false; listener.subscription.unsubscribe(); };
   }, [refreshSocial]);
@@ -91,6 +94,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     const channel = supabase.channel("eleon-social-" + userId)
       .on("postgres_changes", { event: "*", schema: "public", table: "es_friend_requests", filter: "recipient_id=eq." + userId }, () => refreshSocial(userId))
       .on("postgres_changes", { event: "*", schema: "public", table: "es_friendships", filter: "user_id=eq." + userId }, () => refreshSocial(userId))
+      .on("postgres_changes", { event: "*", schema: "public", table: "es_room_invites", filter: "recipient_id=eq." + userId }, () => refreshSocial(userId))
       .subscribe();
     return () => { supabase.removeChannel(channel); };
   }, [session?.user?.id, refreshSocial]);
@@ -100,6 +104,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
       supabase.from("es_battle_rooms").select("*").eq("id", roomId).maybeSingle(),
       supabase.from("es_room_players").select("room_id,user_id,seat,team,ready,joined_at").eq("room_id", roomId).order("seat")
     ]);
+    if (roomData?.status === "closed") { setRoom(null); setRoomPlayers([]); return; }
     if (roomData) setRoom(roomData);
     const rows = players || [];
     if (rows.length) {
@@ -233,8 +238,12 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
       if (!created) throw new Error("Could not reserve a room code. Try again.");
       const { error: seatError } = await supabase.from("es_room_players").insert({ room_id: created.id, user_id: session.user.id, seat: 1, team: payload });
       if (seatError) { await supabase.from("es_battle_rooms").delete().eq("id", created.id); throw seatError; }
+      if (challengedFriend) {
+        const { error: inviteError } = await supabase.from("es_room_invites").insert({ room_id: created.id, sender_id: session.user.id, recipient_id: challengedFriend.id });
+        if (inviteError) throw inviteError;
+      }
       setRoom(created); setRoomCode(created.room_code); await refreshRoom(created.id);
-      setMessage(challengedFriend ? "Room created for " + challengedFriend.username + ". Send them code " + created.room_code + "." : "Friendly room created. Share the code with your friend.");
+      setMessage(challengedFriend ? "Friendly battle invitation sent to " + challengedFriend.username + "." : "Friendly room created. Share the code with your friend.");
     } catch (e) { setError(e.message || "Could not create room."); }
     finally { setBusy(false); }
   }
@@ -251,6 +260,35 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
       if (roomError) setError(roomError.message);
       else { setRoom(joinedRoom); await refreshRoom(joinedRoom.id); setMessage("Joined the friendly room."); }
     }
+    setBusy(false);
+  }
+
+  async function acceptRoomInvite(invite) {
+    const payload = teamPayload(team);
+    if (!payload.length) { setError("Add at least one Eleon to your team before accepting an invite."); return; }
+    setBusy(true); setError(""); setMessage("");
+    try {
+      const { data: invitedRoom, error: lookupError } = await supabase.from("es_battle_rooms").select("id,room_code,status").eq("id", invite.room_id).maybeSingle();
+      if (lookupError) throw lookupError;
+      if (!invitedRoom || invitedRoom.status !== "waiting") throw new Error("This invitation has expired or the room is no longer waiting.");
+      const { data: joinedId, error: joinError } = await supabase.rpc("es_join_room", { p_room_code: invitedRoom.room_code, p_team: payload });
+      if (joinError) throw joinError;
+      const { error: responseError } = await supabase.from("es_room_invites").update({ status: "accepted", updated_at: new Date().toISOString() }).eq("id", invite.id);
+      if (responseError) throw responseError;
+      const { data: joinedRoom, error: roomError } = await supabase.from("es_battle_rooms").select("*").eq("id", joinedId).single();
+      if (roomError) throw roomError;
+      setRoom(joinedRoom); setRoomCode(joinedRoom.room_code); await refreshRoom(joinedRoom.id);
+      setInvites(current => current.filter(item => item.id !== invite.id));
+      setMessage("Joined " + (invite.sender?.username || "your friend's") + " friendly battle room.");
+    } catch (e) { setError(e.message || "Could not accept the room invitation."); }
+    finally { setBusy(false); }
+  }
+
+  async function declineRoomInvite(invite) {
+    setBusy(true); setError("");
+    const { error: responseError } = await supabase.from("es_room_invites").update({ status: "declined", updated_at: new Date().toISOString() }).eq("id", invite.id);
+    if (responseError) setError(responseError.message);
+    else setInvites(current => current.filter(item => item.id !== invite.id));
     setBusy(false);
   }
 
@@ -344,6 +382,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
       <div className="panel online-panel"><div className="online-panel-head"><div><span className="eyebrow">SOCIAL</span><h2>Your friends</h2></div><span className="online-count">{friends.length}</span></div>
         <form className="online-inline-form" onSubmit={addFriend}><input value={friendQuery} onChange={e=>setFriendQuery(e.target.value)} placeholder="Exact player username"/><button className="btn primary small" disabled={busy || !friendQuery.trim()}><UserPlus size={14}/> Add</button></form>
         {friends.length ? <div className="online-friend-list">{friends.map(friend=><div className="online-friend" key={friend.id}><div className="online-player-avatar small">{friend.username.slice(0,1).toUpperCase()}</div><div><b>{friend.username}</b><small>{friend.wins||0} W · {friend.losses||0} L</small></div><span className="online-friend-rating">{friend.rating_singles||1000} ELO</span><button className="btn secondary small" onClick={()=>createRoom(friend)} disabled={busy || !!room}>Challenge</button></div>)}</div> : <p className="online-empty">No friends added yet. Search by exact username to send a request.</p>}
+        {invites.length>0 && <div className="online-requests"><h3>Battle invitations</h3>{invites.map(invite=><div className="online-request" key={invite.id}><span>{invite.sender?.username || "Friend"} invited you to battle</span><button className="btn primary small" onClick={()=>acceptRoomInvite(invite)} disabled={busy || !!room}>Accept</button><button className="btn secondary small" onClick={()=>declineRoomInvite(invite)} disabled={busy}>Decline</button></div>)}</div>}
         {requests.length>0 && <div className="online-requests"><h3>Incoming requests</h3>{requests.map(request=><div className="online-request" key={request.id}><span>{request.sender?.username || "Player"}</span><button className="btn primary small" onClick={()=>answerRequest(request.id,"accepted")} disabled={busy}>Accept</button><button className="btn secondary small" onClick={()=>answerRequest(request.id,"declined")} disabled={busy}>Decline</button></div>)}</div>}
       </div>
       <div className="panel online-panel"><div className="online-panel-head"><div><span className="eyebrow">PRIVATE MATCH</span><h2>Friendly battle room</h2></div><DoorOpen/></div>
@@ -363,10 +402,27 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
 
 function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalculator }) {
   const [actionBusy,setActionBusy]=useState(false), [battleError,setBattleError]=useState(""), [menuTab,setMenuTab]=useState("fight");
-  const resolvingTurn=useRef(null), battle=room.battle_state, players=[...roomPlayers].sort((a,b)=>a.seat-b.seat);
+  const resolvingTurn=useRef(null), closingRoom=useRef(false), [closeSeconds,setCloseSeconds]=useState(20), battle=room.battle_state, players=[...roomPlayers].sort((a,b)=>a.seat-b.seat);
   const me=players.find(p=>p.user_id===userId), mySide=me?.seat===1?"left":"right", enemySide=mySide==="left"?"right":"left";
   const own=battle?.[mySide], enemy=battle?.[enemySide], active=own?getActiveMember(own):null, opposing=enemy?getActiveMember(enemy):null;
   const submitted=Boolean(room.pending_actions?.[userId]), submittedCount=Object.keys(room.pending_actions||{}).length, isHost=room.host_id===userId;
+  useEffect(()=>{
+    if(room.status!=="completed") { closingRoom.current=false; setCloseSeconds(20); return undefined; }
+    const completedAt=Date.parse(room.updated_at || new Date().toISOString());
+    const tick=async()=>{
+      const remaining=Math.max(0,20-Math.floor((Date.now()-completedAt)/1000));
+      setCloseSeconds(remaining);
+      if(remaining===0&&!closingRoom.current){
+        closingRoom.current=true;
+        const {error}=await supabase.rpc("es_close_room_after_timeout",{p_room_id:room.id});
+        if(error){setBattleError(error.message);closingRoom.current=false;}
+        else await refreshRoom(room.id);
+      }
+    };
+    tick();
+    const timer=window.setInterval(tick,250);
+    return()=>window.clearInterval(timer);
+  },[room.id,room.status,room.updated_at,refreshRoom]);
   useEffect(()=>{
     if(!isHost||room.status!=="active"||!battle||players.length!==2||submittedCount!==2)return;
     const turn=Number(room.current_turn||battle.turn||1); if(resolvingTurn.current===turn)return; resolvingTurn.current=turn;
@@ -403,7 +459,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
       {!battle.finished&&!battle.needsSwitch&&menuTab==="fight"&&<div className="showdown-moves">{active.moves.map((m,i)=><button key={m.name+i} data-type={(m.type||"Basic").toLowerCase().replace(/[^a-z0-9]+/g,"-")} className="showdown-move" title={m.effect||m.name} disabled={waiting||m.pp<=0} onClick={()=>submitAction({type:"move",move:m.name})}><b>{m.name}</b><span>{m.type} · {m.category}</span><small>{m.category==="status"?"STATUS":"POWER "+(m.power??"—")} · ACC {m.accuracy??"—"} · PP {m.pp}/{m.maxPp}</small>{m.effect&&<em className="move-effect-preview">{m.effect}</em>}</button>)}</div>}
       
       {battle.needsSwitch&&!battle.finished&&<div className="forced-switch-list">{ownBench.filter(m=>m.hp>0).map(m=><button key={m.index} className="btn secondary forced-switch-card" disabled={waiting} onClick={()=>submitAction({type:"switch",index:m.index})}><span className="forced-switch-art">{m.eleon.sprite?<img src={m.eleon.sprite} alt=""/>:"?"}</span><span className="forced-switch-info"><b>Send out {m.name}</b><small>{m.hp} / {m.maxHp} HP</small><i><em style={{width:hp(m)+"%"}}/></i><small>{(m.eleon.types||[]).join(" / ")}</small></span></button>)}</div>}
-      {battle.finished&&<div className="online-battle-result"><b>{own.team.some(m=>m.hp>0)?"Victory!":"Defeat"}</b></div>}
+      {battle.finished&&<div className="online-battle-result"><b>{own.team.some(m=>m.hp>0)?"Victory!":"Defeat"}</b><span>Room closes in {closeSeconds}s</span></div>}
       {submitted&&!battle.finished&&<div className="notice">Your action is locked in. The turn resolves when your opponent submits.</div>}{battleError&&<div className="online-feedback error">{battleError}</div>}
     </div>
     <div className="panel battle-log"><div className="panel-title battle-log-heading"><span>BATTLE LOG</span><span className="battle-log-actions"><small>LIVE · TURN {battle.turn}</small></span></div><div className="battle-log-scroll">{(battle.log||[]).slice(-12).map((line,i)=><p key={i} className={i===Math.min(11,(battle.log||[]).length-1)?"latest":""}>{line}</p>)}</div></div>

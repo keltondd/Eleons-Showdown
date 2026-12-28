@@ -59,7 +59,7 @@ test("selected moves load case-insensitively into battles", () => {
   const dwarvert = eleonData.eleons.find(item => item.name === "Dwarvert (Passion)");
   const vinuki = eleonData.eleons.find(item => item.name === "Vinuki");
   const battle = createShowdownBattle(
-    [{ eleon: dwarvert, moves: ["ravage", "Shrapnel", "Body Bash", "Crystal Claw"] }],
+    [{ eleon: dwarvert, moves: ["ravage", "Shrapnel", "Aid", "Crystal Claw"] }],
     [vinuki]
   );
   assert.deepEqual(battle.left.team[0].moves.map(move => move.name), ["Ravage", "Shrapnel", "Body Bash", "Crystal Claw"]);

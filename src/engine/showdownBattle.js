@@ -4,15 +4,18 @@ import moveCatalog from "../data/moves.json" with { type: "json" };
 import heldItemCatalog from "../data/items.json" with { type: "json" };
 import { typeEffectiveness } from "../data/typeChart.js";
 
-const catalogMoves = moveCatalog.moves ?? moveCatalog;
+
 
 function makeMember(entry) {
   const eleon = entry?.eleon ?? entry;
   if (!eleon?.baseStats || !Array.isArray(eleon.learnset)) return null;
   const chosen = Array.isArray(entry?.moves) ? entry.moves.filter(Boolean) : [];
+  // A set may only contain moves in this Eleon's own recorded learnset.
+  // The global move catalog is reference data, never a source of legal moves.
+  const legalLearnset = eleon.learnset.filter(move => move && typeof move.name === "string");
   const learned = chosen.length
-    ? chosen.map(name => eleon.learnset.find(move => move.name === name) ?? catalogMoves.find(move => move.name === name)).filter(Boolean)
-    : eleon.learnset.filter(move => Number(move.power) > 0).slice(0, 4);
+    ? chosen.map(name => legalLearnset.find(move => move.name === name)).filter(Boolean)
+    : legalLearnset.filter(move => Number(move.power) > 0).slice(0, 4);
   return {
     eleon,
     name: eleon.name,

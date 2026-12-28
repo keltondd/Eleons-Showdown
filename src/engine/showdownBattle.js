@@ -626,7 +626,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
     result.damage = Math.floor(result.damage / result.effectiveness);
     result.effectiveness = 1;
   }
-  const terrainMultiplier = itemActive(actor, "Hiking Rope") ? 1 : state.field?.terrain === "Overgrown" ? (effectiveType === "Flora" ? 1.25 : effectiveType === "Water" ? 0.75 : 1) : state.field?.terrain === "Flooded" ? (effectiveType === "Water" ? 1.25 : effectiveType === "Fire" ? 0.75 : 1) : state.field?.terrain === "Burning" ? (effectiveType === "Fire" ? 1.25 : effectiveType === "Flora" ? 0.75 : 1) : state.field?.terrain === "Icy" && effectiveType === "Frost" ? 1.25 : state.field?.terrain === "Rocky" && effectiveType === "Earth" ? 1.25 : state.field?.terrain === "Enchanted" && effectiveType === "Fairy" ? 1.25 : 1;
+  let terrainMultiplier = state.field?.terrain === "Overgrown" ? (effectiveType === "Flora" ? 1.25 : effectiveType === "Water" ? 0.75 : 1) : state.field?.terrain === "Flooded" ? (effectiveType === "Water" ? 1.25 : effectiveType === "Fire" ? 0.75 : 1) : state.field?.terrain === "Burning" ? (effectiveType === "Fire" ? 1.25 : effectiveType === "Flora" ? 0.75 : 1) : state.field?.terrain === "Icy" && effectiveType === "Frost" ? 1.25 : state.field?.terrain === "Rocky" && effectiveType === "Earth" ? 1.25 : state.field?.terrain === "Enchanted" && effectiveType === "Fairy" ? 1.25 : 1;
+  if (itemActive(actor, "Hiking Rope") && terrainMultiplier < 1) terrainMultiplier = 1;
   result.damage = Math.floor(result.damage * terrainMultiplier);
   if (!result.ok) {
     state.log.push(result.reason);

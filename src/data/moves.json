@@ -1923,5 +1923,16 @@
     "effect": "Raises the user's Attack by 3 tiers if it knocks out the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Resonant Wave",
+    "type": "Basic",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100,
+    "uses": 10,
+    "effect": "15% chance to lower opposing Magic Defense by 1 tier.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
   }
 ]

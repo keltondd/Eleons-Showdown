@@ -3529,5 +3529,49 @@
     "effect": "Raises Attack and Magic Attack by 1 for the user's side.",
     "source": "https://eleonadventure.com/skill-books",
     "dataStatus": "community-recorded-skill-book"
+  },
+  {
+    "name": "Ravage",
+    "type": "Basic",
+    "category": "physical",
+    "power": 20,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "Stronger the less HP the user has.",
+    "source": "https://eleonstrat.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Shrapnel",
+    "type": "Metal",
+    "category": "physical",
+    "power": 65,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "Power doubles if the user already took damage this turn.",
+    "source": "https://eleonstrat.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Soul Crusher",
+    "type": "Soul",
+    "category": "physical",
+    "power": 65,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "The target drops 1 Attack.",
+    "source": "https://eleonstrat.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Star Shot",
+    "type": "Basic",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "Targets all foes.",
+    "source": "https://eleonstrat.com/moves/",
+    "dataStatus": "community-recorded"
   }
 ]

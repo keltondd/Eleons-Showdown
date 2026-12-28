@@ -38,7 +38,7 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
   const left = (Array.isArray(playerTeam) ? playerTeam : [playerTeam]).map(makeMember).filter(Boolean);
   const right = (Array.isArray(enemyTeam) ? enemyTeam : [enemyTeam]).map(makeMember).filter(Boolean);
   if (!left.length || !right.length) throw new TypeError("Both battle teams need at least one Eleon with base stats and a learnset.");
-  return {
+  const battle = {
     left: { team: left, activeIndex: 0 },
     right: { team: right, activeIndex: 0 },
     turn: 1,
@@ -47,6 +47,9 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
     field: { terrain: null, turns: 0 },
     log: [`Battle started! ${left.length} vs ${right.length}. ${left[0].name} entered the battle!`, `The opposing ${right[0].name} appeared!`]
   };
+  activateEntryPassive(battle, left[0]);
+  activateEntryPassive(battle, right[0]);
+  return battle;
 }
 
 

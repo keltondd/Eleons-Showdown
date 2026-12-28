@@ -521,8 +521,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
   actor.lastMoveMissed = false;
   actor.moveUseCounts ??= {};
   actor.moveUseCounts[move.name] = (actor.moveUseCounts[move.name] ?? 0) + 1;
-  actor.moveUseCounts ??= {};
-  actor.moveUseCounts[move.name] = (actor.moveUseCounts[move.name] ?? 0) + 1;
   if (cofoSureHit) { actor.sureHit = false; if (itemActive(actor, "Cofo Bean")) consumeHeldItem(state, actor, "guaranteed hit"); }
   if (move.category === "status" || move.power == null) {
     state.log.push(`${actor.name} used ${move.name}!`);

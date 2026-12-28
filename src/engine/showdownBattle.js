@@ -104,6 +104,7 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
     finished: false,
     needsSwitch: false,
     field: { terrain: null, turns: 0 },
+    hazards: { left: { caltrops: 0, poisonShards: false, toxicMist: false }, right: { caltrops: 0, poisonShards: false, toxicMist: false } },
     log: [`Battle started! ${left.length} vs ${right.length}. ${left[0].name} entered the battle!`, `The opposing ${right[0].name} appeared!`]
   };
   activateEntryPassive(battle, left[0]);

@@ -1436,3 +1436,11 @@
 @keyframes field-condition-dot{from{opacity:.55}to{opacity:1}}
 .battlefield-condition-pill{animation:field-condition-pulse .8s ease-out both}
 @media(prefers-reduced-motion:reduce){.battlefield-condition-pill,.battlefield-condition-pill i{animation:none}}
+
+
+/* Living battle sprites: subtle idle motion between turns. */
+.showdown-side .showdown-sprite img{animation:eleon-sprite-idle 3.2s ease-in-out infinite;transform-origin:center bottom;}
+.showdown-side.enemy-side .showdown-sprite img{animation-delay:-1.4s;}
+@keyframes eleon-sprite-idle{0%,100%{translate:0 0;scale:1}50%{translate:0 -5px;scale:1.018}}
+.showdown-sprite.battle-windup img{animation:none;}
+@media(prefers-reduced-motion:reduce){.showdown-side .showdown-sprite img{animation:none!important}}

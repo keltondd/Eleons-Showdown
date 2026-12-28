@@ -170,3 +170,19 @@ test("All Out raises both Attack stats and lowers both defenses", () => {
   assert.equal(next.left.team[0].stages.defense, -1);
   assert.equal(next.left.team[0].stages.magicDefense, -1);
 });
+
+test("Menacing lowers the opposing active Eleon's Attack on entry", () => {
+  const menacing = { ...vinuki, passive: "Menacing" };
+  const battle = createShowdownBattle([menacing], [cascub]);
+  assert.equal(battle.right.team[0].stages.attack, -1);
+});
+
+test("Readjust prevents the same skill from missing twice consecutively", () => {
+  const readjust = { ...vinuki, passive: "Readjust", baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: readjust, moves: ["Wave Breaker"] }], [cascub]);
+  const missed = resolveShowdownTurn(battle, { type: "move", move: "Wave Breaker" }, 50, 1, () => 0.99);
+  assert.equal(missed.left.team[0].lastMoveMissed, true);
+  const repeated = resolveShowdownTurn(missed, { type: "move", move: "Wave Breaker" }, 50, 1, () => 0.99);
+  assert.equal(repeated.left.team[0].lastMoveMissed, false);
+  assert.ok(repeated.log.some(line => line.includes("used Wave Breaker!") && !line.includes("missed")));
+});

@@ -2616,3 +2616,29 @@
     min-height:28px!important;padding:5px 8px!important;font-size:9px!important;
   }
 }
+
+
+/* Opponent roster utility and side-anchored move announcements. */
+.page:has(>.showdown-field)>.opponent-team-strip .opponent-damage-calc {
+  grid-column:1/-1!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;gap:8px!important;width:100%!important;
+  min-height:38px!important;margin-top:4px!important;font-size:11px!important;
+}
+.battle-move-callout {
+  position:absolute!important;z-index:8!important;top:50%!important;
+  transform:translateY(-50%)!important;max-width:min(44%,260px)!important;
+  padding:9px 13px!important;border:1px solid rgba(125,211,252,.55)!important;
+  border-radius:10px!important;background:rgba(7,16,29,.94)!important;
+  color:#eaf7ff!important;font-size:clamp(11px,1vw,14px)!important;
+  font-weight:850!important;line-height:1.3!important;text-align:center!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.38)!important;pointer-events:none!important;
+  animation:battle-move-callout-in .18s ease-out both!important;
+}
+.enemy-side .battle-move-callout {right:2%!important;}
+.player-side .battle-move-callout {left:2%!important;}
+.showdown-side {position:absolute!important;}
+@keyframes battle-move-callout-in {from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+@media(max-width:900px) {
+ .page:has(>.showdown-field)>.opponent-team-strip .opponent-damage-calc {grid-column:1/-1!important}
+ .battle-move-callout {max-width:48%!important;font-size:10px!important;padding:7px 9px!important}
+}

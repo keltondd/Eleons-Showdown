@@ -339,7 +339,9 @@ test("Soft Served restores the next Eleon's PP when it faints", () => {
 
 test("Magic Mirror reflects an incoming Special skill", () => {
   const fastVinuki = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const battle = createShowdownBattle([{ eleon: fastVinuki, moves: ["Magic Mirror"] }], [{ eleon: scoraptor, moves: ["Fireball"] }]);
+  const fireball = { name: "Fireball", type: "Fire", category: "special", power: 90, accuracy: 80, uses: 5, effect: "" };
+  const enemyScoraptor = { ...scoraptor, learnset: [fireball] };
+  const battle = createShowdownBattle([{ eleon: fastVinuki, moves: ["Magic Mirror"] }], [enemyScoraptor]);
   const playerBefore = battle.left.team[0].hp;
   const enemyBefore = battle.right.team[0].hp;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Magic Mirror" }, 50, 1, () => 0);

@@ -372,3 +372,19 @@
 .showdown-sprite img{filter:drop-shadow(0 14px 12px #0008)}
 @media(max-width:760px){.showdown-move{min-height:94px}.showdown-card-top{flex-wrap:wrap}.showdown-card-top span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.showdown-sprite,.showdown-hp-track i,.battle-log-scroll{animation:none!important;transition:none!important;scroll-behavior:auto}}
+
+/* Distinct battle action motion and readable live log */
+.showdown-field{isolation:isolate}
+.showdown-sprite{transform-origin:center bottom;will-change:transform,filter}
+.showdown-sprite img{max-height:100%;object-fit:contain}
+.battle-animation-attack .player-sprite.battle-attack{animation:eleon-lunge .42s cubic-bezier(.2,.8,.2,1)}
+.battle-animation-attack .enemy-sprite.battle-hit{animation:eleon-hit .48s ease}
+.battle-animation-switch .player-sprite.battle-switch-in{animation:eleon-enter .5s cubic-bezier(.16,.8,.3,1)}
+.battle-animation-switch .enemy-sprite.battle-switch-out{animation:eleon-exit .32s ease}
+@keyframes eleon-lunge{0%{transform:translateX(0) scale(1)}42%{transform:translateX(34px) translateY(-8px) scale(1.07)}100%{transform:translateX(0) scale(1)}}
+@keyframes eleon-hit{0%,100%{transform:translateX(0);filter:brightness(1)}25%{transform:translateX(-9px);filter:brightness(1.8)}55%{transform:translateX(7px);filter:brightness(.75)}}
+@keyframes eleon-enter{0%{opacity:.2;transform:translateX(-38px) scale(.88)}70%{opacity:1;transform:translateX(5px) scale(1.03)}100%{transform:translateX(0) scale(1)}}
+@keyframes eleon-exit{0%{opacity:1;transform:translateX(0)}100%{opacity:.35;transform:translateX(24px) scale(.94)}}
+.battle-log-scroll{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.battle-log-scroll p{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.battle-animation-attack .player-sprite.battle-attack,.battle-animation-attack .enemy-sprite.battle-hit,.battle-animation-switch .player-sprite.battle-switch-in,.battle-animation-switch .enemy-sprite.battle-switch-out{animation:none!important}}

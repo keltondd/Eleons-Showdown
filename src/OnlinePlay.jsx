@@ -105,7 +105,7 @@ function OnlinePlay({ team, teamName }) {
     const uid = session.user.id;
     const channel = supabase.channel("eleon-ranked-" + uid)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "es_ranked_matches", filter: "player_one=eq." + uid }, payload => { setRankedMatch(payload.new); setQueueState("matched"); })
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "es_ranked_matches", filter: "player_two=eq." + uid }, payload => setRankedMatch(payload.new))
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "es_ranked_matches", filter: "player_two=eq." + uid }, payload => { setRankedMatch(payload.new); setQueueState("matched"); })
       .subscribe();
     const poll = window.setInterval(async () => {
       const { data } = await supabase.from("es_ranked_matches").select("*").or("player_one.eq." + uid + ",player_two.eq." + uid).in("status", ["ready","active"]).order("created_at", { ascending: false }).limit(1).maybeSingle();

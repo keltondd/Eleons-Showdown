@@ -21,7 +21,7 @@
     {
       "name": "Amplifier",
       "effect": "Sound-based attacks deal 30% more damage.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Ashfall",
@@ -36,7 +36,7 @@
     {
       "name": "Captivating",
       "effect": "Reduces opposing move accuracy by 10 percentage points, down to a 30% floor.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Celestial Veil",
@@ -46,7 +46,7 @@
     {
       "name": "Cheerful",
       "effect": "Takes 25% less damage from moves it is weak to.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Chunky",
@@ -61,7 +61,7 @@
     {
       "name": "Detox",
       "effect": "Immune to Toxic moves and external Envenom; Toxic hits empower attacks to Envenom at 10%.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Drench",
@@ -101,7 +101,7 @@
     {
       "name": "Gale Glider",
       "effect": "Immune to Air moves and gains 1 Speed stage when hit by one.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Gale Storm",
@@ -146,7 +146,7 @@
     {
       "name": "Incendiary",
       "effect": "Absorbs Fire moves and boosts its Fire move damage by 50% until it leaves.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Incompatible",
@@ -171,7 +171,7 @@
     {
       "name": "Magnified",
       "effect": "Fairy moves can hit Flora Eleons.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Mastery",
@@ -191,7 +191,7 @@
     {
       "name": "Natures Aura",
       "effect": "At half HP or less, gains Attack +1, Defense +1 and Magic Defense +2.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Observant",
@@ -201,7 +201,7 @@
     {
       "name": "Point Blank",
       "effect": "Magic moves always hit.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Poisonous",
@@ -211,12 +211,12 @@
     {
       "name": "Quick Wit",
       "effect": "Status moves gain increased priority.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Radiant Absorption",
       "effect": "Immune to Fairy attacks.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Rainfall",
@@ -241,12 +241,12 @@
     {
       "name": "Rehydrate",
       "effect": "Heals 1/8 maximum HP at turn end on Flooded terrain.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Resentment",
       "effect": "When an opponent lowers its stats, raises Attack by 2 stages.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Savage",
@@ -301,7 +301,7 @@
     {
       "name": "Soft Served",
       "effect": "On fainting, restores all UP of its replacement.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Sound Veil",
@@ -316,7 +316,7 @@
     {
       "name": "Superconductor",
       "effect": "Absorbs Electric moves and raises Magic Attack by 1 stage.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Thermal Power",

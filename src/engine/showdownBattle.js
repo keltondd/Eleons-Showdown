@@ -296,6 +296,25 @@ function applyAilment(state, target, ailment, source) {
   return true;
 }
 
+function triggerThresholdItem(state, member, rng) {
+  if (!member || member.hp <= 0) return;
+  if (itemActive(member, "Mistral Lotus") && member.hp <= member.maxHp * 0.25) {
+    member.hp = Math.min(member.maxHp, member.hp + Math.floor(member.maxHp / 2));
+    consumeHeldItem(state, member, "restored half Health at critical HP");
+  } else if (itemActive(member, "Fresh Milk") && member.hp <= member.maxHp * 0.5) {
+    member.hp = Math.min(member.maxHp, member.hp + Math.floor(member.maxHp * 0.25));
+    consumeHeldItem(state, member, "restored Health");
+  }
+  if (itemActive(member, "Strength Berry") && member.hp <= member.maxHp * 0.25) { applyStatChange(state, member, "Attack", 1, "Strength Berry"); consumeHeldItem(state, member, "raised Attack"); }
+  if (itemActive(member, "Heart Berry") && member.hp <= member.maxHp * 0.25) { applyStatChange(state, member, "Magic Attack", 1, "Heart Berry"); consumeHeldItem(state, member, "raised Magic Attack"); }
+  if (itemActive(member, "Sugar Cubes") && member.hp <= member.maxHp * 0.25) { applyStatChange(state, member, "Speed", 1, "Sugar Cubes"); consumeHeldItem(state, member, "raised Speed"); }
+  if (itemActive(member, "Secret Spice") && member.hp <= member.maxHp * 0.25) {
+    const stat = ["Attack","Defense","Magic Attack","Magic Defense","Speed"][Math.floor(rng() * 5)];
+    applyStatChange(state, member, stat, 2, "Secret Spice");
+    consumeHeldItem(state, member, "randomly raised a stat");
+  }
+}
+
 function applyEndTurnEffects(state, rng = Math.random) {
   for (const side of ["left", "right"]) {
     const member = state[side].team[state[side].activeIndex];
@@ -327,21 +346,6 @@ function applyEndTurnEffects(state, rng = Math.random) {
       const healing = Math.min(member.maxHp - member.hp, Math.max(1, Math.floor(member.maxHp / 16)));
       member.hp += healing;
       if (healing > 0) state.log.push(member.name + "'s Snowmend restored " + healing + " HP!");
-    }
-    if (itemActive(member, "Mistral Lotus") && member.hp <= member.maxHp * 0.25) {
-      member.hp = Math.min(member.maxHp, member.hp + Math.floor(member.maxHp / 2));
-      consumeHeldItem(state, member, "restored half Health at critical HP");
-    }
-    if (itemActive(member, "Fresh Milk") && member.hp <= member.maxHp * 0.5) {
-      member.hp = Math.min(member.maxHp, member.hp + Math.floor(member.maxHp * 0.25));
-      consumeHeldItem(state, member, "restored Health");
-    }
-    if (itemActive(member, "Strength Berry") && member.hp <= member.maxHp * 0.25) { applyStatChange(state, member, "Attack", 1, "Strength Berry"); consumeHeldItem(state, member, "raised Attack"); }
-    if (itemActive(member, "Heart Berry") && member.hp <= member.maxHp * 0.25) { applyStatChange(state, member, "Magic Attack", 1, "Heart Berry"); consumeHeldItem(state, member, "raised Magic Attack"); }
-    if (itemActive(member, "Sugar Cubes") && member.hp <= member.maxHp * 0.25) { applyStatChange(state, member, "Speed", 1, "Sugar Cubes"); consumeHeldItem(state, member, "raised Speed"); }
-    if (itemActive(member, "Secret Spice") && member.hp <= member.maxHp * 0.25) {
-      const stat = ["Attack","Defense","Magic Attack","Magic Defense","Speed"][Math.floor(rng() * 5)];
-      applyStatChange(state, member, stat, 2, "Secret Spice"); consumeHeldItem(state, member, "randomly raised a stat");
     }
     if (itemActive(member, "Tempor Berry") && state.field?.terrain === "Temporal Warp") { applyStatChange(state, member, "Speed", -1, "Tempor Berry"); consumeHeldItem(state, member, "Temporal Warp"); }
     if (itemActive(member, "Spring Water") && member.restTurns > 0) { member.restTurns = 0; consumeHeldItem(state, member, "skipped a rest turn"); }
@@ -578,6 +582,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (target.hp > 0 && itemActive(target, "Marruca Root") && special) { applyStatChange(state, target, "Magic Defense", 1, "Marruca Root"); consumeHeldItem(state, target, "special hit"); }
   if (target.hp > 0 && itemActive(target, "Bounceshroom")) { consumeHeldItem(state, target, "forced the attacker out"); forceSwitchSide(state, actorSide, "Bounceshroom"); }
   if (target.hp > 0 && itemActive(target, "Flight Pepper")) { consumeHeldItem(state, target, "retreated from the attack"); forceSwitchSide(state, targetSide, "Flight Pepper"); }
+  triggerThresholdItem(state, actor, rng);
+  triggerThresholdItem(state, target, rng);
   if (target.hp > 0 && targetPassive === "Abrasive" && move.category === "physical") {
     const chip = Math.max(1, Math.floor(actor.maxHp / 8));
     actor.hp = Math.max(0, actor.hp - chip);

@@ -570,32 +570,37 @@ function App() {
           }
         }
         const opponentWasKnockedOut = resolved.right.activeIndex !== current.right.activeIndex;
-        if (opponentWasKnockedOut) {
-          // Hold the defeated Eleon on the field for its faint animation,
-          // then reveal the replacement with a separate send-out animation.
-          const faintedView = {
-            ...resolved,
-            right: { ...resolved.right, activeIndex: current.right.activeIndex }
-          };
+        const playerWasKnockedOut = resolved.left.activeIndex !== current.left.activeIndex;
+        const attackLines = actionLines.filter(line => line.includes(" used "));
+        if (opponentWasKnockedOut || playerWasKnockedOut) {
+          const faintSide = opponentWasKnockedOut ? "right" : "left";
+          const faintName = current[faintSide].team[current[faintSide].activeIndex]?.name;
+          const faintedView = {...resolved,[faintSide]:{...resolved[faintSide],activeIndex:current[faintSide].activeIndex}};
           setBattle(faintedView);
-          setBattleActionLabel(actionLines.find(line => line.includes("was knocked out")) || attackLine || "The opposing Eleon fainted!");
-          setBattleAnimation("enemy-faint");
-          await wait(900);
+          setBattleActionLabel(actionLines.find(line => line.includes("was knocked out")) || attackLines.at(-1) || "An Eleon was knocked out!");
+          setBattleAnimation(faintSide === "right" ? "enemy-faint" : "player-faint");
+          await wait(560);
           setBattle(resolved);
-          const sendOutLine = actionLines.find(line => line.includes("sent out") || line.includes("Go,"));
-          setBattleActionLabel(sendOutLine || ("The opposing trainer sent out " + getActiveMember(resolved.right).name + "!"));
-          setBattleAnimation("enemy-switch-in");
-          await wait(950);
+          const replacementLine = actionLines.find(line => line.includes("sent out") || line.includes("Go,"));
+          if (replacementLine) {
+            setBattleActionLabel(replacementLine);
+            setBattleAnimation(faintSide === "right" ? "enemy-switch-in" : "player-switch-in");
+            await wait(520);
+          }
         } else {
           setBattle(resolved);
-          if (attackLine) {
-            setBattleActionLabel(attackLine);
-            setBattleAnimation(actorSide + "-attack");
-          } else {
+          for (const line of attackLines) {
+            const actorName = line.split(" used ")[0];
+            const isPlayer = current.left.team.some(member => member.name === actorName);
+            setBattleActionLabel(line);
+            setBattleAnimation(isPlayer ? "player-attack" : "opponent-attack");
+            await wait(430);
+          }
+          if (!attackLines.length) {
             setBattleActionLabel(actionLines.at(-1) || "The move had no effect.");
             setBattleAnimation("player-impact");
+            await wait(360);
           }
-          await wait(980);
         }
       } else {
         setBattle(resolved);

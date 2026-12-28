@@ -535,11 +535,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
   actor.moveUseCounts[move.name] = (actor.moveUseCounts[move.name] ?? 0) + 1;
   if (cofoSureHit) { actor.sureHit = false; if (itemActive(actor, "Cofo Bean")) consumeHeldItem(state, actor, "guaranteed hit"); }
   if (move.category === "status" || move.power == null) {
-    if (move.struggle) {
-    const recoil = Math.max(1, Math.floor(finalDamage / 4));
-    actor.hp = Math.max(0, actor.hp - recoil);
-    state.log.push(actor.name + " was hurt by Struggle recoil (" + recoil + " HP)!");
-  }
   state.log.push(`${actor.name} used ${move.name}!`);
     if (targetPassive === "Ill Fortune") applyAilment(state, actor, "Poison", target.name + "'s Ill Fortune");
     if (targetPassive === "Magic Rebound") {
@@ -679,6 +674,11 @@ function useMove(state, actorSide, move, level, roll, rng) {
     target.hp = 1;
     state.log.push(target.name + "'s Last Stand kept it standing at 1 HP!");
   } else target.hp = Math.max(0, target.hp - finalDamage);
+  if (move.struggle) {
+    const recoil = Math.max(1, Math.floor(finalDamage / 4));
+    actor.hp = Math.max(0, actor.hp - recoil);
+    state.log.push(actor.name + " was hurt by Struggle recoil (" + recoil + " HP)!");
+  }
   if (target.hp > 0 && targetPassive === "Natures Aura" && !target.naturesAuraActivated && target.hp <= target.maxHp * 0.5) {
     target.naturesAuraActivated = true;
     applyStatChange(state, target, "Attack", 1, "Natures Aura");

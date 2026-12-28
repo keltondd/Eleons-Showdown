@@ -144,6 +144,7 @@ function applyAilment(state, target, ailment, source) {
     return false;
   }
   target.status = ailment;
+  target.statusTurns = ailment === "Sleep" ? 2 : 0;
   state.log.push(target.name + " was afflicted with " + ailment + " by " + source + "!");
   return true;
 }
@@ -175,6 +176,17 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.status = null;
     state.log.push(actor.name + " is stunned and cannot move!");
     return;
+  }
+  if (actor.status === "Sleep") {
+    actor.statusTurns = Math.max(0, actor.statusTurns - 1);
+    state.log.push(actor.name + " is asleep and cannot move!");
+    if (actor.statusTurns === 0) { actor.status = null; state.log.push(actor.name + " woke up!"); }
+    return;
+  }
+  if (actor.status === "Freeze") {
+    if (rng() >= 0.2) { state.log.push(actor.name + " is frozen solid and cannot move!"); return; }
+    actor.status = null;
+    state.log.push(actor.name + " thawed out!");
   }
   const targetPassive = String(target.passive ?? "");
   const absorbType = targetPassive === "Hydrate" ? "Water" : targetPassive === "Flame Absorber" ? "Fire" : targetPassive === "Growth Absorber" ? "Flora" : null;

@@ -388,3 +388,14 @@
 .battle-log-scroll{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 .battle-log-scroll p{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.battle-animation-attack .player-sprite.battle-attack,.battle-animation-attack .enemy-sprite.battle-hit,.battle-animation-switch .player-sprite.battle-switch-in,.battle-animation-switch .enemy-sprite.battle-switch-out{animation:none!important}}
+
+.forced-switch-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:14px}
+.forced-switch-card{display:grid!important;grid-template-columns:48px minmax(0,1fr) 18px;align-items:center;gap:10px;text-align:left!important;padding:10px 12px!important;min-width:0}
+.forced-switch-art{width:48px;height:48px;display:grid;place-items:center;background:#202a3b;border-radius:8px;overflow:hidden}
+.forced-switch-art img{width:100%;height:100%;object-fit:contain}
+.forced-switch-info{display:grid;gap:4px;min-width:0}
+.forced-switch-info b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.forced-switch-info small{font-size:9px;color:#aab5c7}
+.forced-switch-info i{height:5px;background:#30394b;border-radius:9px;overflow:hidden}
+.forced-switch-info i em{display:block;height:100%;background:#65c99a;border-radius:9px}
+@media(max-width:620px){.forced-switch-list{grid-template-columns:1fr}}

@@ -2590,3 +2590,29 @@
   .page:has(>.showdown-field)>.battle-log {min-height:260px!important}
   .page:has(>.showdown-field)>.battle-log .battle-log-scroll {max-height:220px!important}
 }
+
+
+/* Battle Lab log header action */
+.page:has(>.showdown-field)>.battle-log .battle-log-heading {
+  display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:12px!important;
+  min-height:36px!important;
+}
+.page:has(>.showdown-field)>.battle-log .battle-log-actions {
+  display:flex!important;align-items:center!important;gap:10px!important;
+}
+.page:has(>.showdown-field)>.battle-log .battle-log-new-battle {
+  display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;gap:6px!important;
+  min-height:30px!important;padding:6px 10px!important;
+  border-radius:7px!important;font-size:10px!important;
+  font-weight:800!important;white-space:nowrap!important;
+}
+.page:has(>.showdown-field)>.battle-log .battle-log-new-battle:disabled {
+  opacity:.55!important;cursor:wait!important;
+}
+@media(max-width:480px) {
+  .page:has(>.showdown-field)>.battle-log .battle-log-new-battle {
+    min-height:28px!important;padding:5px 8px!important;font-size:9px!important;
+  }
+}

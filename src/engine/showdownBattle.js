@@ -70,13 +70,14 @@ function applyEntryHazards(state, side, member) {
     state.log.push(member.name + " took " + damage + " damage from Caltrops!");
   }
   if (grounded && (hazards.poisonShards || hazards.toxicMist)) applyAilment(state, member, "Poison", hazards.toxicMist ? "Toxic Mist" : "Poison Shards");
+  if (hazards.tripwire) applyStatChange(state, member, "Speed", -1, "Tripwire");
 }
 
 function forceSwitchSide(state, side, source) {
   const active = state[side].team[state[side].activeIndex];
   const replacement = nextAlive(state[side].team, state[side].activeIndex);
   if (replacement < 0) return false;
-  if (active?.cannotSwitch) { state.log.push(active.name + " cannot switch out!"); return false; }
+  if (active?.cannotSwitch || active?.bindTurns > 0 || active?.soulBoundBy) { state.log.push(active.name + " cannot switch out!"); return false; }
   if (side === "left") {
     state.needsSwitch = true;
     state.log.push(active.name + " was forced to switch by " + source + "!");
@@ -108,7 +109,7 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
     finished: false,
     needsSwitch: false,
     field: { terrain: null, turns: 0 },
-    hazards: { left: { caltrops: 0, poisonShards: false, toxicMist: false }, right: { caltrops: 0, poisonShards: false, toxicMist: false } },
+    hazards: { left: { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false }, right: { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false } },
     log: [`Battle started! ${left.length} vs ${right.length}. ${left[0].name} entered the battle!`, `The opposing ${right[0].name} appeared!`]
   };
   activateEntryPassive(battle, left[0]);
@@ -433,6 +434,13 @@ function applyEndTurnEffects(state, rng = Math.random) {
       member.itemConsumed = false;
       state.log.push(member.name + "'s Emergency Rations restored " + member.heldItem + "!");
     }
+    if (member.bindTurns > 0) {
+      const bindDamage = Math.max(1, Math.floor(member.maxHp / 8));
+      member.hp = Math.max(0, member.hp - bindDamage);
+      member.bindTurns -= 1;
+      state.log.push(member.name + " took " + bindDamage + " binding damage!");
+      if (member.bindTurns === 0) state.log.push(member.name + " escaped Vine Bind!");
+    }
     if (member.magicMirrorTurns > 0) member.magicMirrorTurns -= 1;
     if (member.statusProtectedTurns > 0) member.statusProtectedTurns -= 1;
     if (member.tauntTurns > 0) {
@@ -564,6 +572,31 @@ function useMove(state, actorSide, move, level, roll, rng) {
     }
     applyRecordedEffect(state, actor, target, move);
     if (move.name === "Caltrops") { state.hazards[targetSide].caltrops = Math.min(3, state.hazards[targetSide].caltrops + 1); state.log.push("Caltrops were scattered on the opposing side!"); }
+    if (move.name === "Tripwire") {
+      state.hazards[targetSide].tripwire = true;
+      state.log.push("Tripwire was placed on the opposing side!");
+    }
+    if (["Clear Landing", "Blow Away", "Dispose"].includes(move.name)) {
+      state.hazards[actorSide] = { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false };
+      state.log.push(actor.name + " cleared the entry hazards from its side!");
+    }
+    if (["Blow Away", "Dispose"].includes(move.name)) {
+      const team = state[actorSide].team;
+      for (const member of team) {
+        member.bindTurns = 0;
+        if (member.soulBoundBy) member.soulBoundBy = null;
+      }
+      state.log.push(actor.name + " freed its side from binding effects!");
+    }
+    if (move.name === "Vine Bind" && target.hp > 0) {
+      target.bindTurns = 3;
+      target.bindSource = actorSide;
+      state.log.push(target.name + " was trapped by Vine Bind!");
+    }
+    if (move.name === "Soul Bind" && target.hp > 0) {
+      target.soulBoundBy = actorSide;
+      state.log.push(target.name + " was bound and cannot switch while " + actor.name + " remains active!");
+    }
     if (move.name === "Poison Shards") { state.hazards[targetSide].poisonShards = true; state.log.push("Poison Shards were scattered on the opposing side!"); }
     if (move.name === "Toxic Mist") { state.hazards[targetSide].toxicMist = true; state.log.push("A Toxic Mist now covers the opposing side!"); }
     if (move.name === "Sleight of Hand" && target.heldItem && !actor.heldItem) {
@@ -841,9 +874,15 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
   const player = next.left.team[next.left.activeIndex];
   const requested = action ?? {};
   if (requested.type === "switch") {
+    if (player.bindTurns > 0 || player.soulBoundBy || player.cannotSwitch) {
+      next.log.push(player.name + " is trapped and cannot switch out!");
+      return next;
+    }
     const replacement = next.left.team[Number(requested.index)];
     if (!replacement || replacement.hp <= 0 || Number(requested.index) === next.left.activeIndex) return battle;
     next.left.activeIndex = Number(requested.index);
+    const boundOpponent = next.right.team[next.right.activeIndex];
+    if (boundOpponent?.soulBoundBy === "left") boundOpponent.soulBoundBy = null;
     applyEntryHazards(next, "left", next.left.team[next.left.activeIndex]);
     activateEntryPassive(next, next.left.team[next.left.activeIndex]);
     if (player.passive === "Recompose") {

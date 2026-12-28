@@ -520,3 +520,25 @@ test("rejects moves that are not in the selected Eleon's own learnset", () => {
   const battle = createShowdownBattle([{ eleon: rawVinuki, moves: [foreignMove] }], [rawScoraptor]);
   assert.deepEqual(battle.left.team[0].moves, []);
 });
+
+
+test("Struggle is available when all moves are out of PP and causes recoil", () => {
+  const quiet = { ...cascub, learnset: [{ name: "Rest", type: "Basic", category: "status", power: null, accuracy: null, uses: 1, effect: "" }] };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Swipe"] }], [quiet]);
+  battle.left.team[0].moves[0].pp = 0;
+  const beforeUser = battle.left.team[0].hp;
+  const beforeTarget = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "struggle" }, 50, 1, () => 0.99);
+  assert.ok(next.right.team[0].hp < beforeTarget);
+  assert.ok(next.left.team[0].hp < beforeUser);
+  assert.ok(next.log.some(line => line.includes("used Struggle")));
+  assert.ok(next.log.some(line => line.includes("Struggle recoil")));
+});
+
+test("CPU uses Struggle rather than skipping its action when out of PP", () => {
+  const quiet = { ...cascub, learnset: [{ name: "Rest", type: "Basic", category: "status", power: null, accuracy: null, uses: 1, effect: "" }] };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Swipe"] }], [{ eleon: quiet, moves: ["Rest"] }]);
+  battle.right.team[0].moves[0].pp = 0;
+  const next = resolveShowdownTurn(battle, { type: "move", move: battle.left.team[0].moves[0].name }, 50, 1, () => 0.99);
+  assert.ok(next.log.some(line => line.includes("used Struggle")));
+});

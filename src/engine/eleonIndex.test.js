@@ -2,10 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import index from "../data/eleonIndex.json" with { type: "json" };
 
-test("the in-game Eleon index contains 131 unique numbered entries", () => {
+test("the in-game Eleon index contains 139 unique numbered entries", () => {
   assert.equal(index.eleons.length, 139);
-  assert.equal(new Set(index.eleons.map(e => e.id)).size, 131);
-  assert.equal(new Set(index.eleons.map(e => e.number)).size, 131);
+  assert.equal(new Set(index.eleons.map(e => e.id)).size, 139);
+  assert.equal(new Set(index.eleons.map(e => e.number)).size, 139);
 });
 
 test("indexed Eleons use recorded sprites, sources and community base stats", () => {

@@ -147,10 +147,19 @@ function App() {
   const [battleBusy, setBattleBusy] = useState(false);
   const [battleActionLabel, setBattleActionLabel] = useState("");
   const battleActionLock = React.useRef(false);
-  const [attacker, setAttacker] = useState({ name: "Your attacker", level: 45, attack: 80, magicAttack: 80 });
+  const [attacker, setAttacker] = useState({ name: "Your attacker", level: 50, attack: 80, magicAttack: 80 });
   const [defender, setDefender] = useState({ name: "Opponent", hp: 180, defense: 70, magicDefense: 70 });
   const [move, setMove] = useState({ ...DEFAULT_MOVE });
   const [mods, setMods] = useState({ stab: 1.5, effectiveness: 1, other: 1, critical: 1 });
+  const [calcAttackerId, setCalcAttackerId] = useState(starterData.eleons.find(e=>e.name==="Vinuki")?.id ?? starterData.eleons[0].id);
+  const [calcDefenderId, setCalcDefenderId] = useState(starterData.eleons.find(e=>e.name==="Scoraptor")?.id ?? starterData.eleons[1]?.id);
+  const [calcMoveNames, setCalcMoveNames] = useState(["","","",""]);
+  const [calcLevel, setCalcLevel] = useState(50);
+  const [calcHp, setCalcHp] = useState(100);
+  const [calcAtkStage, setCalcAtkStage] = useState(0);
+  const [calcDefStage, setCalcDefStage] = useState(0);
+  const [calcTerrain, setCalcTerrain] = useState("None");
+  const [calcCrit, setCalcCrit] = useState(false);
   const [battle, setBattle] = useState(() => createShowdownBattle([starterData.eleons.find(e => e.name === "Vinuki")], [starterData.eleons.find(e => e.name === "Scoraptor")]));
   const [battleAnimation, setBattleAnimation] = useState("");
   const [battlefield, setBattlefield] = useState(() => BATTLEFIELDS[Math.floor(Math.random() * BATTLEFIELDS.length)]);
@@ -221,16 +230,23 @@ function App() {
   const previewEleon = filteredRoster.find(e => e.id === previewEleonId) ?? filteredRoster[0] ?? null;
   const filteredMoves = useMemo(() => starterMoves.filter(m => m.name.toLowerCase().includes(moveSearch.toLowerCase()) || m.type.toLowerCase().includes(moveSearch.toLowerCase()) || m.category.toLowerCase().includes(moveSearch.toLowerCase()) || (m.effect || "").toLowerCase().includes(moveSearch.toLowerCase())), [moveSearch]);
   const teamCount = team.filter(s => s.eleon).length;
-  const result = useMemo(() => {
-    const stat = move.category === "magic" || move.category === "special" ? attacker.magicAttack : attacker.attack;
-    const defenseStat = move.category === "magic" || move.category === "special" ? defender.magicDefense : defender.defense;
-    const base = (((2 * attacker.level / 5 + 2) * move.power * stat / Math.max(1, defenseStat)) / 50) + 2;
-    const modifier = Number(mods.stab) * Number(mods.effectiveness) * Number(mods.other) * Number(mods.critical);
-    const min = Math.floor(base * modifier * 0.85);
-    const max = Math.floor(base * modifier);
-    const hp = Math.max(1, Number(defender.hp));
-    return { min, max, minPct: min / hp * 100, maxPct: max / hp * 100, hits: max > 0 ? Math.ceil(hp / max) : Infinity };
-  }, [attacker, defender, move, mods]);
+  const calcAttacker = roster.find(e=>e.id===calcAttackerId) ?? roster[0];
+  const calcDefender = roster.find(e=>e.id===calcDefenderId) ?? roster[1] ?? roster[0];
+  const calcMoves = (calcAttacker?.learnset ?? []).filter(m=>calcMoveNames.includes(m.name));
+  const resultRows = useMemo(()=>calcMoveNames.filter(Boolean).map(name=>{
+    const m=(calcAttacker?.learnset??[]).find(x=>x.name===name); if(!m)return null;
+    const special=m.category==="magic"||m.category==="special";
+    const atk=Number(calcAttacker?.baseStats?.[special?"magicAttack":"attack"])||1;
+    const def=Number(calcDefender?.baseStats?.[special?"magicDefense":"defense"])||1;
+    const stage=s=>s>=0?(2+s)/2:2/(2-s);
+    const stab=(calcAttacker?.types??[]).includes(m.type)?1.5:1;
+    const eff=typeEffectiveness(m.type,calcDefender?.types??[]);
+    const terrain=calcTerrain==="Overgrown"?(m.type==="Flora"?1.25:m.type==="Water"?.75:1):1;
+    const base=(((2*calcLevel/5+2)*(Number(m.power)||0)*(atk*stage(calcAtkStage))/(Math.max(1,def*stage(calcDefStage)))/50)+2);
+    const rolls=Array.from({length:16},(_,i)=>Math.floor(base*stab*eff*terrain*(calcCrit?1.5:1)*(.85+i*.01)));
+    const min=Math.min(...rolls),max=Math.max(...rolls),hp=Math.max(1,Number(calcDefender?.baseStats?.hp)||1);
+    return {m,min,max,minPct:min/hp*100,maxPct:max/hp*100,hits:max?Math.ceil(hp*calcHp/100/max):Infinity,stab,eff,rolls};
+  }).filter(Boolean),[calcMoveNames,calcAttacker,calcDefender,calcLevel,calcHp,calcAtkStage,calcDefStage,calcTerrain,calcCrit]);
 
   function changePage(id) { setPage(id); setMobileNav(false); }
   function createTeam() {
@@ -542,12 +558,16 @@ function App() {
           <Notice>Moves are restricted to each Eleon's recorded learnset. Base stats shown here are the species' recorded base values, not level-scaled battle stats.</Notice>
         </section>}
 
-        {page === "calculator" && <section className="page">
-          <div className="page-title"><div><span className="eyebrow">THEORYCRAFTING</span><h1>Damage Calculator</h1><p>Estimate damage as a percentage of the defender's maximum HP.</p></div><span className="status-pill warning">FORMULA PREVIEW</span></div>
-          <Notice>This is a configurable preview calculator. Its formula and modifiers are not yet certified against Eleons' live battle engine. Use verified stats and modifiers before relying on results.</Notice>
-          <div className="calc-layout"><div className="panel"><div className="panel-title"><span>ATTACKER</span><Zap size={17}/></div><label>Eleon name<input value={attacker.name} onChange={e => setAttacker({...attacker, name:e.target.value})}/></label><div className="field-grid"><label>Level<input type="number" min="1" max="100" value={attacker.level} onChange={e => setAttacker({...attacker, level:Number(e.target.value)})}/></label><label>Attack<input type="number" min="1" value={attacker.attack} onChange={e => setAttacker({...attacker, attack:Number(e.target.value)})}/></label><label>Magic attack<input type="number" min="1" value={attacker.magicAttack} onChange={e => setAttacker({...attacker, magicAttack:Number(e.target.value)})}/></label></div><div className="panel-title sub"><span>MOVE</span></div><label>Move name<input value={move.name} onChange={e => setMove({...move, name:e.target.value})}/></label><div className="field-grid"><label>Power<input type="number" min="0" value={move.power} onChange={e => setMove({...move, power:Number(e.target.value)})}/></label><label>Category<select value={move.category} onChange={e => setMove({...move, category:e.target.value})}><option value="physical">Physical</option><option value="special">Special</option></select></label><label>Move type<input value={move.type} onChange={e => setMove({...move, type:e.target.value})}/></label></div></div>
-          <div className="panel"><div className="panel-title"><span>DEFENDER</span><Shield size={17}/></div><label>Eleon name<input value={defender.name} onChange={e => setDefender({...defender, name:e.target.value})}/></label><div className="field-grid"><label>Max HP<input type="number" min="1" value={defender.hp} onChange={e => setDefender({...defender, hp:Number(e.target.value)})}/></label><label>Defense<input type="number" min="1" value={defender.defense} onChange={e => setDefender({...defender, defense:Number(e.target.value)})}/></label><label>Magic defense<input type="number" min="1" value={defender.magicDefense} onChange={e => setDefender({...defender, magicDefense:Number(e.target.value)})}/></label></div><div className="panel-title sub"><span>MODIFIERS</span></div><div className="field-grid four"><label>STAB<input type="number" step=".1" value={mods.stab} onChange={e => setMods({...mods, stab:Number(e.target.value)})}/></label><label>Effectiveness<input type="number" step=".25" value={mods.effectiveness} onChange={e => setMods({...mods, effectiveness:Number(e.target.value)})}/></label><label>Critical<input type="number" step=".1" value={mods.critical} onChange={e => setMods({...mods, critical:Number(e.target.value)})}/></label><label>Other<input type="number" step=".1" value={mods.other} onChange={e => setMods({...mods, other:Number(e.target.value)})}/></label></div></div></div>
-          <div className="result-panel"><div><span className="eyebrow">ESTIMATED DAMAGE</span><h2>{result.minPct.toFixed(1)}% – {result.maxPct.toFixed(1)}%</h2><p>{move.name} against {defender.name}</p></div><div className="result-stats"><div><small>MINIMUM</small><b>{result.min} HP</b></div><div><small>MAXIMUM</small><b>{result.max} HP</b></div><div><small>HITS TO KO</small><b>{result.hits === Infinity ? "—" : result.hits + "HKO"}</b></div></div><div className="damage-track"><span style={{width:`${Math.min(100, Math.max(0, result.maxPct))}%`}}/></div><small className="muted">Percentage of defender max HP · generic 85–100% roll preview</small></div>
+        {page === "calculator" && <section className="page damage-calculator-page">
+          <div className="page-title"><div><span className="eyebrow">COMPETITIVE THEORYCRAFTING</span><h1>Damage Calculator</h1><p>Build both sides of a matchup and compare up to four attacks.</p></div><span className="status-pill warning">ESTIMATES · NOT OFFICIAL</span></div>
+          <div className="calc-toolbar panel"><div><b>MATCHUP SETUP</b><small>Species stats and learnsets load from the Eleon database.</small></div><label>Level<input type="number" min="1" max="100" value={calcLevel} onChange={e=>setCalcLevel(Math.max(1,Math.min(100,Number(e.target.value)||1)))}/></label><button className="btn secondary" onClick={()=>{setCalcMoveNames(["","","",""]);setCalcAtkStage(0);setCalcDefStage(0);setCalcHp(100);setCalcCrit(false);setCalcTerrain("None");}}>Reset</button></div>
+          <div className="calc-matchup-grid">
+            <div className="panel calc-side"><div className="panel-title"><span>01 · ATTACKER</span><Zap size={17}/></div><label>Eleon<select value={calcAttackerId} onChange={e=>{setCalcAttackerId(e.target.value);setCalcMoveNames(["","","",""]);}}>{roster.filter(e=>e.baseStats).map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select></label><div className="calc-eleon-identity"><div className="calc-eleon-art">{calcAttacker?.sprite?<img src={calcAttacker.sprite} alt=""/>:<Sparkles/>}</div><div><h3>{calcAttacker?.name}</h3><div className="type-row">{(calcAttacker?.types??[]).map(t=><span className={`type-chip type-${t.toLowerCase()}`} key={t}>{t}</span>)}</div><small>BST {getBaseStatTotal(calcAttacker)??"—"}</small></div></div><div className="calc-stat-table">{[["Attack","attack"],["Magic Attack","magicAttack"],["Speed","speed"]].map(([n,k])=><div key={k}><span>{n}</span><b>{calcAttacker?.baseStats?.[k]??"—"}</b></div>)}</div><label>Attack stage<select value={calcAtkStage} onChange={e=>setCalcAtkStage(Number(e.target.value))}>{Array.from({length:13},(_,i)=>i-6).map(v=><option key={v} value={v}>{v>0?"+":""}{v}</option>)}</select></label><div className="calc-moves-heading"><b>MOVE SET</b><small>Recorded learnset · 4 slots</small></div>{[0,1,2,3].map(i=><label className="calc-move-slot" key={i}><span>{i+1}</span><select value={calcMoveNames[i]} onChange={e=>setCalcMoveNames(old=>old.map((v,j)=>i===j?e.target.value:v))}><option value="">Choose a move…</option>{(calcAttacker?.learnset??[]).map(m=><option key={m.name} value={m.name}>{m.name} · {m.type} · {m.power??"—"}</option>)}</select></label>)}</div>
+            <div className="panel calc-side"><div className="panel-title"><span>02 · DEFENDER</span><Shield size={17}/></div><label>Eleon<select value={calcDefenderId} onChange={e=>setCalcDefenderId(e.target.value)}>{roster.filter(e=>e.baseStats).map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select></label><div className="calc-eleon-identity"><div className="calc-eleon-art">{calcDefender?.sprite?<img src={calcDefender.sprite} alt=""/>:<Sparkles/>}</div><div><h3>{calcDefender?.name}</h3><div className="type-row">{(calcDefender?.types??[]).map(t=><span className={`type-chip type-${t.toLowerCase()}`} key={t}>{t}</span>)}</div><small>BST {getBaseStatTotal(calcDefender)??"—"}</small></div></div><div className="calc-stat-table">{[["HP","hp"],["Defense","defense"],["Magic Defense","magicDefense"]].map(([n,k])=><div key={k}><span>{n}</span><b>{calcDefender?.baseStats?.[k]??"—"}</b></div>)}</div><label>Defense stage<select value={calcDefStage} onChange={e=>setCalcDefStage(Number(e.target.value))}>{Array.from({length:13},(_,i)=>i-6).map(v=><option key={v} value={v}>{v>0?"+":""}{v}</option>)}</select></label><label>Current HP · {calcHp}%<input type="range" min="1" max="100" value={calcHp} onChange={e=>setCalcHp(Number(e.target.value))}/></label><div className="calc-defender-hp"><i><em style={{width:calcHp+"%"}}/></i></div></div>
+          </div>
+          <div className="panel calc-field-panel"><div className="panel-title"><span>03 · FIELD CONDITIONS</span><Activity size={16}/></div><div className="calc-field-controls"><label>Terrain<select value={calcTerrain} onChange={e=>setCalcTerrain(e.target.value)}><option>None</option><option>Overgrown</option></select></label><label className="calc-check"><input type="checkbox" checked={calcCrit} onChange={e=>setCalcCrit(e.target.checked)}/> Critical hit</label><small>Stage modifiers and Overgrown terrain use the currently recorded calculator rules.</small></div></div>
+          <div className="calc-results-section"><div className="calc-results-heading"><div><span className="eyebrow">04 · DAMAGE RESULTS</span><h2>{calcAttacker?.name} → {calcDefender?.name}</h2></div><small>{resultRows.length}/4 attacks</small></div>{resultRows.length?<div className="calc-result-grid">{resultRows.map(({m,min,max,minPct,maxPct,hits,stab,eff,rolls})=><article className="calc-result-card" key={m.name}><div className="calc-result-card-head"><div><span className={`type-chip type-${String(m.type||"Basic").toLowerCase()}`}>{m.type}</span><h3>{m.name}</h3></div><b>{minPct.toFixed(1)}–{maxPct.toFixed(1)}%</b></div><div className="calc-result-track"><i style={{width:Math.min(100,maxPct)+"%"}}/></div><div className="calc-result-numbers"><span><small>MIN</small><b>{min} HP</b></span><span><small>MAX</small><b>{max} HP</b></span><span><small>KO</small><b>{hits===Infinity?"—":hits+"HKO"}</b></span></div><div className="calc-result-meta"><span>{stab>1?"STAB ×1.5":"No STAB"}</span><span>{eff}× effectiveness</span><span>{m.category}</span></div><details><summary>All 16 damage rolls</summary><div className="calc-rolls">{rolls.join(" · ")}</div></details></article>)}</div>:<div className="calc-empty"><Calculator/><b>Select attacks to calculate damage</b><span>Choose moves from the attacker's recorded learnset above.</span></div>}</div>
+          <Notice>Estimates use recorded base stats, the current community type chart, and 85–100% damage rolls. Ability, held-item, status, and move-specific modifiers are not fully represented, and results are not certified against the live battle engine.</Notice>
         </section>}
 
         {page === "battle" && <section className="page showdown-page">

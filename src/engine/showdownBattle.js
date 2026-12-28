@@ -13,6 +13,8 @@ function makeMember(entry) {
     name: eleon.name,
     hp: Number(eleon.baseStats.hp),
     maxHp: Number(eleon.baseStats.hp),
+    status: null,
+    stages: { attack: 0, defense: 0, magicAttack: 0, magicDefense: 0, speed: 0, accuracy: 0 },
     moves: learned.slice(0, 4).map(move => ({ ...move, pp: Number(move.uses) > 0 ? Number(move.uses) : 20, maxPp: Number(move.uses) > 0 ? Number(move.uses) : 20 }))
   };
 }
@@ -39,23 +41,115 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
   };
 }
 
-function attack(state, actorSide, move, level, roll, rng) {
+const STAT_KEYS = {
+  "attack": "attack", "defense": "defense", "magic attack": "magicAttack",
+  "magic defense": "magicDefense", "speed": "speed"
+};
+
+function stageMultiplier(stage) {
+  const value = Math.max(-6, Math.min(6, Number(stage) || 0));
+  return value >= 0 ? (2 + value) / 2 : 2 / (2 - value);
+}
+
+function stageStat(member, key) {
+  return Number(member.eleon.baseStats[key]) * stageMultiplier(member.stages[key] ?? 0);
+}
+
+function applyStatChange(state, member, statLabel, amount, source) {
+  const key = STAT_KEYS[String(statLabel).toLowerCase()];
+  if (!key) return false;
+  const before = member.stages[key] ?? 0;
+  const after = Math.max(-6, Math.min(6, before + amount));
+  member.stages[key] = after;
+  if (before === after) {
+    state.log.push(`${member.name}'s ${statLabel} won't go any ${amount > 0 ? "higher" : "lower"}!`);
+  } else {
+    state.log.push(`${member.name}'s ${statLabel} ${amount > 0 ? "rose" : "fell"} (${source}).`);
+  }
+  return true;
+}
+
+function applyRecordedEffect(state, actor, target, move) {
+  const effect = String(move.effect ?? "");
+  if (!effect) return;
+  let matched = false;
+  const multiStat = effect.match(/(Raises|Lowers) (?:the user's|the target's|an opponent's) (Attack|Defense|Magic Attack|Magic Defense|Speed) and (Attack|Defense|Magic Attack|Magic Defense|Speed) by (\d+)/i);
+  if (multiStat) {
+    const recipient = /user's/i.test(effect) ? actor : target;
+    const amount = (multiStat[1].toLowerCase() === "raises" ? 1 : -1) * Number(multiStat[4]);
+    matched = applyStatChange(state, recipient, multiStat[2], amount, move.name) || matched;
+    matched = applyStatChange(state, recipient, multiStat[3], amount, move.name) || matched;
+  }
+  const statChange = effect.match(/(Raises|Lowers) (?:the user's|the target's|an opponent's) (Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy) by (\d+)/i);
+  if (statChange) {
+    const recipient = /user's/i.test(effect) ? actor : target;
+    const stat = statChange[2].toLowerCase();
+    if (stat === "accuracy") {
+      const before = recipient.stages.accuracy ?? 0;
+      recipient.stages.accuracy = Math.max(-6, Math.min(6, before + (statChange[1].toLowerCase() === "raises" ? 1 : -1) * Number(statChange[3])));
+      state.log.push(`${recipient.name}'s Accuracy changed!`);
+      matched = true;
+    } else {
+      matched = applyStatChange(state, recipient, statChange[2], (statChange[1].toLowerCase() === "raises" ? 1 : -1) * Number(statChange[3]), move.name) || matched;
+    }
+  }
+  const heal = effect.match(/heals? (?:the user by )?(half|one third|25%|50%) of (?:the user's )?max(?:imum)? HP/i);
+  if (heal) {
+    const fraction = /half|50%/i.test(heal[1]) ? 0.5 : /one third/i.test(heal[1]) ? 1 / 3 : 0.25;
+    const amount = Math.min(actor.maxHp - actor.hp, Math.max(1, Math.floor(actor.maxHp * fraction)));
+    actor.hp += amount;
+    state.log.push(`${actor.name} restored ${amount} HP!`);
+    matched = true;
+  }
+  if (/clears? (?:all |every )?(?:of the user's )?stat changes|resets? every Eleon's stat changes/i.test(effect)) {
+    for (const side of ["left", "right"]) for (const member of state[side].team) {
+      Object.keys(member.stages).forEach(key => { member.stages[key] = 0; });
+    }
+    state.log.push("All stat changes were reset!");
+    matched = true;
+  }
+  if (!matched && move.category === "status") {
+    state.log.push(`The recorded effect for ${move.name} is not implemented yet.`);
+  }
+}
+
+function useMove(state, actorSide, move, level, roll, rng) {
   const targetSide = actorSide === "left" ? "right" : "left";
   const actor = state[actorSide].team[state[actorSide].activeIndex];
   const target = state[targetSide].team[state[targetSide].activeIndex];
   if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || move.pp <= 0) return;
   move.pp -= 1;
-  if (Number(move.accuracy) > 0 && rng() * 100 >= Number(move.accuracy)) {
+  const accuracy = Number(move.accuracy);
+  const accuracyMultiplier = stageMultiplier(actor.stages.accuracy ?? 0);
+  if (accuracy > 0 && rng() * 100 >= Math.min(100, accuracy * accuracyMultiplier)) {
     state.log.push(`${actor.name} used ${move.name}, but it missed!`);
     return;
   }
-  const result = resolveSimpleTurn({ attacker: actor.eleon, defender: target.eleon, move, level, roll });
+  if (move.category === "status" || move.power == null) {
+    state.log.push(`${actor.name} used ${move.name}!`);
+    applyRecordedEffect(state, actor, target, move);
+    return;
+  }
+  const special = move.category === "special" || move.category === "magic";
+  const attack = stageStat(actor, special ? "magicAttack" : "attack");
+  const defense = stageStat(target, special ? "magicDefense" : "defense");
+  const result = resolveSimpleTurn({
+    attacker: { ...actor.eleon, baseStats: { ...actor.eleon.baseStats, [special ? "magicAttack" : "attack"]: attack } },
+    defender: { ...target.eleon, baseStats: { ...target.eleon.baseStats, [special ? "magicDefense" : "defense"]: defense } },
+    move, level, roll
+  });
   if (!result.ok) {
     state.log.push(result.reason);
     return;
   }
   target.hp = Math.max(0, target.hp - result.damage);
   state.log.push(`${actor.name} used ${move.name}! ${result.damage} damage (${(result.damage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
+  if (target.hp > 0 && move.effect && /chance to (?:lower|raise)/i.test(move.effect)) {
+    const chance = Number(move.effect.match(/(\d+)% chance/i)?.[1] ?? 0);
+    if (chance && rng() * 100 < chance) applyRecordedEffect(state, actor, target, move);
+  } else if (target.hp > 0 && move.effect && /(lowers|raises) (?:the user's|the target's|an opponent's)/i.test(move.effect)) {
+    applyRecordedEffect(state, actor, target, move);
+  }
   if (target.hp === 0) {
     state.log.push(`${target.name} was knocked out!`);
     if (targetSide === "right") {
@@ -69,7 +163,6 @@ function attack(state, actorSide, move, level, roll, rng) {
     }
   }
 }
-
 export function resolveShowdownTurn(battle, action, level = 50, roll = 0.92, rng = Math.random) {
   if (battle.finished) return battle;
   const next = structuredClone(battle);
@@ -88,15 +181,15 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = 0.92, rng
       return next;
     }
     const enemy = next.right.team[next.right.activeIndex];
-    const enemyMove = enemy.moves.filter(move => Number(move.power) > 0 && move.pp > 0).sort((a, b) => Number(b.power) - Number(a.power))[0];
-    if (enemyMove) attack(next, "right", enemyMove, level, roll, rng);
+    const enemyMove = enemy.moves.filter(move => move.pp > 0).sort((a, b) => Number(b.power ?? 0) - Number(a.power ?? 0))[0];
+    if (enemyMove) useMove(next, "right", enemyMove, level, roll, rng);
   } else {
     if (battle.needsSwitch) return battle;
-    const move = player.moves.find(item => item.name === requested.move && Number(item.power) > 0);
+    const move = player.moves.find(item => item.name === requested.move);
     if (!move) return battle;
     const enemy = next.right.team[next.right.activeIndex];
-    const enemyMove = enemy.moves.filter(item => Number(item.power) > 0 && item.pp > 0).sort((a, b) => Number(b.power) - Number(a.power))[0];
-    const playerFirst = Number(player.eleon.baseStats.speed) >= Number(enemy.eleon.baseStats.speed);
+    const enemyMove = enemy.moves.filter(item => item.pp > 0).sort((a, b) => Number(b.power ?? 0) - Number(a.power ?? 0))[0];
+    const playerFirst = stageStat(player, "speed") >= stageStat(enemy, "speed");
     const actions = playerFirst
       ? [["left", move], ["right", enemyMove]]
       : [["right", enemyMove], ["left", move]];
@@ -106,7 +199,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = 0.92, rng
       const active = next[side].team[next[side].activeIndex];
       const opposing = next[opposingSide].team[next[opposingSide].activeIndex];
       const opposingIndexBefore = next[opposingSide].activeIndex;
-      if (active?.hp > 0 && opposing?.hp > 0 && chosen) attack(next, side, chosen, level, roll, rng);
+      if (active?.hp > 0 && opposing?.hp > 0 && chosen) useMove(next, side, chosen, level, roll, rng);
       // A replacement sent out after a knockout does not get to act in the same turn.
       if (side === "left" && next.right.activeIndex !== opposingIndexBefore) break;
     }

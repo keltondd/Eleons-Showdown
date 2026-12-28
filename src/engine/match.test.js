@@ -22,7 +22,7 @@ test("offers learned damaging moves and legal bench switches", () => {
 });
 
 test("resolves attacks, advances turn, and respects speed order", () => {
-  const teams=[makeTeam(),makeTeam()];
+  const teams=[makeTeam(),makeTeam(2)];
   const match=createMatch({teams,now:1000});
   const next=resolveMatchTurn(match,[
     [{type:"move",actorSlot:0,moveName:"Devitalize"}],
@@ -34,7 +34,7 @@ test("resolves attacks, advances turn, and respects speed order", () => {
 });
 
 test("switches resolve before attacks and keep the outgoing Eleon on the bench", () => {
-  const teams=[makeTeam(),makeTeam()];
+  const teams=[makeTeam(),makeTeam(2)];
   const match=createMatch({teams});
   const next=resolveMatchTurn(match,[
     [{type:"switch",actorSlot:0,benchSlot:1}],

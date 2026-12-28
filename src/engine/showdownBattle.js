@@ -387,6 +387,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (target.passive === "Celestial Veil" && target.hp === target.maxHp) finalDamage = Math.floor(finalDamage * 0.5);
   if (target.passive === "Chunky" && ["Fire", "Frost"].includes(move.type)) finalDamage = Math.floor(finalDamage * 0.5);
   if (result.effectiveness > 1 && target.passive === "Solid") finalDamage = Math.floor(finalDamage * 0.75);
+  const honorGuard = state[targetSide].team.some(member => member.hp > 0 && member.passive === "Honor Guard");
+  if (honorGuard) finalDamage = Math.floor(finalDamage * 0.9);
   if (result.effectiveness > 1 && target.passive === "Cheerful") finalDamage = Math.floor(finalDamage * 0.75);
   if (target.passive === "Last Stand" && target.hp === target.maxHp && finalDamage >= target.hp) {
     target.hp = 1;

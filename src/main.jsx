@@ -121,6 +121,7 @@ function App() {
     setTeam(old => old.map(slot => {
       if (slot.slot !== slotNumber || !slot.eleon) return slot;
       const moves = [...(slot.moves ?? [])];
+      if (moveName && moves.some((name, index) => index !== moveIndex && name === moveName)) return slot;
       moves[moveIndex] = moveName;
       return { ...slot, moves };
     }));

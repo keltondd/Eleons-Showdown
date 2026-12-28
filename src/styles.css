@@ -1444,3 +1444,13 @@
 @keyframes eleon-sprite-idle{0%,100%{translate:0 0;scale:1}50%{translate:0 -5px;scale:1.018}}
 .showdown-sprite.battle-windup img{animation:none;}
 @media(prefers-reduced-motion:reduce){.showdown-side .showdown-sprite img{animation:none!important}}
+
+/* Tap-to-switch team roster */
+.team-chip-button{display:block;width:100%;min-width:0;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:border-color .14s ease,background .14s ease,transform .14s ease}
+.team-chip-button:not(:disabled):hover{border-color:#a58ae9;background:#29213c;transform:translateY(-1px)}
+.team-chip-button:focus-visible{outline:2px solid #b49af4;outline-offset:2px}
+.team-chip-button:disabled{cursor:default}
+.team-chip-button.active{cursor:default}
+.team-chip-button.fainted{cursor:not-allowed}
+.showdown-team-strip>div:first-child{position:relative}
+@media(max-width:600px){.showdown-team-strip>div:first-child .team-chip-button{min-height:54px;padding:7px}}

@@ -160,6 +160,7 @@ function stageStat(member, key, field = null) {
 }
 
 function applyStatChange(state, member, statLabel, amount, source) {
+  if (member.passive === "Unflappable" && amount < 0) { state.log.push(member.name + "'s Unflappable prevented the stat drop!"); return; }
   if (member.passive === "Agile" && String(statLabel).toLowerCase() === "speed" && amount < 0) {
     state.log.push(member.name + "'s Agile prevented its Speed from falling!");
     return true;
@@ -555,6 +556,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (actor.passive === "Gale Storm" && effectiveType === "Air") attack *= 1.5;
   if (actor.passive === "Incendiary" && effectiveType === "Fire") attack *= actor.incendiaryBoost ?? 1;
   if (actor.passive === "Tenacity" && actor.status) attack *= 1.5;
+  if (actor.passive === "Firepower" && move.type === "Basic" && move.category !== "status") attack *= 1.3;
   const criticalChance = /high critical-hit chance/i.test(move.effect ?? "") ? 0.25 : 1 / 24;
   const critical = actor.passive === "Brutality" && ["Poison","Envenomate"].includes(target.status) || rng() < criticalChance;
   const ignoresBoosts = /ignores the target's (?:Defense|Magic Defense) boosts/i.test(move.effect ?? "");

@@ -3144,3 +3144,66 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
   .damage-calculator-page .calc-side {padding:9px!important;gap:7px!important}
   .damage-calculator-page .calc-side>label {margin:0!important}
 }
+
+
+/* Damage calculator: stable two-column layout, no compressed/overlapping rows */
+@media (min-width:1100px) {
+  .damage-calculator-page {
+    display:grid!important;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;
+    grid-template-areas:
+      "title title"
+      "toolbar toolbar"
+      "matchup results"
+      "field counter"
+      "incoming counter"
+      "selected counter"
+      "ko counter"!important;
+    align-content:start!important;
+    align-items:start!important;
+    gap:12px!important;
+    height:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    overflow:visible!important;
+    padding:12px!important;
+  }
+  .damage-calculator-page>.page-title {grid-area:title!important}
+  .damage-calculator-page>.calc-toolbar {grid-area:toolbar!important}
+  .damage-calculator-page>.calc-matchup-grid {grid-area:matchup!important;align-self:start!important}
+  .damage-calculator-page>.calc-field-panel {grid-area:field!important;align-self:start!important}
+  .damage-calculator-page>.calc-incoming-panel {grid-area:incoming!important;align-self:start!important}
+  .damage-calculator-page>.calc-selected-moves {grid-area:selected!important;align-self:start!important}
+  .damage-calculator-page>.calc-ko-detail {grid-area:ko!important;align-self:start!important}
+  .damage-calculator-page>.calc-results-section {grid-area:results!important;align-self:start!important}
+  .damage-calculator-page>.calc-counter-results {grid-area:counter!important;align-self:start!important}
+  .damage-calculator-page>.notice {grid-column:1/-1!important}
+  .damage-calculator-page .calc-matchup-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .damage-calculator-page .calc-side {padding:12px!important;gap:10px!important;min-width:0!important}
+  .damage-calculator-page .calc-side>label {margin:0!important;min-width:0!important}
+  .damage-calculator-page .calc-side select,
+  .damage-calculator-page .calc-side input,
+  .damage-calculator-page .calc-side .searchable-select {max-width:100%!important;min-width:0!important}
+  .damage-calculator-page .calc-eleon-art {width:58px!important;height:58px!important;flex:0 0 58px!important}
+  .damage-calculator-page .calc-move-slot {grid-template-columns:22px minmax(0,1fr)!important}
+  .damage-calculator-page .calc-results-section {padding:13px!important;min-width:0!important}
+  .damage-calculator-page .calc-result-grid {grid-template-columns:minmax(0,1fr)!important}
+  .damage-calculator-page .calc-result-card {min-width:0!important}
+}
+@media (max-width:1099px) {
+  .damage-calculator-page {display:flex!important;height:auto!important;max-height:none!important;overflow:visible!important}
+  .damage-calculator-page .calc-matchup-grid {grid-template-columns:minmax(0,1fr)!important}
+  .damage-calculator-page .calc-result-grid {grid-template-columns:minmax(0,1fr)!important}
+}
+.damage-calculator-page .calc-side,
+.damage-calculator-page .calc-field-panel,
+.damage-calculator-page .calc-incoming-panel,
+.damage-calculator-page .calc-results-section {
+  overflow:visible!important;
+  min-width:0!important;
+}
+.damage-calculator-page .calc-move-slot .searchable-select,
+.damage-calculator-page .calc-move-slot .searchable-select-input-wrap {min-width:0!important;width:100%!important}
+.damage-calculator-page .calc-move-slot .searchable-select-options,
+.damage-calculator-page .calc-move-slot .searchable-select-menu {z-index:1000!important}
+.damage-calculator-page .calc-counter-results {margin-top:0!important}

@@ -204,7 +204,7 @@
     "power": null,
     "accuracy": null,
     "uses": null,
-    "effect": "Swaps places with an ally; can fail when repeated.",
+    "effect": "",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -402,7 +402,7 @@
     "power": null,
     "accuracy": null,
     "uses": 20,
-    "effect": "Entry hazard: damages grounded Eleons; stacks up to 3 layers.",
+    "effect": "Sets entry spikes on the opposing side; grounded Eleons take damage when switching in.",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -435,7 +435,7 @@
     "power": 90,
     "accuracy": null,
     "uses": null,
-    "effect": "Never misses.",
+    "effect": "",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -544,8 +544,8 @@
     "category": "special",
     "power": 75,
     "accuracy": 95,
-    "uses": 15,
-    "effect": "Can lower Magic Defense.",
+    "uses": null,
+    "effect": "",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -584,12 +584,12 @@
   },
   {
     "name": "Crystallize",
-    "type": "Earth",
+    "type": "Metal",
     "category": "status",
     "power": null,
     "accuracy": null,
     "uses": 10,
-    "effect": "Raises the user's Magic Defense by 2.",
+    "effect": "",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -650,12 +650,12 @@
   },
   {
     "name": "Deadlock",
-    "type": "Dark",
+    "type": "Soul",
     "category": "status",
     "power": null,
     "accuracy": null,
     "uses": null,
-    "effect": "For 5 turns, nobody can switch out or have stats changed.",
+    "effect": "",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -743,7 +743,7 @@
     "power": 100,
     "accuracy": 100,
     "uses": null,
-    "effect": "Envenoms the target; user loses its Toxic type. Only works for Toxic types.",
+    "effect": "",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -1326,7 +1326,7 @@
     "power": 120,
     "accuracy": 90,
     "uses": 5,
-    "effect": "If the target survives, the user rests next turn.",
+    "effect": "If it hits but fails to faint the target, the user must rest next turn.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2283,7 +2283,7 @@
     "power": null,
     "accuracy": 100,
     "uses": 10,
-    "effect": "Poisons the target; the poison grows more damaging each turn.",
+    "effect": "Poisons the target; poison worsens each turn.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2666,9 +2666,9 @@
     "type": "Earth",
     "category": "physical",
     "power": 40,
-    "accuracy": 100,
+    "accuracy": 90,
     "uses": 20,
-    "effect": "",
+    "effect": "10% chance to Stun the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2829,7 +2829,7 @@
   {
     "name": "Fighting Spirit",
     "type": "Martial",
-    "category": "physical",
+    "category": "special",
     "power": 90,
     "accuracy": 100,
     "uses": 10,
@@ -2907,9 +2907,9 @@
     "name": "Precision Shot",
     "type": "Basic",
     "category": "special",
-    "power": 70,
-    "accuracy": 100,
-    "uses": 15,
+    "power": 65,
+    "accuracy": null,
+    "uses": null,
     "effect": "",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
@@ -2930,8 +2930,8 @@
     "type": "Toxic",
     "category": "status",
     "power": null,
-    "accuracy": null,
-    "uses": 10,
+    "accuracy": 70,
+    "uses": 15,
     "effect": "Poisons grounded opposing Eleons when they switch in.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
@@ -3019,8 +3019,8 @@
     "category": "status",
     "power": null,
     "accuracy": null,
-    "uses": null,
-    "effect": "",
+    "uses": 5,
+    "effect": "If the user is defeated before its next skill, the attacker faints too.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3110,6 +3110,138 @@
     "uses": null,
     "effect": "",
     "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Wild Rush",
+    "type": "Basic",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100,
+    "uses": 5,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Lethal Dosage",
+    "type": "Toxic",
+    "category": "special",
+    "power": 65,
+    "accuracy": 100,
+    "uses": 10,
+    "effect": "Doubles in power if the target is Poisoned or Envenomated.",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Sandblast",
+    "type": "Earth",
+    "category": "special",
+    "power": 85,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Sludge Shot",
+    "type": "Toxic",
+    "category": "special",
+    "power": 120,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Shout of Power",
+    "type": "Basic",
+    "category": "special",
+    "power": 40,
+    "accuracy": 100,
+    "uses": 20,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Enamor",
+    "type": "Fairy",
+    "category": "special",
+    "power": 75,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Serenity",
+    "type": "Soul",
+    "category": "status",
+    "power": null,
+    "accuracy": null,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Memento Mori",
+    "type": "Soul",
+    "category": "status",
+    "power": null,
+    "accuracy": null,
+    "uses": 5,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Vengeance",
+    "type": "Soul",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100,
+    "uses": 10,
+    "effect": "Doubles in power if an ally was just defeated.",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Furious Fists",
+    "type": "Martial",
+    "category": "physical",
+    "power": 15,
+    "accuracy": 90,
+    "uses": 15,
+    "effect": "Hits multiple times.",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Life Force",
+    "type": "Soul",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Spirit Claw",
+    "type": "Soul",
+    "category": "physical",
+    "power": 95,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
     "dataStatus": "community-recorded"
   }
 ]

@@ -576,6 +576,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (lowHealthBoost) result.damage = Math.floor(result.damage * 1.5);
   const rawPower = actor.passive === "Raw Power";
   const mastery = actor.passive === "Mastery" && (actor.eleon.types ?? []).includes(effectiveType);
+  const suppressSecondaryEffects = rawPower || mastery;
   const sharpTeeth = actor.passive === "Sharp Teeth" && /bite|chomp|fang|maw/i.test(move.name);
   const slugger = actor.passive === "Slugger" && /punch|jab/i.test(move.name);
   if (rawPower) result.damage = Math.floor(result.damage * 1.3);

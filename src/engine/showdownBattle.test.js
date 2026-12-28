@@ -108,3 +108,22 @@ test("critical-hit moves announce critical hits", () => {
   const next = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0);
   assert.ok(next.log.some(line => line.includes("A critical hit")));
 });
+
+test("Hydrate absorbs Water moves and restores HP", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const defender = { ...cascub, passive: "Hydrate" };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Foam"] }], [defender]);
+  battle.right.team[0].hp = 30;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Foam" }, 50, 1, () => 0.99);
+  assert.ok(next.right.team[0].hp > 30);
+  assert.ok(next.log.some(line => line.includes("Hydrate absorbed Water")));
+});
+
+test("Last Stand leaves a full-health Eleon at one HP instead of fainting", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, magicAttack: 999 } };
+  const defender = { ...cascub, passive: "Last Stand", baseStats: { ...cascub.baseStats, hp: 20, magicDefense: 1 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Fireball"] }], [defender]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
+  assert.equal(next.right.team[0].hp, 1);
+  assert.ok(next.log.some(line => line.includes("Last Stand")));
+});

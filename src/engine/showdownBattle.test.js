@@ -89,3 +89,20 @@ test("taunt prevents a status move until its counter expires", () => {
   assert.equal(attempted.left.team[0].stages.defense, 0);
   assert.ok(attempted.log.some(line => line.includes("is taunted")));
 });
+
+test("Grow boosts Flora damage when the user is at one quarter HP or lower", () => {
+  const lowVinuki = { ...vinuki, passive: "Grow" };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999 } };
+  const battle = createShowdownBattle([{ eleon: lowVinuki, moves: ["Devitalize"] }], [target]);
+  battle.left.team[0].hp = 13;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Devitalize" }, 50, 1, () => 0.99);
+  assert.ok(next.log.some(line => line.includes("Grow boosted the attack")));
+});
+
+test("critical-hit moves announce critical hits", () => {
+  const fastVinuki = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999 } };
+  const battle = createShowdownBattle([{ eleon: fastVinuki, moves: ["Swipe"] }], [target]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
+  assert.ok(next.log.some(line => line.includes("A critical hit")));
+});

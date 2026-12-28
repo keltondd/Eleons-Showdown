@@ -1,0 +1,253 @@
+{
+  "eleons": [
+    {
+      "id": "vinuki",
+      "number": 1,
+      "name": "Vinuki",
+      "types": [
+        "Flora"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 55,
+        "attack": 20,
+        "defense": 40,
+        "magicAttack": 80,
+        "magicDefense": 50,
+        "speed": 65
+      },
+      "passive": "Grow",
+      "hiddenPassive": "Magic Rebound",
+      "learnset": [
+        {
+          "level": null,
+          "name": "Devitalize",
+          "type": "Flora",
+          "category": "special",
+          "power": 45,
+          "accuracy": 100,
+          "uses": 25
+        },
+        {
+          "level": null,
+          "name": "Surprise Attack",
+          "type": "Basic",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 30
+        },
+        {
+          "level": 2,
+          "name": "Cuddle",
+          "type": "Basic",
+          "category": "status",
+          "power": null,
+          "accuracy": 100,
+          "uses": 20
+        },
+        {
+          "level": 6,
+          "name": "Spring Wind",
+          "type": "Air",
+          "category": "special",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 25
+        },
+        {
+          "level": 12,
+          "name": "Drain Seed",
+          "type": "Flora",
+          "category": "status",
+          "power": null,
+          "accuracy": 95,
+          "uses": 20
+        },
+        {
+          "level": 13,
+          "name": "Brain Wave",
+          "type": "Psychic",
+          "category": "special",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 25
+        },
+        {
+          "level": 16,
+          "name": "Leaf Cutter",
+          "type": "Flora",
+          "category": "physical",
+          "power": 50,
+          "accuracy": 100,
+          "uses": 25
+        }
+      ],
+      "source": "https://eleonsatlas.com/eleons/vinuki/",
+      "verified": true
+    },
+    {
+      "id": "cascub",
+      "number": 4,
+      "name": "Cascub",
+      "types": [
+        "Water"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 60,
+        "attack": 65,
+        "defense": 60,
+        "magicAttack": 35,
+        "magicDefense": 50,
+        "speed": 40
+      },
+      "passive": "Drench",
+      "hiddenPassive": "",
+      "learnset": [
+        {
+          "level": null,
+          "name": "Body Bash",
+          "type": "Basic",
+          "category": "physical",
+          "power": 45,
+          "accuracy": 100,
+          "uses": 30
+        },
+        {
+          "level": null,
+          "name": "Endear",
+          "type": "Basic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 25
+        },
+        {
+          "level": 4,
+          "name": "Foam",
+          "type": "Water",
+          "category": "special",
+          "power": 45,
+          "accuracy": 100,
+          "uses": 20
+        },
+        {
+          "level": 7,
+          "name": "Breach",
+          "type": "Water",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 30
+        },
+        {
+          "level": 10,
+          "name": "Snow Throw",
+          "type": "Frost",
+          "category": "special",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 30
+        },
+        {
+          "level": 13,
+          "name": "Guard Up",
+          "type": "Basic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 25
+        },
+        {
+          "level": 16,
+          "name": "Feint",
+          "type": "Martial",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 30
+        }
+      ],
+      "source": "https://eleonsatlas.com/eleons/cascub/",
+      "verified": true
+    },
+    {
+      "id": "scoraptor",
+      "number": 7,
+      "name": "Scoraptor",
+      "types": [
+        "Fire"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 50,
+        "attack": 55,
+        "defense": 35,
+        "magicAttack": 60,
+        "magicDefense": 35,
+        "speed": 75
+      },
+      "passive": "Scorch",
+      "hiddenPassive": "",
+      "learnset": [
+        {
+          "level": null,
+          "name": "Mini Fireball",
+          "type": "Fire",
+          "category": "special",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 30
+        },
+        {
+          "level": null,
+          "name": "Swipe",
+          "type": "Basic",
+          "category": "physical",
+          "power": 30,
+          "accuracy": 100,
+          "uses": 30
+        },
+        {
+          "level": 4,
+          "name": "Endear",
+          "type": "Basic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 25
+        },
+        {
+          "level": 7,
+          "name": "Surprise Attack",
+          "type": "Basic",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 30
+        },
+        {
+          "level": 10,
+          "name": "Hiss",
+          "type": "Dark",
+          "category": "status",
+          "power": null,
+          "accuracy": 100,
+          "uses": 25
+        },
+        {
+          "level": 16,
+          "name": "Bolt",
+          "type": "Electric",
+          "category": "physical",
+          "power": 50,
+          "accuracy": 100,
+          "uses": 20
+        }
+      ],
+      "source": "https://eleonsatlas.com/eleons/scoraptor/",
+      "verified": true
+    }
+  ]
+}

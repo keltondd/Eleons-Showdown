@@ -1125,6 +1125,154 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
   return next;
 }
 
+
+function pvpSwitch(state, side, index) {
+  const sideState = state[side];
+  const active = sideState.team[sideState.activeIndex];
+  const replacement = sideState.team[Number(index)];
+  if (!replacement || replacement.hp <= 0 || Number(index) === sideState.activeIndex) return false;
+  if (active?.bindTurns > 0 || active?.soulBoundBy || active?.cannotSwitch) {
+    state.log.push(active.name + " is trapped and cannot switch out!");
+    return false;
+  }
+  sideState.activeIndex = Number(index);
+  if (active?.sleepyTurns > 0) { active.sleepyTurns = 0; active.sleepySetTurn = null; }
+  if (active) { active.chargingMove = null; active.chargeTurnsRemaining = 0; }
+  const otherSide = side === "left" ? "right" : "left";
+  const boundOpponent = state[otherSide].team[state[otherSide].activeIndex];
+  if (boundOpponent?.soulBoundBy === side) boundOpponent.soulBoundBy = null;
+  if (boundOpponent?.bindSource === side) {
+    boundOpponent.bindTurns = 0;
+    boundOpponent.bindSource = null;
+    state.log.push(boundOpponent.name + " was released from Vine Bind.");
+  }
+  applyEntryHazards(state, side, replacement);
+  activateEntryPassive(state, replacement);
+  if (active?.passive === "Recompose") {
+    const healing = Math.min(active.maxHp - active.hp, Math.floor(active.maxHp / 3));
+    active.hp += healing;
+    if (healing > 0) state.log.push(active.name + "'s Recompose restored " + healing + " HP!");
+  }
+  if (active?.passive === "Shed Away") active.status = null;
+  if (side === "left") state.needsSwitch = false;
+  else state.needsSwitchRight = false;
+  state.log.push("Come back, " + active.name + "! Go, " + replacement.name + "!");
+  return true;
+}
+
+function pvpSelectedMove(member, action) {
+  if (!member || action?.type === "switch") return null;
+  const available = member.moves.filter(item => item.pp > 0);
+  const hasUsableMove = available.some(item => !(member.tauntTurns > 0 && (item.category === "status" || item.power == null)));
+  let selected = action?.type === "struggle" && !hasUsableMove
+    ? { name: "Struggle", type: "Basic", category: "physical", power: 50, accuracy: 100, pp: 1, maxPp: 1, effect: "A last-resort attack. The user takes recoil damage.", struggle: true }
+    : member.moves.find(item => item.name === action?.move && item.pp > 0);
+  if (member.chargingMove) selected = member.moves.find(item => item.name === member.chargingMove) ?? selected;
+  return selected ?? null;
+}
+
+export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 50, roll = null, rng = Math.random) {
+  if (battle.finished) return battle;
+  const next = structuredClone(battle);
+  next.isPvP = true;
+  const actions = { left: leftAction ?? {}, right: rightAction ?? {} };
+
+  for (const side of ["left", "right"]) {
+    const forced = side === "left" ? next.needsSwitch : next.needsSwitchRight;
+    if (forced && actions[side].type !== "switch") {
+      next.log.push((side === "left" ? "Your" : "The opposing") + " active Eleon must switch before continuing!");
+      return next;
+    }
+  }
+
+  // Switching happens before attacks, so a move targets the newly entered Eleon.
+  for (const side of ["left", "right"]) {
+    if (actions[side].type === "switch") pvpSwitch(next, side, actions[side].index);
+  }
+
+  const selected = {};
+  for (const side of ["left", "right"]) {
+    const forced = side === "left" ? next.needsSwitch : next.needsSwitchRight;
+    if (!forced) selected[side] = pvpSelectedMove(next[side].team[next[side].activeIndex], actions[side]);
+  }
+  const left = next.left.team[next.left.activeIndex];
+  const right = next.right.team[next.right.activeIndex];
+  const leftMove = selected.left;
+  const rightMove = selected.right;
+  if (leftMove && rightMove) {
+    const leftPriority = movePriorityValue(leftMove, left);
+    const rightPriority = movePriorityValue(rightMove, right);
+    const leftSpeed = stageStat(left, "speed", next.field);
+    const rightSpeed = stageStat(right, "speed", next.field);
+    const leftFirst = leftPriority !== rightPriority
+      ? leftPriority > rightPriority
+      : leftSpeed === rightSpeed ? rng() < 0.5
+      : (next.field?.terrain === "Temporal Warp" ? leftSpeed < rightSpeed : leftSpeed > rightSpeed);
+    const order = leftFirst ? [["left", leftMove], ["right", rightMove]] : [["right", rightMove], ["left", leftMove]];
+    for (const [side, chosen] of order) {
+      if (next.finished) break;
+      const opposingSide = side === "left" ? "right" : "left";
+      const active = next[side].team[next[side].activeIndex];
+      const opposing = next[opposingSide].team[next[opposingSide].activeIndex];
+      if (active?.hp > 0 && opposing?.hp > 0 && chosen) {
+        if (active.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(active.name + " is taunted and must use an attacking move!");
+        else useMove(next, side, chosen, level, roll, rng);
+      }
+    }
+  } else {
+    for (const side of ["left", "right"]) {
+      const chosen = selected[side];
+      const active = next[side].team[next[side].activeIndex];
+      const opposingSide = side === "left" ? "right" : "left";
+      const opposing = next[opposingSide].team[next[opposingSide].activeIndex];
+      if (active?.hp > 0 && opposing?.hp > 0 && chosen) useMove(next, side, chosen, level, roll, rng);
+    }
+  }
+
+  applyEndTurnEffects(next, rng);
+  for (const side of ["left", "right"]) {
+    const active = next[side].team[next[side].activeIndex];
+    if (active?.forceSwitch && alive(next[side].team)) {
+      active.forceSwitch = false;
+      forceSwitchSide(next, side, "Spike Berry");
+    }
+    if (active?.passive === "Weasel Out" && active.hp > 0 && active.hp <= active.maxHp * 0.5 && alive(next[side].team)) {
+      const replacement = nextAlive(next[side].team, next[side].activeIndex);
+      if (replacement >= 0) {
+        next[side].activeIndex = replacement;
+        next.log.push(active.name + "'s Weasel Out sent out " + next[side].team[replacement].name + "!");
+        applyEntryHazards(next, side, next[side].team[replacement]);
+        activateEntryPassive(next, next[side].team[replacement]);
+      }
+    }
+  }
+  if (next.field?.turns > 0) {
+    next.field.turns -= 1;
+    if (next.field.turns === 0) { next.log.push("The " + next.field.terrain + " battlefield condition ended."); next.field.terrain = null; }
+  }
+  for (const side of ["left", "right"]) {
+    const active = next[side].team[next[side].activeIndex];
+    if (active && active.hp <= 0) {
+      const replacement = nextAlive(next[side].team, next[side].activeIndex);
+      if (replacement >= 0) {
+        next[side].activeIndex = replacement;
+        next.log.push((side === "left" ? "You sent out " : "The opposing trainer sent out ") + next[side].team[replacement].name + "!");
+        applyEntryHazards(next, side, next[side].team[replacement]);
+        activateEntryPassive(next, next[side].team[replacement]);
+      }
+    }
+  }
+  if (!alive(next.left.team) || !alive(next.right.team)) {
+    next.finished = true;
+    next.needsSwitch = false;
+    next.needsSwitchRight = false;
+    next.log.push(alive(next.left.team) ? "You won the battle!" : "You lost the battle!");
+  } else if (!next.needsSwitch && !next.needsSwitchRight) {
+    next.turn += 1;
+  }
+  return next;
+}
+
 export function getActiveMember(side) {
   return side.team[side.activeIndex] ?? null;
 }

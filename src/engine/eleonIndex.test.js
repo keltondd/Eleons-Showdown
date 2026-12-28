@@ -8,12 +8,18 @@ test("the in-game Eleon index contains 131 unique numbered entries", () => {
   assert.equal(new Set(index.eleons.map(e => e.number)).size, 131);
 });
 
-test("each indexed Eleon has a third-party sprite reference and source", () => {
+test("indexed Eleons use recorded sprites, sources and community base stats", () => {
+  let withStats = 0;
   for (const eleon of index.eleons) {
     assert.match(eleon.sprite, /^https:\/\/eleon\.wiki\/images\/db\/thumbs\/eleons\/[a-z0-9-]+\.webp$/);
     assert.ok(eleon.source.startsWith("https://eleon.wiki/"));
-    assert.equal(eleon.baseStats, null, "index-only entries must not invent six-stat spreads");
+    if (eleon.baseStats) {
+      withStats += 1;
+      assert.equal(Object.keys(eleon.baseStats).length, 6);
+      assert.equal(Object.values(eleon.baseStats).reduce((sum, value) => sum + value, 0), eleon.baseStatTotal);
+    }
   }
+  assert.equal(withStats, 129);
 });
 
 test("known starters remain in the index", () => {

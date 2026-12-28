@@ -5,7 +5,7 @@ import { typeEffectiveness } from "../data/typeChart.js";
 import records from "../data/eleons.json" with { type: "json" };
 
 test("type effectiveness multiplies dual type matchups", () => {
-  assert.equal(typeEffectiveness("Fire", ["Flora", "Bug"]), 2);
+  assert.equal(typeEffectiveness("Fire", ["Flora", "Bug"]), 4);
   assert.equal(typeEffectiveness("Soul", ["Basic"]), 0);
   assert.equal(typeEffectiveness("Basic", ["Flora"]), 1);
 });

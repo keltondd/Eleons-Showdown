@@ -584,3 +584,14 @@ test("fixed two-hit moves always strike exactly twice", () => {
   assert.equal(next.log.filter(line => /^Hit \\d+ dealt \\d+ damage!$/.test(line)).length, 2);
   assert.ok(next.log.some(line => line.includes("The attack hit 2 times!")));
 });
+
+test("multi-hit attacks stop immediately when an early strike knocks out the target", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, attack: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 1, defense: 1, speed: 1 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Pellet Pelt"] }], [target]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Pellet Pelt" }, 50, 1, () => 0.99);
+  const hitLines = next.log.filter(line => /^Hit \d+ dealt \d+ damage!$/.test(line));
+  assert.equal(hitLines.length, 1, next.log.join("\n"));
+  assert.ok(next.log.some(line => line.includes("The attack hit 1 time!")));
+  assert.equal(next.right.team[0].hp, 0);
+});

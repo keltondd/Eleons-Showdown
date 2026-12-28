@@ -6,12 +6,12 @@
     {
       "name": "Abrasive",
       "effect": "Damages contact attackers for 1/8 of their maximum HP.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Adrenaline Rush",
       "effect": "After switching in because an ally fainted, deals double damage on the next turn.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Altruistic",
@@ -81,7 +81,7 @@
     {
       "name": "Enlighten",
       "effect": "Basic moves become Fairy-type and deal 30% more damage.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Flame Absorber",
@@ -111,7 +111,7 @@
     {
       "name": "Geospeed",
       "effect": "Speed doubles on Rocky terrain.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Grow",
@@ -141,7 +141,7 @@
     {
       "name": "Ill Fortune",
       "effect": "Poisons opponents that use Status moves against it.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Incendiary",
@@ -161,7 +161,7 @@
     {
       "name": "Life Drainer",
       "effect": "Contact moves heal the user by 25% of damage dealt.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Magic Rebound",
@@ -186,7 +186,7 @@
     {
       "name": "Mirage",
       "effect": "Priority moves fail when aimed at it or its allies.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Natures Aura",
@@ -206,7 +206,7 @@
     {
       "name": "Poisonous",
       "effect": "Biting or draining attackers become Poisoned.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Quick Wit",
@@ -311,7 +311,7 @@
     {
       "name": "Starfall",
       "effect": "Sets Enchanted terrain for 5 turns on entry.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Superconductor",
@@ -331,12 +331,12 @@
     {
       "name": "Toxic Skin",
       "effect": "Contact attackers may become Poisoned.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Two Heads",
       "effect": "Deals an additional hit for 25% of the first hit's damage.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Unfiltered",
@@ -356,7 +356,7 @@
     {
       "name": "Versatile",
       "effect": "Changes its type to match the move it is about to use.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Victory Lap",
@@ -366,7 +366,7 @@
     {
       "name": "Weasel Out",
       "effect": "Switches out at end of turn when below half HP.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     }
   ]
 }

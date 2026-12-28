@@ -77,7 +77,7 @@ function applyStatChange(state, member, statLabel, amount, source) {
 function applyRecordedEffect(state, actor, target, move) {
   const effect = String(move.effect ?? "");
   if (!effect) return;
-  let matched = false;
+  let matched = /Taunts the target for \\d+ turns/i.test(effect);
   const multiStat = effect.match(/(Raises|Lowers) (?:(?:the user's|the target's|an opponent's) )?(Attack|Defense|Magic Attack|Magic Defense|Speed) and (Attack|Defense|Magic Attack|Magic Defense|Speed) by (\d+)/i);
   if (multiStat) {
     const recipient = /user's/i.test(effect) ? actor : target;
@@ -167,7 +167,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(`${actor.name} used ${move.name}!`);
     applyRecordedEffect(state, actor, target, move);
     const taunt = move.effect?.match(/Taunts the target for (\\d+) turns/i);
-    if (taunt) { target.tauntTurns = Number(taunt[1]); state.log.push(target.name + " was taunted!"); }
+    if (taunt) { target.tauntTurns = Number(taunt[1]) + 1; state.log.push(target.name + " was taunted!"); }
     return;
   }
   const special = move.category === "special" || move.category === "magic";

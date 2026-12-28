@@ -907,6 +907,18 @@ test("priority skills act before a much faster normal attack", () => {
   assert.ok(playerAction < cpuAction);
 });
 
+test("Surprise Attack acts before a much faster normal attack", () => {
+  const slowPlayer = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 1 } };
+  const fastCpu = { ...cascub, baseStats: { ...cascub.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: slowPlayer, moves: ["Surprise Attack"] }], [{ eleon: fastCpu, moves: ["Bulk"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Surprise Attack" }, 50, 1, () => 0);
+  const playerAction = next.log.findIndex(line => line.includes("Vinuki used Surprise Attack"));
+  const cpuAction = next.log.findIndex(line => line.includes("Cascub used"));
+  assert.ok(playerAction >= 0);
+  assert.ok(cpuAction >= 0);
+  assert.ok(playerAction < cpuAction);
+});
+
 test("higher priority brackets outrun ordinary priority attacks", () => {
   const slowPlayer = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 1 } };
   const fastCpu = { ...cascub, baseStats: { ...cascub.baseStats, speed: 999 } };

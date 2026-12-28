@@ -801,6 +801,13 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (healing > 0) state.log.push(actor.name + " drained " + healing + " HP!");
   }
   state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""}${lowHealthBoost ? " " + passive + " boosted the attack!" : ""}${savage ? " Savage boosted contact damage!" : ""}${slugger ? " Slugger boosted punching damage!" : ""} ${finalDamage} damage (${(finalDamage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
+  const recoilText = String(move.effect ?? "").match(/takes (half|33%|10%) of (?:the )?damage dealt(?: as recoil)?/i);
+  if (recoilText && finalDamage > 0) {
+    const fraction = /half/i.test(recoilText[1]) ? 0.5 : Number(recoilText[1].replace("%", "")) / 100;
+    const recoil = Math.max(1, Math.floor(finalDamage * fraction));
+    actor.hp = Math.max(0, actor.hp - recoil);
+    state.log.push(actor.name + " took " + recoil + " recoil damage!");
+  }
   const ailment = move.effect?.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze)/i);
   if (target.hp > 0 && ailment && rng() * 100 < Number(ailment[1])) applyAilment(state, target, ailment[2] === "Paralyze" ? "Stun" : ailment[2], move.name);
   if (target.hp > 0 && targetPassive === "Blistering" && move.category === "physical" && rng() < 0.3) {

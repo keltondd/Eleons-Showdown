@@ -2583,5 +2583,27 @@
     "effect": "Always goes first.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Stomp",
+    "type": "Basic",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100,
+    "uses": 20,
+    "effect": "",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Stone Wall",
+    "type": "Metal",
+    "category": "status",
+    "power": null,
+    "accuracy": null,
+    "uses": 15,
+    "effect": "Raises the user's Defense by 2 tiers.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
   }
 ]

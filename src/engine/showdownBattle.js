@@ -1,6 +1,7 @@
 import { resolveSimpleTurn } from "./eleonDamage.js";
 import starterData from "../data/eleons.json" with { type: "json" };
 import moveCatalog from "../data/moves.json" with { type: "json" };
+import heldItemCatalog from "../data/items.json" with { type: "json" };
 
 const catalogMoves = moveCatalog.moves ?? moveCatalog;
 
@@ -16,6 +17,9 @@ function makeMember(entry) {
     name: eleon.name,
     passive: eleon.passive ?? "",
     hiddenPassive: eleon.hiddenPassive ?? "",
+    heldItem: eleon.heldItem || "",
+    itemConsumed: false,
+    sureHit: false,
     hp: Number(eleon.baseStats.hp),
     maxHp: Number(eleon.baseStats.hp),
     status: null,
@@ -29,6 +33,19 @@ function makeMember(entry) {
 
 function restoreMemberPp(member) {
   for (const move of member?.moves ?? []) move.pp = move.maxPp;
+}
+
+function consumeHeldItem(state, member, reason) {
+  if (!member?.heldItem || member.itemConsumed) return null;
+  const item = member.heldItem;
+  member.heldItem = "";
+  member.itemConsumed = true;
+  state.log.push(member.name + " consumed " + item + (reason ? " (" + reason + ")!" : "!"));
+  return item;
+}
+
+function itemActive(member, name) {
+  return member?.heldItem === name && !member.itemConsumed;
 }
 
 function alive(team) {
@@ -62,6 +79,16 @@ function activateEntryPassive(state, member) {
   const passive = member?.passive;
   const terrain = passive === "Flowerfall" ? "Overgrown" : passive === "Rainfall" ? "Flooded" : passive === "Ashfall" ? "Burning" : passive === "Snowfall" ? "Icy" : null;
   const side = state.left.team.includes(member) ? "left" : "right";
+  const opponent = state[side === "left" ? "right" : "left"].team[state[side === "left" ? "right" : "left"].activeIndex];
+  if (passive === "Observant" && opponent?.heldItem) state.log.push(member.name + "'s Observant revealed " + opponent.heldItem + "!");
+  if (itemActive(member, "Thornberry")) {
+    member.hp = Math.max(1, Math.floor(member.maxHp / 2));
+    consumeHeldItem(state, member, "entry penalty");
+  }
+  if (itemActive(member, "Reflect Gelatin") && opponent) {
+    for (const key of Object.keys(member.stages)) member.stages[key] = Math.max(member.stages[key], opponent.stages[key] ?? 0);
+    consumeHeldItem(state, member, "copied the opponent's positive stat stages");
+  }
   if (passive === "Starfall") {
     state.field = { terrain: "Enchanted", turns: 5 };
     state.log.push(member.name + "'s Starfall enchanted the battlefield for 5 turns!");
@@ -110,6 +137,14 @@ function applyStatChange(state, member, statLabel, amount, source) {
   const before = member.stages[key] ?? 0;
   const after = Math.max(-6, Math.min(6, before + amount));
   member.stages[key] = after;
+  if (after < before && itemActive(member, "Aguant Berry")) {
+    for (const stage of Object.keys(member.stages)) if (member.stages[stage] < 0) member.stages[stage] = 0;
+    consumeHeldItem(state, member, "cleared negative stat stages");
+  }
+  if (after < before && itemActive(member, "Spike Berry")) {
+    member.forceSwitch = true;
+    consumeHeldItem(state, member, "forced switch");
+  }
   if (before === after) {
     state.log.push(`${member.name}'s ${statLabel} won't go any ${amount > 0 ? "higher" : "lower"}!`);
   } else {
@@ -223,6 +258,15 @@ function applyRecordedEffect(state, actor, target, move) {
 
 
 function applyAilment(state, target, ailment, source) {
+  if (target.passive === "Crystal Clear") {
+    state.log.push(target.name + "'s Crystal Clear prevented the status condition!");
+    return false;
+  }
+  if (itemActive(target, "Citrejo Pepper")) {
+    target.status = null;
+    consumeHeldItem(state, target, "prevented a status condition");
+    return false;
+  }
   if (target.passive === "Agile" && ailment === "Stun") {
     state.log.push(target.name + "'s Agile prevented Paralysis!");
     return false;

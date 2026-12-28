@@ -338,3 +338,20 @@
   .roster-picker-modal .roster-detail{position:static;max-height:none}
   .roster-picker-modal .roster-detail-art{height:130px}
 }
+
+
+.team-chip{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;column-gap:7px;row-gap:4px;min-width:0}
+.team-chip-art{grid-row:1/3;width:28px;height:28px;display:grid;place-items:center;border-radius:6px;background:#202a3b;overflow:hidden;color:#a99ad1}
+.team-chip-art img{width:100%;height:100%;object-fit:contain}
+.team-chip-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.team-chip>i{grid-column:2;width:100%;margin:0}
+.team-chip.fainted .team-chip-art{filter:grayscale(1);opacity:.45}
+.team-chip.active .team-chip-art{outline:1px solid #a58ae9;box-shadow:0 0 12px #9874d955}
+.showdown-card-top span{font-size:9px;letter-spacing:.08em;color:#9daac0}
+.showdown-active-card .showdown-card-top b{font-size:16px}
+.showdown-hp-text{font-variant-numeric:tabular-nums}
+.showdown-move{transition:transform .14s ease,border-color .14s ease,filter .14s ease}
+.showdown-move:not(:disabled):active{transform:scale(.985)}
+.showdown-move:disabled{filter:saturate(.45);opacity:.48}
+.struggle-move{border-left-color:#d4a66b!important;background:linear-gradient(105deg,#403321,#171d2a 55%)}
+@media(max-width:640px){.team-chip{grid-template-columns:22px minmax(0,1fr);column-gap:5px}.team-chip-art{width:22px;height:22px}.team-chip-name{font-size:9px}}

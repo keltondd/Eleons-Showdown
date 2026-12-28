@@ -558,6 +558,22 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     }
   }
   applyEndTurnEffects(next);
+  for (const side of ["left", "right"]) {
+    const active = next[side].team[next[side].activeIndex];
+    if (active?.passive === "Weasel Out" && active.hp > 0 && active.hp <= active.maxHp * 0.5 && alive(next[side].team)) {
+      if (side === "left") {
+        next.needsSwitch = true;
+        next.log.push(active.name + "'s Weasel Out forced a switch!");
+      } else {
+        const replacement = nextAlive(next.right.team, next.right.activeIndex);
+        if (replacement >= 0) {
+          next.right.activeIndex = replacement;
+          next.log.push(active.name + "'s Weasel Out sent out " + next.right.team[replacement].name + "!");
+          activateEntryPassive(next, next.right.team[replacement]);
+        }
+      }
+    }
+  }
   if (next.field?.turns > 0) {
     next.field.turns -= 1;
     if (next.field.turns === 0) { next.log.push("The " + next.field.terrain + " battlefield condition ended."); next.field.terrain = null; }

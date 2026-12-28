@@ -240,11 +240,98 @@ function App() {
     reader.readAsText(file);
     event.target.value = "";
   }
+  function downloadTeamFile(content, filename, type) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   function exportTeam() {
     const payload = { format: "eleons-showdown-team-v1", name: teamName, slots: team };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a"); a.href = url; a.download = "eleons-showdown-team.json"; a.click(); URL.revokeObjectURL(url);
+    downloadTeamFile(JSON.stringify(payload, null, 2), (teamName || "eleons-team").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".json", "application/json");
+  }
+  function exportTeamText() {
+    const blocks = team.filter(slot => slot.eleon).map(slot => {
+      const eleon = slot.eleon;
+      const lines = [eleon.name + (eleon.heldItem ? " @ " + eleon.heldItem : "")];
+      if (eleon.passive) lines.push("Ability: " + eleon.passive);
+      (slot.moves ?? []).filter(Boolean).forEach(name => lines.push("- " + name));
+      return lines.join("\\n");
+    });
+    downloadTeamFile(blocks.join("\\n\\n"), (teamName || "eleons-team").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".txt", "text/plain");
+  }
+  function importTeamSets(sets, importedName = teamName) {
+    if (!Array.isArray(sets) || !sets.length) throw new Error("No team members were found in that file.");
+    if (sets.length > 6) throw new Error("A team can contain at most six Eleons.");
+    const byName = new Map(roster.map(eleon => [eleon.name.toLowerCase(), eleon]));
+    const imported = sets.map((set, index) => {
+      const source = set.eleon ?? set;
+      const name = String(source.name ?? set.name ?? "").trim();
+      const eleon = byName.get(name.toLowerCase());
+      if (!eleon) throw new Error("Eleon not found in this roster: " + (name || "unnamed set"));
+      const requestedMoves = (set.moves ?? []).map(move => typeof move === "string" ? move : move?.name).filter(Boolean);
+      if (requestedMoves.length > 4) throw new Error(eleon.name + " has more than four moves.");
+      const legalMoves = new Map((eleon.learnset ?? []).map(move => [move.name.toLowerCase(), move]));
+      const moves = requestedMoves.map(moveName => {
+        const legal = legalMoves.get(String(moveName).toLowerCase());
+        if (!legal) throw new Error(moveName + " is not in " + eleon.name + "'s recorded learnset.");
+        return legal.name;
+      });
+      if (new Set(moves).size !== moves.length) throw new Error(eleon.name + " has a duplicate move.");
+      const ability = set.ability ?? source.passive ?? "";
+      if (ability && ability !== eleon.passive && ability !== eleon.hiddenPassive) throw new Error(ability + " is not a recorded ability for " + eleon.name + ".");
+      const item = set.item ?? source.heldItem ?? "";
+      if (item && !ITEM_LOOKUP.has(item)) throw new Error("Unknown held item: " + item);
+      return { slot: index + 1, eleon: { ...eleon, passive: ability || eleon.passive || "", heldItem: item || "" }, moves };
+    });
+    setTeam([...imported, ...EMPTY_TEAM.slice(imported.length)]);
+    setTeamName(importedName || "Imported Team");
+    setTeamImportMessage("Imported " + imported.length + " Eleons. Moves and abilities were validated against the local data.");
+  }
+  function parseTeamText(value) {
+    const sets = [];
+    let current = null;
+    for (const raw of value.split(/\\r?\\n/)) {
+      const line = raw.trim();
+      if (!line || line.startsWith("#") || line.startsWith("//")) { if (!line && current) { sets.push(current); current = null; } continue; }
+      if (/^[-*]\\s*/.test(line) && current) { current.moves.push(line.replace(/^[-*]\\s*/, "").trim()); continue; }
+      if (/^ability\\s*:/i.test(line) && current) { current.ability = line.split(":").slice(1).join(":").trim(); continue; }
+      if (/^item\\s*:/i.test(line) && current) { current.item = line.split(":").slice(1).join(":").trim(); continue; }
+      if (/^(level|tera type|nature|evs|ivs)\\s*:/i.test(line)) continue;
+      if (!current) current = { moves: [] };
+      else { sets.push(current); current = { moves: [] }; }
+      const parts = line.split("@");
+      current.name = parts[0].trim();
+      if (parts[1]) current.item = parts.slice(1).join("@").trim();
+    }
+    if (current) sets.push(current);
+    return sets;
+  }
+  function importTeamTextBlock() {
+    try {
+      importTeamSets(parseTeamText(teamImportText));
+    } catch (error) { setTeamImportMessage(error.message || "Could not import that team."); }
+  }
+  function importTeamFile(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const raw = String(reader.result);
+        if (file.name.toLowerCase().endsWith(".json") || raw.trim().startsWith("{") || raw.trim().startsWith("[")) {
+          const parsed = JSON.parse(raw);
+          if (parsed.format === "eleons-showdown-team-v1" && Array.isArray(parsed.slots)) {
+            const sets = parsed.slots.filter(slot => slot.eleon).map(slot => ({ ...slot, ability: slot.eleon.passive, item: slot.eleon.heldItem }));
+            importTeamSets(sets, parsed.name);
+          } else if (Array.isArray(parsed.team)) importTeamSets(parsed.team, parsed.name);
+          else throw new Error("This JSON is not an Eleons Showdown team export.");
+        } else importTeamSets(parseTeamText(raw));
+        setTeamImportText(raw);
+      } catch (error) { setTeamImportMessage(error.message || "Could not read that team file."); }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
   }
   function buildBattleTeams(playerId = battlePlayerId, enemyId = battleEnemyId) {
     const complete = roster.filter(e => e.baseStats && Array.isArray(e.learnset) && e.learnset.length > 0);
@@ -258,23 +345,52 @@ function App() {
     const enemyTeam = [enemyLead, ...remaining.slice(0, 5)].map(buildAiMoveset);
     return { playerTeam, enemyTeam: enemyTeam.length ? enemyTeam : [buildAiMoveset(starterData.eleons.find(e => e.name === "Scoraptor"))] };
   }
-  function runBattleAction(action) {
-    const current = battle;
-    const resolved = resolveShowdownTurn(current, action);
-    let animation = action.type === "switch" ? "player-switch" : "action";
-    if (action.type === "move" || action.type === "struggle") {
-      const actionLines = resolved.log.slice(current.log.length);
-      const attackLine = actionLines.find(line => line.includes(" used "));
-      if (attackLine) {
-        const actorName = attackLine.split(" used ")[0];
-        const actorSide = current.left.team[current.left.activeIndex]?.name === actorName ? "player" : "opponent";
-        animation = actorSide + "-attack";
+  async function runBattleAction(action) {
+    if (battleActionLock.current || battle.finished) return;
+    battleActionLock.current = true;
+    setBattleBusy(true);
+    const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
+    try {
+      const current = battle;
+      if (action.type === "move" || action.type === "struggle") {
+        const actor = getActiveMember(current.left);
+        const selectedMove = action.type === "struggle" ? "Struggle" : action.move;
+        setBattleActionLabel(actor.name + " is preparing " + selectedMove + "…");
+        setBattleAnimation("player-windup");
+        await wait(380);
+      } else {
+        setBattleActionLabel("Get ready…");
+        setBattleAnimation("player-switch-out");
+        await wait(220);
       }
+      const resolved = resolveShowdownTurn(current, action);
+      const actionLines = resolved.log.slice(current.log.length);
+      if (action.type === "move" || action.type === "struggle") {
+        const attackLine = actionLines.find(line => line.includes(" used "));
+        const actorName = attackLine?.split(" used ")[0];
+        const actorSide = actorName && current.left.team[current.left.activeIndex]?.name === actorName ? "player" : "opponent";
+        setBattle(resolved);
+        if (attackLine) {
+          setBattleActionLabel(attackLine);
+          setBattleAnimation(actorSide + "-attack");
+        } else {
+          setBattleActionLabel(actionLines.at(-1) || "The move had no effect.");
+          setBattleAnimation("player-impact");
+        }
+        await wait(720);
+      } else {
+        setBattle(resolved);
+        setBattleActionLabel(actionLines.find(line => line.includes("Go,") || line.includes("Come back")) || "Eleon switched!");
+        setBattleAnimation("player-switch-in");
+        await wait(560);
+      }
+      setBattleAnimation("");
+      setBattleActionLabel("");
+      setBattleMenuTab("fight");
+    } finally {
+      battleActionLock.current = false;
+      setBattleBusy(false);
     }
-    setBattle(resolved);
-    setBattleAnimation(animation);
-    window.setTimeout(() => setBattleAnimation(active => active === animation ? "" : active), 820);
-    setBattleMenuTab("fight");
   }
   function resetBattle(playerId = battlePlayerId, enemyId = battleEnemyId, difficulty = aiDifficulty) {
     const teams = buildBattleTeams(playerId, enemyId);

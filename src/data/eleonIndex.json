@@ -3229,9 +3229,9 @@
       "dataStatus": "community-index-only"
     },
     {
-      "id": "dwarvert",
+      "id": "dwarvert-happiness",
       "number": 125,
-      "name": "Dwarvert",
+      "name": "Dwarvert (Happiness)",
       "types": [
         "Earth"
       ],
@@ -3252,12 +3252,13 @@
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dwarvert.webp",
       "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
       "verified": false,
-      "dataStatus": "community-recorded-full-stats-learnset"
+      "dataStatus": "community-recorded-full-stats-learnset",
+      "form": "Happiness"
     },
     {
-      "id": "durgeode",
+      "id": "durgeode-passion",
       "number": 128,
-      "name": "Durgeode",
+      "name": "Durgeode (Passion)",
       "types": [
         "Earth"
       ],
@@ -3278,7 +3279,8 @@
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
       "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
       "verified": false,
-      "dataStatus": "community-recorded-full-stats-learnset"
+      "dataStatus": "community-recorded-full-stats-learnset",
+      "form": "Passion"
     },
     {
       "id": "petulip",
@@ -3491,6 +3493,198 @@
       "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
       "verified": false,
       "dataStatus": "community-index-only"
+    },
+    {
+      "id": "dwarvert-passion",
+      "number": 123,
+      "name": "Dwarvert (Passion)",
+      "form": "Passion",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 110,
+        "attack": 52,
+        "defense": 65,
+        "magicAttack": 48,
+        "magicDefense": 25,
+        "speed": 42
+      },
+      "baseStatTotal": 342,
+      "passive": "Mastery",
+      "hiddenPassive": "Crystal Clear",
+      "source": "https://eleon.wiki/base-stats/",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dwarvert.webp",
+      "dataStatus": "community-recorded-variant"
+    },
+    {
+      "id": "dwarvert-anger",
+      "number": 124,
+      "name": "Dwarvert (Anger)",
+      "form": "Anger",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 58,
+        "attack": 110,
+        "defense": 60,
+        "magicAttack": 25,
+        "magicDefense": 43,
+        "speed": 46
+      },
+      "baseStatTotal": 342,
+      "passive": "Resentment",
+      "hiddenPassive": "Crystal Clear",
+      "source": "https://eleon.wiki/base-stats/",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dwarvert.webp",
+      "dataStatus": "community-recorded-variant"
+    },
+    {
+      "id": "dwarvert-disgust",
+      "number": 126,
+      "name": "Dwarvert (Disgust)",
+      "form": "Disgust",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 52,
+        "attack": 60,
+        "defense": 25,
+        "magicAttack": 55,
+        "magicDefense": 40,
+        "speed": 110
+      },
+      "baseStatTotal": 342,
+      "passive": "Incompatible",
+      "hiddenPassive": "",
+      "source": "https://eleon.wiki/base-stats/",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dwarvert.webp",
+      "dataStatus": "community-recorded-variant"
+    },
+    {
+      "id": "dwarvert-sadness",
+      "number": 127,
+      "name": "Dwarvert (Sadness)",
+      "form": "Sadness",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 65,
+        "attack": 48,
+        "defense": 52,
+        "magicAttack": 42,
+        "magicDefense": 110,
+        "speed": 25
+      },
+      "baseStatTotal": 342,
+      "passive": "Empathy",
+      "hiddenPassive": "Crystal Clear",
+      "source": "https://eleon.wiki/base-stats/",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dwarvert.webp",
+      "dataStatus": "community-recorded-variant"
+    },
+    {
+      "id": "durgeode-anger",
+      "number": 129,
+      "name": "Durgeode (Anger)",
+      "form": "Anger",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 90,
+        "attack": 165,
+        "defense": 95,
+        "magicAttack": 35,
+        "magicDefense": 65,
+        "speed": 76
+      },
+      "baseStatTotal": 526,
+      "passive": "Resentment",
+      "hiddenPassive": "Crystal Clear",
+      "source": "https://eleon.wiki/base-stats/",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
+      "dataStatus": "community-recorded-variant"
+    },
+    {
+      "id": "durgeode-happiness",
+      "number": 130,
+      "name": "Durgeode (Happiness)",
+      "form": "Happiness",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 90,
+        "attack": 35,
+        "defense": 65,
+        "magicAttack": 165,
+        "magicDefense": 95,
+        "speed": 76
+      },
+      "baseStatTotal": 526,
+      "passive": "Cheerful",
+      "hiddenPassive": "",
+      "source": "https://eleon.wiki/base-stats/",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
+      "dataStatus": "community-recorded-variant"
+    },
+    {
+      "id": "durgeode-disgust",
+      "number": 131,
+      "name": "Durgeode (Disgust)",
+      "form": "Disgust",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 78,
+        "attack": 90,
+        "defense": 35,
+        "magicAttack": 83,
+        "magicDefense": 75,
+        "speed": 165
+      },
+      "baseStatTotal": 526,
+      "passive": "Incompatible",
+      "hiddenPassive": "",
+      "source": "https://eleon.wiki/base-stats/",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
+      "dataStatus": "community-recorded-variant"
+    },
+    {
+      "id": "durgeode-sadness",
+      "number": 132,
+      "name": "Durgeode (Sadness)",
+      "form": "Sadness",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 100,
+        "attack": 73,
+        "defense": 78,
+        "magicAttack": 75,
+        "magicDefense": 165,
+        "speed": 35
+      },
+      "baseStatTotal": 526,
+      "passive": "Empathy",
+      "hiddenPassive": "Crystal Clear",
+      "source": "https://eleon.wiki/base-stats/",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
+      "dataStatus": "community-recorded-variant"
     }
   ]
 }

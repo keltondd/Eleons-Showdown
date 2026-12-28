@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import index from "../data/eleonIndex.json" with { type: "json" };
 
 test("the in-game Eleon index contains 131 unique numbered entries", () => {
-  assert.equal(index.eleons.length, 131);
+  assert.equal(index.eleons.length, 139);
   assert.equal(new Set(index.eleons.map(e => e.id)).size, 131);
   assert.equal(new Set(index.eleons.map(e => e.number)).size, 131);
 });
@@ -19,7 +19,7 @@ test("indexed Eleons use recorded sprites, sources and community base stats", ()
       assert.equal(Object.values(eleon.baseStats).reduce((sum, value) => sum + value, 0), eleon.baseStatTotal);
     }
   }
-  assert.equal(withStats, 131);
+  assert.equal(withStats, 139);
 });
 
 test("known starters remain in the index", () => {

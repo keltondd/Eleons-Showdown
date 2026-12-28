@@ -1,0 +1,2579 @@
+{
+  "source": "https://eleon.wiki/database/eleons",
+  "snapshot": "2026-12-25 to 2026-12-27 community-recorded beta index",
+  "attribution": "Eleons and all creature artwork belong to Eleon Co. Images hotlinked from Eleon Wiki, which credits Eleonadventure.com. Stats and skills are community records, not official developer-published data.",
+  "eleons": [
+    {
+      "id": "vinuki",
+      "number": 1,
+      "name": "Vinuki",
+      "types": [
+        "Flora"
+      ],
+      "rarity": "Starter",
+      "baseStats": null,
+      "baseStatTotal": 310,
+      "passive": "Grow",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/vinuki",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/vinuki.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "tynooki",
+      "number": 2,
+      "name": "Tynooki",
+      "types": [
+        "Flora"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 395,
+      "passive": "Grow",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/tynooki",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/tynooki.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "floruxie",
+      "number": 3,
+      "name": "Floruxie",
+      "types": [
+        "Flora",
+        "Psychic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 525,
+      "passive": "Floromancy",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/floruxie",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/floruxie.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "cascub",
+      "number": 4,
+      "name": "Cascub",
+      "types": [
+        "Water"
+      ],
+      "rarity": "Starter",
+      "baseStats": null,
+      "baseStatTotal": 310,
+      "passive": "Drench",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/cascub",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/cascub.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "samurain",
+      "number": 5,
+      "name": "Samurain",
+      "types": [
+        "Water"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 395,
+      "passive": "Drench",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/samurain",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/samurain.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "excalibear",
+      "number": 6,
+      "name": "Excalibear",
+      "types": [
+        "Water",
+        "Metal"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 525,
+      "passive": "Hydrodynamic",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/excalibear",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/excalibear.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "scoraptor",
+      "number": 7,
+      "name": "Scoraptor",
+      "types": [
+        "Fire"
+      ],
+      "rarity": "Starter",
+      "baseStats": null,
+      "baseStatTotal": 310,
+      "passive": "Scorch",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/scoraptor",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/scoraptor.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "scovello",
+      "number": 8,
+      "name": "Scovello",
+      "types": [
+        "Fire"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 395,
+      "passive": "Scorch",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/scovello",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/scovello.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "scorvern",
+      "number": 9,
+      "name": "Scorvern",
+      "types": [
+        "Fire",
+        "Electric"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 525,
+      "passive": "Thermal Power",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/scorvern",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/scorvern.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "strigump",
+      "number": 10,
+      "name": "Strigump",
+      "types": [
+        "Flora",
+        "Soul"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 330,
+      "passive": "Observant",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/strigump",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/strigump.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "timburnal",
+      "number": 11,
+      "name": "Timburnal",
+      "types": [
+        "Flora",
+        "Soul"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 475,
+      "passive": "Observant",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/timburnal",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/timburnal.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "squipup",
+      "number": 12,
+      "name": "Squipup",
+      "types": [
+        "Basic"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 270,
+      "passive": "Sharp Teeth",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/squipup",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/squipup.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "knighterrier",
+      "number": 13,
+      "name": "Knighterrier",
+      "types": [
+        "Basic",
+        "Metal"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 480,
+      "passive": "Slasher",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/knighterrier",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/knighterrier.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "cutiquill",
+      "number": 14,
+      "name": "Cutiquill",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 300,
+      "passive": "Abrasive",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/cutiquill",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/cutiquill.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "quiquill",
+      "number": 15,
+      "name": "Quiquill",
+      "types": [
+        "Earth",
+        "Flora"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 455,
+      "passive": "Abrasive",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/quiquill",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/quiquill.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "leaftid",
+      "number": 16,
+      "name": "Leaftid",
+      "types": [
+        "Bug"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 260,
+      "passive": "Readjust",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/leaftid",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/leaftid.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "telafold",
+      "number": 17,
+      "name": "Telafold",
+      "types": [
+        "Bug",
+        "Flora"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 400,
+      "passive": "Readjust",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/telafold",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/telafold.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "orchardgami",
+      "number": 18,
+      "name": "Orchardgami",
+      "types": [
+        "Bug",
+        "Flora"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 510,
+      "passive": "Readjust",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/orchardgami",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/orchardgami.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "kindernal",
+      "number": 19,
+      "name": "Kindernal",
+      "types": [
+        "Basic",
+        "Air"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 280,
+      "passive": "Unflappable",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/kindernal",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/kindernal.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "flitchili",
+      "number": 20,
+      "name": "Flitchili",
+      "types": [
+        "Fire",
+        "Air"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 358,
+      "passive": "Blistering",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/flitchili",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/flitchili.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "quinferno",
+      "number": 21,
+      "name": "Quinferno",
+      "types": [
+        "Fire",
+        "Air"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 485,
+      "passive": "Blistering",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/quinferno",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/quinferno.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "chordapillar",
+      "number": 22,
+      "name": "Chordapillar",
+      "types": [
+        "Bug"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 240,
+      "passive": "Shed Away",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/chordapillar",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/chordapillar.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "cocoonome",
+      "number": 23,
+      "name": "Cocoonome",
+      "types": [
+        "Bug"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 270,
+      "passive": "Shed Away",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/cocoonome",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/cocoonome.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "symphonifly",
+      "number": 24,
+      "name": "Symphonifly",
+      "types": [
+        "Bug",
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 415,
+      "passive": "Unfiltered",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/symphonifly",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/symphonifly.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "accoldt",
+      "number": 25,
+      "name": "Accoldt",
+      "types": [
+        "Frost",
+        "Soul"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 350,
+      "passive": "Unnerving",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/accoldt",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/accoldt.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "mareoucel",
+      "number": 26,
+      "name": "Mareoucel",
+      "types": [
+        "Frost",
+        "Soul"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 475,
+      "passive": "Victory Lap",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/mareoucel",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/mareoucel.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "globorite",
+      "number": 27,
+      "name": "Globorite",
+      "types": [
+        "Electric",
+        "Earth"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 285,
+      "passive": "Shock",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/globorite",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/globorite.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "magnatlas",
+      "number": 28,
+      "name": "Magnatlas",
+      "types": [
+        "Electric",
+        "Earth"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 460,
+      "passive": "Shock",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/magnatlas",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/magnatlas.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "decompear",
+      "number": 29,
+      "name": "Decompear",
+      "types": [
+        "Flora",
+        "Toxic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 345,
+      "passive": "Point Blank",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/decompear",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/decompear.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "pestipith",
+      "number": 30,
+      "name": "Pestipith",
+      "types": [
+        "Flora",
+        "Toxic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 495,
+      "passive": "Point Blank",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/pestipith",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/pestipith.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "malcider",
+      "number": 31,
+      "name": "Malcider",
+      "types": [
+        "Flora",
+        "Mystic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 280,
+      "passive": "Shed Away",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/malcider",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/malcider.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "peelagon",
+      "number": 32,
+      "name": "Peelagon",
+      "types": [
+        "Flora",
+        "Mystic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 487,
+      "passive": "Shed Away",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/peelagon",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/peelagon.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "freever",
+      "number": 33,
+      "name": "Freever",
+      "types": [
+        "Frost",
+        "Martial"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 290,
+      "passive": "Snowmend",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/freever",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/freever.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "brawlcicle",
+      "number": 34,
+      "name": "Brawlcicle",
+      "types": [
+        "Frost",
+        "Martial"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 425,
+      "passive": "Snowmend",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/brawlcicle",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/brawlcicle.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "minarch",
+      "number": 35,
+      "name": "Minarch",
+      "types": [
+        "Soul"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 325,
+      "passive": "Observant",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/minarch",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/minarch.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "squachess",
+      "number": 36,
+      "name": "Squachess",
+      "types": [
+        "Soul"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 470,
+      "passive": "Observant",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/squachess",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/squachess.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "finghoul",
+      "number": 37,
+      "name": "Finghoul",
+      "types": [
+        "Soul",
+        "Basic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 305,
+      "passive": "Weasel Out",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/finghoul",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/finghoul.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "dullahand",
+      "number": 38,
+      "name": "Dullahand",
+      "types": [
+        "Soul",
+        "Basic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 450,
+      "passive": "Quick Wit",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/dullahand",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dullahand.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "drootea",
+      "number": 40,
+      "name": "Drootea",
+      "types": [
+        "Mystic",
+        "Basic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 330,
+      "passive": "Tough Shell",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/drootea",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/drootea.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "hyteadra",
+      "number": 41,
+      "name": "Hyteadra",
+      "types": [
+        "Mystic",
+        "Basic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 460,
+      "passive": "Tough Shell",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/hyteadra",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/hyteadra.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "porcelagon",
+      "number": 42,
+      "name": "Porcelagon",
+      "types": [
+        "Mystic",
+        "Soul"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 600,
+      "passive": "Tough Shell",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/porcelagon",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/porcelagon.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "podapea",
+      "number": 43,
+      "name": "Podapea",
+      "types": [
+        "Flora"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 330,
+      "passive": "Amplifier",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/podapea",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/podapea.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "callipea",
+      "number": 44,
+      "name": "Callipea",
+      "types": [
+        "Flora",
+        "Psychic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 465,
+      "passive": "Amplifier",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/callipea",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/callipea.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "merringe",
+      "number": 45,
+      "name": "Merringe",
+      "types": [
+        "Air",
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 315,
+      "passive": "Soft Served",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/merringe",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/merringe.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "merriswing",
+      "number": 46,
+      "name": "Merriswing",
+      "types": [
+        "Air",
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 470,
+      "passive": "Soft Served",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/merriswing",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/merriswing.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "cottoss",
+      "number": 47,
+      "name": "Cottoss",
+      "types": [
+        "Fire",
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 300,
+      "passive": "Incendiary",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/cottoss",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/cottoss.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "snugglite",
+      "number": 48,
+      "name": "Snugglite",
+      "types": [
+        "Fire",
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 400,
+      "passive": "Incendiary",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/snugglite",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/snugglite.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "baasleep",
+      "number": 49,
+      "name": "Baasleep",
+      "types": [
+        "Fire",
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 510,
+      "passive": "Incendiary",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/baasleep",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/baasleep.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "dewplett",
+      "number": 50,
+      "name": "Dewplett",
+      "types": [
+        "Water",
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 313,
+      "passive": "Hydrate",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/dewplett",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dewplett.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "pitcherine",
+      "number": 51,
+      "name": "Pitcherine",
+      "types": [
+        "Water",
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 416,
+      "passive": "Hydrate",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/pitcherine",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/pitcherine.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "fountal",
+      "number": 52,
+      "name": "Fountal",
+      "types": [
+        "Water",
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 512,
+      "passive": "Captivating",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/fountal",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/fountal.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "skunsquire",
+      "number": 53,
+      "name": "Skunsquire",
+      "types": [
+        "Basic"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 365,
+      "passive": "Honor Guard",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/skunsquire",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/skunsquire.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "gandarome",
+      "number": 54,
+      "name": "Gandarome",
+      "types": [
+        "Basic"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 500,
+      "passive": "Honor Guard",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/gandarome",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/gandarome.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "squirumpit",
+      "number": 55,
+      "name": "Squirumpit",
+      "types": [
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 365,
+      "passive": "Emergency Rations",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/squirumpit",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/squirumpit.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "squirumptious",
+      "number": 56,
+      "name": "Squirumptious",
+      "types": [
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 500,
+      "passive": "Emergency Rations",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/squirumptious",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/squirumptious.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "bambymph",
+      "number": 57,
+      "name": "Bambymph",
+      "types": [
+        "Flora",
+        "Bug"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 275,
+      "passive": "Observant",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/bambymph",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/bambymph.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "sproutoon",
+      "number": 58,
+      "name": "Sproutoon",
+      "types": [
+        "Flora",
+        "Bug"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 360,
+      "passive": "Observant",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/sproutoon",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/sproutoon.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "dranipulse",
+      "number": 59,
+      "name": "Dranipulse",
+      "types": [
+        "Mystic",
+        "Bug"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 485,
+      "passive": "Observant",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/dranipulse",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dranipulse.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morfur",
+      "number": 60,
+      "name": "Morfur",
+      "types": [
+        "Basic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 322,
+      "passive": "Versatile",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morfur",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morfur.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morthorn",
+      "number": 61,
+      "name": "Morthorn",
+      "types": [
+        "Flora"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Grow",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morthorn",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morthorn.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morfloat",
+      "number": 62,
+      "name": "Morfloat",
+      "types": [
+        "Water"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Hydrate",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morfloat",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morfloat.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morblitz",
+      "number": 63,
+      "name": "Morblitz",
+      "types": [
+        "Fire"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Scorch",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morblitz",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morblitz.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morspark",
+      "number": 64,
+      "name": "Morspark",
+      "types": [
+        "Electric"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Superconductor",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morspark",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morspark.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morswirl",
+      "number": 65,
+      "name": "Morswirl",
+      "types": [
+        "Frost"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Chunky",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morswirl",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morswirl.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morquartz",
+      "number": 66,
+      "name": "Morquartz",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Geospeed",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morquartz",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morquartz.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morslice",
+      "number": 67,
+      "name": "Morslice",
+      "types": [
+        "Metal"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Slasher",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morslice",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morslice.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morsilk",
+      "number": 68,
+      "name": "Morsilk",
+      "types": [
+        "Bug"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "See-through",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morsilk",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morsilk.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morfloof",
+      "number": 69,
+      "name": "Morfloof",
+      "types": [
+        "Air"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Gale Glider",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morfloof",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morfloof.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morbrave",
+      "number": 70,
+      "name": "Morbrave",
+      "types": [
+        "Martial"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Adrenaline Rush",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morbrave",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morbrave.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morgician",
+      "number": 71,
+      "name": "Morgician",
+      "types": [
+        "Psychic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Magic Rebound",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morgician",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morgician.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morsplit",
+      "number": 72,
+      "name": "Morsplit",
+      "types": [
+        "Dark"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Two Heads",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morsplit",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morsplit.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morcrylic",
+      "number": 73,
+      "name": "Morcrylic",
+      "types": [
+        "Toxic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Toxic Skin",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morcrylic",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morcrylic.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morfiesta",
+      "number": 74,
+      "name": "Morfiesta",
+      "types": [
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Radiant Absorption",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morfiesta",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morfiesta.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "mormyth",
+      "number": 75,
+      "name": "Mormyth",
+      "types": [
+        "Mystic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Detox",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/mormyth",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/mormyth.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "morsanct",
+      "number": 76,
+      "name": "Morsanct",
+      "types": [
+        "Soul"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 530,
+      "passive": "Life Drainer",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/morsanct",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morsanct.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "lampurr",
+      "number": 77,
+      "name": "Lampurr",
+      "types": [
+        "Fairy",
+        "Soul"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 342,
+      "passive": "Magnified",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/lampurr",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/lampurr.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "illumeow",
+      "number": 78,
+      "name": "Illumeow",
+      "types": [
+        "Fairy",
+        "Soul"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 485,
+      "passive": "Magnified",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/illumeow",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/illumeow.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "moldarv",
+      "number": 79,
+      "name": "Moldarv",
+      "types": [
+        "Toxic",
+        "Earth"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 315,
+      "passive": "Unfiltered",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/moldarv",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/moldarv.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "slimpture",
+      "number": 80,
+      "name": "Slimpture",
+      "types": [
+        "Toxic",
+        "Earth"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 490,
+      "passive": "Unfiltered",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/slimpture",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/slimpture.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "onigrain",
+      "number": 81,
+      "name": "Onigrain",
+      "types": [
+        "Flora",
+        "Basic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 334,
+      "passive": "Snatcher",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/onigrain",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/onigrain.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "onisage",
+      "number": 82,
+      "name": "Onisage",
+      "types": [
+        "Flora",
+        "Martial"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 485,
+      "passive": "Mastery",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/onisage",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/onisage.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "geoddler",
+      "number": 83,
+      "name": "Geoddler",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 280,
+      "passive": "Crystal Clear",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/geoddler",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/geoddler.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "shystal",
+      "number": 84,
+      "name": "Shystal",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 390,
+      "passive": "Crystal Clear",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/shystal",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/shystal.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "umbrystal",
+      "number": 85,
+      "name": "Umbrystal",
+      "types": [
+        "Earth",
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 520,
+      "passive": "Crystal Clear",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/umbrystal",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/umbrystal.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "dandeboon",
+      "number": 86,
+      "name": "Dandeboon",
+      "types": [
+        "Flora",
+        "Air"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 332,
+      "passive": "Gale Glider",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/dandeboon",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dandeboon.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "wuchimian",
+      "number": 87,
+      "name": "Wuchimian",
+      "types": [
+        "Flora",
+        "Air"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 488,
+      "passive": "Gale Glider",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/wuchimian",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/wuchimian.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "scentcer",
+      "number": 88,
+      "name": "Scentcer",
+      "types": [
+        "Psychic",
+        "Metal"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 341,
+      "passive": "Celestial Veil",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/scentcer",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/scentcer.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "mabakure",
+      "number": 89,
+      "name": "Mabakure",
+      "types": [
+        "Psychic",
+        "Metal"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 463,
+      "passive": "Celestial Veil",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/mabakure",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/mabakure.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "inscenchant",
+      "number": 90,
+      "name": "Inscenchant",
+      "types": [
+        "Psychic",
+        "Metal"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 510,
+      "passive": "Celestial Veil",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/inscenchant",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/inscenchant.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "dworlug",
+      "number": 91,
+      "name": "Dworlug",
+      "types": [
+        "Metal"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 230,
+      "passive": "Raw Power",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/dworlug",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dworlug.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "dworlord",
+      "number": 92,
+      "name": "Dworlord",
+      "types": [
+        "Metal",
+        "Martial"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 333,
+      "passive": "Raw Power",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/dworlord",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dworlord.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "marollimo",
+      "number": 93,
+      "name": "Marollimo",
+      "types": [
+        "Basic",
+        "Flora"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 457,
+      "passive": "Chunky",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/marollimo",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/marollimo.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "araktid",
+      "number": 94,
+      "name": "Araktid",
+      "types": [
+        "Bug",
+        "Psychic"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 320,
+      "passive": "Ill Fortune",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/araktid",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/araktid.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "orbacle",
+      "number": 95,
+      "name": "Orbacle",
+      "types": [
+        "Bug",
+        "Psychic"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 494,
+      "passive": "Ill Fortune",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/orbacle",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/orbacle.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "crotoxic",
+      "number": 96,
+      "name": "Crotoxic",
+      "types": [
+        "Toxic",
+        "Psychic"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 373,
+      "passive": "Poisonous",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/crotoxic",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/crotoxic.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "alchetoad",
+      "number": 97,
+      "name": "Alchetoad",
+      "types": [
+        "Toxic",
+        "Psychic"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 503,
+      "passive": "Poisonous",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/alchetoad",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/alchetoad.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "curiossum",
+      "number": 98,
+      "name": "Curiossum",
+      "types": [
+        "Electric",
+        "Dark"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 397,
+      "passive": "Observant",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/curiossum",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/curiossum.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "steingrat",
+      "number": 99,
+      "name": "Steingrat",
+      "types": [
+        "Electric",
+        "Dark"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 537,
+      "passive": "Observant",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/steingrat",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/steingrat.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "ursinder",
+      "number": 100,
+      "name": "Ursinder",
+      "types": [
+        "Fire",
+        "Basic"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 365,
+      "passive": "Chunky",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/ursinder",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/ursinder.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "pyrurnace",
+      "number": 101,
+      "name": "Pyrurnace",
+      "types": [
+        "Fire",
+        "Basic"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 545,
+      "passive": "Chunky",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/pyrurnace",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/pyrurnace.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "salagmite",
+      "number": 102,
+      "name": "Salagmite",
+      "types": [
+        "Earth",
+        "Water"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 327,
+      "passive": "Hydrodynamic",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/salagmite",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/salagmite.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "dreadrakel",
+      "number": 103,
+      "name": "Dreadrakel",
+      "types": [
+        "Water",
+        "Earth"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 498,
+      "passive": "Hydrodynamic",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/dreadrakel",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dreadrakel.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "jackabean",
+      "number": 104,
+      "name": "Jackabean",
+      "types": [
+        "Flora"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 318,
+      "passive": "Grow",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/jackabean",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/jackabean.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "stalkabean",
+      "number": 105,
+      "name": "Stalkabean",
+      "types": [
+        "Flora",
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 479,
+      "passive": "Grow",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/stalkabean",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/stalkabean.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "hopstalk",
+      "number": 106,
+      "name": "Hopstalk",
+      "types": [
+        "Flora",
+        "Dark"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 479,
+      "passive": "Grow",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/hopstalk",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/hopstalk.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "watafungi",
+      "number": 107,
+      "name": "Watafungi",
+      "types": [
+        "Toxic",
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": null,
+      "passive": "Poisonous",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/watafungi",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/watafungi.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "supafungi",
+      "number": 108,
+      "name": "Supafungi",
+      "types": [
+        "Toxic",
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": null,
+      "baseStatTotal": 445,
+      "passive": "Hydrate",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/supafungi",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/supafungi.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "caterpen",
+      "number": 109,
+      "name": "Caterpen",
+      "types": [
+        "Bug",
+        "Soul"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 254,
+      "passive": "Unfiltered",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/caterpen",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/caterpen.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "tomesalis",
+      "number": 110,
+      "name": "Tomesalis",
+      "types": [
+        "Bug",
+        "Soul"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 349,
+      "passive": "Unfiltered",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/tomesalis",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/tomesalis.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "gengatome",
+      "number": 111,
+      "name": "Gengatome",
+      "types": [
+        "Bug",
+        "Soul"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 486,
+      "passive": "Readjust",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/gengatome",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/gengatome.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "ninark",
+      "number": 112,
+      "name": "Ninark",
+      "types": [
+        "Water"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 308,
+      "passive": "Life Drainer",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/ninark",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/ninark.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "narcloak",
+      "number": 113,
+      "name": "Narcloak",
+      "types": [
+        "Water",
+        "Dark"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 407,
+      "passive": "Life Drainer",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/narcloak",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/narcloak.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "ninjalus",
+      "number": 114,
+      "name": "Ninjalus",
+      "types": [
+        "Water",
+        "Dark"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 523,
+      "passive": "Life Drainer",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/ninjalus",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/ninjalus.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "lurmaw",
+      "number": 115,
+      "name": "Lurmaw",
+      "types": [
+        "Flora"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 310,
+      "passive": "Unfiltered",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/lurmaw",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/lurmaw.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "duetrap",
+      "number": 116,
+      "name": "Duetrap",
+      "types": [
+        "Flora",
+        "Mystic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 420,
+      "passive": "Two Heads",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/duetrap",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/duetrap.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "bouquedra",
+      "number": 117,
+      "name": "Bouquedra",
+      "types": [
+        "Flora",
+        "Mystic"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 600,
+      "passive": "Incendiary",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/bouquedra",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/bouquedra.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "zapfee",
+      "number": 118,
+      "name": "Zapfee",
+      "types": [
+        "Bug"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 424,
+      "passive": "Chunky",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/zapfee",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/zapfee.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "stingadin",
+      "number": 119,
+      "name": "Stingadin",
+      "types": [
+        "Bug",
+        "Electric"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 514,
+      "passive": "Adrenaline Rush",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/stingadin",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/stingadin.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "taddlefly",
+      "number": 120,
+      "name": "Taddlefly",
+      "types": [
+        "Bug",
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 284,
+      "passive": "Altruistic",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/taddlefly",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/taddlefly.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "pupaspire",
+      "number": 121,
+      "name": "Pupaspire",
+      "types": [
+        "Bug",
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 396,
+      "passive": "Altruistic",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/pupaspire",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/pupaspire.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "chrypunzel",
+      "number": 122,
+      "name": "Chrypunzel",
+      "types": [
+        "Bug",
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": 512,
+      "passive": "Starfall",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/chrypunzel",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/chrypunzel.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "dwarvert",
+      "number": 125,
+      "name": "Dwarvert",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": null,
+      "baseStatTotal": null,
+      "passive": "Cheerful",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/dwarvert",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dwarvert.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "durgeode",
+      "number": 128,
+      "name": "Durgeode",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "New",
+      "baseStats": null,
+      "baseStatTotal": null,
+      "passive": "",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/durgeode",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "petulip",
+      "number": 133,
+      "name": "Petulip",
+      "types": [
+        "Flora"
+      ],
+      "rarity": "Mythical",
+      "baseStats": null,
+      "baseStatTotal": 380,
+      "passive": "Savage",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/petulip",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/petulip.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "furiflor",
+      "number": 134,
+      "name": "Furiflor",
+      "types": [
+        "Flora"
+      ],
+      "rarity": "Mythical",
+      "baseStats": null,
+      "baseStatTotal": 490,
+      "passive": "Floromancy",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/furiflor",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/furiflor.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "liligard",
+      "number": 135,
+      "name": "Liligard",
+      "types": [
+        "Flora",
+        "Metal"
+      ],
+      "rarity": "Mythical",
+      "baseStats": null,
+      "baseStatTotal": 600,
+      "passive": "Captivating",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/liligard",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/liligard.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "victrious",
+      "number": 136,
+      "name": "Victrious",
+      "types": [
+        "Flora"
+      ],
+      "rarity": "Legendary",
+      "baseStats": null,
+      "baseStatTotal": 570,
+      "passive": "Natures Aura",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/victrious",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/victrious.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "serrukey",
+      "number": 137,
+      "name": "Serrukey",
+      "types": [
+        "Metal",
+        "Martial"
+      ],
+      "rarity": "Mythical",
+      "baseStats": null,
+      "baseStatTotal": 600,
+      "passive": "Victory Lap",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/serrukey",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/serrukey.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "puppetear",
+      "number": 138,
+      "name": "Puppetear",
+      "types": [
+        "Dark"
+      ],
+      "rarity": "Mythical",
+      "baseStats": null,
+      "baseStatTotal": 600,
+      "passive": "Unnerving",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/puppetear",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/puppetear.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "jestear",
+      "number": 139,
+      "name": "Jestear",
+      "types": [
+        "Dark",
+        "Psychic"
+      ],
+      "rarity": "Mythical",
+      "baseStats": null,
+      "baseStatTotal": 630,
+      "passive": "Unnerving",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/jestear",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/jestear.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    },
+    {
+      "id": "swordvereign",
+      "number": 140,
+      "name": "Swordvereign",
+      "types": [
+        "Earth",
+        "Metal"
+      ],
+      "rarity": "Legendary",
+      "baseStats": null,
+      "baseStatTotal": 580,
+      "passive": "Slasher",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/database/eleons/swordvereign",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/swordvereign.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "verified": false,
+      "dataStatus": "community-index-only"
+    }
+  ]
+}

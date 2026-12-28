@@ -66,10 +66,10 @@ function App() {
   const [defender, setDefender] = useState({ name: "Opponent", hp: 180, defense: 70, magicDefense: 70 });
   const [move, setMove] = useState({ ...DEFAULT_MOVE });
   const [mods, setMods] = useState({ stab: 1.5, effectiveness: 1, other: 1, critical: 1 });
-  const [battle, setBattle] = useState(() => createShowdownBattle([starterData.eleons[0]], [starterData.eleons[2]]));
+  const [battle, setBattle] = useState(() => createShowdownBattle([starterData.eleons.find(e => e.name === "Vinuki")], [starterData.eleons.find(e => e.name === "Scoraptor")]));
   const [battleAnimation, setBattleAnimation] = useState(false);
   const [battlePlayerId, setBattlePlayerId] = useState(starterData.eleons[0].id);
-  const [battleEnemyId, setBattleEnemyId] = useState(starterData.eleons[2].id);
+  const [battleEnemyId, setBattleEnemyId] = useState(starterData.eleons.find(e => e.name === "Scoraptor").id);
 
   React.useEffect(() => save("es-roster", roster), [roster]);
   React.useEffect(() => save("es-team", team), [team]);
@@ -157,9 +157,9 @@ function App() {
     const lead = complete.find(e => e.id === playerId) ?? starterData.eleons[0];
     const playerTeam = picked.length ? picked : [lead];
     const playerIds = new Set(playerTeam.map(e => e.id));
-    const enemyLead = complete.find(e => e.id === enemyId && !playerIds.has(e.id)) ?? complete.find(e => !playerIds.has(e.id)) ?? starterData.eleons[2];
+    const enemyLead = complete.find(e => e.id === enemyId && !playerIds.has(e.id)) ?? complete.find(e => !playerIds.has(e.id)) ?? starterData.eleons.find(e => e.name === "Scoraptor");
     const enemyTeam = [enemyLead, ...complete.filter(e => e.id !== enemyLead.id && !playerIds.has(e.id))].slice(0, 6);
-    return { playerTeam, enemyTeam: enemyTeam.length ? enemyTeam : [starterData.eleons[2]] };
+    return { playerTeam, enemyTeam: enemyTeam.length ? enemyTeam : [starterData.eleons.find(e => e.name === "Scoraptor")] };
   }
   function runBattleAction(action) {
     setBattleAnimation(true);

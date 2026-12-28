@@ -14257,6 +14257,1926 @@
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/swordvereign.webp",
       "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
       "dataStatus": "community-recorded-full-stats-learnset"
+    },
+    {
+      "id": "cutiquill",
+      "number": 14,
+      "name": "Cutiquill",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 85,
+        "attack": 20,
+        "defense": 75,
+        "magicAttack": 25,
+        "magicDefense": 70,
+        "speed": 25
+      },
+      "passive": "Abrasive",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/cutiquill.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "quiquill",
+      "number": 15,
+      "name": "Quiquill",
+      "types": [
+        "Earth",
+        "Flora"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 110,
+        "attack": 50,
+        "defense": 110,
+        "magicAttack": 45,
+        "magicDefense": 105,
+        "speed": 35
+      },
+      "passive": "Abrasive",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/quiquill.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "decompear",
+      "number": 29,
+      "name": "Decompear",
+      "types": [
+        "Flora",
+        "Toxic"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 61,
+        "attack": 43,
+        "defense": 46,
+        "magicAttack": 82,
+        "magicDefense": 48,
+        "speed": 65
+      },
+      "passive": "Point Blank",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/decompear.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "pestipith",
+      "number": 30,
+      "name": "Pestipith",
+      "types": [
+        "Flora",
+        "Toxic"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 88,
+        "attack": 55,
+        "defense": 62,
+        "magicAttack": 106,
+        "magicDefense": 69,
+        "speed": 115
+      },
+      "passive": "Point Blank",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/pestipith.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "malcider",
+      "number": 31,
+      "name": "Malcider",
+      "types": [
+        "Flora",
+        "Mystic"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 77,
+        "attack": 21,
+        "defense": 23,
+        "magicAttack": 44,
+        "magicDefense": 49,
+        "speed": 66
+      },
+      "passive": "Shed Away",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/malcider.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "peelagon",
+      "number": 32,
+      "name": "Peelagon",
+      "types": [
+        "Flora",
+        "Mystic"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 81,
+        "attack": 33,
+        "defense": 89,
+        "magicAttack": 93,
+        "magicDefense": 94,
+        "speed": 97
+      },
+      "passive": "Shed Away",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/peelagon.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "minarch",
+      "number": 35,
+      "name": "Minarch",
+      "types": [
+        "Soul"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 58,
+        "attack": 39,
+        "defense": 55,
+        "magicAttack": 53,
+        "magicDefense": 68,
+        "speed": 52
+      },
+      "passive": "Observant",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/minarch.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "squachess",
+      "number": 36,
+      "name": "Squachess",
+      "types": [
+        "Soul"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 84,
+        "attack": 48,
+        "defense": 78,
+        "magicAttack": 75,
+        "magicDefense": 101,
+        "speed": 84
+      },
+      "passive": "Observant",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/squachess.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "finghoul",
+      "number": 37,
+      "name": "Finghoul",
+      "types": [
+        "Soul",
+        "Basic"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 48,
+        "attack": 45,
+        "defense": 35,
+        "magicAttack": 40,
+        "magicDefense": 42,
+        "speed": 95
+      },
+      "passive": "Weasel Out",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/finghoul.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "dullahand",
+      "number": 38,
+      "name": "Dullahand",
+      "types": [
+        "Soul",
+        "Basic"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 72,
+        "attack": 75,
+        "defense": 60,
+        "magicAttack": 55,
+        "magicDefense": 62,
+        "speed": 126
+      },
+      "passive": "Quick Wit",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dullahand.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "dewplett",
+      "number": 50,
+      "name": "Dewplett",
+      "types": [
+        "Water",
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 58,
+        "attack": 24,
+        "defense": 42,
+        "magicAttack": 62,
+        "magicDefense": 71,
+        "speed": 56
+      },
+      "passive": "Hydrate",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dewplett.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "pitcherine",
+      "number": 51,
+      "name": "Pitcherine",
+      "types": [
+        "Water",
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 78,
+        "attack": 31,
+        "defense": 56,
+        "magicAttack": 83,
+        "magicDefense": 96,
+        "speed": 72
+      },
+      "passive": "Hydrate",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/pitcherine.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "fountal",
+      "number": 52,
+      "name": "Fountal",
+      "types": [
+        "Water",
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 104,
+        "attack": 37,
+        "defense": 65,
+        "magicAttack": 108,
+        "magicDefense": 122,
+        "speed": 76
+      },
+      "passive": "Captivating",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/fountal.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "squirumpit",
+      "number": 55,
+      "name": "Squirumpit",
+      "types": [
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 75,
+        "attack": 29,
+        "defense": 65,
+        "magicAttack": 68,
+        "magicDefense": 78,
+        "speed": 50
+      },
+      "passive": "Emergency Rations",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/squirumpit.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "squirumptious",
+      "number": 56,
+      "name": "Squirumptious",
+      "types": [
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 105,
+        "attack": 39,
+        "defense": 88,
+        "magicAttack": 103,
+        "magicDefense": 105,
+        "speed": 60
+      },
+      "passive": "Emergency Rations",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/squirumptious.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morfur",
+      "number": 60,
+      "name": "Morfur",
+      "types": [
+        "Basic"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 62,
+        "attack": 40,
+        "defense": 45,
+        "magicAttack": 60,
+        "magicDefense": 55,
+        "speed": 60
+      },
+      "passive": "Versatile",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morfur.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morthorn",
+      "number": 61,
+      "name": "Morthorn",
+      "types": [
+        "Flora"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 85,
+        "attack": 125,
+        "defense": 75,
+        "magicAttack": 45,
+        "magicDefense": 80,
+        "speed": 120
+      },
+      "passive": "Grow",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morthorn.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morfloat",
+      "number": 62,
+      "name": "Morfloat",
+      "types": [
+        "Water"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 85,
+        "attack": 45,
+        "defense": 80,
+        "magicAttack": 125,
+        "magicDefense": 75,
+        "speed": 120
+      },
+      "passive": "Hydrate",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morfloat.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morblitz",
+      "number": 63,
+      "name": "Morblitz",
+      "types": [
+        "Fire"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 80,
+        "attack": 110,
+        "defense": 45,
+        "magicAttack": 115,
+        "magicDefense": 45,
+        "speed": 135
+      },
+      "passive": "Scorch",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morblitz.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morspark",
+      "number": 64,
+      "name": "Morspark",
+      "types": [
+        "Electric"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 50,
+        "attack": 105,
+        "defense": 75,
+        "magicAttack": 100,
+        "magicDefense": 70,
+        "speed": 130
+      },
+      "passive": "Superconductor",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morspark.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morswirl",
+      "number": 65,
+      "name": "Morswirl",
+      "types": [
+        "Frost"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 85,
+        "attack": 25,
+        "defense": 85,
+        "magicAttack": 80,
+        "magicDefense": 155,
+        "speed": 100
+      },
+      "passive": "Chunky",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morswirl.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morquartz",
+      "number": 66,
+      "name": "Morquartz",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 85,
+        "attack": 80,
+        "defense": 155,
+        "magicAttack": 25,
+        "magicDefense": 85,
+        "speed": 100
+      },
+      "passive": "Geospeed",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morquartz.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morslice",
+      "number": 67,
+      "name": "Morslice",
+      "types": [
+        "Metal"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 55,
+        "attack": 150,
+        "defense": 150,
+        "magicAttack": 40,
+        "magicDefense": 55,
+        "speed": 80
+      },
+      "passive": "Slasher",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morslice.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morsilk",
+      "number": 68,
+      "name": "Morsilk",
+      "types": [
+        "Bug"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 75,
+        "attack": 65,
+        "defense": 115,
+        "magicAttack": 110,
+        "magicDefense": 55,
+        "speed": 110
+      },
+      "passive": "See-through",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morsilk.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morfloof",
+      "number": 69,
+      "name": "Morfloof",
+      "types": [
+        "Air"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 120,
+        "attack": 60,
+        "defense": 65,
+        "magicAttack": 65,
+        "magicDefense": 70,
+        "speed": 150
+      },
+      "passive": "Gale Glider",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morfloof.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morbrave",
+      "number": 70,
+      "name": "Morbrave",
+      "types": [
+        "Martial"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 100,
+        "attack": 165,
+        "defense": 100,
+        "magicAttack": 45,
+        "magicDefense": 35,
+        "speed": 85
+      },
+      "passive": "Adrenaline Rush",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morbrave.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morgician",
+      "number": 71,
+      "name": "Morgician",
+      "types": [
+        "Psychic"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 75,
+        "attack": 70,
+        "defense": 55,
+        "magicAttack": 130,
+        "magicDefense": 90,
+        "speed": 110
+      },
+      "passive": "Magic Rebound",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morgician.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morsplit",
+      "number": 72,
+      "name": "Morsplit",
+      "types": [
+        "Dark"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 110,
+        "attack": 105,
+        "defense": 75,
+        "magicAttack": 45,
+        "magicDefense": 75,
+        "speed": 120
+      },
+      "passive": "Two Heads",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morsplit.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morcrylic",
+      "number": 73,
+      "name": "Morcrylic",
+      "types": [
+        "Toxic"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 145,
+        "attack": 65,
+        "defense": 35,
+        "magicAttack": 120,
+        "magicDefense": 140,
+        "speed": 25
+      },
+      "passive": "Toxic Skin",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morcrylic.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morfiesta",
+      "number": 74,
+      "name": "Morfiesta",
+      "types": [
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 85,
+        "attack": 200,
+        "defense": 45,
+        "magicAttack": 65,
+        "magicDefense": 65,
+        "speed": 70
+      },
+      "passive": "Radiant Absorption",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morfiesta.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "mormyth",
+      "number": 75,
+      "name": "Mormyth",
+      "types": [
+        "Mystic"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 85,
+        "attack": 65,
+        "defense": 45,
+        "magicAttack": 200,
+        "magicDefense": 65,
+        "speed": 70
+      },
+      "passive": "Detox",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/mormyth.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "morsanct",
+      "number": 76,
+      "name": "Morsanct",
+      "types": [
+        "Soul"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 111,
+        "attack": 82,
+        "defense": 63,
+        "magicAttack": 130,
+        "magicDefense": 62,
+        "speed": 82
+      },
+      "passive": "Life Drainer",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/morsanct.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "lampurr",
+      "number": 77,
+      "name": "Lampurr",
+      "types": [
+        "Fairy",
+        "Soul"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 67,
+        "attack": 55,
+        "defense": 73,
+        "magicAttack": 29,
+        "magicDefense": 52,
+        "speed": 66
+      },
+      "passive": "Magnified",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/lampurr.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "illumeow",
+      "number": 78,
+      "name": "Illumeow",
+      "types": [
+        "Fairy",
+        "Soul"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 80,
+        "attack": 83,
+        "defense": 100,
+        "magicAttack": 62,
+        "magicDefense": 67,
+        "speed": 93
+      },
+      "passive": "Magnified",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/illumeow.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "onigrain",
+      "number": 81,
+      "name": "Onigrain",
+      "types": [
+        "Flora",
+        "Basic"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 67,
+        "attack": 71,
+        "defense": 43,
+        "magicAttack": 28,
+        "magicDefense": 51,
+        "speed": 74
+      },
+      "passive": "Snatcher",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/onigrain.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "onisage",
+      "number": 82,
+      "name": "Onisage",
+      "types": [
+        "Flora",
+        "Martial"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 92,
+        "attack": 102,
+        "defense": 81,
+        "magicAttack": 40,
+        "magicDefense": 75,
+        "speed": 95
+      },
+      "passive": "Mastery",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/onisage.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "geoddler",
+      "number": 83,
+      "name": "Geoddler",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 48,
+        "attack": 27,
+        "defense": 45,
+        "magicAttack": 62,
+        "magicDefense": 58,
+        "speed": 40
+      },
+      "passive": "Crystal Clear",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/geoddler.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "shystal",
+      "number": 84,
+      "name": "Shystal",
+      "types": [
+        "Earth"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 40,
+        "attack": 20,
+        "defense": 105,
+        "magicAttack": 50,
+        "magicDefense": 105,
+        "speed": 70
+      },
+      "passive": "Crystal Clear",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/shystal.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "umbrystal",
+      "number": 85,
+      "name": "Umbrystal",
+      "types": [
+        "Earth",
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 91,
+        "attack": 45,
+        "defense": 88,
+        "magicAttack": 116,
+        "magicDefense": 112,
+        "speed": 68
+      },
+      "passive": "Crystal Clear",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/umbrystal.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "scentcer",
+      "number": 88,
+      "name": "Scentcer",
+      "types": [
+        "Psychic",
+        "Metal"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 98,
+        "attack": 11,
+        "defense": 99,
+        "magicAttack": 19,
+        "magicDefense": 102,
+        "speed": 12
+      },
+      "passive": "Celestial Veil",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/scentcer.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "mabakure",
+      "number": 89,
+      "name": "Mabakure",
+      "types": [
+        "Psychic",
+        "Metal"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 106,
+        "attack": 13,
+        "defense": 107,
+        "magicAttack": 109,
+        "magicDefense": 114,
+        "speed": 14
+      },
+      "passive": "Celestial Veil",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/mabakure.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "inscenchant",
+      "number": 90,
+      "name": "Inscenchant",
+      "types": [
+        "Psychic",
+        "Metal"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 117,
+        "attack": 15,
+        "defense": 118,
+        "magicAttack": 121,
+        "magicDefense": 123,
+        "speed": 16
+      },
+      "passive": "Celestial Veil",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/inscenchant.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "dworlug",
+      "number": 91,
+      "name": "Dworlug",
+      "types": [
+        "Metal"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 58,
+        "attack": 165,
+        "defense": 30,
+        "magicAttack": 25,
+        "magicDefense": 25,
+        "speed": 30
+      },
+      "passive": "Raw Power",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dworlug.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "dworlord",
+      "number": 92,
+      "name": "Dworlord",
+      "types": [
+        "Metal",
+        "Martial"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 58,
+        "attack": 165,
+        "defense": 30,
+        "magicAttack": 25,
+        "magicDefense": 25,
+        "speed": 30
+      },
+      "passive": "Raw Power",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dworlord.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "marollimo",
+      "number": 93,
+      "name": "Marollimo",
+      "types": [
+        "Basic",
+        "Flora"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 103,
+        "attack": 66,
+        "defense": 86,
+        "magicAttack": 66,
+        "magicDefense": 86,
+        "speed": 50
+      },
+      "passive": "Chunky",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/marollimo.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "araktid",
+      "number": 94,
+      "name": "Araktid",
+      "types": [
+        "Bug",
+        "Psychic"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 52,
+        "attack": 32,
+        "defense": 30,
+        "magicAttack": 82,
+        "magicDefense": 55,
+        "speed": 69
+      },
+      "passive": "Ill Fortune",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/araktid.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "orbacle",
+      "number": 95,
+      "name": "Orbacle",
+      "types": [
+        "Bug",
+        "Psychic"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 87,
+        "attack": 39,
+        "defense": 68,
+        "magicAttack": 112,
+        "magicDefense": 91,
+        "speed": 97
+      },
+      "passive": "Ill Fortune",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/orbacle.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "crotoxic",
+      "number": 96,
+      "name": "Crotoxic",
+      "types": [
+        "Toxic",
+        "Psychic"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 115,
+        "attack": 23,
+        "defense": 79,
+        "magicAttack": 31,
+        "magicDefense": 108,
+        "speed": 17
+      },
+      "passive": "Poisonous",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/crotoxic.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "alchetoad",
+      "number": 97,
+      "name": "Alchetoad",
+      "types": [
+        "Toxic",
+        "Psychic"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 132,
+        "attack": 39,
+        "defense": 92,
+        "magicAttack": 76,
+        "magicDefense": 121,
+        "speed": 43
+      },
+      "passive": "Poisonous",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/alchetoad.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "curiossum",
+      "number": 98,
+      "name": "Curiossum",
+      "types": [
+        "Electric",
+        "Dark"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 48,
+        "attack": 60,
+        "defense": 72,
+        "magicAttack": 85,
+        "magicDefense": 62,
+        "speed": 70
+      },
+      "passive": "Observant",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/curiossum.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "steingrat",
+      "number": 99,
+      "name": "Steingrat",
+      "types": [
+        "Electric",
+        "Dark"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 69,
+        "attack": 77,
+        "defense": 89,
+        "magicAttack": 111,
+        "magicDefense": 94,
+        "speed": 97
+      },
+      "passive": "Observant",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/steingrat.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "ursinder",
+      "number": 100,
+      "name": "Ursinder",
+      "types": [
+        "Fire",
+        "Basic"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 130,
+        "attack": 60,
+        "defense": 60,
+        "magicAttack": 35,
+        "magicDefense": 50,
+        "speed": 30
+      },
+      "passive": "Chunky",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/ursinder.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "pyrurnace",
+      "number": 101,
+      "name": "Pyrurnace",
+      "types": [
+        "Fire",
+        "Basic"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 160,
+        "attack": 120,
+        "defense": 70,
+        "magicAttack": 60,
+        "magicDefense": 100,
+        "speed": 35
+      },
+      "passive": "Chunky",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/pyrurnace.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "salagmite",
+      "number": 102,
+      "name": "Salagmite",
+      "types": [
+        "Earth",
+        "Water"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 58,
+        "attack": 32,
+        "defense": 61,
+        "magicAttack": 68,
+        "magicDefense": 58,
+        "speed": 50
+      },
+      "passive": "Hydrodynamic",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/salagmite.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "dreadrakel",
+      "number": 103,
+      "name": "Dreadrakel",
+      "types": [
+        "Water",
+        "Earth"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 90,
+        "attack": 42,
+        "defense": 94,
+        "magicAttack": 112,
+        "magicDefense": 94,
+        "speed": 66
+      },
+      "passive": "Hydrodynamic",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dreadrakel.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "jackabean",
+      "number": 104,
+      "name": "Jackabean",
+      "types": [
+        "Flora"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 57,
+        "attack": 39,
+        "defense": 48,
+        "magicAttack": 62,
+        "magicDefense": 54,
+        "speed": 58
+      },
+      "passive": "Grow",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/jackabean.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "stalkabean",
+      "number": 105,
+      "name": "Stalkabean",
+      "types": [
+        "Flora",
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 78,
+        "attack": 42,
+        "defense": 69,
+        "magicAttack": 118,
+        "magicDefense": 91,
+        "speed": 81
+      },
+      "passive": "Grow",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/stalkabean.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "hopstalk",
+      "number": 106,
+      "name": "Hopstalk",
+      "types": [
+        "Flora",
+        "Dark"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 95,
+        "attack": 88,
+        "defense": 80,
+        "magicAttack": 40,
+        "magicDefense": 76,
+        "speed": 100
+      },
+      "passive": "Grow",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/hopstalk.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "watafungi",
+      "number": 107,
+      "name": "Watafungi",
+      "types": [
+        "Toxic",
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 105,
+        "attack": 35,
+        "defense": 120,
+        "magicAttack": 50,
+        "magicDefense": 50,
+        "speed": 70
+      },
+      "passive": "Poisonous",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/watafungi.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "supafungi",
+      "number": 108,
+      "name": "Supafungi",
+      "types": [
+        "Toxic",
+        "Fairy"
+      ],
+      "rarity": "Common",
+      "baseStats": {
+        "hp": 120,
+        "attack": 35,
+        "defense": 120,
+        "magicAttack": 50,
+        "magicDefense": 50,
+        "speed": 70
+      },
+      "passive": "Hydrate",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/supafungi.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "caterpen",
+      "number": 109,
+      "name": "Caterpen",
+      "types": [
+        "Bug",
+        "Soul"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 46,
+        "attack": 34,
+        "defense": 33,
+        "magicAttack": 29,
+        "magicDefense": 39,
+        "speed": 73
+      },
+      "passive": "Unfiltered",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/caterpen.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "tomesalis",
+      "number": 110,
+      "name": "Tomesalis",
+      "types": [
+        "Bug",
+        "Soul"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 62,
+        "attack": 43,
+        "defense": 57,
+        "magicAttack": 49,
+        "magicDefense": 60,
+        "speed": 78
+      },
+      "passive": "Unfiltered",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/tomesalis.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "gengatome",
+      "number": 111,
+      "name": "Gengatome",
+      "types": [
+        "Bug",
+        "Soul"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 80,
+        "attack": 57,
+        "defense": 74,
+        "magicAttack": 94,
+        "magicDefense": 85,
+        "speed": 96
+      },
+      "passive": "Readjust",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/gengatome.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "ninark",
+      "number": 112,
+      "name": "Ninark",
+      "types": [
+        "Water"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 49,
+        "attack": 54,
+        "defense": 40,
+        "magicAttack": 37,
+        "magicDefense": 42,
+        "speed": 86
+      },
+      "passive": "Life Drainer",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/ninark.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "narcloak",
+      "number": 113,
+      "name": "Narcloak",
+      "types": [
+        "Water",
+        "Dark"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 64,
+        "attack": 74,
+        "defense": 52,
+        "magicAttack": 59,
+        "magicDefense": 55,
+        "speed": 103
+      },
+      "passive": "Life Drainer",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/narcloak.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "ninjalus",
+      "number": 114,
+      "name": "Ninjalus",
+      "types": [
+        "Water",
+        "Dark"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 80,
+        "attack": 99,
+        "defense": 70,
+        "magicAttack": 79,
+        "magicDefense": 72,
+        "speed": 123
+      },
+      "passive": "Life Drainer",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/ninjalus.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "lurmaw",
+      "number": 115,
+      "name": "Lurmaw",
+      "types": [
+        "Flora"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 60,
+        "attack": 30,
+        "defense": 45,
+        "magicAttack": 80,
+        "magicDefense": 55,
+        "speed": 40
+      },
+      "passive": "Unfiltered",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/lurmaw.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "duetrap",
+      "number": 116,
+      "name": "Duetrap",
+      "types": [
+        "Flora",
+        "Mystic"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 80,
+        "attack": 75,
+        "defense": 50,
+        "magicAttack": 100,
+        "magicDefense": 60,
+        "speed": 55
+      },
+      "passive": "Two Heads",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/duetrap.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "bouquedra",
+      "number": 117,
+      "name": "Bouquedra",
+      "types": [
+        "Flora",
+        "Mystic"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 95,
+        "attack": 130,
+        "defense": 70,
+        "magicAttack": 135,
+        "magicDefense": 90,
+        "speed": 80
+      },
+      "passive": "Incendiary",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/bouquedra.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "zapfee",
+      "number": 118,
+      "name": "Zapfee",
+      "types": [
+        "Bug"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 106,
+        "attack": 91,
+        "defense": 85,
+        "magicAttack": 44,
+        "magicDefense": 65,
+        "speed": 33
+      },
+      "passive": "Chunky",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/zapfee.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "stingadin",
+      "number": 119,
+      "name": "Stingadin",
+      "types": [
+        "Bug",
+        "Electric"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 106,
+        "attack": 120,
+        "defense": 80,
+        "magicAttack": 54,
+        "magicDefense": 60,
+        "speed": 94
+      },
+      "passive": "Adrenaline Rush",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/stingadin.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "taddlefly",
+      "number": 120,
+      "name": "Taddlefly",
+      "types": [
+        "Bug",
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 42,
+        "attack": 25,
+        "defense": 35,
+        "magicAttack": 68,
+        "magicDefense": 48,
+        "speed": 66
+      },
+      "passive": "Altruistic",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/taddlefly.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "pupaspire",
+      "number": 121,
+      "name": "Pupaspire",
+      "types": [
+        "Bug",
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 58,
+        "attack": 34,
+        "defense": 49,
+        "magicAttack": 96,
+        "magicDefense": 70,
+        "speed": 89
+      },
+      "passive": "Altruistic",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/pupaspire.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "chrypunzel",
+      "number": 122,
+      "name": "Chrypunzel",
+      "types": [
+        "Bug",
+        "Fairy"
+      ],
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 75,
+        "attack": 39,
+        "defense": 60,
+        "magicAttack": 128,
+        "magicDefense": 94,
+        "speed": 116
+      },
+      "passive": "Starfall",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/chrypunzel.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
+    },
+    {
+      "id": "furiflor",
+      "number": 134,
+      "name": "Furiflor",
+      "types": [
+        "Flora"
+      ],
+      "rarity": "Mythical",
+      "baseStats": {
+        "hp": 65,
+        "attack": 145,
+        "defense": 62,
+        "magicAttack": 33,
+        "magicDefense": 45,
+        "speed": 140
+      },
+      "passive": "Floromancy",
+      "hiddenPassive": "",
+      "learnset": [],
+      "source": "https://eleon.wiki/base-stats/",
+      "verified": false,
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/furiflor.webp",
+      "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
+      "dataStatus": "community-recorded-base-stats"
     }
   ]
 }

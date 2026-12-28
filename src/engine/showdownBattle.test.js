@@ -50,7 +50,7 @@ test("decrements PP for both sides after a move is used", () => {
 });
 
 test("misses when the accuracy check fails", () => {
-  const attacker = { ...vinuki, learnset: [{ ...vinuki.learnset[0], accuracy: 50 }] };
+  const attacker = { ...vinuki, learnset: [{ ...vinuki.learnset[0], accuracy: 50, effect: "" }] };
   const defender = { ...cascub, learnset: cascub.learnset.map(move => ({ ...move })) };
   const battle = createShowdownBattle([attacker], [defender]);
   const next = resolveShowdownTurn(battle, { type: "move", move: attacker.learnset[0].name }, 50, 0.92, () => 0.99);
@@ -600,24 +600,26 @@ test("multi-hit attacks stop immediately when the first strike knocks out the ta
 
 test("Forcefield blocks the next damaging move and then expires", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const target = { ...cascub, learnset: [] };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Swipe"] }], [{ eleon: target, moves: ["Forcefield"] }]);
-  const shielded = resolveShowdownTurn(battle, { type: "move", move: "Forcefield" }, 50, 1, () => 0.99);
-  assert.equal(shielded.left.team[0].shieldTurns, 1);
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Swipe"] }], [{ eleon: cascub, moves: ["Forcefield"] }]);
+  const shielded = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
+  assert.equal(shielded.right.team[0].shieldTurns, 1);
+  const before = shielded.right.team[0].hp;
   const blocked = resolveShowdownTurn(shielded, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
-  assert.equal(blocked.left.team[0].hp, shielded.left.team[0].hp);
-  assert.equal(blocked.left.team[0].shieldTurns, 0);
+  assert.equal(blocked.right.team[0].hp, before);
+  assert.equal(blocked.right.team[0].shieldTurns, 0);
   assert.ok(blocked.log.some(line => line.includes("Forcefield blocked Swipe")));
 });
 
-test("Mystic Shield blocks the next Special move but not a Physical move", () => {
+test("Mystic Shield blocks the next Special move", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const target = { ...cascub, learnset: [] };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Fireball", "Swipe"] }], [{ eleon: target, moves: ["Mystic Shield"] }]);
-  const shielded = resolveShowdownTurn(battle, { type: "move", move: "Mystic Shield" }, 50, 1, () => 0.99);
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Fireball"] }], [{ eleon: cascub, moves: ["Mystic Shield"] }]);
+  const shielded = resolveShowdownTurn(battle, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
+  assert.equal(shielded.right.team[0].magicShieldTurns, 1);
+  const before = shielded.right.team[0].hp;
   const blocked = resolveShowdownTurn(shielded, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
-  assert.equal(blocked.left.team[0].hp, shielded.left.team[0].hp);
-  assert.equal(blocked.left.team[0].magicShieldTurns, 0);
+  assert.equal(blocked.right.team[0].hp, before);
+  assert.equal(blocked.right.team[0].magicShieldTurns, 0);
+  assert.ok(blocked.log.some(line => line.includes("Mystic Shield blocked Fireball")));
 });
 
 test("Abyssal Edge pierces Forcefield and never misses", () => {

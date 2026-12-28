@@ -62,7 +62,10 @@ function activateEntryPassive(state, member) {
   const passive = member?.passive;
   const terrain = passive === "Flowerfall" ? "Overgrown" : passive === "Rainfall" ? "Flooded" : passive === "Ashfall" ? "Burning" : passive === "Snowfall" ? "Icy" : null;
   const side = state.left.team.includes(member) ? "left" : "right";
-  if (passive === "Gale Storm") {
+  if (passive === "Starfall") {
+    state.field = { terrain: "Enchanted", turns: 5 };
+    state.log.push(member.name + "'s Starfall enchanted the battlefield for 5 turns!");
+  } else if (passive === "Gale Storm") {
     state.field = { terrain: "Gale Storm", turns: 0, sourceSide: side };
     state.log.push(member.name + "'s Gale Storm empowered Air skills and blocked priority attacks!");
   } else if (terrain) {
@@ -305,6 +308,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.status = null;
     state.log.push(actor.name + " thawed out!");
   }
+  const effectiveType = actor.passive === "Enlighten" && move.type === "Basic" ? "Fairy" : move.type;
   const targetPassive = String(target.passive ?? "");
   const absorbType = targetPassive === "Hydrate" ? "Water" : targetPassive === "Flame Absorber" ? "Fire" : targetPassive === "Growth Absorber" ? "Flora" : null;
   if (absorbType && move.type === absorbType) {
@@ -313,26 +317,26 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(target.name + "'s " + targetPassive + " absorbed " + absorbType + " and restored " + healing + " HP!");
     return;
   }
-  if (targetPassive === "Incendiary" && move.type === "Fire") {
+  if (targetPassive === "Incendiary" && effectiveType === "Fire") {
     target.incendiaryBoost = 1.5;
     state.log.push(target.name + "'s Incendiary absorbed Fire and boosted its Fire damage!");
     return;
   }
-  if (targetPassive === "Superconductor" && move.type === "Electric") {
+  if (targetPassive === "Superconductor" && effectiveType === "Electric") {
     applyStatChange(state, target, "Magic Attack", 1, "Superconductor");
     state.log.push(target.name + "'s Superconductor absorbed Electric!");
     return;
   }
-  if (targetPassive === "Radiant Absorption" && move.type === "Fairy") {
+  if (targetPassive === "Radiant Absorption" && effectiveType === "Fairy") {
     state.log.push(target.name + "'s Radiant Absorption nullified Fairy damage!");
     return;
   }
-  if (targetPassive === "Gale Glider" && move.type === "Air") {
+  if (targetPassive === "Gale Glider" && effectiveType === "Air") {
     applyStatChange(state, target, "Speed", 1, "Gale Glider");
     state.log.push(target.name + "'s Gale Glider absorbed Air!");
     return;
   }
-  if (targetPassive === "Detox" && move.type === "Toxic") {
+  if (targetPassive === "Detox" && effectiveType === "Toxic") {
     state.log.push(target.name + "'s Detox nullified Toxic damage!");
     return;
   }
@@ -342,7 +346,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const readjusted = actor.passive === "Readjust" && actor.lastMove === move.name && actor.lastMoveMissed;
   const pointBlank = actor.passive === "Point Blank" && move.category === "special";
   const galeAccuracy = actor.passive === "Gale Storm" && move.type === "Air";
-  const protectedByGale = state.field?.terrain === "Gale Storm" && state.field.sourceSide === targetSide && movePriorityValue(move, actor) > 0;
+  const protectedByGale = (state.field?.terrain === "Gale Storm" && state.field.sourceSide === targetSide || target.passive === "Mirage") && movePriorityValue(move, actor) > 0;
   if (protectedByGale) {
     state.log.push(target.name + " was protected from the priority skill by Gale Storm!");
     return;
@@ -357,6 +361,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   actor.lastMoveMissed = false;
   if (move.category === "status" || move.power == null) {
     state.log.push(`${actor.name} used ${move.name}!`);
+    if (target.passive === "Ill Fortune") applyAilment(state, actor, "Poison", target.name + "'s Ill Fortune");
     if (target.passive === "Magic Rebound") {
       state.log.push(target.name + " reflected the Status skill with Magic Rebound!");
       applyRecordedEffect(state, target, actor, move);
@@ -386,7 +391,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const defense = stageStat(target, special ? "magicDefense" : "defense");
   if (actor.passive === "Floromancy" && special && state.field?.terrain === "Overgrown") attack *= 1.3;
   if (actor.passive === "Thermal Power" && !special && state.field?.terrain === "Burning") attack *= 1.3;
-  if (actor.passive === "Gale Storm" && move.type === "Air") attack *= 1.5;
+  if (actor.passive === "Gale Storm" && effectiveType === "Air") attack *= 1.5;
   if (actor.passive === "Incendiary" && move.type === "Fire") attack *= actor.incendiaryBoost ?? 1;
   const criticalChance = /high critical-hit chance/i.test(move.effect ?? "") ? 0.25 : 1 / 24;
   const critical = rng() < criticalChance;
@@ -409,6 +414,9 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (rawPower) result.damage = Math.floor(result.damage * 1.3);
   if (actor.passive === "Amplifier" && soundMove) result.damage = Math.floor(result.damage * 1.3);
   if (mastery) result.damage *= 2;
+  if (actor.passive === "Enlighten" && move.type === "Basic") result.damage = Math.floor(result.damage * 1.3);
+  if (actor.passive === "Two Heads") result.damage = Math.floor(result.damage * 1.25);
+  if (actor.adrenalineBoost > 1) { result.damage = Math.floor(result.damage * actor.adrenalineBoost); actor.adrenalineBoost = 1; }
   if (sharpTeeth || slugger) result.damage = Math.floor(result.damage * 1.3);
   const slashing = actor.passive === "Slasher" && /slash|cleave|splitter/i.test(move.name);
   const savage = actor.passive === "Savage" && move.category === "physical";
@@ -440,6 +448,11 @@ function useMove(state, actorSide, move, level, roll, rng) {
     applyStatChange(state, target, "Defense", 1, "Natures Aura");
     applyStatChange(state, target, "Magic Defense", 2, "Natures Aura");
   }
+  if (actor.passive === "Life Drainer" && move.category === "physical") {
+    const healing = Math.min(actor.maxHp - actor.hp, Math.max(1, Math.floor(finalDamage * 0.25)));
+    actor.hp += healing;
+    if (healing > 0) state.log.push(actor.name + "'s Life Drainer restored " + healing + " HP!");
+  }
   if (/heals? the user by half the damage dealt/i.test(move.effect ?? "")) {
     const healing = Math.min(actor.maxHp - actor.hp, Math.floor(result.damage / 2));
     actor.hp += healing;
@@ -451,6 +464,13 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (target.hp > 0 && target.passive === "Blistering" && move.category === "physical" && rng() < 0.3) {
     applyAilment(state, actor, "Burn", target.name + "'s Blistering");
   }
+  if (target.hp > 0 && target.passive === "Abrasive" && move.category === "physical") {
+    const chip = Math.max(1, Math.floor(actor.maxHp / 8));
+    actor.hp = Math.max(0, actor.hp - chip);
+    state.log.push(actor.name + " took " + chip + " contact damage from Abrasive!");
+  }
+  if (target.hp > 0 && target.passive === "Toxic Skin" && move.category === "physical" && rng() < 0.3) applyAilment(state, actor, "Poison", target.name + "'s Toxic Skin");
+  if (target.hp > 0 && target.passive === "Poisonous" && /bite|chomp|fang|leech|drain/i.test(move.name)) applyAilment(state, actor, "Poison", target.name + "'s Poisonous");
   if (target.hp > 0 && target.passive === "Shock" && move.category === "physical" && rng() < 0.3) {
     applyAilment(state, actor, "Stun", target.name + "'s Shock");
   }

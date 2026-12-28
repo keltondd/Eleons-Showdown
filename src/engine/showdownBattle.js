@@ -535,7 +535,12 @@ function useMove(state, actorSide, move, level, roll, rng) {
   actor.moveUseCounts[move.name] = (actor.moveUseCounts[move.name] ?? 0) + 1;
   if (cofoSureHit) { actor.sureHit = false; if (itemActive(actor, "Cofo Bean")) consumeHeldItem(state, actor, "guaranteed hit"); }
   if (move.category === "status" || move.power == null) {
-    state.log.push(`${actor.name} used ${move.name}!`);
+    if (move.struggle) {
+    const recoil = Math.max(1, Math.floor(finalDamage / 4));
+    actor.hp = Math.max(0, actor.hp - recoil);
+    state.log.push(actor.name + " was hurt by Struggle recoil (" + recoil + " HP)!");
+  }
+  state.log.push(`${actor.name} used ${move.name}!`);
     if (targetPassive === "Ill Fortune") applyAilment(state, actor, "Poison", target.name + "'s Ill Fortune");
     if (targetPassive === "Magic Rebound") {
       state.log.push(target.name + " reflected the Status skill with Magic Rebound!");
@@ -779,7 +784,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
 }
 function chooseCpuMove(member, target) {
   const available = (member?.moves ?? []).filter(move => move.pp > 0);
-  if (!available.length) return null;
+  if (!available.length) return { name: "Struggle", type: "Basic", category: "physical", power: 50, accuracy: 100, pp: 1, maxPp: 1, effect: "A last-resort attack. The user takes recoil damage.", struggle: true };
   return available.map(move => {
     if (move.category === "status" || move.power == null) {
       const useful = !target?.status && !member?.status ? 18 : 4;
@@ -826,7 +831,10 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     if (enemyMove) useMove(next, "right", enemyMove, level, roll, rng);
   } else {
     if (battle.needsSwitch) return battle;
-    const move = player.moves.find(item => item.name === requested.move);
+    const hasUsableMove = player.moves.some(item => item.pp > 0);
+    const move = requested.type === "struggle" && !hasUsableMove
+      ? { name: "Struggle", type: "Basic", category: "physical", power: 50, accuracy: 100, pp: 1, maxPp: 1, effect: "A last-resort attack. The user takes recoil damage.", struggle: true }
+      : player.moves.find(item => item.name === requested.move && item.pp > 0);
     if (!move) return battle;
     const enemy = next.right.team[next.right.activeIndex];
     const enemyMove = chooseCpuMove(enemy, player);

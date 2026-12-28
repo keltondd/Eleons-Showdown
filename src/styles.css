@@ -438,17 +438,6 @@
   height:clamp(112px,14vw,178px);
   flex:0 0 clamp(112px,14vw,178px);
 }
-  position:absolute;
-  left:50%;
-  top:50%;
-  z-index:3;
-  transform:translate(-50%,-50%);
-  padding:7px 13px;
-  border:1px solid #66538e;
-  border-radius:999px;
-  background:#111725e8;
-  box-shadow:0 0 28px #9875d633;
-}
 @media(max-width:760px){
   .showdown-field{
     grid-template-columns:minmax(0,1fr) minmax(0,1fr);

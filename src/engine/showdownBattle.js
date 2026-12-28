@@ -17,6 +17,8 @@ function makeMember(entry) {
     hp: Number(eleon.baseStats.hp),
     maxHp: Number(eleon.baseStats.hp),
     status: null,
+    statusTurns: 0,
+    tauntTurns: 0,
     stages: { attack: 0, defense: 0, magicAttack: 0, magicDefense: 0, speed: 0, accuracy: 0 },
     moves: learned.slice(0, 4).map(move => ({ ...move, pp: Number(move.uses) > 0 ? Number(move.uses) : 20, maxPp: Number(move.uses) > 0 ? Number(move.uses) : 20 }))
   };
@@ -116,12 +118,45 @@ function applyRecordedEffect(state, actor, target, move) {
   }
 }
 
+
+function applyAilment(state, target, ailment, source) {
+  if (target.status) {
+    state.log.push(target.name + " is already affected by " + target.status + ".");
+    return false;
+  }
+  target.status = ailment;
+  state.log.push(target.name + " was afflicted with " + ailment + " by " + source + "!");
+  return true;
+}
+
+function applyEndTurnEffects(state) {
+  for (const side of ["left", "right"]) {
+    const member = state[side].team[state[side].activeIndex];
+    if (!member || member.hp <= 0) continue;
+    if (member.status === "Burn" || member.status === "Poison") {
+      const damage = Math.max(1, Math.floor(member.maxHp / 8));
+      member.hp = Math.max(0, member.hp - damage);
+      state.log.push(member.name + " took " + damage + " " + member.status.toLowerCase() + " damage!");
+      if (member.hp === 0) state.log.push(member.name + " was knocked out by " + member.status.toLowerCase() + "!");
+    }
+    if (member.tauntTurns > 0) {
+      member.tauntTurns -= 1;
+      if (member.tauntTurns === 0) state.log.push(member.name + " is no longer taunted.");
+    }
+  }
+}
+
 function useMove(state, actorSide, move, level, roll, rng) {
   const targetSide = actorSide === "left" ? "right" : "left";
   const actor = state[actorSide].team[state[actorSide].activeIndex];
   const target = state[targetSide].team[state[targetSide].activeIndex];
   if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || move.pp <= 0) return;
   move.pp -= 1;
+  if (actor.status === "Stun") {
+    actor.status = null;
+    state.log.push(actor.name + " is stunned and cannot move!");
+    return;
+  }
   const accuracy = Number(move.accuracy);
   const accuracyMultiplier = stageMultiplier(actor.stages.accuracy ?? 0);
   if (accuracy > 0 && rng() * 100 >= Math.min(100, accuracy * accuracyMultiplier)) {
@@ -131,6 +166,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (move.category === "status" || move.power == null) {
     state.log.push(`${actor.name} used ${move.name}!`);
     applyRecordedEffect(state, actor, target, move);
+    const taunt = move.effect?.match(/Taunts the target for (\\d+) turns/i);
+    if (taunt) { target.tauntTurns = Number(taunt[1]); state.log.push(target.name + " was taunted!"); }
     return;
   }
   const special = move.category === "special" || move.category === "magic";
@@ -152,6 +189,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (healing > 0) state.log.push(actor.name + " drained " + healing + " HP!");
   }
   state.log.push(`${actor.name} used ${move.name}! ${result.damage} damage (${(result.damage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
+  const ailment = move.effect?.match(/(\\d+)% chance to (Burn|Poison|Stun|Paralyze)/i);
+  if (target.hp > 0 && ailment && rng() * 100 < Number(ailment[1])) applyAilment(state, target, ailment[2] === "Paralyze" ? "Stun" : ailment[2], move.name);
   if (target.hp > 0 && move.effect && /chance to (?:lower|raise)/i.test(move.effect)) {
     const chance = Number(move.effect.match(/(\d+)% chance/i)?.[1] ?? 0);
     if (chance && rng() * 100 < chance) applyRecordedEffect(state, actor, target, move);
@@ -207,11 +246,12 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
       const active = next[side].team[next[side].activeIndex];
       const opposing = next[opposingSide].team[next[opposingSide].activeIndex];
       const opposingIndexBefore = next[opposingSide].activeIndex;
-      if (active?.hp > 0 && opposing?.hp > 0 && chosen) useMove(next, side, chosen, level, roll, rng);
+      if (active?.hp > 0 && opposing?.hp > 0 && chosen) { if (active.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(active.name + " is taunted and must use an attacking move!"); else useMove(next, side, chosen, level, roll, rng); }
       // A replacement sent out after a knockout does not get to act in the same turn.
       if (side === "left" && next.right.activeIndex !== opposingIndexBefore) break;
     }
   }
+  applyEndTurnEffects(next);
   if (!alive(next.left.team) || !alive(next.right.team)) {
     next.finished = true;
     next.needsSwitch = false;

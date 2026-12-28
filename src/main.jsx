@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Swords, Users, Calculator, BookOpen, Trophy, Settings, Search, Plus, Trash2, Upload, ChevronRight, Zap, Shield, Heart, Activity, Clock3, Sparkles, Menu, X, Download, Info } from "lucide-react";
 import "./styles.css";
 import starterData from "./data/eleons.json";
+import eleonIndex from "./data/eleonIndex.json";
 import starterMoves from "./data/moves.json";
 import { TYPES, TYPE_CHART, typeEffectiveness } from "./data/typeChart.js";
 import { resolveSimpleTurn } from "./engine/eleonDamage.js";
@@ -42,7 +43,16 @@ function EmptyState({ title, body }) {
 function App() {
   const [page, setPage] = useState("home");
   const [mobileNav, setMobileNav] = useState(false);
-  const [roster, setRoster] = useState(() => { const saved = readSaved("es-roster", []); return saved.length ? saved : starterData.eleons; });
+  const [roster, setRoster] = useState(() => {
+    const starters = new Map(starterData.eleons.map(e => [e.id, e]));
+    const indexed = eleonIndex.eleons.map(e => ({ ...e, ...(starters.get(e.id) ?? {}), sprite: e.sprite, spriteSource: e.spriteSource, baseStatTotal: e.baseStatTotal }));
+    const byId = new Map(indexed.map(e => [e.id, e]));
+    readSaved("es-roster", []).forEach(e => {
+      const current = byId.get(e.id) ?? {};
+      byId.set(e.id, { ...current, ...e, sprite: current.sprite ?? e.sprite, spriteSource: current.spriteSource ?? e.spriteSource });
+    });
+    return [...byId.values()];
+  });
   const [team, setTeam] = useState(() => readSaved("es-team", EMPTY_TEAM));
   const [teamName, setTeamName] = useState(() => readSaved("es-team-name", "My Showdown Team"));
   const [search, setSearch] = useState("");
@@ -103,6 +113,10 @@ function App() {
           passive: e.passive ?? "",
           hiddenPassive: e.hiddenPassive ?? "",
           learnset: Array.isArray(e.learnset) ? e.learnset : [],
+          baseStatTotal: e.baseStatTotal ?? null,
+          sprite: e.sprite ?? null,
+          spriteSource: e.spriteSource ?? "",
+          dataStatus: e.dataStatus ?? "user-import",
           source: e.source ?? "User import",
           verified: Boolean(e.verified)
         }));
@@ -156,7 +170,7 @@ function App() {
           <div className="page-title"><div><span className="eyebrow">PREPARE FOR BATTLE</span><h1>Team Builder</h1><p>Assemble a squad of up to six Eleons. Your team is saved in this browser.</p></div><button className="btn secondary" onClick={exportTeam}><Download size={16}/> Export team</button></div>
           <div className="team-toolbar"><input value={teamName} onChange={e => setTeamName(e.target.value)} aria-label="Team name"/><span className="counter">{teamCount} / 6 MEMBERS</span></div>
           <div className="team-grid">{team.map(slot => <div className="team-slot" key={slot.slot}>{slot.eleon ? <><div className="slot-number">SLOT {String(slot.slot).padStart(2,"0")}</div><div className="eleon-placeholder">{slot.eleon.sprite ? <img src={slot.eleon.sprite} alt={slot.eleon.name} /> : <Sparkles size={28}/>}</div><h3>{slot.eleon.name}</h3><div className="type-row">{(slot.eleon.types || []).map(t => <span className="type-chip" key={t}>{t}</span>)}</div><div className="slot-meta">{slot.eleon.rarity || "Rarity unknown"}</div><div className="slot-actions"><button onClick={() => setEditingSlot(slot.slot)}>Change</button><button className="icon-button danger" onClick={() => updateSlot(slot.slot, null)} aria-label="Remove Eleon"><Trash2 size={15}/></button></div></> : <><div className="slot-number">SLOT {String(slot.slot).padStart(2,"0")}</div><div className="add-circle"><Plus size={25}/></div><h3>Empty slot</h3><p>Add an Eleon to your team</p><button className="btn small secondary" onClick={() => setEditingSlot(slot.slot)}>Select Eleon</button></>}</div>)}</div>
-          {editingSlot && <div className="modal-backdrop" onClick={() => setEditingSlot(null)}><div className="modal" onClick={e => e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">TEAM SLOT {editingSlot}</span><h2>Select an Eleon</h2></div><button className="icon-button" onClick={() => setEditingSlot(null)}><X/></button></div><div className="search-box"><Search size={17}/><input placeholder="Search imported Eleons..." value={search} onChange={e => setSearch(e.target.value)}/></div>{filteredRoster.length ? <div className="roster-results">{filteredRoster.map(e => <button key={e.id} className="roster-result" onClick={() => updateSlot(editingSlot, e)}><div className="result-avatar">{e.sprite ? <img src={e.sprite} alt="" /> : <Sparkles/>}</div><div><b>{e.name}</b><small>{(e.types || []).join(" / ") || "Types not supplied"} · {e.rarity}</small></div><ChevronRight size={17}/></button>)}</div> : <EmptyState title="No matching Eleons" body="Import your EleonStrat-compatible JSON roster in the Database section first."/>}</div></div>}
+          {editingSlot && <div className="modal-backdrop" onClick={() => setEditingSlot(null)}><div className="modal" onClick={e => e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">TEAM SLOT {editingSlot}</span><h2>Select an Eleon</h2></div><button className="icon-button" onClick={() => setEditingSlot(null)}><X/></button></div><div className="search-box"><Search size={17}/><input placeholder="Search all indexed Eleons..." value={search} onChange={e => setSearch(e.target.value)}/></div>{filteredRoster.length ? <div className="roster-results">{filteredRoster.map(e => <button key={e.id} className="roster-result" onClick={() => updateSlot(editingSlot, e)}><div className="result-avatar">{e.sprite ? <img src={e.sprite} alt="" /> : <Sparkles/>}</div><div><b>{e.name}</b><small>{(e.types || []).join(" / ") || "Types not supplied"} · {e.rarity}</small></div><ChevronRight size={17}/></button>)}</div> : <EmptyState title="No matching Eleons" body="Import your EleonStrat-compatible JSON roster in the Database section first."/>}</div></div>}
           <Notice>Move legality, natures, passives, held items, and competitive team validation will activate as verified source records are imported.</Notice>
         </section>}
 
@@ -181,7 +195,7 @@ function App() {
           <Notice>The starter records include source-linked art. The broader species catalogue is being added in verified batches; missing data stays blank rather than guessed.</Notice>
           {importMessage && <div className="success-message">{importMessage}</div>}
           <div className="database-toolbar"><div className="search-box"><Search size={17}/><input placeholder="Search your imported roster..." value={search} onChange={e => setSearch(e.target.value)}/></div><span className="counter">{roster.length} RECORDS</span></div>
-          {filteredRoster.length ? <div className="database-grid">{filteredRoster.map(e => <article className="database-card" key={e.id}><div className="database-art">{e.sprite ? <img src={e.sprite} alt={e.name}/> : <Sparkles size={28}/>}<span>#{String(e.number).padStart(3,"0")}</span></div><div className="database-info"><h3>{e.name}</h3><div className="type-row">{(e.types || []).map(t => <span className="type-chip" key={t}>{t}</span>)}</div><p>{e.rarity || "Rarity not supplied"}</p><small>{e.verified ? "Source verified" : "Unverified import"} · {e.source}</small>{e.baseStats && <div className="mini-stats">HP {e.baseStats.hp ?? "—"} · ATK {e.baseStats.attack ?? "—"} · DEF {e.baseStats.defense ?? "—"}<br/>M.ATK {e.baseStats.magicAttack ?? "—"} · M.DEF {e.baseStats.magicDefense ?? "—"} · SPD {e.baseStats.speed ?? "—"}</div>}</div><button className="icon-button danger" onClick={() => setRoster(old => old.filter(x => x.id !== e.id))}><Trash2 size={15}/></button></article>)}</div> : <EmptyState title="Your Eleon database is waiting" body="Import a JSON file containing Eleon records to populate the encyclopedia and use those records in your team builder."/>}
+          {filteredRoster.length ? <div className="database-grid">{filteredRoster.map(e => <article className="database-card" key={e.id}><div className="database-art">{e.sprite ? <img src={e.sprite} alt={e.name}/> : <Sparkles size={28}/>}<span>#{String(e.number).padStart(3,"0")}</span></div><div className="database-info"><h3>{e.name}</h3><div className="type-row">{(e.types || []).map(t => <span className="type-chip" key={t}>{t}</span>)}</div><p>{e.rarity || "Rarity not supplied"}</p><small>{e.verified ? "Stats/skills verified in source" : e.dataStatus === "community-index-only" ? "Community index · full stats not yet transcribed" : "Source not independently verified"} · <a href={e.source} target="_blank" rel="noreferrer">source</a></small>{e.baseStats && <div className="mini-stats">HP {e.baseStats.hp ?? "—"} · ATK {e.baseStats.attack ?? "—"} · DEF {e.baseStats.defense ?? "—"}<br/>M.ATK {e.baseStats.magicAttack ?? "—"} · M.DEF {e.baseStats.magicDefense ?? "—"} · SPD {e.baseStats.speed ?? "—"}</div>}{e.baseStatTotal != null && <div className="mini-stats">Base stat total: {e.baseStatTotal}</div>}</div><button className="icon-button danger" onClick={() => setRoster(old => old.filter(x => x.id !== e.id))}><Trash2 size={15}/></button></article>)}</div> : <EmptyState title="Your Eleon database is waiting" body="Import a JSON file containing Eleon records to populate the encyclopedia and use those records in your team builder."/>}
           <div className="panel import-help"><h3>Expected JSON format</h3><pre>{JSON.stringify([{id:"vinuki",number:1,name:"Vinuki",types:["Flora"],rarity:"Rare",baseStats:{hp:55,attack:20,defense:40,magicAttack:80,magicDefense:50,speed:65},passive:"",hiddenPassive:"",learnset:[],source:"EleonStrat URL",verified:false}],null,2)}</pre><button className="text-button" onClick={() => { const sample = [{id:"example-eleon",number:0,name:"Example Eleon (replace with verified data)",types:[],rarity:"Unverified",baseStats:null,learnset:[],source:"Demo placeholder",verified:false}]; const blob=new Blob([JSON.stringify(sample,null,2)],{type:"application/json"}); const u=URL.createObjectURL(blob); const a=document.createElement("a");a.href=u;a.download="eleons-import-template.json";a.click();URL.revokeObjectURL(u); }}>Download import template <Download size={14}/></button></div>
         </section>}
 

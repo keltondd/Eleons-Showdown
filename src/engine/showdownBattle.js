@@ -59,10 +59,16 @@ function stageMultiplier(stage) {
 }
 
 function stageStat(member, key) {
-  return Number(member.eleon.baseStats[key]) * stageMultiplier(member.stages[key] ?? 0);
+  const shell = member.passive === "Tough Shell" && key === "defense" ? 1.3 : 1;
+  return Number(member.eleon.baseStats[key]) * stageMultiplier(member.stages[key] ?? 0) * shell;
 }
 
 function applyStatChange(state, member, statLabel, amount, source) {
+  if (member.passive === "Unflappable" && amount < 0) {
+    state.log.push(member.name + "'s Unflappable prevented the stat drop!");
+    return true;
+  }
+  if (member.passive === "Incompatible") amount *= -1;
   const key = STAT_KEYS[String(statLabel).toLowerCase()];
   if (!key) return false;
   const before = member.stages[key] ?? 0;
@@ -228,6 +234,12 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const passive = String(actor.passive ?? "");
   const lowHealthBoost = actor.hp <= actor.maxHp * 0.25 && ((passive === "Grow" && move.type === "Flora") || (passive === "Drench" && move.type === "Water") || (passive === "Scorch" && move.type === "Fire"));
   if (lowHealthBoost) result.damage = Math.floor(result.damage * 1.5);
+  const rawPower = actor.passive === "Raw Power";
+  const mastery = actor.passive === "Mastery" && (actor.eleon.types ?? []).includes(move.type);
+  const sharpTeeth = actor.passive === "Sharp Teeth" && /bite|chomp|fang|maw/i.test(move.name);
+  if (rawPower) result.damage = Math.floor(result.damage * 1.3);
+  if (mastery) result.damage *= 2;
+  if (sharpTeeth) result.damage = Math.floor(result.damage * 1.3);
   if (!result.ok) {
     state.log.push(result.reason);
     return;
@@ -250,8 +262,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (target.hp > 0 && move.effect && /chance to (?:lower|raise)/i.test(move.effect)) {
     const chance = Number(move.effect.match(/(\d+)% chance/i)?.[1] ?? 0);
     if (chance && rng() * 100 < chance) applyRecordedEffect(state, actor, target, move);
-  } else if (target.hp > 0 && move.effect && /(lowers|raises) (?:the user's|the target's|an opponent's)/i.test(move.effect)) {
-    applyRecordedEffect(state, actor, target, move);
+  } else if (target.hp > 0 && move.effect && /(lowers|raises|boosts|increases|reduces) (?:the user's|the target's|an opponent's|its|their)/i.test(move.effect)) {
+    if (!rawPower && !mastery) applyRecordedEffect(state, actor, target, move);
   }
   if (target.hp === 0) {
     state.log.push(`${target.name} was knocked out!`);

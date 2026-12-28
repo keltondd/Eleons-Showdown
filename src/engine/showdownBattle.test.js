@@ -984,7 +984,7 @@ test("every indexed Eleon has a derived six-stat base stat total", () => {
 });
 
 test("Showdown-style team text parser reads Eleons, abilities, held items, and moves", () => {
-  const parsed = parseShowdownTeamText("Vinuki @ Floral Prism Talisman\\nAbility: Quick Wit\\n- Surprise Attack\\n- Bulk\\n\\nTynooki\\n- Guard");
+  const parsed = parseShowdownTeamText(["Vinuki @ Floral Prism Talisman", "Ability: Quick Wit", "- Surprise Attack", "- Bulk", "", "Tynooki", "- Guard"].join("\n"));
   assert.equal(parsed.length, 2);
   assert.equal(parsed[0].name, "Vinuki");
   assert.equal(parsed[0].item, "Floral Prism Talisman");

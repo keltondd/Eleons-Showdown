@@ -351,3 +351,73 @@ test("Magic Mirror reflects an incoming Special skill", () => {
   assert.ok(next.right.team[0].hp < enemyBefore);
   assert.ok(next.log.some(line => line.includes("Magic Mirror reflected")), next.log.join("\n"));
 });
+
+test("Resentment gains two Attack stages once when an opponent lowers multiple stats", () => {
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, passive: "Resentment" };
+  const battle = createShowdownBattle([{ eleon: fast, moves: ["Bully"] }], [target]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bully" }, 50, 1, () => 0.99);
+  assert.equal(next.right.team[0].stages.attack, 2);
+});
+
+test("Unflappable blocks opponent stat drops", () => {
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, passive: "Unflappable" };
+  const battle = createShowdownBattle([{ eleon: fast, moves: ["Bellow"] }], [target]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bellow" }, 50, 1, () => 0.99);
+  assert.equal(next.right.team[0].stages.attack, 0);
+});
+
+test("Shadow Step evades the first incoming damaging skill", () => {
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, passive: "Shadow Step" };
+  const battle = createShowdownBattle([{ eleon: fast, moves: ["Leaf Cutter"] }], [target]);
+  const before = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Leaf Cutter" }, 50, 1, () => 0.99);
+  assert.equal(next.right.team[0].hp, before);
+  assert.equal(next.right.team[0].shadowStepAvailable, false);
+});
+
+test("Hydro Absorber absorbs Water skills and restores HP", () => {
+  const fast = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
+  const target = { ...cascub, passive: "Hydro Absorber" };
+  const battle = createShowdownBattle([{ eleon: fast, moves: ["Water Ball"] }], [target]);
+  battle.right.team[0].hp -= 30;
+  const before = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Water Ball" }, 50, 1, () => 0.99);
+  assert.ok(next.right.team[0].hp > before);
+  assert.ok(next.log.some(line => line.includes("absorbed Water")));
+});
+
+test("Ward blocks status ailments for its protection duration", () => {
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const fireball = { name: "Mini Fireball", type: "Fire", category: "special", power: 40, accuracy: 100, uses: 30, effect: "20% chance to Burn the target." };
+  const enemy = { ...scoraptor, learnset: [fireball], moves: ["Mini Fireball"] };
+  const battle = createShowdownBattle([{ eleon: fast, moves: ["Ward"] }], [enemy]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Ward" }, 50, 1, () => 0);
+  assert.equal(next.left.team[0].status, null);
+  assert.ok(next.left.team[0].statusProtectedTurns > 0);
+});
+
+test("Caltrops are placed on the opposing side", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Caltrops"] }], [cascub]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Caltrops" }, 50, 1, () => 0.99);
+  assert.equal(next.hazards.right.caltrops, 1);
+});
+
+test("Round Trip forces the user to choose a replacement", () => {
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: fast, moves: ["Round Trip"] }, cascub], [scoraptor]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Round Trip" }, 50, 1, () => 0.99);
+  assert.equal(next.needsSwitch, true);
+});
+
+test("Firepower converts Basic skills to Fire and boosts their damage", () => {
+  const fast = { ...vinuki, passive: "Firepower", types: ["Basic"], baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, types: ["Basic"] };
+  const battle = createShowdownBattle([{ eleon: fast, moves: ["Body Bash"] }], [target]);
+  const before = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Body Bash" }, 50, 1, () => 0.99);
+  assert.ok(next.right.team[0].hp < before);
+  assert.ok(next.log.some(line => line.includes("Firepower")));
+});

@@ -69,12 +69,33 @@ function App() {
   const [mods, setMods] = useState({ stab: 1.5, effectiveness: 1, other: 1, critical: 1 });
   const [battle, setBattle] = useState(() => createShowdownBattle([starterData.eleons.find(e => e.name === "Vinuki")], [starterData.eleons.find(e => e.name === "Scoraptor")]));
   const [battleAnimation, setBattleAnimation] = useState(false);
+  const [turnSeconds, setTurnSeconds] = useState(60);
   const [battlePlayerId, setBattlePlayerId] = useState(starterData.eleons[0].id);
   const [battleEnemyId, setBattleEnemyId] = useState(starterData.eleons.find(e => e.name === "Scoraptor").id);
 
   React.useEffect(() => save("es-roster", roster), [roster]);
   React.useEffect(() => save("es-team", team), [team]);
   React.useEffect(() => save("es-team-name", teamName), [teamName]);
+  React.useEffect(() => {
+    if (page !== "battle" || battle.finished || battle.needsSwitch) {
+      setTurnSeconds(60);
+      return undefined;
+    }
+    setTurnSeconds(60);
+    const timer = window.setInterval(() => {
+      setTurnSeconds(seconds => {
+        if (seconds <= 1) {
+          window.clearInterval(timer);
+          const active = getActiveMember(battle.left);
+          const fallback = active?.moves.find(move => move.pp > 0 && !(active.tauntTurns > 0 && (move.category === "status" || move.power == null)));
+          if (fallback) runBattleAction({ type: "move", move: fallback.name });
+          return 0;
+        }
+        return seconds - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [page, battle.turn, battle.needsSwitch, battle.finished, battle.left.activeIndex]);
 
   const filteredRoster = useMemo(() => roster.filter(e => (e.name || "").toLowerCase().includes(search.toLowerCase())), [roster, search]);
   const filteredMoves = useMemo(() => starterMoves.filter(m => m.name.toLowerCase().includes(moveSearch.toLowerCase()) || m.type.toLowerCase().includes(moveSearch.toLowerCase()) || m.category.toLowerCase().includes(moveSearch.toLowerCase()) || (m.effect || "").toLowerCase().includes(moveSearch.toLowerCase())), [moveSearch]);
@@ -238,7 +259,7 @@ function App() {
               </div>
               <div className="battle-field-status"><span>FIELD CONDITION</span><b>{battle.field?.terrain ?? "Neutral"}</b>{battle.field?.turns > 0 && <small>{battle.field.turns} turns remaining</small>}</div>
               <div className="showdown-team-strip"><div><small>YOUR TEAM</small>{battle.left.team.map((member,index)=><div className={`team-chip ${member.hp<=0?"fainted":index===battle.left.activeIndex?"active":""}`} key={member.eleon.id}><span>{member.eleon.name}</span><i><b style={{width:`${hpPercent(member)}%`}}/></i></div>)}</div><div><small>OPPONENT TEAM</small>{enemyBench.map(({eleon,hp,maxHp},index)=><div className={`team-chip ${hp<=0?"fainted":index===battle.right.activeIndex?"active":""}`} key={eleon.id}><span>{eleon.name}</span><i><b style={{width:`${Math.max(0,hp/maxHp*100)}%`}}/></i></div>)}</div></div>
-              <div className="showdown-command panel"><div className="showdown-command-head"><div><span className="eyebrow">TURN {battle.turn}</span><h3>{battle.finished ? "Battle over" : battle.needsSwitch ? "Choose a replacement!" : `What will ${player.name} do?`}</h3></div><span className="command-hint">{battle.finished ? "Match complete" : battle.needsSwitch ? "Your active Eleon fainted" : "Select a move or switch"}</span></div>
+              <div className="showdown-command panel"><div className="showdown-command-head"><div><span className="eyebrow">TURN {battle.turn}</span><h3>{battle.finished ? "Battle over" : battle.needsSwitch ? "Choose a replacement!" : `What will ${player.name} do?`}</h3></div><span className="command-hint">{battle.finished ? "Match complete" : battle.needsSwitch ? "Your active Eleon fainted" : <><Clock3 size={14}/> {turnSeconds}s · Select a move or switch</>}</span></div>
                 {!battle.finished && !battle.needsSwitch && <div className="showdown-actions"><div className="showdown-moves">{player.moves.map(move=><button key={move.name} className="showdown-move" onClick={()=>runBattleAction({type:"move",move:move.name})} disabled={move.pp<=0 || (player.tauntTurns>0 && (move.category === "status" || move.power == null))}><b>{move.name}</b><span>{move.type} · {move.category}</span><small>{move.category === "status" ? "STATUS" : "POWER " + (move.power ?? "—")} · ACC {move.accuracy ?? "—"} · PP {move.pp}/{move.maxPp}</small></button>)}</div><div className="showdown-switches"><b>SWITCH</b>{playerBench.map(member=><button key={member.index} disabled={member.hp<=0 || battle.finished} onClick={()=>runBattleAction({type:"switch",index:member.index})}><span>{member.name}</span><small>{member.hp<=0?"FAINTED":`${member.hp}/${member.maxHp} HP`}</small></button>)}</div></div>}
                 {battle.needsSwitch && !battle.finished && <div className="forced-switch-list">{playerBench.filter(member=>member.hp>0).map(member=><button key={member.index} className="btn secondary" onClick={()=>runBattleAction({type:"switch",index:member.index})}>Send out {member.name}</button>)}</div>}
                 {battle.finished && <button className="btn primary" onClick={()=>resetBattle()}>Rematch</button>}

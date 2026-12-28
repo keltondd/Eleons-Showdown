@@ -2,6 +2,7 @@ import { resolveSimpleTurn } from "./eleonDamage.js";
 import starterData from "../data/eleons.json" with { type: "json" };
 import moveCatalog from "../data/moves.json" with { type: "json" };
 import heldItemCatalog from "../data/items.json" with { type: "json" };
+import { typeEffectiveness } from "../data/typeChart.js";
 
 const catalogMoves = moveCatalog.moves ?? moveCatalog;
 
@@ -20,6 +21,7 @@ function makeMember(entry) {
     heldItem: eleon.heldItem || "",
     itemConsumed: false,
     sureHit: false,
+    shadowStepAvailable: true,
     hp: Number(eleon.baseStats.hp),
     maxHp: Number(eleon.baseStats.hp),
     status: null,
@@ -331,7 +333,11 @@ function applyEndTurnEffects(state, rng = Math.random) {
   for (const side of ["left", "right"]) {
     const member = state[side].team[state[side].activeIndex];
     if (!member || member.hp <= 0) continue;
-    if ((member.status === "Burn" || member.status === "Poison") && member.passive !== "Arcane Veil") {
+    if (member.status === "Poison" && member.passive === "Ill Revital") {
+      const healing = Math.min(member.maxHp - member.hp, Math.max(1, Math.floor(member.maxHp / 8)));
+      member.hp += healing;
+      state.log.push(member.name + "'s Ill Revital restored " + healing + " HP!");
+    } else if ((member.status === "Burn" || member.status === "Poison") && member.passive !== "Arcane Veil") {
       const damage = Math.max(1, Math.floor(member.maxHp / 8));
       member.hp = Math.max(0, member.hp - damage);
       state.log.push(member.name + " took " + damage + " " + member.status.toLowerCase() + " damage!");
@@ -515,7 +521,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const effectiveDefense = ignoresBoosts ? baseDefense : defense;
   const effectiveMove = effectiveType === move.type ? move : { ...move, type: effectiveType };
   const effectiveAttacker = actor.passive === "Versatile" ? { ...actor.eleon, types: [effectiveType] } : actor.eleon;
-  const effectiveDefenderTypes = actor.passive === "Magnified" && effectiveType === "Fairy" ? target.eleon.types.filter(type => type !== "Flora") : target.eleon.types;
+  let effectiveDefenderTypes = actor.passive === "Magnified" && effectiveType === "Fairy" ? target.eleon.types.filter(type => type !== "Flora") : [...target.eleon.types];
+  if (actor.passive === "See-through") effectiveDefenderTypes = effectiveDefenderTypes.filter(type => typeEffectiveness(effectiveType, [type]) >= 1);
   const result = resolveSimpleTurn({
     attacker: { ...effectiveAttacker, baseStats: { ...actor.eleon.baseStats, [special ? "magicAttack" : "attack"]: attack } },
     defender: { ...target.eleon, types: effectiveDefenderTypes, baseStats: { ...target.eleon.baseStats, [special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },
@@ -634,6 +641,11 @@ function useMove(state, actorSide, move, level, roll, rng) {
       const removed = target.heldItem; target.heldItem = ""; target.itemConsumed = false;
       state.log.push(target.name + " lost its " + removed + " to Disarm!");
     }
+  }
+  if (target.hp > 0 && targetPassive === "Ricochet" && /blast|beam|burst|cannon|wave|surge|ball|bolt|laser|shock|spark|vibration/i.test(move.name)) {
+    const recoil = Math.max(1, Math.floor(actor.maxHp / 8));
+    actor.hp = Math.max(0, actor.hp - recoil);
+    state.log.push(actor.name + " lost " + recoil + " HP to " + target.name + "'s Ricochet!");
   }
   if (target.hp > 0 && targetPassive === "Abrasive" && move.category === "physical") {
     const chip = Math.max(1, Math.floor(actor.maxHp / 8));

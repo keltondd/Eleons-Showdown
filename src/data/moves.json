@@ -280,7 +280,7 @@
     "category": "special",
     "power": 70,
     "accuracy": 100,
-    "uses": null,
+    "uses": 10,
     "effect": "15% chance to raise the user's Magic Attack by 1.",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
@@ -886,7 +886,7 @@
     "power": 40,
     "accuracy": 100,
     "uses": 30,
-    "effect": "",
+    "effect": "20% chance to Burn the target.",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -1861,7 +1861,7 @@
   {
     "name": "Leech",
     "type": "Bug",
-    "category": "special",
+    "category": "physical",
     "power": 90,
     "accuracy": 100,
     "uses": 10,
@@ -3008,8 +3008,8 @@
     "category": "special",
     "power": 80,
     "accuracy": 100,
-    "uses": null,
-    "effect": "",
+    "uses": 15,
+    "effect": "Targets the opponent's Defense instead of Magic Defense.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3471,6 +3471,28 @@
     "power": null,
     "accuracy": null,
     "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Spine Shot",
+    "type": "Bug",
+    "category": "physical",
+    "power": 20,
+    "accuracy": 90,
+    "uses": 25,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Super Slam",
+    "type": "Basic",
+    "category": "physical",
+    "power": 95,
+    "accuracy": 75,
+    "uses": 5,
     "effect": "",
     "source": "https://bloxinformer.com/wikis/eleons/skills/",
     "dataStatus": "community-recorded"

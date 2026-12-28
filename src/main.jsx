@@ -576,20 +576,20 @@ function App() {
 
   return <div className="app-shell">
     <aside className={`sidebar ${mobileNav ? "open" : ""}`}>
-      <div className="brand"><div className="brand-mark"><Swords size={22}/></div><div><b>ELEONS</b><span>SHOWDOWN</span></div><button className="mobile-close" onClick={() => setMobileNav(false)}><X size={18}/></button></div>
+      <div className="brand"><div className="brand-mark"><Swords size={22}/></div><div><b>ELEON</b><span>SHOWDOWN</span></div><button className="mobile-close" onClick={() => setMobileNav(false)}><X size={18}/></button></div>
       <div className="side-label">PLAY</div>
       <nav>{NAV.map(item => <button key={item.id} className={page === item.id ? "nav-item active" : "nav-item"} onClick={() => changePage(item.id)}><item.icon size={18}/><span>{item.label}</span></button>)}</nav>
-      <div className="sidebar-bottom"><div className="online-dot"></div><span>SHOWDOWN CLIENT</span><small>EARLY ACCESS · v0.1</small></div>
+      <div className="sidebar-bottom"><div className="online-dot"></div><span>ELEON SHOWDOWN</span><small>EARLY ACCESS · v0.2</small></div>
     </aside>
     {mobileNav && <button className="scrim" onClick={() => setMobileNav(false)} aria-label="Close navigation"/>}
     <main className="main">
-      <header className="topbar"><button className="mobile-menu" onClick={() => setMobileNav(true)}><Menu size={20}/></button><div className="breadcrumbs">SHOWDOWN <ChevronRight size={14}/> <strong>{title.toUpperCase()}</strong></div><div className="top-actions">{page === "ranked" ? <span className="status-pill"><i/> ONLINE SERVICES</span> : <span className="status-pill"><i/> LOCAL MODE</span>}<div className="avatar">K</div></div></header>
+      <header className="topbar"><button className="mobile-menu" onClick={() => setMobileNav(true)}><Menu size={20}/></button><div className="breadcrumbs">ELEON SHOWDOWN <ChevronRight size={14}/> <strong>{title.toUpperCase()}</strong></div><div className="top-actions">{page === "ranked" ? <span className="status-pill"><i/> ONLINE SERVICES</span> : <span className="status-pill"><i/> LOCAL MODE</span>}<div className="avatar">K</div></div></header>
       <div className="content">
         {page === "home" && <section className="page">
           <div className="hero"><div className="hero-copy"><div className="eyebrow"><span/> THE COMPETITIVE ELEON ARENA</div><h1>BUILD YOUR TEAM.<br/><em>OWN THE ARENA.</em></h1><p>Prepare your roster, theorycraft your damage, and get ready to battle. Your showdown starts here.</p><div className="hero-buttons"><button className="btn primary" onClick={() => changePage("team")}><Users size={17}/> Build a team</button><button className="btn ghost" onClick={() => changePage("calculator")}><Calculator size={17}/> Open calculator</button></div></div><div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="hero-core"><Swords size={82}/></div><div className="floating-tag tag-top"><Zap size={14}/> STRATEGY FIRST</div><div className="floating-tag tag-bottom"><Shield size={14}/> COMPETITIVE READY</div></div></div>
           <div className="section-heading"><div><span className="eyebrow">YOUR WORKSPACE</span><h2>Command center</h2></div><span className="muted">LOCAL PROFILE</span></div>
           <div className="dashboard-grid"><button className="dash-card" onClick={() => changePage("team")}><div className="dash-icon purple"><Users/></div><div><small>TEAM BUILDER</small><h3>{teamCount}/6 <span>slots filled</span></h3><p>Build and export your lineup</p></div><ChevronRight className="dash-arrow"/></button><button className="dash-card" onClick={() => changePage("calculator")}><div className="dash-icon blue"><Calculator/></div><div><small>DAMAGE LAB</small><h3>Damage <span>calculator</span></h3><p>Compare percentage damage ranges</p></div><ChevronRight className="dash-arrow"/></button><button className="dash-card" onClick={() => changePage("dex")}><div className="dash-icon green"><BookOpen/></div><div><small>DATABASE</small><h3>{roster.length} <span>records loaded</span></h3><p>Import and browse Eleon data</p></div><ChevronRight className="dash-arrow"/></button><button className="dash-card" onClick={() => changePage("battle")}><div className="dash-icon orange"><Swords/></div><div><small>BATTLE LAB</small><h3>Practice <span>mode</span></h3><p>Test the battle sandbox</p></div><ChevronRight className="dash-arrow"/></button></div>
-          <Notice>Online accounts, private rooms, and ranked matchmaking are connected. Live turn-by-turn battles and verified rating updates are still being integrated.</Notice>
+          <Notice>Accounts, friend requests, private room creation, ready checks, and ranked opponent matching are connected. Live turn-by-turn battle controls and verified rating updates are not enabled yet.</Notice>
         </section>}
 
         {page === "team" && <section className="page">
@@ -712,7 +712,7 @@ function App() {
 
         {page === "ranked" && <OnlinePlay team={team} teamName={teamName}/>}
       </div>
-      <footer className="footer"><span>ELEONS SHOWDOWN <b>v0.1.0</b></span><span>COMMUNITY REFERENCE DATA · VERIFY BEFORE COMPETITIVE USE</span></footer>
+      <footer className="footer"><span>ELEON SHOWDOWN <b>v0.2.0</b></span><span>COMMUNITY REFERENCE DATA · VERIFY BEFORE COMPETITIVE USE</span></footer>
     </main>
   </div>;
 }

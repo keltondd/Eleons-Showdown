@@ -719,6 +719,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
         if (targetPassive === "Soft Served") restoreMemberPp(state.right.team[replacement]);
         state.right.activeIndex = replacement;
         state.log.push(`The opposing trainer sent out ${state.right.team[replacement].name}!`);
+        applyEntryHazards(state, "right", state.right.team[replacement]);
         activateEntryPassive(state, state.right.team[replacement]);
       }
     } else {
@@ -735,6 +736,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     const replacement = next.left.team[Number(requested.index)];
     if (!replacement || replacement.hp <= 0 || Number(requested.index) === next.left.activeIndex) return battle;
     next.left.activeIndex = Number(requested.index);
+    applyEntryHazards(next, "left", next.left.team[next.left.activeIndex]);
     activateEntryPassive(next, next.left.team[next.left.activeIndex]);
     if (player.passive === "Recompose") {
       const healing = Math.min(player.maxHp - player.hp, Math.floor(player.maxHp / 3));
@@ -794,6 +796,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
         if (replacement >= 0) {
           next.right.activeIndex = replacement;
           next.log.push(active.name + "'s Weasel Out sent out " + next.right.team[replacement].name + "!");
+          applyEntryHazards(next, "right", next.right.team[replacement]);
           activateEntryPassive(next, next.right.team[replacement]);
         }
       }

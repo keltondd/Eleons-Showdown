@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import OnlinePlay from "./OnlinePlay.jsx";
 import { createRoot } from "react-dom/client";
 import { Swords, Users, Calculator, BookOpen, Trophy, Settings, Search, Plus, Trash2, Upload, ChevronRight, ChevronLeft, Zap, Shield, Heart, Activity, Clock3, Sparkles, Menu, X, Download, Info } from "lucide-react";
 import "./styles.css";
@@ -22,7 +23,7 @@ const NAV = [
   { id: "types", label: "Type Chart", icon: Shield },
   { id: "moves", label: "Move Database", icon: Zap },
   { id: "abilities", label: "Abilities", icon: Sparkles },
-  { id: "ranked", label: "Competitive", icon: Trophy }
+  { id: "ranked", label: "Online Play", icon: Trophy }
 ];
 
 const EMPTY_TEAM = Array.from({ length: 6 }, (_, i) => ({ slot: i + 1, eleon: null }));
@@ -577,7 +578,7 @@ function App() {
     <aside className={`sidebar ${mobileNav ? "open" : ""}`}>
       <div className="brand"><div className="brand-mark"><Swords size={22}/></div><div><b>ELEONS</b><span>SHOWDOWN</span></div><button className="mobile-close" onClick={() => setMobileNav(false)}><X size={18}/></button></div>
       <div className="side-label">PLAY</div>
-      <nav>{NAV.map(item => <button key={item.id} className={page === item.id ? "nav-item active" : "nav-item"} onClick={() => changePage(item.id)}><item.icon size={18}/><span>{item.label}</span>{item.id === "ranked" && <span className="soon">SOON</span>}</button>)}</nav>
+      <nav>{NAV.map(item => <button key={item.id} className={page === item.id ? "nav-item active" : "nav-item"} onClick={() => changePage(item.id)}><item.icon size={18}/><span>{item.label}</span></button>)}</nav>
       <div className="sidebar-bottom"><div className="online-dot"></div><span>SHOWDOWN CLIENT</span><small>EARLY ACCESS · v0.1</small></div>
     </aside>
     {mobileNav && <button className="scrim" onClick={() => setMobileNav(false)} aria-label="Close navigation"/>}
@@ -588,7 +589,7 @@ function App() {
           <div className="hero"><div className="hero-copy"><div className="eyebrow"><span/> THE COMPETITIVE ELEON ARENA</div><h1>BUILD YOUR TEAM.<br/><em>OWN THE ARENA.</em></h1><p>Prepare your roster, theorycraft your damage, and get ready to battle. Your showdown starts here.</p><div className="hero-buttons"><button className="btn primary" onClick={() => changePage("team")}><Users size={17}/> Build a team</button><button className="btn ghost" onClick={() => changePage("calculator")}><Calculator size={17}/> Open calculator</button></div></div><div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="hero-core"><Swords size={82}/></div><div className="floating-tag tag-top"><Zap size={14}/> STRATEGY FIRST</div><div className="floating-tag tag-bottom"><Shield size={14}/> COMPETITIVE READY</div></div></div>
           <div className="section-heading"><div><span className="eyebrow">YOUR WORKSPACE</span><h2>Command center</h2></div><span className="muted">LOCAL PROFILE</span></div>
           <div className="dashboard-grid"><button className="dash-card" onClick={() => changePage("team")}><div className="dash-icon purple"><Users/></div><div><small>TEAM BUILDER</small><h3>{teamCount}/6 <span>slots filled</span></h3><p>Build and export your lineup</p></div><ChevronRight className="dash-arrow"/></button><button className="dash-card" onClick={() => changePage("calculator")}><div className="dash-icon blue"><Calculator/></div><div><small>DAMAGE LAB</small><h3>Damage <span>calculator</span></h3><p>Compare percentage damage ranges</p></div><ChevronRight className="dash-arrow"/></button><button className="dash-card" onClick={() => changePage("dex")}><div className="dash-icon green"><BookOpen/></div><div><small>DATABASE</small><h3>{roster.length} <span>records loaded</span></h3><p>Import and browse Eleon data</p></div><ChevronRight className="dash-arrow"/></button><button className="dash-card" onClick={() => changePage("battle")}><div className="dash-icon orange"><Swords/></div><div><small>BATTLE LAB</small><h3>Practice <span>mode</span></h3><p>Test the battle sandbox</p></div><ChevronRight className="dash-arrow"/></button></div>
-          <Notice>Early access foundation. Online matchmaking, official battle rules, and ranked ratings are not live yet.</Notice>
+          <Notice>Online accounts, private rooms, and ranked matchmaking are connected. Live turn-by-turn battles and verified rating updates are still being integrated.</Notice>
         </section>}
 
         {page === "team" && <section className="page">
@@ -644,7 +645,7 @@ function App() {
 
         {page === "battle" && <section className="page showdown-page">
           <div className="page-title"><div><span className="eyebrow">LOCAL BATTLE SIMULATOR</span><h1>Battle Lab</h1><p>Turn-based team battles with move selection, switching, knockouts, and battle logs.</p></div><div className="battle-page-actions"><button className="btn secondary" onClick={openBattleDamageCalculator}><Calculator size={16}/> Damage Calc</button><button className="btn secondary" onClick={() => resetBattle()}><Activity size={16}/> New battle</button></div></div>
-          <Notice>Play complete local team battles against the CPU now. Your saved Team Builder lineup is used directly; the AI fields a six-member team with moves selected from each Eleon's own recorded learnset. Online PvP and ranked matchmaking are separate future features.</Notice>
+          <Notice>Play complete local team battles against the CPU now. Your saved Team Builder lineup is used directly; the AI fields a six-member team with moves selected from each Eleon's own recorded learnset. Online rooms and ranked matchmaking are available from Online Play; this local Battle Lab remains the practice mode.</Notice>
           <div className="panel battle-setup"><div className="panel-title"><span>BATTLE SETTINGS</span><Users size={16}/></div><div className="field-grid three"><label>Player lead<select value={battlePlayerId} onChange={e => { setBattlePlayerId(e.target.value); resetBattle(e.target.value, battleEnemyId); }}>{roster.filter(e=>e.baseStats && e.learnset?.length).map(e => <option key={e.id} value={e.id}>{e.name}</option>)}</select></label><label>CPU lead<select value={battleEnemyId} onChange={e => { setBattleEnemyId(e.target.value); resetBattle(battlePlayerId, e.target.value); }}>{roster.filter(e=>e.baseStats && e.learnset?.length).map(e => <option key={e.id} value={e.id}>{e.name}</option>)}</select></label><label>AI difficulty<select value={aiDifficulty} onChange={e => { setAiDifficulty(e.target.value); resetBattle(battlePlayerId, battleEnemyId, e.target.value); }}><option value="easy">Easy</option><option value="standard">Standard</option><option value="expert">Expert</option></select></label></div><p className="muted">Your saved Team Builder lineup is used as your team. The CPU builds a six-Eleon roster from the remaining database, gives each Eleon a legal four-move set, and reshuffles its team for each new battle.</p></div>
           {(() => {
             const player = getActiveMember(battle.left);
@@ -708,7 +709,7 @@ function App() {
           <div className="panel" style={{overflowX:"auto"}}><table className="type-table"><thead><tr><th>MOVE ↓ / TARGET →</th>{TYPES.map(t=><th key={t}>{t}</th>)}</tr></thead><tbody>{TYPES.map(a=><tr key={a}><th>{a}</th>{TYPES.map(d=><td key={d} className={TYPE_CHART[a][d]===2?"super":TYPE_CHART[a][d]===0.5?"resist":TYPE_CHART[a][d]===0?"immune":""}>{TYPE_CHART[a][d]===1?"—":TYPE_CHART[a][d]===0.5?"½×":TYPE_CHART[a][d]===0?"0×":TYPE_CHART[a][d]+"×"}</td>)}</tr>)}</tbody></table></div>
           <p className="muted">Source: <a href="https://eleonsatlas.com/types/" target="_blank" rel="noreferrer">Eleons Atlas Type Chart</a>. Against dual types, multiply both matchup values.</p>
         </section>}\n
-        {page === "ranked" && <section className="page"><div className="page-title"><div><span className="eyebrow">THE LADDER AWAITS</span><h1>Competitive</h1><p>Ranked Singles and Doubles are part of the planned competitive release.</p></div><span className="status-pill warning">NOT LIVE</span></div><div className="ranked-hero"><Trophy size={42}/><h2>Your climb starts soon.</h2><p>Separate Singles and Doubles ratings, timed turns, matchmaking, seasonal leaderboards, and player profiles are planned for the online release.</p></div><div className="dashboard-grid"><div className="dash-card static"><div className="dash-icon purple"><Swords/></div><div><small>RANKED QUEUE</small><h3>Singles <span>1v1</span></h3><p>Separate rating and leaderboard</p></div></div><div className="dash-card static"><div className="dash-icon blue"><Users/></div><div><small>RANKED QUEUE</small><h3>Doubles <span>2v2</span></h3><p>Separate rating and leaderboard</p></div></div></div><Notice>Real-time matchmaking requires a deployed backend, account system, database, and authoritative WebSocket battle server. This local client does not claim to provide those services yet.</Notice></section>}
+        {page === "ranked" && <OnlinePlay team={team} teamName={teamName}/>}}
       </div>
       <footer className="footer"><span>ELEONS SHOWDOWN <b>v0.1.0</b></span><span>COMMUNITY REFERENCE DATA · VERIFY BEFORE COMPETITIVE USE</span></footer>
     </main>

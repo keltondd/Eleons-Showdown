@@ -648,3 +648,12 @@
 @keyframes storm-drift{0%,100%{opacity:.12;transform:translate(0,0)}45%{opacity:.8;transform:translate(30px,70px)}50%{opacity:1}60%{opacity:.15}}
 .atmosphere-abyss i{background:#bd8bff;box-shadow:0 0 16px #a45cff;animation-duration:17s}
 .held-item-description{display:block;margin-top:6px;color:#b9c5dc;font-size:10px;font-weight:500;line-height:1.45;letter-spacing:0;text-transform:none}
+
+
+.held-item-catalog{margin:7px 0 12px;border:1px solid #343d50;border-radius:8px;background:#111925;color:#dce5f5}
+.held-item-catalog summary{padding:8px 10px;cursor:pointer;color:#b9c8e0;font-size:10px;font-weight:800;letter-spacing:.06em}
+.held-item-catalog>div{max-height:230px;overflow:auto;padding:0 10px 8px;scrollbar-color:#46516a #121925}
+.held-item-catalog p{display:grid;grid-template-columns:minmax(105px,.7fr) 1.6fr;gap:10px;margin:0;padding:7px 0;border-top:1px solid #273246;font-size:10px;line-height:1.4}
+.held-item-catalog p b{color:#e5ddff}
+.held-item-catalog p span{color:#aebbd0}
+@media(max-width:640px){.held-item-catalog p{grid-template-columns:1fr;gap:3px}}

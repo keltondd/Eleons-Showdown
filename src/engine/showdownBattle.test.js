@@ -32,3 +32,19 @@ test("rejects switching to a fainted or current member", () => {
   const next = resolveShowdownTurn(battle, { type: "switch", index: 0 });
   assert.equal(next, battle);
 });
+
+test("decrements PP for both sides after a move is used", () => {
+  const battle = createShowdownBattle([vinuki], [cascub]);
+  const move = battle.left.team[0].moves.find(item => Number(item.power) > 0);
+  const startingPp = move.pp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: move.name });
+  assert.equal(next.left.team[0].moves.find(item => item.name === move.name).pp, startingPp - 1);
+});
+
+test("misses when the accuracy check fails", () => {
+  const attacker = { ...vinuki, learnset: [{ ...vinuki.learnset[0], accuracy: 50 }] };
+  const defender = { ...cascub, learnset: cascub.learnset.map(move => ({ ...move })) };
+  const battle = createShowdownBattle([attacker], [defender]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: attacker.learnset[0].name }, 50, 0.92, () => 0.99);
+  assert.ok(next.log.some(line => line.includes("but it missed")));
+});

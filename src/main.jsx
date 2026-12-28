@@ -546,9 +546,8 @@ function App() {
         const actor = getActiveMember(current.left);
         const selectedMove = action.type === "struggle" ? "Struggle" : action.move;
         setBattleActionLabel("");
-        setBattleMoveCallout({ side: "player", text: `Preparing ${selectedMove}…` });
-        setBattleAnimation("player-windup");
-        await wait(680);
+        setBattleMoveCallout(null);
+        setBattleAnimation("");
       } else {
         setBattleActionLabel("Get ready…");
         setBattleAnimation("player-switch-out");

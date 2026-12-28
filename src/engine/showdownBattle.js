@@ -453,15 +453,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const actor = state[actorSide].team[state[actorSide].activeIndex];
   const target = state[targetSide].team[state[targetSide].activeIndex];
   if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || move.pp <= 0) return;
-  if (actor.restTurns > 0) {
-    actor.restTurns -= 1;
-    state.log.push(actor.name + " must rest and cannot move!");
-    return;
-  }
-  if (/cannot be used twice in a row/i.test(move.effect ?? "") && actor.lastMove === move.name) {
-    state.log.push(actor.name + " cannot use " + move.name + " twice in a row!");
-    return;
-  }
   const ignoreTargetItem = actor.passive === "Unfiltered" || itemActive(actor, "Safety Gear");
   const targetPassive = itemActive(actor, "Safety Gear") ? "" : String(target.passive ?? "");
   move.pp -= 1;
@@ -610,8 +601,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const effectiveDefense = ignoresBoosts ? baseDefense : defense;
   const moveUseMultiplier = move.name === "Thousand Cuts" ? 2 ** priorMoveUses : 1;
   const terrainPowerMultiplier = move.name === "Nature Pulse" && state.field?.terrain === "Overgrown" ? 2 : 1;
-  const disarmBoost = move.name === "Disarm" && Boolean(target.heldItem);
-  const effectiveMove = { ...move, type: effectiveType, power: move.power == null ? null : Number(move.power) * moveUseMultiplier * terrainPowerMultiplier * (disarmBoost ? 1.5 : 1) };
+  const effectiveMove = { ...move, type: effectiveType, power: move.power == null ? null : Number(move.power) * moveUseMultiplier * terrainPowerMultiplier };
   const effectiveAttacker = actor.passive === "Versatile" ? { ...actor.eleon, types: [effectiveType] } : actor.eleon;
   let effectiveDefenderTypes = actor.passive === "Magnified" && effectiveType === "Fairy" ? target.eleon.types.filter(type => type !== "Flora") : [...target.eleon.types];
   if (actor.passive === "See-through") effectiveDefenderTypes = effectiveDefenderTypes.filter(type => typeEffectiveness(effectiveType, [type]) >= 1);
@@ -685,7 +675,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
       if (multiHit) state.log.push("Hit " + hit + " was reflected!");
       continue;
     }
-    if (/does not faint the target|leaving it with at least 1 HP/i.test(move.effect ?? "")) hitDamage = Math.min(hitDamage, Math.max(0, target.hp - 1));
     if (targetPassive === "Last Stand" && target.hp === target.maxHp && hitDamage >= target.hp) {
       target.hp = 1;
       state.log.push(target.name + "'s Last Stand kept it standing at 1 HP!");
@@ -730,27 +719,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (healing > 0) state.log.push(actor.name + " drained " + healing + " HP!");
   }
   state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""}${lowHealthBoost ? " " + passive + " boosted the attack!" : ""}${savage ? " Savage boosted contact damage!" : ""}${slugger ? " Slugger boosted punching damage!" : ""} ${finalDamage} damage (${(finalDamage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
-  if (disarmBoost) state.log.push("Disarm dealt bonus damage by removing the target's held item.");
-  const recoilMatch = String(move.effect ?? "").match(/takes (half|33%|10%) of (?:the )?damage dealt as recoil|takes half the damage dealt/i);
-  if (recoilMatch && finalDamage > 0) {
-    const fraction = /half/i.test(recoilMatch[1] ?? recoilMatch[0]) ? 0.5 : /33%/.test(recoilMatch[0]) ? 0.33 : 0.1;
-    const recoil = Math.max(1, Math.floor(finalDamage * fraction));
-    actor.hp = Math.max(0, actor.hp - recoil);
-    state.log.push(actor.name + " took " + recoil + " recoil damage!");
-  }
-  if (move.name === "Destruction Beam") {
-    const cost = Math.max(1, Math.floor(actor.maxHp / 2));
-    actor.hp = Math.max(0, actor.hp - cost);
-    state.log.push(actor.name + " lost " + cost + " HP from Destruction Beam!");
-  }
-  if (move.name === "Detonate") {
-    actor.hp = 0;
-    state.log.push(actor.name + " was knocked out by Detonate!");
-  }
-  if (target.hp > 0 && (/the user rests for a turn unless the move knocks out the target/i.test(move.effect ?? "") || /if this skill hits but fails to faint the target, the user must rest next turn/i.test(move.effect ?? ""))) {
-    actor.restTurns = 1;
-    state.log.push(actor.name + " must rest next turn!");
-  }
   const ailment = move.effect?.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze)/i);
   if (target.hp > 0 && ailment && rng() * 100 < Number(ailment[1])) applyAilment(state, target, ailment[2] === "Paralyze" ? "Stun" : ailment[2], move.name);
   if (target.hp > 0 && targetPassive === "Blistering" && move.category === "physical" && rng() < 0.3) {

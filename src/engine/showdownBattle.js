@@ -923,7 +923,9 @@ function chooseCpuMove(member, target) {
     !(move.name === "Destruction Beam" && member.hp <= member.maxHp * 0.5)
   );
   if (!available.length) return { name: "Struggle", type: "Basic", category: "physical", power: 50, accuracy: 100, pp: 1, maxPp: 1, effect: "A last-resort attack. The user takes recoil damage.", struggle: true };
-  return available.map(move => {
+  const safeMoves = available.filter(move => !/takes (?:half|33%|10%) (?:of )?(?:the )?damage dealt/i.test(move.effect ?? ""));
+  const candidates = safeMoves.length ? safeMoves : available;
+  return candidates.map(move => {
     if (move.category === "status" || move.power == null) {
       const useful = !target?.status && !member?.status ? 18 : 4;
       return { move, score: useful + (Number(move.accuracy) || 100) / 100 };

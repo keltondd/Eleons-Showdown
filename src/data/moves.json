@@ -2877,7 +2877,7 @@
     "power": null,
     "accuracy": null,
     "uses": null,
-    "effect": "",
+    "effect": "Sets Rocky terrain for 5 turns.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

@@ -212,8 +212,7 @@ function App() {
       const attackLine = actionLines.find(line => line.includes(" used "));
       if (attackLine) {
         const actorName = attackLine.split(" used ")[0];
-        const playerMoveLine = actionLines.find(line => line.includes(" used " + (action.move || "Struggle") + "!"));
-        const actorSide = playerMoveLine === attackLine || current.left.team[current.left.activeIndex]?.name === actorName ? "player" : "opponent";
+        const actorSide = current.left.team[current.left.activeIndex]?.name === actorName ? "player" : "opponent";
         animation = actorSide + "-attack";
       }
     }

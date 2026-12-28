@@ -217,16 +217,21 @@ function applyEndTurnEffects(state) {
   for (const side of ["left", "right"]) {
     const member = state[side].team[state[side].activeIndex];
     if (!member || member.hp <= 0) continue;
-    if (member.status === "Burn" || member.status === "Poison") {
+    if ((member.status === "Burn" || member.status === "Poison") && member.passive !== "Arcane Veil") {
       const damage = Math.max(1, Math.floor(member.maxHp / 8));
       member.hp = Math.max(0, member.hp - damage);
       state.log.push(member.name + " took " + damage + " " + member.status.toLowerCase() + " damage!");
       if (member.hp === 0) state.log.push(member.name + " was knocked out by " + member.status.toLowerCase() + "!");
     }
-    if (state.field?.terrain === "Burning" && !(member.eleon.types ?? []).includes("Fire") && member.passive !== "Extremophile") {
+    if (state.field?.terrain === "Burning" && !(member.eleon.types ?? []).includes("Fire") && !["Extremophile", "Arcane Veil"].includes(member.passive)) {
       const fieldDamage = Math.max(1, Math.floor(member.maxHp / 16));
       member.hp = Math.max(0, member.hp - fieldDamage);
       state.log.push(member.name + " took " + fieldDamage + " damage from the Burning field!");
+    }
+    if (state.field?.terrain === "Flooded" && member.passive === "Rehydrate") {
+      const healing = Math.min(member.maxHp - member.hp, Math.max(1, Math.floor(member.maxHp / 8)));
+      member.hp += healing;
+      if (healing > 0) state.log.push(member.name + "'s Rehydrate restored " + healing + " HP!");
     }
     if (state.field?.terrain === "Icy" && member.passive === "Snowmend") {
       const healing = Math.min(member.maxHp - member.hp, Math.max(1, Math.floor(member.maxHp / 16)));
@@ -277,8 +282,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   const accuracy = Number(move.accuracy);
   const accuracyMultiplier = stageMultiplier(actor.stages.accuracy ?? 0);
+  const effectiveAccuracy = Math.max(30, accuracy - (target.passive === "Captivating" ? 10 : 0));
   const readjusted = actor.passive === "Readjust" && actor.lastMove === move.name && actor.lastMoveMissed;
-  if (accuracy > 0 && !readjusted && rng() * 100 >= Math.min(100, accuracy * accuracyMultiplier)) {
+  const pointBlank = actor.passive === "Point Blank" && move.category === "special";
+  if (accuracy > 0 && !pointBlank && !readjusted && rng() * 100 >= Math.min(100, effectiveAccuracy * accuracyMultiplier)) {
     actor.lastMove = move.name;
     actor.lastMoveMissed = true;
     state.log.push(`${actor.name} used ${move.name}, but it missed!`);
@@ -313,6 +320,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const defense = stageStat(target, special ? "magicDefense" : "defense");
   if (actor.passive === "Floromancy" && special && state.field?.terrain === "Overgrown") attack *= 1.3;
   if (actor.passive === "Thermal Power" && !special && state.field?.terrain === "Burning") attack *= 1.3;
+  if (actor.passive === "Incendiary" && move.type === "Fire") attack *= actor.incendiaryBoost ?? 1;
   const criticalChance = /high critical-hit chance/i.test(move.effect ?? "") ? 0.25 : 1 / 24;
   const critical = rng() < criticalChance;
   const ignoresBoosts = /ignores the target's (?:Defense|Magic Defense) boosts/i.test(move.effect ?? "");
@@ -331,6 +339,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const mastery = actor.passive === "Mastery" && (actor.eleon.types ?? []).includes(move.type);
   const sharpTeeth = actor.passive === "Sharp Teeth" && /bite|chomp|fang|maw/i.test(move.name);
   if (rawPower) result.damage = Math.floor(result.damage * 1.3);
+  if (actor.passive === "Amplifier" && soundMove) result.damage = Math.floor(result.damage * 1.3);
   if (mastery) result.damage *= 2;
   if (sharpTeeth) result.damage = Math.floor(result.damage * 1.3);
   const slashing = actor.passive === "Slasher" && /slash|cleave|splitter/i.test(move.name);
@@ -349,10 +358,18 @@ function useMove(state, actorSide, move, level, roll, rng) {
   let finalDamage = result.damage;
   if (target.passive === "Celestial Veil" && target.hp === target.maxHp) finalDamage = Math.floor(finalDamage * 0.5);
   if (target.passive === "Chunky" && ["Fire", "Frost"].includes(move.type)) finalDamage = Math.floor(finalDamage * 0.5);
+  if (result.effectiveness > 1 && target.passive === "Solid") finalDamage = Math.floor(finalDamage * 0.75);
+  if (result.effectiveness > 1 && target.passive === "Cheerful") finalDamage = Math.floor(finalDamage * 0.75);
   if (target.passive === "Last Stand" && target.hp === target.maxHp && finalDamage >= target.hp) {
     target.hp = 1;
     state.log.push(target.name + "'s Last Stand kept it standing at 1 HP!");
   } else target.hp = Math.max(0, target.hp - finalDamage);
+  if (target.hp > 0 && target.passive === "Natures Aura" && !target.naturesAuraActivated && target.hp <= target.maxHp * 0.5) {
+    target.naturesAuraActivated = true;
+    applyStatChange(state, target, "Attack", 1, "Natures Aura");
+    applyStatChange(state, target, "Defense", 1, "Natures Aura");
+    applyStatChange(state, target, "Magic Defense", 2, "Natures Aura");
+  }
   if (/heals? the user by half the damage dealt/i.test(move.effect ?? "")) {
     const healing = Math.min(actor.maxHp - actor.hp, Math.floor(result.damage / 2));
     actor.hp += healing;
@@ -421,9 +438,9 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     if (!move) return battle;
     const enemy = next.right.team[next.right.activeIndex];
     const enemyMove = enemy.moves.filter(item => item.pp > 0).sort((a, b) => Number(b.power ?? 0) - Number(a.power ?? 0))[0];
-    const movePriority = item => /usually goes first|usually moves first|before it can react|explosive speed/i.test(item?.effect ?? "") ? 1 : 0;
-    const playerPriority = movePriority(move);
-    const enemyPriority = movePriority(enemyMove);
+    const movePriority = (item, user) => (/usually goes first|usually moves first|before it can react|explosive speed|always goes first/i.test(item?.effect ?? "") || (user.passive === "Quick Wit" && item?.category === "status")) ? 1 : 0;
+    const playerPriority = movePriority(move, player);
+    const enemyPriority = movePriority(enemyMove, enemy);
     const playerFirst = playerPriority !== enemyPriority
       ? playerPriority > enemyPriority
       : stageStat(player, "speed", next.field) >= stageStat(enemy, "speed", next.field);

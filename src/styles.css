@@ -1076,6 +1076,8 @@
 .hazard-ground-tripwire>i:nth-child(3){right:8%;transform:rotate(10deg)}
 .hazard-ground-tripwire span{font-size:9px;margin-top:10px}
 .hazard-ground-caltrops{border-color:#b8c5d8bb;color:#f0f4fa}
+.hazard-layer-indicator{position:absolute;top:50%;left:-13px;transform:translateY(-50%);display:grid;place-items:center;min-width:23px;height:23px;padding:0 4px;border:1px solid #dce7f5;border-radius:50%;background:#26364c;color:#fff;font-size:10px;font-weight:900;line-height:1;box-shadow:0 2px 8px #000b}
+.hazard-lane-right .hazard-layer-indicator{left:auto;right:-13px}
 .hazard-ground-poison{border-color:#b78ae8cc;color:#ead8ff}
 .hazard-ground-props{display:flex;align-items:center;justify-content:center;gap:5px;min-height:18px}
 .hazard-ground-props i{font-style:normal;font-size:17px;line-height:1;color:#dbe4f2;text-shadow:0 0 7px #b9d5ff99}

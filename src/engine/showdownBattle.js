@@ -180,7 +180,7 @@ function applyRecordedEffect(state, actor, target, move) {
       matched = true;
     }
   }
-  const extraEffectText = multiStat ? effect.slice(effect.indexOf(multiStat[0]) + multiStat[0].length) : effect;
+  const extraEffectText = multiStat ? effect.slice(effect.indexOf(multiStat[0]) + multiStat[0].length) : statChange ? effect.slice(effect.indexOf(statChange[0]) + statChange[0].length) : effect;
   const secondaryChange = extraEffectText.match(/(?:but|,|and)?\s*(raises?|boosts?|lowers?|reduces?)\s+(?:(?:its|the user's|their|the target's)\s+)?(Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy)\s+by\s+(\d+)/i);
   if (secondaryChange) {
     const recipient = /target's|opponent/i.test(secondaryChange[0]) ? target : actor;
@@ -375,6 +375,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   if (target.hp === 0) {
     state.log.push(`${target.name} was knocked out!`);
+    if (actor.passive === "Victory Lap") applyStatChange(state, actor, "Speed", 1, actor.passive);
     if (targetSide === "right") {
       const replacement = nextAlive(state.right.team, state.right.activeIndex);
       if (replacement >= 0) {

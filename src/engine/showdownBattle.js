@@ -34,7 +34,7 @@ function nextAlive(team, currentIndex) {
   return team.findIndex((member, index) => index !== currentIndex && member.hp > 0);
 }
 
-export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemyTeam = [starterData.eleons[2]]) {
+export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemyTeam = [starterData.eleons.find(e => e.name === "Scoraptor")]) {
   const left = (Array.isArray(playerTeam) ? playerTeam : [playerTeam]).map(makeMember).filter(Boolean);
   const right = (Array.isArray(enemyTeam) ? enemyTeam : [enemyTeam]).map(makeMember).filter(Boolean);
   if (!left.length || !right.length) throw new TypeError("Both battle teams need at least one Eleon with base stats and a learnset.");

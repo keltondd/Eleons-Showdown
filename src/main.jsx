@@ -251,15 +251,27 @@ function App() {
     const payload = { format: "eleons-showdown-team-v1", name: teamName, slots: team };
     downloadTeamFile(JSON.stringify(payload, null, 2), (teamName || "eleons-team").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".json", "application/json");
   }
-  function exportTeamText() {
-    const blocks = team.filter(slot => slot.eleon).map(slot => {
+  function serializeTeamText() {
+    return team.filter(slot => slot.eleon).map(slot => {
       const eleon = slot.eleon;
       const lines = [eleon.name + (eleon.heldItem ? " @ " + eleon.heldItem : "")];
       if (eleon.passive) lines.push("Ability: " + eleon.passive);
       (slot.moves ?? []).filter(Boolean).forEach(name => lines.push("- " + name));
       return lines.join("\n");
-    });
-    downloadTeamFile(blocks.join("\n\n"), (teamName || "eleons-team").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".txt", "text/plain");
+    }).join("\n\n");
+  }
+  function exportTeamText() {
+    downloadTeamFile(serializeTeamText(), (teamName || "eleons-team").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".txt", "text/plain");
+  }
+  async function copyTeamText() {
+    const text = serializeTeamText();
+    try {
+      await navigator.clipboard.writeText(text);
+      setTeamImportMessage("Team copied in Showdown-style text format.");
+    } catch {
+      setTeamImportText(text);
+      setTeamImportMessage("Clipboard access was blocked. Your export is loaded in the text box so you can copy it manually.");
+    }
   }
   function importTeamSets(sets, importedName = teamName) {
     if (!Array.isArray(sets) || !sets.length) throw new Error("No team members were found in that file.");
@@ -410,7 +422,7 @@ function App() {
         </section>}
 
         {page === "team" && <section className="page">
-          <div className="page-title"><div><span className="eyebrow">PREPARE FOR BATTLE</span><h1>Team Builder</h1><p>Assemble a squad of up to six Eleons. Your team is saved in this browser.</p></div><div className="team-file-actions"><button className="btn secondary" onClick={exportTeam}><Download size={16}/> Export JSON</button><button className="btn secondary" onClick={exportTeamText}><Download size={16}/> Export text</button></div></div>
+          <div className="page-title"><div><span className="eyebrow">PREPARE FOR BATTLE</span><h1>Team Builder</h1><p>Assemble a squad of up to six Eleons. Your team is saved in this browser.</p></div><div className="team-file-actions"><button className="btn secondary" onClick={copyTeamText}><Info size={16}/> Copy text</button><button className="btn secondary" onClick={exportTeamText}><Download size={16}/> Export text</button><button className="btn secondary" onClick={exportTeam}><Download size={16}/> Export JSON</button></div></div>
           <div className="team-toolbar"><input value={teamName} onChange={e => setTeamName(e.target.value)} aria-label="Team name"/><span className="counter">{teamCount} / 6 MEMBERS</span></div>
           <details className="team-import-panel"><summary><Upload size={16}/> Import or paste a team</summary><p>Paste a team or Showdown-style set list. Every imported move is checked against that Eleon's recorded learnset.</p><textarea value={teamImportText} onChange={e => setTeamImportText(e.target.value)} rows={9} placeholder={"Vinuki @ Item Name\nAbility: Ability Name\n- Move One\n- Move Two\n\nTynooki\n- Move Three"} /><div className="team-import-actions"><label className="btn secondary upload-btn"><Upload size={15}/> Import file<input type="file" accept=".txt,.team,.json,application/json,text/plain" onChange={importTeamFile}/></label><button className="btn primary" onClick={importTeamTextBlock} disabled={!teamImportText.trim()}>Import pasted team</button></div>{teamImportMessage && <div className="team-import-message">{teamImportMessage}</div>}</details>
           <div className="team-grid">{team.map(slot => <div className="team-slot" key={slot.slot}>{slot.eleon ? <><div className="slot-number">SLOT {String(slot.slot).padStart(2,"0")}</div><div className="eleon-placeholder">{slot.eleon.sprite ? <img src={slot.eleon.sprite} alt={slot.eleon.name} /> : <Sparkles size={28}/>}</div><h3>{slot.eleon.name}</h3><div className="type-row">{(slot.eleon.types || []).map(t => <span className={`type-chip type-${t.toLowerCase()}`} key={t}>{t}</span>)}</div><div className="slot-meta">{slot.eleon.rarity || "Rarity unknown"}</div><div className="team-base-stats"><div className="team-base-stats-head"><b>BASE STATS</b><strong>BST {getBaseStatTotal(slot.eleon) ?? "—"}</strong></div>{[["HP","hp"],["ATK","attack"],["DEF","defense"],["M.ATK","magicAttack"],["M.DEF","magicDefense"],["SPD","speed"]].map(([label,key]) => <div className="team-base-stat" key={key}><span>{label}</span><b>{slot.eleon.baseStats?.[key] ?? "—"}</b><i><em style={{width: `${Math.min(100, (Number(slot.eleon.baseStats?.[key]) || 0) / 150 * 100)}%`}}/></i></div>)}</div><label className="passive-select">PASSIVE<select value={slot.eleon.passive ?? ""} onChange={e => updatePassive(slot.slot, e.target.value)}><option value="">No passive recorded</option>{[slot.eleon.passive, slot.eleon.hiddenPassive].filter((value, index, list) => value && list.indexOf(value) === index).map(value => <option key={value} value={value}>{value}</option>)}</select>{slot.eleon.passive && <small className="ability-description">{PASSIVE_LOOKUP.get(slot.eleon.passive)?.effect || "No community description recorded."}</small>}</label><label className="passive-select">HELD ITEM<select value={slot.eleon.heldItem ?? ""} onChange={e => updateHeldItem(slot.slot, e.target.value)}><option value="">No held item</option>{heldItemData.items.map(item => <option key={item.name} value={item.name}>{item.name}</option>)}</select>{slot.eleon.heldItem && <small className="held-item-description">{ITEM_LOOKUP.get(slot.eleon.heldItem)?.effect || "No verified description recorded for this item."}</small>}</label><details className="held-item-catalog"><summary>Browse all held-item effects ({heldItemData.items.length})</summary><div>{heldItemData.items.map(item => <p key={item.name}><b>{item.name}</b><span>{item.effect}</span></p>)}</div></details><div className="moveset-preview"><b>MOVESET</b>{(slot.moves ?? []).filter(Boolean).length ? (slot.moves ?? []).filter(Boolean).map((name, i) => <span key={`${name}-${i}`}>{name}</span>) : <small>No moves selected</small>}</div><div className="slot-actions"><button onClick={() => setEditingSlot(slot.slot)}>Change</button><button onClick={() => setEditingMovesSlot(slot.slot)}>Moveset</button><button className="icon-button danger" onClick={() => updateSlot(slot.slot, null)} aria-label="Remove Eleon"><Trash2 size={15}/></button></div></> : <><div className="slot-number">SLOT {String(slot.slot).padStart(2,"0")}</div><div className="add-circle"><Plus size={25}/></div><h3>Empty slot</h3><p>Add an Eleon to your team</p><button className="btn small secondary" onClick={() => setEditingSlot(slot.slot)}>Select Eleon</button></>}</div>)}</div>

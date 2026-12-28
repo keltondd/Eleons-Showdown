@@ -330,9 +330,12 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const actor = state[actorSide].team[state[actorSide].activeIndex];
   const target = state[targetSide].team[state[targetSide].activeIndex];
   if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || move.pp <= 0) return;
+  const ignoreTargetItem = actor.passive === "Unfiltered" || itemActive(actor, "Safety Gear");
+  const targetPassive = itemActive(actor, "Safety Gear") ? "" : String(target.passive ?? "");
   move.pp -= 1;
+  if (move.pp === 0 && itemActive(actor, "Mana Berry")) { move.pp = Math.min(move.maxPp, 10); consumeHeldItem(state, actor, "restored skill PP"); }
   const soundMove = move.sound === true || /shriek|bellow|resonant|stridulation|eerie aura|hiss|howl|wail|melodic burst|furious roar/i.test(move.name);
-  if (target.passive === "Sound Veil" && soundMove) {
+  if (targetPassive === "Sound Veil" && soundMove) {
     state.log.push(target.name + "'s Sound Veil nullified the sound skill!");
     return;
   }
@@ -341,7 +344,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(actor.name + " is stunned and cannot move!");
     return;
   }
-  if (actor.status === "Sleep" && move.name !== "Somniloquy") {
+  if (actor.status === "Sleep" && move.name !== "Somniloquy" && !itemActive(actor, "Calm Balm")) {
     actor.statusTurns = Math.max(0, actor.statusTurns - 1);
     state.log.push(actor.name + " is asleep and cannot move!");
     if (actor.statusTurns === 0) { actor.status = null; state.log.push(actor.name + " woke up!"); }
@@ -353,7 +356,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(actor.name + " thawed out!");
   }
   const effectiveType = actor.passive === "Enlighten" && move.type === "Basic" ? "Fairy" : move.type;
-  const targetPassive = String(target.passive ?? "");
   const absorbType = targetPassive === "Hydrate" ? "Water" : targetPassive === "Flame Absorber" ? "Fire" : targetPassive === "Growth Absorber" ? "Flora" : null;
   if (absorbType && effectiveType === absorbType) {
     const healing = Math.min(target.maxHp - target.hp, Math.max(1, Math.floor(target.maxHp * 0.25)));
@@ -386,16 +388,18 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   const accuracy = Number(move.accuracy);
   const accuracyMultiplier = stageMultiplier(actor.stages.accuracy ?? 0);
-  const effectiveAccuracy = Math.max(30, accuracy - (target.passive === "Captivating" ? 10 : 0));
+  const focusAccuracy = itemActive(actor, "Focus Scope") ? 10 : 0;
+  const effectiveAccuracy = Math.max(30, accuracy + focusAccuracy - (targetPassive === "Captivating" ? 10 : 0));
   const readjusted = actor.passive === "Readjust" && actor.lastMove === move.name && actor.lastMoveMissed;
   const pointBlank = actor.passive === "Point Blank" && move.category === "special";
+  const cofoSureHit = itemActive(actor, "Cofo Bean") || actor.sureHit;
   const galeAccuracy = actor.passive === "Gale Storm" && effectiveType === "Air";
-  const protectedByGale = (state.field?.terrain === "Gale Storm" && state.field.sourceSide === targetSide || target.passive === "Mirage") && movePriorityValue(move, actor) > 0;
+  const protectedByGale = (state.field?.terrain === "Gale Storm" && state.field.sourceSide === targetSide || targetPassive === "Mirage") && movePriorityValue(move, actor) > 0;
   if (protectedByGale) {
     state.log.push(target.name + " was protected from the priority skill by Gale Storm!");
     return;
   }
-  if (accuracy > 0 && !pointBlank && !galeAccuracy && !readjusted && rng() * 100 >= Math.min(100, effectiveAccuracy * accuracyMultiplier)) {
+  if (accuracy > 0 && !pointBlank && !galeAccuracy && !cofoSureHit && !readjusted && rng() * 100 >= Math.min(100, effectiveAccuracy * accuracyMultiplier)) {
     actor.lastMove = move.name;
     actor.lastMoveMissed = true;
     state.log.push(`${actor.name} used ${move.name}, but it missed!`);
@@ -403,10 +407,11 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   actor.lastMove = move.name;
   actor.lastMoveMissed = false;
+  if (cofoSureHit) { actor.sureHit = false; if (itemActive(actor, "Cofo Bean")) consumeHeldItem(state, actor, "guaranteed hit"); }
   if (move.category === "status" || move.power == null) {
     state.log.push(`${actor.name} used ${move.name}!`);
-    if (target.passive === "Ill Fortune") applyAilment(state, actor, "Poison", target.name + "'s Ill Fortune");
-    if (target.passive === "Magic Rebound") {
+    if (targetPassive === "Ill Fortune") applyAilment(state, actor, "Poison", target.name + "'s Ill Fortune");
+    if (targetPassive === "Magic Rebound") {
       state.log.push(target.name + " reflected the Status skill with Magic Rebound!");
       applyRecordedEffect(state, target, actor, move);
       const reflectedTaunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\d+) turns|(?:Aggravated for) (\d+) turns/i);
@@ -427,7 +432,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (taunt) { target.tauntTurns = Number(taunt[1] ?? taunt[2]) + 1; state.log.push(target.name + " was taunted!"); }
     const effectText = String(move.effect ?? "");
     const guaranteed = /burn/i.test(effectText) ? "Burn" : /paralys|paralyz/i.test(effectText) ? "Stun" : /poison/i.test(effectText) ? "Poison" : /freeze/i.test(effectText) ? "Freeze" : /sleep/i.test(effectText) ? "Sleep" : /panic/i.test(effectText) ? "Panic" : null;
-    if (guaranteed && target.passive !== "Crystal Clear") applyAilment(state, target, guaranteed, move.name);
+    if (guaranteed && targetPassive !== "Crystal Clear") applyAilment(state, target, guaranteed, move.name);
     return;
   }
   const special = move.category === "special" || move.category === "magic";
@@ -473,24 +478,24 @@ function useMove(state, actorSide, move, level, roll, rng) {
     result.damage = Math.floor(result.damage / result.effectiveness);
     result.effectiveness = 1;
   }
-  const terrainMultiplier = state.field?.terrain === "Overgrown" ? (effectiveType === "Flora" ? 1.25 : effectiveType === "Water" ? 0.75 : 1) : state.field?.terrain === "Flooded" ? (effectiveType === "Water" ? 1.25 : effectiveType === "Fire" ? 0.75 : 1) : state.field?.terrain === "Burning" ? (effectiveType === "Fire" ? 1.25 : effectiveType === "Flora" ? 0.75 : 1) : state.field?.terrain === "Icy" && effectiveType === "Frost" ? 1.25 : state.field?.terrain === "Rocky" && effectiveType === "Earth" ? 1.25 : state.field?.terrain === "Enchanted" && effectiveType === "Fairy" ? 1.25 : 1;
+  const terrainMultiplier = itemActive(actor, "Hiking Rope") ? 1 : state.field?.terrain === "Overgrown" ? (effectiveType === "Flora" ? 1.25 : effectiveType === "Water" ? 0.75 : 1) : state.field?.terrain === "Flooded" ? (effectiveType === "Water" ? 1.25 : effectiveType === "Fire" ? 0.75 : 1) : state.field?.terrain === "Burning" ? (effectiveType === "Fire" ? 1.25 : effectiveType === "Flora" ? 0.75 : 1) : state.field?.terrain === "Icy" && effectiveType === "Frost" ? 1.25 : state.field?.terrain === "Rocky" && effectiveType === "Earth" ? 1.25 : state.field?.terrain === "Enchanted" && effectiveType === "Fairy" ? 1.25 : 1;
   result.damage = Math.floor(result.damage * terrainMultiplier);
   if (!result.ok) {
     state.log.push(result.reason);
     return;
   }
   let finalDamage = result.damage;
-  if (target.passive === "Celestial Veil" && target.hp === target.maxHp) finalDamage = Math.floor(finalDamage * 0.5);
-  if (target.passive === "Chunky" && ["Fire", "Frost"].includes(move.type)) finalDamage = Math.floor(finalDamage * 0.5);
-  if (result.effectiveness > 1 && target.passive === "Solid") finalDamage = Math.floor(finalDamage * 0.75);
+  if (targetPassive === "Celestial Veil" && target.hp === target.maxHp) finalDamage = Math.floor(finalDamage * 0.5);
+  if (targetPassive === "Chunky" && ["Fire", "Frost"].includes(move.type)) finalDamage = Math.floor(finalDamage * 0.5);
+  if (result.effectiveness > 1 && targetPassive === "Solid") finalDamage = Math.floor(finalDamage * 0.75);
   const honorGuard = state[targetSide].team.some(member => member.hp > 0 && member.passive === "Honor Guard");
   if (honorGuard) finalDamage = Math.floor(finalDamage * 0.9);
-  if (result.effectiveness > 1 && target.passive === "Cheerful") finalDamage = Math.floor(finalDamage * 0.75);
-  if (target.passive === "Last Stand" && target.hp === target.maxHp && finalDamage >= target.hp) {
+  if (result.effectiveness > 1 && targetPassive === "Cheerful") finalDamage = Math.floor(finalDamage * 0.75);
+  if (targetPassive === "Last Stand" && target.hp === target.maxHp && finalDamage >= target.hp) {
     target.hp = 1;
     state.log.push(target.name + "'s Last Stand kept it standing at 1 HP!");
   } else target.hp = Math.max(0, target.hp - finalDamage);
-  if (target.hp > 0 && target.passive === "Natures Aura" && !target.naturesAuraActivated && target.hp <= target.maxHp * 0.5) {
+  if (target.hp > 0 && targetPassive === "Natures Aura" && !target.naturesAuraActivated && target.hp <= target.maxHp * 0.5) {
     target.naturesAuraActivated = true;
     applyStatChange(state, target, "Attack", 1, "Natures Aura");
     applyStatChange(state, target, "Defense", 1, "Natures Aura");
@@ -509,17 +514,17 @@ function useMove(state, actorSide, move, level, roll, rng) {
   state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""}${lowHealthBoost ? " " + passive + " boosted the attack!" : ""}${savage ? " Savage boosted contact damage!" : ""}${slugger ? " Slugger boosted punching damage!" : ""} ${finalDamage} damage (${(result.damage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
   const ailment = move.effect?.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze)/i);
   if (target.hp > 0 && ailment && rng() * 100 < Number(ailment[1])) applyAilment(state, target, ailment[2] === "Paralyze" ? "Stun" : ailment[2], move.name);
-  if (target.hp > 0 && target.passive === "Blistering" && move.category === "physical" && rng() < 0.3) {
+  if (target.hp > 0 && targetPassive === "Blistering" && move.category === "physical" && rng() < 0.3) {
     applyAilment(state, actor, "Burn", target.name + "'s Blistering");
   }
-  if (target.hp > 0 && target.passive === "Abrasive" && move.category === "physical") {
+  if (target.hp > 0 && targetPassive === "Abrasive" && move.category === "physical") {
     const chip = Math.max(1, Math.floor(actor.maxHp / 8));
     actor.hp = Math.max(0, actor.hp - chip);
     state.log.push(actor.name + " took " + chip + " contact damage from Abrasive!");
   }
-  if (target.hp > 0 && target.passive === "Toxic Skin" && move.category === "physical" && rng() < 0.3) applyAilment(state, actor, "Poison", target.name + "'s Toxic Skin");
-  if (target.hp > 0 && target.passive === "Poisonous" && /bite|chomp|fang|leech|drain/i.test(move.name)) applyAilment(state, actor, "Poison", target.name + "'s Poisonous");
-  if (target.hp > 0 && target.passive === "Shock" && move.category === "physical" && rng() < 0.3) {
+  if (target.hp > 0 && targetPassive === "Toxic Skin" && move.category === "physical" && rng() < 0.3) applyAilment(state, actor, "Poison", target.name + "'s Toxic Skin");
+  if (target.hp > 0 && targetPassive === "Poisonous" && /bite|chomp|fang|leech|drain/i.test(move.name)) applyAilment(state, actor, "Poison", target.name + "'s Poisonous");
+  if (target.hp > 0 && targetPassive === "Shock" && move.category === "physical" && rng() < 0.3) {
     applyAilment(state, actor, "Stun", target.name + "'s Shock");
   }
   if (target.hp > 0 && /drains? 1\/16 of (?:the opposing|opposing) Eleons'? maximum Health each turn/i.test(move.effect ?? "")) {
@@ -539,7 +544,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (targetSide === "right") {
       const replacement = nextAlive(state.right.team, state.right.activeIndex);
       if (replacement >= 0) {
-        if (target.passive === "Soft Served") restoreMemberPp(state.right.team[replacement]);
+        if (targetPassive === "Soft Served") restoreMemberPp(state.right.team[replacement]);
         state.right.activeIndex = replacement;
         state.log.push(`The opposing trainer sent out ${state.right.team[replacement].name}!`);
         activateEntryPassive(state, state.right.team[replacement]);

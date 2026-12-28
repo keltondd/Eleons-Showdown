@@ -31,7 +31,7 @@ npm test
 - Configurable percentage damage preview calculator.
 - Local battle sandbox.
 - Competitive mode preview for planned Singles and Doubles ladders.
-- Tested battle/competitive primitives: HP and damage percentages, damage ranges, team validation, Elo updates, and widening matchmaking search windows.
+- Tested battle/competitive primitives: HP and damage percentages, damage ranges, team validation, separate Singles/Doubles ratings, provisional Elo, rank tiers, widening matchmaking search windows, and soft seasonal resets.
 - GitHub Actions CI runs the tests and production build on pushes and pull requests.
 
 ## Important accuracy and status notes

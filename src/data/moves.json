@@ -2574,17 +2574,6 @@
     "dataStatus": "community-recorded"
   },
   {
-    "name": "Faerie Waltz",
-    "type": "Fairy",
-    "category": "special",
-    "power": 90,
-    "accuracy": 100,
-    "uses": 10,
-    "effect": "",
-    "source": "https://eleonsatlas.com/moves/",
-    "dataStatus": "community-recorded"
-  },
-  {
     "name": "Pixie Prance",
     "type": "Fairy",
     "category": "physical",

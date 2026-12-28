@@ -112,3 +112,6 @@
 
 .passive-chip{display:inline-flex;align-items:center;padding:3px 7px;border:1px solid #76639a;border-radius:5px;background:#29213a;color:#d6c4ff;font-size:9px;font-weight:800;letter-spacing:.06em}
 .showdown-active-card .battle-stage-line{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+
+.passive-select{display:grid;gap:6px;margin:10px 0;color:#a99fbd;font-size:10px;font-weight:800;letter-spacing:.08em}
+.passive-select select{width:100%;min-width:0;padding:9px 10px;border:1px solid #38334b;border-radius:8px;background:#171421;color:#e9e3f5;font:inherit;font-size:12px;letter-spacing:0}

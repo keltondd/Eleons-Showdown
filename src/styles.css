@@ -622,3 +622,29 @@
 .arena-abyss{background-image:radial-gradient(ellipse at 12% 20%,#6b397f88,transparent 40%),radial-gradient(ellipse at 90% 85%,#3c2b6e99,transparent 43%),linear-gradient(145deg,#17182c,#241c39 58%,#0c1220)}
 .arena-abyss::before{background:radial-gradient(ellipse at 50% 50%,#bd77ff1c,transparent 52%),repeating-linear-gradient(135deg,transparent 0 80px,#b783ff10 81px 83px)}
 @media(max-width:760px){.battlefield-label{left:8px;top:7px;gap:6px;padding:5px 7px}.battlefield-label b{font-size:8px}.battlefield-label span{font-size:7px}}
+
+
+/* Battlefield ambience: decorative only; it never changes battle calculations. */
+.arena-atmosphere{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;opacity:.72}
+.arena-atmosphere i{position:absolute;display:block;width:5px;height:5px;border-radius:50%;background:#d8efbd88;box-shadow:0 0 12px currentColor;animation:arena-drift 9s linear infinite}
+.arena-atmosphere i:nth-child(2){left:18%;top:78%;animation-delay:-2s;animation-duration:12s}
+.arena-atmosphere i:nth-child(3){left:34%;top:65%;animation-delay:-5s;animation-duration:10s}
+.arena-atmosphere i:nth-child(4){left:52%;top:88%;animation-delay:-7s;animation-duration:13s}
+.arena-atmosphere i:nth-child(5){left:68%;top:72%;animation-delay:-3s;animation-duration:11s}
+.arena-atmosphere i:nth-child(6){left:82%;top:90%;animation-delay:-8s;animation-duration:14s}
+.arena-atmosphere i:nth-child(7){left:91%;top:58%;animation-delay:-4s;animation-duration:10s}
+.arena-atmosphere i:nth-child(8){left:43%;top:92%;animation-delay:-6s;animation-duration:15s}
+@keyframes arena-drift{0%{transform:translate3d(-12px,35px,0) scale(.65);opacity:0}12%{opacity:.8}88%{opacity:.55}100%{transform:translate3d(28px,-230px,0) scale(1.25);opacity:0}}
+.atmosphere-volcanic i{background:#ff9a53;box-shadow:0 0 13px #ff6b32;animation-name:ember-rise}
+@keyframes ember-rise{0%{transform:translate3d(0,45px,0) scale(.6);opacity:0}15%{opacity:.95}100%{transform:translate3d(34px,-260px,0) scale(.25);opacity:0}}
+.atmosphere-glacial i{width:4px;height:4px;background:#e5f8ff;box-shadow:0 0 8px #bceeff;animation-name:snow-fall}
+@keyframes snow-fall{0%{transform:translate3d(0,-30px,0);opacity:0}15%{opacity:.9}100%{transform:translate3d(55px,270px,0);opacity:0}}
+.atmosphere-verdant i{background:#b5e58c;box-shadow:0 0 10px #8fda73}
+.atmosphere-ruins i{background:#c5ad77;box-shadow:0 0 9px #b7a06a}
+.atmosphere-crystal i{background:#b6a3ff;box-shadow:0 0 15px #83e9f5}
+.atmosphere-coastal i{width:24px;height:2px;border-radius:50%;background:#b7f2ef;box-shadow:0 0 14px #8be3e7;animation-name:mist-slide}
+@keyframes mist-slide{0%{transform:translateX(-80px);opacity:0}20%{opacity:.55}100%{transform:translateX(340px);opacity:0}}
+.atmosphere-sky i{width:2px;height:2px;background:#f3f5ff;box-shadow:0 0 20px #cbd8ff;animation-name:storm-drift}
+@keyframes storm-drift{0%,100%{opacity:.12;transform:translate(0,0)}45%{opacity:.8;transform:translate(30px,70px)}50%{opacity:1}60%{opacity:.15}}
+.atmosphere-abyss i{background:#bd8bff;box-shadow:0 0 16px #a45cff;animation-duration:17s}
+.held-item-description{display:block;margin-top:6px;color:#b9c5dc;font-size:10px;font-weight:500;line-height:1.45;letter-spacing:0;text-transform:none}

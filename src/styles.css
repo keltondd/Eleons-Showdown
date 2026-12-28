@@ -503,3 +503,95 @@
   .showdown-side.enemy-side .showdown-active-card{order:0}
   .showdown-side.enemy-side .showdown-sprite{order:1}
 }
+
+
+/* Desktop battle cockpit: keep the complete playable battle interface in one viewport. */
+.content:has(.showdown-page){
+  width:min(1600px,100%);
+  padding:12px 20px 14px;
+  min-height:calc(100dvh - 69px);
+}
+.showdown-page{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(390px,.88fr);
+  grid-template-rows:auto auto auto minmax(220px,1fr) auto auto;
+  grid-template-areas:
+    "heading heading"
+    "notice notice"
+    "setup setup"
+    "field command"
+    "status command"
+    "teams log";
+  gap:8px 12px;
+  height:calc(100dvh - 95px);
+  min-height:0;
+  overflow:hidden;
+  align-content:stretch;
+}
+.showdown-page>.page-title{grid-area:heading;min-height:0;align-items:center;margin:0}
+.showdown-page>.page-title h1{font-size:clamp(30px,3vw,42px);margin:4px 0}
+.showdown-page>.page-title p{display:none}
+.showdown-page>.page-title .eyebrow{font-size:8px}
+.showdown-page>.notice{grid-area:notice;margin:0;padding:7px 10px;font-size:10px;line-height:1.35}
+.showdown-page>.battle-setup{grid-area:setup;margin:0;padding:8px 12px}
+.showdown-page>.battle-setup .panel-title{margin-bottom:6px}
+.showdown-page>.battle-setup .field-grid{gap:8px}
+.showdown-page>.battle-setup label{font-size:10px}
+.showdown-page>.battle-setup select{padding:6px 8px;font-size:11px}
+.showdown-page>.battle-setup .muted{margin:5px 0 0;font-size:9px}
+.showdown-page>.showdown-field{grid-area:field;min-height:0;height:100%;padding:12px 14px;gap:8px}
+.showdown-page>.showdown-field .showdown-side{gap:7px}
+.showdown-page>.showdown-field .showdown-active-card{padding:8px 9px}
+.showdown-page>.showdown-field .showdown-card-top b{font-size:13px}
+.showdown-page>.showdown-field .showdown-side .showdown-sprite{width:clamp(92px,10vw,132px);height:clamp(92px,10vw,132px);flex-basis:clamp(92px,10vw,132px)}
+.showdown-page>.battle-field-status{grid-area:status;margin:0;padding:7px 10px;min-height:0}
+.showdown-page>.showdown-team-strip{grid-area:teams;min-height:0;gap:7px}
+.showdown-page>.showdown-team-strip>div{padding:7px;gap:4px}
+.showdown-page>.showdown-team-strip .team-chip{padding:4px}
+.showdown-page>.showdown-team-strip .team-chip-art{width:23px;height:23px}
+.showdown-page>.showdown-command{grid-area:command;min-height:0;padding:10px 12px;overflow-y:auto;overscroll-behavior:contain}
+.showdown-page>.showdown-command .showdown-command-head{margin-bottom:7px;gap:8px}
+.showdown-page>.showdown-command .showdown-command-head h3{font-size:19px}
+.showdown-page>.showdown-command .battle-menu-tabs{margin-bottom:7px;padding-bottom:6px}
+.showdown-page>.showdown-command .battle-menu-tabs button{min-width:85px;padding:6px 10px}
+.showdown-page>.showdown-command .showdown-moves{gap:6px}
+.showdown-page>.showdown-command .showdown-move{min-height:72px;padding:8px 9px;gap:3px}
+.showdown-page>.showdown-command .showdown-move b{font-size:12px}
+.showdown-page>.showdown-command .showdown-move span,
+.showdown-page>.showdown-command .showdown-move small{font-size:8px}
+.showdown-page>.showdown-command .move-effect-preview{font-size:8px;margin-top:2px}
+.showdown-page>.showdown-command .battle-switch-card{min-height:55px;padding:5px 7px!important}
+.showdown-page>.showdown-command .battle-switch-art{width:38px;height:38px}
+.showdown-page>.showdown-command .forced-switch-list{gap:5px;margin-top:7px}
+.showdown-page>.showdown-command .forced-switch-card{padding:6px!important}
+.showdown-page>.battle-log{grid-area:log;min-height:0;margin:0;padding:8px 10px;overflow:hidden}
+.showdown-page>.battle-log .panel-title{margin-bottom:4px}
+.showdown-page>.battle-log-scroll{max-height:104px;overflow-y:auto}
+.showdown-page>.battle-log .battle-log-scroll{max-height:104px}
+.showdown-page>.battle-log .battle-log-scroll p{padding:4px 6px;font-size:9px;line-height:1.3}
+.showdown-page .turn-clock-track{margin:5px 0 7px}
+@media(max-width:1050px){
+  .content:has(.showdown-page){padding:10px 12px}
+  .showdown-page{grid-template-columns:minmax(0,1fr) minmax(340px,.9fr);gap:7px}
+  .showdown-page>.showdown-field .showdown-side .showdown-sprite{width:86px;height:86px;flex-basis:86px}
+}
+@media(max-width:760px){
+  .content:has(.showdown-page){min-height:0;padding:12px}
+  .showdown-page{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:none;height:auto;min-height:0;overflow:visible;gap:12px}
+  .showdown-page>*{grid-area:auto!important}
+  .showdown-page>.showdown-field{height:auto;min-height:340px}
+  .showdown-page>.showdown-command{overflow:visible}
+  .showdown-page>.battle-log{overflow:visible}
+  .showdown-page>.battle-log .battle-log-scroll{max-height:180px}
+}
+@media(max-height:760px) and (min-width:761px){
+  .content:has(.showdown-page){padding-top:7px;padding-bottom:7px}
+  .showdown-page{height:calc(100dvh - 83px);gap:5px 9px}
+  .showdown-page>.notice{padding:5px 8px;font-size:9px}
+  .showdown-page>.battle-setup{padding:5px 9px}
+  .showdown-page>.showdown-field{padding:8px 10px}
+  .showdown-page>.showdown-team-strip>div{padding:5px}
+  .showdown-page>.showdown-command{padding:7px 9px}
+  .showdown-page>.battle-log{padding:5px 8px}
+  .showdown-page>.battle-log .battle-log-scroll{max-height:78px}
+}

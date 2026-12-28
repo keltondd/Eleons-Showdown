@@ -90,7 +90,8 @@ test("chance-based burn applies and deals end-of-turn damage", () => {
 
 test("taunt prevents a status move until its counter expires", () => {
   const fastVinuki = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const battle = createShowdownBattle([{ eleon: fastVinuki, moves: ["Aggravate", "Bulk"] }], [cascub]);
+  const quietCascub = { ...cascub, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: fastVinuki, moves: ["Aggravate", "Bulk"] }], [quietCascub]);
   const taunted = resolveShowdownTurn(battle, { type: "move", move: "Aggravate" }, 50, 0.92, () => 0);
   assert.equal(taunted.right.team[0].tauntTurns, 3);
   const selfTaunted = structuredClone(taunted);
@@ -187,7 +188,8 @@ test("Menacing lowers the opposing active Eleon's Attack on entry", () => {
 
 test("Readjust prevents the same skill from missing twice consecutively", () => {
   const readjust = { ...vinuki, passive: "Readjust", baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const battle = createShowdownBattle([{ eleon: readjust, moves: ["Wave Breaker"] }], [cascub]);
+  const quietCascub = { ...cascub, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: readjust, moves: ["Wave Breaker"] }], [quietCascub]);
   const missed = resolveShowdownTurn(battle, { type: "move", move: "Wave Breaker" }, 50, 1, () => 0.99);
   assert.equal(missed.left.team[0].lastMoveMissed, true);
   const repeated = resolveShowdownTurn(missed, { type: "move", move: "Wave Breaker" }, 50, 1, () => 0.99);
@@ -479,7 +481,7 @@ test("Nature Pulse doubles its power on Overgrown terrain", () => {
 
 test("Thousand Cuts doubles its power each time the user repeats it", () => {
   const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const durable = { ...cascub, baseStats: { ...cascub.baseStats, hp: 8000, defense: 150, speed: 1 } };
+  const durable = { ...cascub, baseStats: { ...cascub.baseStats, hp: 8000, defense: 150, speed: 1 }, learnset: [] };
   const battle = createShowdownBattle([{ eleon: fast, moves: ["Thousand Cuts"] }], [durable]);
   const first = resolveShowdownTurn(battle, { type: "move", move: "Thousand Cuts" }, 50, 1, () => 0.1);
   const firstDamage = battle.right.team[0].hp - first.right.team[0].hp;
@@ -490,8 +492,9 @@ test("Thousand Cuts doubles its power each time the user repeats it", () => {
 
 
 test("Incompatible reverses both positive and negative stat-stage changes", () => {
-  const altered = { ...vinuki, name: "Incompatible test", passive: "Incompatible", learnset: vinuki.learnset };
-  const battle = createShowdownBattle([{ eleon: altered, moves: ["Bulk"] }], [scoraptor]);
+  const altered = { ...vinuki, name: "Incompatible test", passive: "Incompatible", baseStats: { ...vinuki.baseStats, speed: 999 }, learnset: vinuki.learnset };
+  const quietScoraptor = { ...scoraptor, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: altered, moves: ["Bulk"] }], [quietScoraptor]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0.99);
   assert.ok(next.left.team[0].stages.defense < 0);
   assert.ok(next.log.some(line => line.includes("Defense fell")));

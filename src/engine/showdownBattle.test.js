@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createShowdownBattle, resolveShowdownTurn, getActiveMember } from "./showdownBattle.js";
 import starterData from "../data/eleons.json" with { type: "json" };
 import moveCatalog from "../data/moves.json" with { type: "json" };
+import passiveData from "../data/passives.json" with { type: "json" };
 
 // Mechanics tests use a broad synthetic learnset so each move effect can be
 // tested in isolation. The production engine still enforces each Eleon's
@@ -13,6 +14,33 @@ const vinuki = { ...rawVinuki, learnset: mechanicsLearnset };
 const cascub = { ...rawCascub, learnset: mechanicsLearnset };
 const scoraptor = { ...rawScoraptor, learnset: mechanicsLearnset };
 
+
+test("all indexed Eleons have six base stats, their own learnsets, and documented passives", () => {
+  const statKeys = ["hp", "attack", "defense", "magicAttack", "magicDefense", "speed"];
+  const passiveNames = new Set(passiveData.passives.map(passive => passive.name));
+  assert.equal(starterData.eleons.length, 139);
+  for (const eleon of starterData.eleons) {
+    for (const key of statKeys) assert.ok(Number.isFinite(Number(eleon.baseStats?.[key])), eleon.name + " is missing " + key);
+    assert.ok(Array.isArray(eleon.learnset) && eleon.learnset.length > 0, eleon.name + " is missing its learnset");
+    for (const name of [eleon.passive, eleon.hiddenPassive].filter(Boolean)) assert.ok(passiveNames.has(name), eleon.name + " has undocumented passive " + name);
+  }
+  assert.ok(passiveData.passives.every(passive => passive.effect && passive.effect.trim().length > 0));
+});
+
+test("CPU teams support six Eleons, selectable difficulty, and legal learnset-only moves", () => {
+  const cpuTeam = starterData.eleons.slice(3, 9).map(eleon => ({
+    ...eleon,
+    moves: eleon.learnset.filter(move => Number(move.power) > 0).slice(0, 4).map(move => move.name)
+  }));
+  const battle = createShowdownBattle([vinuki], cpuTeam, { aiDifficulty: "expert" });
+  assert.equal(battle.right.team.length, 6);
+  assert.equal(battle.aiDifficulty, "expert");
+  for (const member of battle.right.team) {
+    const legalNames = new Set(member.eleon.learnset.map(move => move.name));
+    assert.ok(member.moves.length > 0);
+    assert.ok(member.moves.every(move => legalNames.has(move.name)));
+  }
+});
 test("creates team battle state with active Eleons and four-move limit", () => {
   const battle = createShowdownBattle([vinuki, cascub], [scoraptor]);
   assert.equal(battle.left.team.length, 2);

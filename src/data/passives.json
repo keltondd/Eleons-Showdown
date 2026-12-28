@@ -16,7 +16,7 @@
     {
       "name": "Altruistic",
       "effect": "Heals adjacent active allies by 5% of their maximum HP at turn end.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Amplifier",

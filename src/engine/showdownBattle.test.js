@@ -424,7 +424,7 @@ test("Firepower converts Basic skills to Fire and boosts their damage", () => {
 
 test("Solid reduces super-effective damage by 25 percent", () => {
   const fast = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
-  const floraTarget = { ...vinuki, types: ["Flora"] };
+  const floraTarget = { ...vinuki, types: ["Flora"], baseStats: { ...vinuki.baseStats, hp: 8000, defense: 9999 } };
   const normalBattle = createShowdownBattle([{ eleon: fast, moves: ["Fireball"] }], [floraTarget]);
   const solidBattle = createShowdownBattle([{ eleon: fast, moves: ["Fireball"] }], [{ ...floraTarget, passive: "Solid" }]);
   const normalBefore = normalBattle.right.team[0].hp;
@@ -458,8 +458,9 @@ test("Extremophile ignores Burning battlefield damage", () => {
 
 test("Nature Pulse doubles its power on Overgrown terrain", () => {
   const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const normal = createShowdownBattle([{ eleon: fast, moves: ["Nature Pulse"] }], [{ ...cascub, types: ["Basic"] }]);
-  const overgrown = createShowdownBattle([{ eleon: fast, moves: ["Nature Pulse"] }], [{ ...cascub, types: ["Basic"] }]);
+  const durable = { ...cascub, types: ["Basic"], baseStats: { ...cascub.baseStats, hp: 8000, defense: 9999 } };
+  const normal = createShowdownBattle([{ eleon: fast, moves: ["Nature Pulse"] }], [durable]);
+  const overgrown = createShowdownBattle([{ eleon: fast, moves: ["Nature Pulse"] }], [durable]);
   overgrown.field = { terrain: "Overgrown", turns: 5 };
   const normalBefore = normal.right.team[0].hp;
   const fieldBefore = overgrown.right.team[0].hp;
@@ -472,9 +473,9 @@ test("Thousand Cuts doubles its power each time the user repeats it", () => {
   const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const durable = { ...cascub, baseStats: { ...cascub.baseStats, hp: 8000, defense: 9999 } };
   const battle = createShowdownBattle([{ eleon: fast, moves: ["Thousand Cuts"] }], [durable]);
-  const first = resolveShowdownTurn(battle, { type: "move", move: "Thousand Cuts" }, 50, 1, () => 0.99);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Thousand Cuts" }, 50, 1, () => 0.1);
   const firstDamage = battle.right.team[0].hp - first.right.team[0].hp;
-  const second = resolveShowdownTurn(first, { type: "move", move: "Thousand Cuts" }, 50, 1, () => 0.99);
+  const second = resolveShowdownTurn(first, { type: "move", move: "Thousand Cuts" }, 50, 1, () => 0.1);
   const secondDamage = first.right.team[0].hp - second.right.team[0].hp;
   assert.ok(secondDamage > firstDamage);
 });

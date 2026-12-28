@@ -181,7 +181,7 @@ function applyRecordedEffect(state, actor, target, move) {
     }
   }
   const extraEffectText = multiStat ? effect.slice(effect.indexOf(multiStat[0]) + multiStat[0].length) : effect;
-  const secondaryChange = extraEffectText.match(/(?:but|,|and)?\s*(raises?|boosts?|lowers?|reduces?)\s+(?:(?:its|the user's|their|the target's)\s+)?(Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy)\s+by\s+(\\d+)/i);
+  const secondaryChange = extraEffectText.match(/(?:but|,|and)?\s*(raises?|boosts?|lowers?|reduces?)\s+(?:(?:its|the user's|their|the target's)\s+)?(Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy)\s+by\s+(\d+)/i);
   if (secondaryChange) {
     const recipient = /target's|opponent/i.test(secondaryChange[0]) ? target : actor;
     const delta = /lower|reduce/i.test(secondaryChange[1]) ? -Number(secondaryChange[3]) : Number(secondaryChange[3]);

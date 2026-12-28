@@ -476,8 +476,9 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   const ignoreTargetItem = actor.passive === "Unfiltered" || itemActive(actor, "Safety Gear");
   const targetPassive = itemActive(actor, "Safety Gear") ? "" : String(target.passive ?? "");
-  move.pp -= 1;
-  if (move.pp === 0 && itemActive(actor, "Mana Berry")) { move.pp = Math.min(move.maxPp, 10); consumeHeldItem(state, actor, "restored skill PP"); }
+  const releasingCharge = actor.chargingMove === move.name;
+  if (!releasingCharge) move.pp -= 1;
+  if (!releasingCharge && move.pp === 0 && itemActive(actor, "Mana Berry")) { move.pp = Math.min(move.maxPp, 10); consumeHeldItem(state, actor, "restored skill PP"); }
   const soundMove = move.sound === true || /shriek|bellow|resonant|stridulation|eerie aura|hiss|howl|wail|melodic burst|furious roar/i.test(move.name);
   if (targetPassive === "Sound Veil" && soundMove) {
     state.log.push(target.name + "'s Sound Veil nullified the sound skill!");
@@ -503,6 +504,22 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (rng() >= 0.2) { state.log.push(actor.name + " is frozen solid and cannot move!"); return; }
     actor.status = null;
     state.log.push(actor.name + " thawed out!");
+  }
+  const chargeMatch = String(move.effect ?? "").match(/charges for (one|two) turns?/i);
+  if (releasingCharge) {
+    actor.chargeTurnsRemaining = Math.max(0, Number(actor.chargeTurnsRemaining ?? 0) - 1);
+    if (actor.chargeTurnsRemaining > 0) {
+      state.log.push(actor.name + " continued charging " + move.name + " (" + actor.chargeTurnsRemaining + " turn" + (actor.chargeTurnsRemaining === 1 ? "" : "s") + " remaining)!");
+      return;
+    }
+    actor.chargingMove = null;
+    actor.chargeTurnsRemaining = 0;
+    state.log.push(actor.name + " unleashed " + move.name + "!");
+  } else if (chargeMatch) {
+    actor.chargingMove = move.name;
+    actor.chargeTurnsRemaining = chargeMatch[1].toLowerCase() === "two" ? 2 : 1;
+    state.log.push(actor.name + " began charging " + move.name + "!");
+    return;
   }
   const priorMoveUses = Number(actor.moveUseCounts?.[move.name] ?? 0);
   const effectiveType = actor.passive === "Firepower" && move.type === "Basic" ? "Fire" : actor.passive === "Enlighten" && move.type === "Basic" ? "Fairy" : move.type;
@@ -955,6 +972,8 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     if (!replacement || replacement.hp <= 0 || Number(requested.index) === next.left.activeIndex) return battle;
     next.left.activeIndex = Number(requested.index);
     if (player.sleepyTurns > 0) { player.sleepyTurns = 0; player.sleepySetTurn = null; }
+    player.chargingMove = null;
+    player.chargeTurnsRemaining = 0;
     const boundOpponent = next.right.team[next.right.activeIndex];
     if (boundOpponent?.soulBoundBy === "left") boundOpponent.soulBoundBy = null;
     if (boundOpponent?.bindSource === "left") {
@@ -979,18 +998,19 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
       return next;
     }
     const enemy = next.right.team[next.right.activeIndex];
-    const enemyMove = chooseCpuMove(enemy, next.left.team[next.left.activeIndex]);
+    const enemyMove = enemy.chargingMove ? enemy.moves.find(item => item.name === enemy.chargingMove) : chooseCpuMove(enemy, next.left.team[next.left.activeIndex]);
     if (enemyMove) useMove(next, "right", enemyMove, level, roll, rng);
   } else {
     if (battle.needsSwitch) return battle;
     const availableMoves = player.moves.filter(item => item.pp > 0);
     const hasUsableMove = availableMoves.some(item => !(player.tauntTurns > 0 && (item.category === "status" || item.power == null)));
-    const move = requested.type === "struggle" && !hasUsableMove
+    let move = requested.type === "struggle" && !hasUsableMove
       ? { name: "Struggle", type: "Basic", category: "physical", power: 50, accuracy: 100, pp: 1, maxPp: 1, effect: "A last-resort attack. The user takes recoil damage.", struggle: true }
       : player.moves.find(item => item.name === requested.move && item.pp > 0);
+    if (player.chargingMove) move = player.moves.find(item => item.name === player.chargingMove) ?? move;
     if (!move) return battle;
     const enemy = next.right.team[next.right.activeIndex];
-    const enemyMove = chooseCpuMove(enemy, player);
+    const enemyMove = enemy.chargingMove ? enemy.moves.find(item => item.name === enemy.chargingMove) : chooseCpuMove(enemy, player);
     const playerPriority = movePriorityValue(move, player);
     const enemyPriority = movePriorityValue(enemyMove, enemy);
     const playerFirst = playerPriority !== enemyPriority

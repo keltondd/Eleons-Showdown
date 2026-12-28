@@ -476,9 +476,9 @@ function movePriorityValue(move, user) {
   const effect = String(move?.effect ?? "").toLowerCase();
   // "Usually goes first" is a standard priority bracket; "always" is a
   // higher bracket so it still outruns ordinary priority attacks.
-  const movePriority = /always goes first|before it can react|explosive speed/.test(effect)
-    ? 2
-    : /usually goes first|usually moves first/.test(effect) ? 1 : 0;
+  const movePriority = move?.name === "Surprise Attack" || /usually goes first|usually moves first/.test(effect)
+    ? 1
+    : /always goes first|before it can react|explosive speed/.test(effect) ? 2 : 0;
   const passivePriority = user?.passive === "Quick Wit" && move?.category === "status" ? 1 : 0;
   const berryPriority = itemActive(user, "Dragon Berry") && user.hp <= user.maxHp * 0.25 ? 2 : 0;
   return Math.max(movePriority, passivePriority, berryPriority);

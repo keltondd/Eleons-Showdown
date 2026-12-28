@@ -553,6 +553,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (actor.passive === "Thermal Power" && !special && state.field?.terrain === "Burning") attack *= 1.3;
   if (actor.passive === "Gale Storm" && effectiveType === "Air") attack *= 1.5;
   if (actor.passive === "Incendiary" && effectiveType === "Fire") attack *= actor.incendiaryBoost ?? 1;
+  if (actor.passive === "Floromancy" && state.field?.terrain === "Overgrown" && special) attack *= 1.3;
+  if (actor.passive === "Hydrodynamic" && state.field?.terrain === "Flooded" && effectiveType === "Water") attack *= 1.3;
   if (actor.passive === "Tenacity" && actor.status) attack *= 1.5;
   const criticalChance = /high critical-hit chance/i.test(move.effect ?? "") ? 0.25 : 1 / 24;
   const critical = rng() < criticalChance;
@@ -565,7 +567,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (actor.passive === "See-through") effectiveDefenderTypes = effectiveDefenderTypes.filter(type => typeEffectiveness(effectiveType, [type]) >= 1);
   const result = resolveSimpleTurn({
     attacker: { ...effectiveAttacker, baseStats: { ...actor.eleon.baseStats, [special ? "magicAttack" : "attack"]: attack } },
-    defender: { ...target.eleon, types: effectiveDefenderTypes, baseStats: { ...target.eleon.baseStats, [special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },
+    defender: { ...target.eleon, types: effectiveDefenderTypes, baseStats: { ...target.eleon.baseStats, [usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },
     move: effectiveMove, level, roll: roll ?? (0.85 + rng() * 0.15)
   });
   if (critical) result.damage = Math.floor(result.damage * 1.5);
@@ -642,7 +644,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.hp += boostedHealing;
     if (boostedHealing > 0) state.log.push(actor.name + "'s Life Drainer restored " + boostedHealing + " HP!");
   }
-  if (/heals? the user by half the damage dealt/i.test(move.effect ?? "")) {
+  if (!suppressSecondaryEffects && /heals? the user by half the damage dealt/i.test(move.effect ?? "")) {
     const healing = Math.min(actor.maxHp - actor.hp, Math.floor(result.damage / 2));
     actor.hp += healing;
     if (healing > 0) state.log.push(actor.name + " drained " + healing + " HP!");
@@ -687,8 +689,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.hp = Math.max(0, actor.hp - recoil);
     state.log.push(actor.name + " lost " + recoil + " HP to " + target.name + "'s Ricochet!");
   }
-  if (target.hp > 0 && move.name === "Hurl") forceSwitchSide(state, targetSide, "Hurl");
-  if (target.hp > 0 && (move.name === "Round Trip" || move.name === "Vanishing Strike")) forceSwitchSide(state, actorSide, move.name);
+  if (!suppressSecondaryEffects && target.hp > 0 && move.name === "Hurl") forceSwitchSide(state, targetSide, "Hurl");
+  if (!suppressSecondaryEffects && target.hp > 0 && ["Round Trip","Vanishing Strike","Circuit"].includes(move.name)) forceSwitchSide(state, actorSide, move.name);
   if (target.hp > 0 && targetPassive === "Abrasive" && move.category === "physical") {
     const chip = Math.max(1, Math.floor(actor.maxHp / 8));
     actor.hp = Math.max(0, actor.hp - chip);

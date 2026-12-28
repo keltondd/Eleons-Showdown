@@ -2327,3 +2327,145 @@
   .showdown-team-strip>div {grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .opponent-team-strip {grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+
+/* Battle Lab: dedicate the full content area to the live match.
+   The switch roster is nested inside the move panel so it can never cover moves. */
+.page:has(>.showdown-field) {
+  width:100%!important;
+  max-width:none!important;
+  min-height:calc(100vh - 96px)!important;
+  margin:0!important;
+  padding:12px!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr)!important;
+  grid-template-rows:minmax(0,auto) minmax(0,1fr)!important;
+  gap:14px!important;
+  align-content:stretch!important;
+  align-items:start!important;
+}
+.page:has(>.showdown-field)>.page-title,
+.page:has(>.showdown-field)>.battle-setup {
+  display:none!important;
+}
+.page:has(>.showdown-field)>.showdown-command {
+  grid-column:1!important;
+  grid-row:1!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:12px!important;
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:16px!important;
+  overflow:visible!important;
+  z-index:2!important;
+}
+.page:has(>.showdown-field)>.showdown-field {
+  grid-column:1!important;
+  grid-row:2!important;
+  width:100%!important;
+  min-height:clamp(300px,42vh,520px)!important;
+  height:100%!important;
+}
+.page:has(>.showdown-field)>.battle-field-status {
+  display:none!important;
+}
+.page:has(>.showdown-field)>.opponent-team-strip {
+  grid-column:2!important;
+  grid-row:1!important;
+  align-self:start!important;
+}
+.page:has(>.showdown-field)>.battle-log {
+  grid-column:2!important;
+  grid-row:2!important;
+  min-height:clamp(300px,42vh,520px)!important;
+  max-height:none!important;
+  height:100%!important;
+}
+.page:has(>.showdown-field) .showdown-command .battle-menu-tabs {
+  margin:0!important;
+  padding:0!important;
+}
+.page:has(>.showdown-field) .showdown-command .showdown-moves {
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+}
+.page:has(>.showdown-field) .showdown-command .showdown-move {
+  min-height:92px!important;
+  width:100%!important;
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+}
+.page:has(>.showdown-field) .showdown-command .showdown-team-strip {
+  display:block!important;
+  position:relative!important;
+  inset:auto!important;
+  order:20!important;
+  flex:none!important;
+  width:100%!important;
+  height:auto!important;
+  margin:0!important;
+  padding:12px!important;
+  border-top:1px solid rgba(255,255,255,.12)!important;
+  overflow:visible!important;
+  z-index:3!important;
+}
+.page:has(>.showdown-field) .showdown-command .showdown-team-strip>div {
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:8px!important;
+  width:100%!important;
+  overflow:visible!important;
+}
+.page:has(>.showdown-field) .showdown-command .team-chip {
+  min-width:0!important;
+  width:100%!important;
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+}
+.page:has(>.showdown-field) .showdown-command .team-chip-name {
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+@media(max-width:900px) {
+  .page:has(>.showdown-field) {
+    display:flex!important;
+    flex-direction:column!important;
+    min-height:0!important;
+    padding:8px!important;
+    gap:10px!important;
+  }
+  .page:has(>.showdown-field)>.showdown-command,
+  .page:has(>.showdown-field)>.showdown-field,
+  .page:has(>.showdown-field)>.opponent-team-strip,
+  .page:has(>.showdown-field)>.battle-log {
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+  }
+  .page:has(>.showdown-field)>.showdown-field {min-height:340px!important}
+  .page:has(>.showdown-field) .showdown-command .showdown-team-strip>div {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  .page:has(>.showdown-field)>.battle-log {max-height:360px!important}
+}
+@media(max-width:480px) {
+  .page:has(>.showdown-field) .showdown-command .showdown-team-strip>div {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .page:has(>.showdown-field) .showdown-command .showdown-moves {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}

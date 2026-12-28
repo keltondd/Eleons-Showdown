@@ -251,7 +251,7 @@ function OnlinePlay({ team, teamName }) {
 
   async function cancelQueue() {
     if (!session?.user?.id) return;
-    await supabase.from("es_ranked_queue").delete().eq("user_id", session.user.id);
+    await supabase.rpc("es_cancel_ranked_queue");
     setQueueState("idle"); setRankedMatch(null); setMessage("Queue cancelled.");
   }
 

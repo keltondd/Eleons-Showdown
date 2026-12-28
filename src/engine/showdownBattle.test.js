@@ -712,3 +712,24 @@ test("Devastation destroys active protective barriers", () => {
   assert.equal(next.right.team[0].thermalShieldTurns, 0);
   assert.equal(next.hazards.right.windBarrier, false);
 });
+
+test("Calamitous Kick costs half the user's maximum HP when it misses", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const defender = { ...cascub, moves: ["Bulk"] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Calamitous Kick"] }], [defender]);
+  const before = battle.left.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Calamitous Kick" }, 50, 1, () => 0.99);
+  assert.ok(next.log.some(line => line.includes("but it missed")));
+  assert.ok(next.left.team[0].hp <= before - Math.floor(before / 2));
+});
+
+test("Explosive Fury cannot be used on consecutive turns", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const defender = { ...cascub, moves: ["Bulk"], baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Explosive Fury"] }], [defender]);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Explosive Fury" }, 50, 1, () => 0.99);
+  const before = first.right.team[0].hp;
+  const second = resolveShowdownTurn(first, { type: "move", move: "Explosive Fury" }, 50, 1, () => 0.99);
+  assert.equal(second.right.team[0].hp, before);
+  assert.ok(second.log.some(line => line.includes("cannot use Explosive Fury twice in a row")));
+});

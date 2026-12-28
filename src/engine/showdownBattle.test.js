@@ -511,7 +511,7 @@ test("CPU selects a super-effective move instead of blindly choosing the highest
   };
   const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Bulk"] }], [enemy]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0.99);
-  assert.ok(next.log.some(line => line.includes("used Fireball!")), next.log.join("\\n"));
+  assert.ok(next.log.some(line => line.includes("used Fireball!")), next.log.join("\n"));
 });
 
 test("rejects moves that are not in the selected Eleon's own learnset", () => {
@@ -570,8 +570,8 @@ test("multi-hit moves deal separate hits, stop on knockout, and report hit count
   const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, speed: 1 }, learnset: [] };
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Pellet Pelt"] }], [target]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Pellet Pelt" }, 50, 1, () => 0.99);
-  const hitLines = next.log.filter(line => /^Hit \\d+ dealt \\d+ damage!$/.test(line));
-  assert.equal(hitLines.length, 5, next.log.join("\\n"));
+  const hitLines = next.log.filter(line => /^Hit \d+ dealt \d+ damage!$/.test(line));
+  assert.equal(hitLines.length, 5, next.log.join("\n"));
   assert.ok(next.log.some(line => line.includes("The attack hit 5 times!")));
   assert.ok(next.right.team[0].hp < battle.right.team[0].hp);
 });
@@ -581,7 +581,7 @@ test("fixed two-hit moves always strike exactly twice", () => {
   const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, speed: 1 }, learnset: [] };
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Double Sting"] }], [target]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Double Sting" }, 50, 1, () => 0.99);
-  assert.equal(next.log.filter(line => /^Hit \\d+ dealt \\d+ damage!$/.test(line)).length, 2);
+  assert.equal(next.log.filter(line => /^Hit \d+ dealt \d+ damage!$/.test(line)).length, 2);
   assert.ok(next.log.some(line => line.includes("The attack hit 2 times!")));
 });
 

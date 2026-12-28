@@ -26,6 +26,11 @@ function makeMember(entry) {
   };
 }
 
+
+function restoreMemberPp(member) {
+  for (const move of member?.moves ?? []) move.pp = move.maxPp;
+}
+
 function alive(team) {
   return team.some(member => member.hp > 0);
 }
@@ -280,6 +285,29 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(target.name + "'s " + targetPassive + " absorbed " + absorbType + " and restored " + healing + " HP!");
     return;
   }
+  if (targetPassive === "Incendiary" && move.type === "Fire") {
+    target.incendiaryBoost = 1.5;
+    state.log.push(target.name + "'s Incendiary absorbed Fire and boosted its Fire damage!");
+    return;
+  }
+  if (targetPassive === "Superconductor" && move.type === "Electric") {
+    applyStatChange(state, target, "Magic Attack", 1, "Superconductor");
+    state.log.push(target.name + "'s Superconductor absorbed Electric!");
+    return;
+  }
+  if (targetPassive === "Radiant Absorption" && move.type === "Fairy") {
+    state.log.push(target.name + "'s Radiant Absorption nullified Fairy damage!");
+    return;
+  }
+  if (targetPassive === "Gale Glider" && move.type === "Air") {
+    applyStatChange(state, target, "Speed", 1, "Gale Glider");
+    state.log.push(target.name + "'s Gale Glider absorbed Air!");
+    return;
+  }
+  if (targetPassive === "Detox" && move.type === "Toxic") {
+    state.log.push(target.name + "'s Detox nullified Toxic damage!");
+    return;
+  }
   const accuracy = Number(move.accuracy);
   const accuracyMultiplier = stageMultiplier(actor.stages.accuracy ?? 0);
   const effectiveAccuracy = Math.max(30, accuracy - (target.passive === "Captivating" ? 10 : 0));
@@ -328,7 +356,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const effectiveDefense = ignoresBoosts ? baseDefense : defense;
   const result = resolveSimpleTurn({
     attacker: { ...actor.eleon, baseStats: { ...actor.eleon.baseStats, [special ? "magicAttack" : "attack"]: attack } },
-    defender: { ...target.eleon, baseStats: { ...target.eleon.baseStats, [special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },
+    defender: { ...target.eleon, types: actor.passive === "Magnified" && move.type === "Fairy" ? target.eleon.types.filter(type => type !== "Flora") : target.eleon.types, baseStats: { ...target.eleon.baseStats, [special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },
     move, level, roll: roll ?? (0.85 + rng() * 0.15)
   });
   if (critical) result.damage = Math.floor(result.damage * 1.5);
@@ -396,6 +424,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (targetSide === "right") {
       const replacement = nextAlive(state.right.team, state.right.activeIndex);
       if (replacement >= 0) {
+        if (target.passive === "Soft Served") restoreMemberPp(state.right.team[replacement]);
         state.right.activeIndex = replacement;
         state.log.push(`The opposing trainer sent out ${state.right.team[replacement].name}!`);
         activateEntryPassive(state, state.right.team[replacement]);

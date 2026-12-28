@@ -85,7 +85,9 @@ test("taunt prevents a status move until its counter expires", () => {
   const battle = createShowdownBattle([{ eleon: fastVinuki, moves: ["Aggravate", "Bulk"] }], [cascub]);
   const taunted = resolveShowdownTurn(battle, { type: "move", move: "Aggravate" }, 50, 0.92, () => 0);
   assert.equal(taunted.right.team[0].tauntTurns, 3);
-  const attempted = resolveShowdownTurn(taunted, { type: "move", move: "Bulk" }, 50, 0.92, () => 0);
+  const selfTaunted = structuredClone(taunted);
+  selfTaunted.left.team[0].tauntTurns = 2;
+  const attempted = resolveShowdownTurn(selfTaunted, { type: "move", move: "Bulk" }, 50, 0.92, () => 0);
   assert.equal(attempted.left.team[0].stages.defense, 0);
   assert.ok(attempted.log.some(line => line.includes("is taunted")));
 });
@@ -103,6 +105,6 @@ test("critical-hit moves announce critical hits", () => {
   const fastVinuki = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999 } };
   const battle = createShowdownBattle([{ eleon: fastVinuki, moves: ["Swipe"] }], [target]);
-  const next = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0);
   assert.ok(next.log.some(line => line.includes("A critical hit")));
 });

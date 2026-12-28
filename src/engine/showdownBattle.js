@@ -231,6 +231,13 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   if (move.category === "status" || move.power == null) {
     state.log.push(`${actor.name} used ${move.name}!`);
+    if (target.passive === "Magic Rebound") {
+      state.log.push(target.name + " reflected the Status skill with Magic Rebound!");
+      applyRecordedEffect(state, target, actor, move);
+      const reflectedTaunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\d+) turns|(?:Aggravated for) (\d+) turns/i);
+      if (reflectedTaunt) actor.tauntTurns = Number(reflectedTaunt[1] ?? reflectedTaunt[2]) + 1;
+      return;
+    }
     applyRecordedEffect(state, actor, target, move);
     const taunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\d+) turns|(?:Aggravated for) (\d+) turns/i);
     if (taunt) { target.tauntTurns = Number(taunt[1] ?? taunt[2]) + 1; state.log.push(target.name + " was taunted!"); }

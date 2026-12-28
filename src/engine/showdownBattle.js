@@ -1,6 +1,5 @@
 import { resolveSimpleTurn } from "./eleonDamage.js";
 import starterData from "../data/eleons.json" with { type: "json" };
-import moveCatalog from "../data/moves.json" with { type: "json" };
 import heldItemCatalog from "../data/items.json" with { type: "json" };
 import { typeEffectiveness } from "../data/typeChart.js";
 

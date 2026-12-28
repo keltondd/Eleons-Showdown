@@ -461,7 +461,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const targetSide = actorSide === "left" ? "right" : "left";
   const actor = state[actorSide].team[state[actorSide].activeIndex];
   const target = state[targetSide].team[state[targetSide].activeIndex];
-  if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || move.pp <= 0) return;
+  const continuingCharge = actor?.chargeMove === move?.name;
+  if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || (!continuingCharge && move.pp <= 0)) return;
   if (/cannot be used twice in a row/i.test(move.effect ?? "") && actor.lastMove === move.name) {
     state.log.push(actor.name + " cannot use " + move.name + " twice in a row!");
     return;
@@ -490,6 +491,23 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (rng() >= 0.2) { state.log.push(actor.name + " is frozen solid and cannot move!"); return; }
     actor.status = null;
     state.log.push(actor.name + " thawed out!");
+  }
+  const chargeMatch = String(move.effect ?? "").match(/charges for (one|two) turns?/i);
+  if (chargeMatch) {
+    if (!continuingCharge) {
+      actor.chargeMove = move.name;
+      actor.chargeTurns = chargeMatch[1].toLowerCase() === "two" ? 2 : 1;
+      state.log.push(actor.name + " began charging " + move.name + "!");
+      return;
+    }
+    if (actor.chargeTurns > 1) {
+      actor.chargeTurns -= 1;
+      state.log.push(actor.name + " continued charging " + move.name + "!");
+      return;
+    }
+    actor.chargeMove = null;
+    actor.chargeTurns = 0;
+    state.log.push(actor.name + " unleashed " + move.name + "!");
   }
   const priorMoveUses = Number(actor.moveUseCounts?.[move.name] ?? 0);
   const effectiveType = actor.passive === "Firepower" && move.type === "Basic" ? "Fire" : actor.passive === "Enlighten" && move.type === "Basic" ? "Fairy" : move.type;
@@ -929,6 +947,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     const replacement = next.left.team[Number(requested.index)];
     if (!replacement || replacement.hp <= 0 || Number(requested.index) === next.left.activeIndex) return battle;
     next.left.activeIndex = Number(requested.index);
+    if (player.chargeMove) { player.chargeMove = null; player.chargeTurns = 0; }
     const boundOpponent = next.right.team[next.right.activeIndex];
     if (boundOpponent?.soulBoundBy === "left") boundOpponent.soulBoundBy = null;
     applyEntryHazards(next, "left", next.left.team[next.left.activeIndex]);

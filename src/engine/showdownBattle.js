@@ -172,7 +172,13 @@ function applyStatChange(state, member, statLabel, amount, source) {
   const before = member.stages[key] ?? 0;
   const after = Math.max(-6, Math.min(6, before + amount));
   member.stages[key] = after;
-  if (after < before && member.passive === "Resentment" && String(source).includes("from opponent")) applyStatChange(state, member, "Attack", 2, "Resentment");
+  if (after < before && member.passive === "Resentment" && String(source).includes("from opponent")) {
+    const triggerKey = state.turn + ":" + source;
+    if (member.resentmentLastTrigger !== triggerKey) {
+      member.resentmentLastTrigger = triggerKey;
+      applyStatChange(state, member, "Attack", 2, "Resentment");
+    }
+  }
   if (after < before && itemActive(member, "Aguant Berry")) {
     for (const stage of Object.keys(member.stages)) if (member.stages[stage] < 0) member.stages[stage] = 0;
     consumeHeldItem(state, member, "cleared negative stat stages");

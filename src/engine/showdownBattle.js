@@ -121,7 +121,7 @@ function applyRecordedEffect(state, actor, target, move) {
       matched = applyStatChange(state, recipient, statChange[2], (statChange[1].toLowerCase() === "raises" ? 1 : -1) * Number(statChange[3]), move.name) || matched;
     }
   }
-  const heal = effect.match(/heals? (?:the user by |the user |an ally by |the target by )?(half|one third|25%|50%) of (?:the user's |an ally's |the target's )?max(?:imum)? (?:HP|Health)/i) || (effect.includes("1/3") ? [effect, "one third"] : effect.includes("1/4") ? [effect, "25%"] : null);
+  const heal = effect.match(/heals? (?:the user by |the user |an ally by |the target by )?(half|one third|25%|50%) of (?:the user's |its |an ally's |the target's )?max(?:imum)? (?:HP|Health)/i) || (effect.includes("1/3") ? [effect, "one third"] : effect.includes("1/4") ? [effect, "25%"] : effect.includes("1/2") ? [effect, "half"] : null);
   if (heal) {
     const fraction = /half|50%/i.test(heal[1]) ? 0.5 : /one third/i.test(heal[1]) ? 1 / 3 : 0.25;
     const recipient = /ally's|target's/i.test(heal[0]) ? target : actor;
@@ -241,8 +241,9 @@ function useMove(state, actorSide, move, level, roll, rng) {
     applyRecordedEffect(state, actor, target, move);
     const taunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\d+) turns|(?:Aggravated for) (\d+) turns/i);
     if (taunt) { target.tauntTurns = Number(taunt[1] ?? taunt[2]) + 1; state.log.push(target.name + " was taunted!"); }
-    const guaranteed = String(move.effect ?? "").match(/(?:inflicting (?:them|the target) with a |(?:the target is )?)(Burn|Poison|Stun|Paralyze|Freeze|Sleep|Panic)(?:ed)?\b/i);
-    if (guaranteed && target.passive !== "Crystal Clear") applyAilment(state, target, guaranteed[1].toLowerCase() === "paralyze" ? "Stun" : guaranteed[1], move.name);
+    const effectText = String(move.effect ?? "");
+    const guaranteed = /burn/i.test(effectText) ? "Burn" : /paralyz/i.test(effectText) ? "Stun" : /poison/i.test(effectText) ? "Poison" : /freeze/i.test(effectText) ? "Freeze" : /sleep/i.test(effectText) ? "Sleep" : /panic/i.test(effectText) ? "Panic" : null;
+    if (guaranteed && target.passive !== "Crystal Clear") applyAilment(state, target, guaranteed, move.name);
     return;
   }
   const special = move.category === "special" || move.category === "magic";

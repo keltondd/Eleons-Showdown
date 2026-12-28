@@ -55,7 +55,7 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
 
 function activateEntryPassive(state, member) {
   const passive = member?.passive;
-  const terrain = passive === "Flowerfall" ? "Overgrown" : passive === "Rainfall" ? "Flooded" : passive === "Ashfall" ? "Burning" : null;
+  const terrain = passive === "Flowerfall" ? "Overgrown" : passive === "Rainfall" ? "Flooded" : passive === "Ashfall" ? "Burning" : passive === "Snowfall" ? "Icy" : null;
   if (terrain) {
     state.field = { terrain, turns: 5 };
     state.log.push(member.name + "'s " + passive + " made the battlefield " + terrain + " for 5 turns!");
@@ -63,6 +63,7 @@ function activateEntryPassive(state, member) {
   const side = state.left.team.includes(member) ? "left" : "right";
   const opponent = state[side === "left" ? "right" : "left"].team[state[side === "left" ? "right" : "left"].activeIndex];
   if (passive === "Menacing" && opponent) applyStatChange(state, opponent, "Attack", -1, passive);
+  if (passive === "Unnerving" && opponent) applyStatChange(state, opponent, "Magic Attack", -1, passive);
 }
 
 const STAT_KEYS = {
@@ -227,6 +228,11 @@ function applyEndTurnEffects(state) {
       member.hp = Math.max(0, member.hp - fieldDamage);
       state.log.push(member.name + " took " + fieldDamage + " damage from the Burning field!");
     }
+    if (state.field?.terrain === "Icy" && member.passive === "Snowmend") {
+      const healing = Math.min(member.maxHp - member.hp, Math.max(1, Math.floor(member.maxHp / 16)));
+      member.hp += healing;
+      if (healing > 0) state.log.push(member.name + "'s Snowmend restored " + healing + " HP!");
+    }
     if (member.tauntTurns > 0) {
       member.tauntTurns -= 1;
       if (member.tauntTurns === 0) state.log.push(member.name + " is no longer taunted.");
@@ -352,6 +358,9 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (target.hp > 0 && ailment && rng() * 100 < Number(ailment[1])) applyAilment(state, target, ailment[2] === "Paralyze" ? "Stun" : ailment[2], move.name);
   if (target.hp > 0 && target.passive === "Blistering" && move.category === "physical" && rng() < 0.3) {
     applyAilment(state, actor, "Burn", target.name + "'s Blistering");
+  }
+  if (target.hp > 0 && target.passive === "Shock" && move.category === "physical" && rng() < 0.3) {
+    applyAilment(state, actor, "Stun", target.name + "'s Shock");
   }
   if (target.hp > 0 && move.effect && /chance to (?:lower|raise)/i.test(move.effect)) {
     const chance = Number(move.effect.match(/(\d+)% chance/i)?.[1] ?? 0);

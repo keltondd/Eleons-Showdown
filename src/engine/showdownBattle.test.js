@@ -71,7 +71,7 @@ test("multi-stat status effects change each listed stat once", () => {
 
 test("chance-based burn applies and deals end-of-turn damage", () => {
   const fastVinuki = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const durableTarget = { ...cascub, baseStats: { ...cascub.baseStats, hp: 8000, defense: 9999 } };
+  const durableTarget = { ...cascub, baseStats: { ...cascub.baseStats, hp: 8000, defense: 150 } };
   const battle = createShowdownBattle([{ eleon: fastVinuki, moves: ["Blaze Punch"] }], [durableTarget]);
   const before = battle.right.team[0].hp;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Blaze Punch" }, 50, null, () => 0);

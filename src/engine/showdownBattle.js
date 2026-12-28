@@ -578,7 +578,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (actor.passive === "Gale Storm" && effectiveType === "Air") attack *= 1.5;
   if (actor.passive === "Incendiary" && effectiveType === "Fire") attack *= actor.incendiaryBoost ?? 1;
   if (actor.passive === "Tenacity" && actor.status) attack *= 1.5;
-  if (actor.passive === "Firepower" && move.type === "Basic" && move.category !== "status") attack *= 1.3;
+  if (actor.passive === "Firepower" && move.type === "Basic" && move.category !== "status") {
+    attack *= 1.3;
+    state.log.push(actor.name + "'s Firepower turned the skill into Fire and boosted its damage!");
+  }
   const criticalChance = /high critical-hit chance/i.test(move.effect ?? "") ? 0.25 : 1 / 24;
   const critical = actor.passive === "Brutality" && ["Poison","Envenomate"].includes(target.status) || rng() < (move.name === "Swipe" ? 0.5 : criticalChance);
   const ignoresBoosts = /ignores the target's (?:Defense|Magic Defense) boosts/i.test(move.effect ?? "");

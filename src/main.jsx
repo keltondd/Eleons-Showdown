@@ -93,7 +93,7 @@ function SearchableSelect({ value, options, onChange, placeholder = "Search or s
   const selected = options.find(option => option.value === value);
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
-    return (term ? options.filter(option => (option.label + " " + (option.detail || "")).toLowerCase().includes(term)) : options).slice(0, 80);
+    return (term ? options.filter(option => (option.label + " " + (option.detail || "")).toLowerCase().includes(term)) : options);
   }, [options, query]);
   function choose(option) { onChange(option.value); setQuery(""); setOpen(false); }
   return <div className={`searchable-select ${className}`}>

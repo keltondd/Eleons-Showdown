@@ -580,7 +580,7 @@ function App() {
           if (moveLine) {
             setBattleActionLabel(moveLine);
             setBattleAnimation(actorSide === "player" ? "player-attack" : "opponent-attack");
-            await wait(720);
+            await wait(950);
           }
           setBattle(faintedView);
           setBattleActionLabel(actionLines.find(line => line.includes("was knocked out")) || attackLines.at(-1) || "An Eleon was knocked out!");

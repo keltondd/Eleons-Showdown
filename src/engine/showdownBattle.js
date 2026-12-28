@@ -108,7 +108,7 @@ function applyRecordedEffect(state, actor, target, move) {
     matched = applyStatChange(state, recipient, multiStat[2], amount, move.name) || matched;
     matched = applyStatChange(state, recipient, multiStat[3], amount, move.name) || matched;
   }
-  if (/raises? (?:both )?Attack and Magic Attack sharply/i.test(effect)) {
+  if (/(?:sharply raises? (?:both )?Attack stats|raises? (?:both )?Attack and Magic Attack sharply)/i.test(effect)) {
     applyStatChange(state, actor, "Attack", 2, move.name);
     applyStatChange(state, actor, "Magic Attack", 2, move.name);
     matched = true;

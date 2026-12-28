@@ -209,6 +209,14 @@
       "dataStatus": "community-recorded"
     },
     {
+      "name": "Impact Shell",
+      "effect": "Prevents the holder from taking recoil damage caused by its own skills.",
+      "category": "quest",
+      "type": null,
+      "source": "https://eleonadventure.com/held-items",
+      "dataStatus": "community-recorded"
+    },
+    {
       "name": "Kineti-core",
       "effect": "If the holder can still evolve, raises Attack and Magic Attack by 50%.",
       "category": "crafted",

@@ -597,3 +597,35 @@ test("multi-hit attacks stop immediately when the first strike knocks out the ta
   assert.ok(next.log.some(line => line.includes("The attack hit 1 time!")));
   assert.equal(next.right.team[0].hp, 0);
 });
+
+test("Forcefield blocks the next damaging move and then expires", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Swipe"] }], [{ eleon: target, moves: ["Forcefield"] }]);
+  const shielded = resolveShowdownTurn(battle, { type: "move", move: "Forcefield" }, 50, 1, () => 0.99);
+  assert.equal(shielded.left.team[0].shieldTurns, 1);
+  const blocked = resolveShowdownTurn(shielded, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
+  assert.equal(blocked.left.team[0].hp, shielded.left.team[0].hp);
+  assert.equal(blocked.left.team[0].shieldTurns, 0);
+  assert.ok(blocked.log.some(line => line.includes("Forcefield blocked Swipe")));
+});
+
+test("Mystic Shield blocks the next Special move but not a Physical move", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Fireball", "Swipe"] }], [{ eleon: target, moves: ["Mystic Shield"] }]);
+  const shielded = resolveShowdownTurn(battle, { type: "move", move: "Mystic Shield" }, 50, 1, () => 0.99);
+  const blocked = resolveShowdownTurn(shielded, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
+  assert.equal(blocked.left.team[0].hp, shielded.left.team[0].hp);
+  assert.equal(blocked.left.team[0].magicShieldTurns, 0);
+});
+
+test("Abyssal Edge pierces Forcefield and never misses", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Abyssal Edge"] }], [target]);
+  battle.right.team[0].shieldTurns = 1;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Abyssal Edge" }, 50, 1, () => 0.99);
+  assert.ok(next.right.team[0].hp < battle.right.team[0].hp);
+  assert.ok(next.log.some(line => line.includes("used Abyssal Edge!")));
+});

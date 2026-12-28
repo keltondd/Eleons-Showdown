@@ -296,3 +296,43 @@ test("Somniloquy can be used while its user is asleep", () => {
   const next = resolveShowdownTurn(battle, { type: "move", move: "Somniloquy" }, 50, 1, () => 0);
   assert.ok(next.right.team[0].hp < before);
 });
+
+test("Agile prevents Speed drops and Paralysis", () => {
+  const agile = { ...cascub, passive: "Agile" };
+  const speedDrop = createShowdownBattle([{ eleon: vinuki, moves: ["Down Coat"] }], [agile]);
+  const dropped = resolveShowdownTurn(speedDrop, { type: "move", move: "Down Coat" }, 50, 1, () => 0);
+  assert.equal(dropped.right.team[0].stages.speed, 0);
+  const paralysis = createShowdownBattle([{ eleon: vinuki, moves: ["Static Shock"] }], [agile]);
+  const shocked = resolveShowdownTurn(paralysis, { type: "move", move: "Static Shock" }, 50, 1, () => 0);
+  assert.equal(shocked.right.team[0].status, null);
+});
+
+test("Gale Storm protects its side from priority skills", () => {
+  const gale = { ...cascub, passive: "Gale Storm" };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Pixie Prance"] }], [gale]);
+  const before = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Pixie Prance" }, 50, 1, () => 0.99);
+  assert.equal(next.right.team[0].hp, before);
+  assert.ok(next.log.some(line => line.includes("protected from the priority skill")));
+});
+
+test("Incendiary absorbs Fire and powers up its user's Fire skills", () => {
+  const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
+  const defender = { ...cascub, passive: "Incendiary" };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Fireball"] }], [{ eleon: defender, moves: ["Bulk"] }]);
+  const before = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
+  assert.equal(next.right.team[0].hp, before);
+  assert.equal(next.right.team[0].incendiaryBoost, 1.5);
+});
+
+test("Soft Served restores the next Eleon's PP when it faints", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const soft = { ...cascub, passive: "Soft Served" };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Swipe"] }], [{ eleon: soft, moves: ["Foam"] }, { eleon: scoraptor, moves: ["Bolt"] }]);
+  battle.right.team[0].hp = 1;
+  battle.right.team[1].moves[0].pp = 1;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
+  assert.equal(next.right.activeIndex, 1);
+  assert.equal(next.right.team[1].moves[0].pp, next.right.team[1].moves[0].maxPp);
+});

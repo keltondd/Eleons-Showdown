@@ -59,7 +59,7 @@ test("status moves apply recorded stat boosts", () => {
 test("status moves can lower opponent stats", () => {
   const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Bully"] }], [cascub]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Bully" });
-  assert.equal(next.right.team[0].stages.attack, -1);
+  assert.equal(next.right.team[0].stages.defense, -1);
 });
 
 test("multi-stat status effects change each listed stat once", () => {

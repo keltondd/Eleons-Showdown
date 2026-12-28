@@ -1,4 +1,4 @@
-# ELEONS SHOWDOWN
+# Eleon Showdown
 
 A community-built Eleons team builder and turn-based battle simulator.
 
@@ -40,7 +40,7 @@ This is a community-built beta simulator, not an official Eleons product or a cl
 - Ability entries marked “catalogued only” have a description but are not yet fully implemented in battle resolution.
 - The move reference currently contains 320 of 332 community-recorded skills; 12 still need source transcription.
 - The configurable damage calculator is a preview and is not certified against every live-game damage modifier.
-- Online PvP, accounts, persistent ELO, profiles, leaderboards, seasons, and server-authoritative matchmaking require a backend and are not live in this static client.
+- Supabase-backed accounts, public player profiles, friend requests, private room codes, room ready checks, and ranked opponent pairing are connected in the early-access online foundation. Full live turn-by-turn battle synchronization, verified result processing, persistent ELO updates, leaderboards, and seasons are not yet enabled.
 
 ## Import data
 
@@ -54,6 +54,10 @@ The Database page accepts a JSON array of Eleon objects, or an object with an `e
 - `source`, `verified`
 
 Imported data is not automatically official or verified.
+
+## Online backend setup
+
+The deployed client uses the Eleon Showdown Supabase project with a public publishable key. The database schema is protected with Row Level Security. Never add a service-role key to the browser bundle. If deploying a fork, configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` as build-time environment variables.
 
 ## Hosting
 

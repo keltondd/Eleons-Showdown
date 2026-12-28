@@ -100,7 +100,7 @@ function nextAlive(team, currentIndex) {
   return team.findIndex((member, index) => index !== currentIndex && member.hp > 0);
 }
 
-export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemyTeam = [starterData.eleons.find(e => e.name === "Scoraptor")]) {
+export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemyTeam = [starterData.eleons.find(e => e.name === "Scoraptor")], options = {}) {
   const left = (Array.isArray(playerTeam) ? playerTeam : [playerTeam]).map(makeMember).filter(Boolean);
   const right = (Array.isArray(enemyTeam) ? enemyTeam : [enemyTeam]).map(makeMember).filter(Boolean);
   if (!left.length || !right.length) throw new TypeError("Both battle teams need at least one Eleon with base stats and a learnset.");
@@ -108,6 +108,7 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
     left: { team: left, activeIndex: 0 },
     right: { team: right, activeIndex: 0 },
     turn: 1,
+    aiDifficulty: ["easy", "standard", "expert"].includes(options.aiDifficulty) ? options.aiDifficulty : "standard",
     finished: false,
     needsSwitch: false,
     field: { terrain: null, turns: 0 },
@@ -954,7 +955,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     }
   }
 }
-function chooseCpuMove(member, target) {
+function chooseCpuMove(member, target, difficulty = "standard", rng = Math.random) {
   const available = (member?.moves ?? []).filter(move =>
     move.pp > 0 &&
     !(member.tauntTurns > 0 && (move.category === "status" || move.power == null)) &&
@@ -964,10 +965,12 @@ function chooseCpuMove(member, target) {
   if (!available.length) return { name: "Struggle", type: "Basic", category: "physical", power: 50, accuracy: 100, pp: 1, maxPp: 1, effect: "A last-resort attack. The user takes recoil damage.", struggle: true };
   const safeMoves = available.filter(move => !/takes (?:half|33%|10%) (?:of )?(?:the )?damage dealt/i.test(move.effect ?? ""));
   const candidates = safeMoves.length ? safeMoves : available;
-  return candidates.map(move => {
+  const ranked = candidates.map(move => {
     if (move.category === "status" || move.power == null) {
       const useful = !target?.status && !member?.status ? 18 : 4;
-      return { move, score: useful + (Number(move.accuracy) || 100) / 100 };
+      const healing = /heals? the user|restores? .*HP/i.test(move.effect ?? "") && member.hp < member.maxHp * 0.65;
+      const status = /burn|poison|paraly|sleep|freeze|taunt/i.test(move.effect ?? "") && !target?.status;
+      return { move, score: useful + (healing ? 45 : 0) + (status ? 28 : 0) + (Number(move.accuracy) || 100) / 100 };
     }
     const special = move.category === "special" || move.category === "magic";
     const offense = Number(member.eleon.baseStats[special ? "magicAttack" : "attack"]) || 1;
@@ -975,9 +978,13 @@ function chooseCpuMove(member, target) {
     const effectiveness = typeEffectiveness(move.type, target?.eleon.types ?? []);
     const stab = (member.eleon.types ?? []).includes(move.type) ? 1.5 : 1;
     const accuracy = move.accuracy == null ? 1 : Math.max(0, Number(move.accuracy)) / 100;
-    const score = Number(move.power) * accuracy * effectiveness * stab * offense / Math.max(1, defense);
+    let score = Number(move.power) * accuracy * effectiveness * stab * offense / Math.max(1, defense);
+    if (difficulty === "expert" && effectiveness >= 2 && score >= target.hp) score *= 1.65;
+    if (difficulty === "expert" && /usually goes first|usually moves first|always goes first/i.test(move.effect ?? "")) score *= 1.08;
     return { move, score };
-  }).sort((a, b) => b.score - a.score)[0]?.move ?? null;
+  }).sort((a, b) => b.score - a.score);
+  if (difficulty === "easy" && ranked.length > 1) return ranked[Math.floor(rng() * Math.min(3, ranked.length))]?.move ?? ranked[0].move;
+  return ranked[0]?.move ?? null;
 }
 
 export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng = Math.random) {
@@ -1020,7 +1027,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
       return next;
     }
     const enemy = next.right.team[next.right.activeIndex];
-    const enemyMove = enemy.chargingMove ? enemy.moves.find(item => item.name === enemy.chargingMove) : chooseCpuMove(enemy, next.left.team[next.left.activeIndex]);
+    const enemyMove = enemy.chargingMove ? enemy.moves.find(item => item.name === enemy.chargingMove) : chooseCpuMove(enemy, next.left.team[next.left.activeIndex], next.aiDifficulty, rng);
     if (enemyMove) useMove(next, "right", enemyMove, level, roll, rng);
   } else {
     if (battle.needsSwitch) return battle;
@@ -1032,7 +1039,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     if (player.chargingMove) move = player.moves.find(item => item.name === player.chargingMove) ?? move;
     if (!move) return battle;
     const enemy = next.right.team[next.right.activeIndex];
-    const enemyMove = enemy.chargingMove ? enemy.moves.find(item => item.name === enemy.chargingMove) : chooseCpuMove(enemy, player);
+    const enemyMove = enemy.chargingMove ? enemy.moves.find(item => item.name === enemy.chargingMove) : chooseCpuMove(enemy, player, next.aiDifficulty, rng);
     const playerPriority = movePriorityValue(move, player);
     const enemyPriority = movePriorityValue(enemyMove, enemy);
     const playerSpeed = stageStat(player, "speed", next.field);

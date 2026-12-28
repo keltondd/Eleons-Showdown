@@ -478,3 +478,14 @@
   .battle-stage-line{gap:3px}
   .battle-stage-line span{font-size:7px;padding:2px 4px}
 }
+
+
+/* Attack motion follows the actual turn order, with opposing directions. */
+.battle-animation-player-attack .player-sprite.battle-attack{animation:eleon-player-strike .46s cubic-bezier(.2,.8,.2,1)}
+.battle-animation-player-attack .enemy-sprite.battle-hit{animation:eleon-hit .48s ease}
+.battle-animation-opponent-attack .enemy-sprite.battle-attack{animation:eleon-opponent-strike .46s cubic-bezier(.2,.8,.2,1)}
+.battle-animation-opponent-attack .player-sprite.battle-hit{animation:eleon-hit .48s ease}
+.battle-animation-player-switch .player-sprite.battle-switch-in{animation:eleon-enter .5s cubic-bezier(.16,.8,.3,1)}
+@keyframes eleon-player-strike{0%{transform:translateX(0) scale(1)}42%{transform:translateX(34px) translateY(-8px) scale(1.07)}100%{transform:translateX(0) scale(1)}}
+@keyframes eleon-opponent-strike{0%{transform:translateX(0) scale(1)}42%{transform:translateX(-34px) translateY(8px) scale(1.07)}100%{transform:translateX(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.battle-animation-player-attack .player-sprite.battle-attack,.battle-animation-player-attack .enemy-sprite.battle-hit,.battle-animation-opponent-attack .enemy-sprite.battle-attack,.battle-animation-opponent-attack .player-sprite.battle-hit,.battle-animation-player-switch .player-sprite.battle-switch-in{animation:none!important}}

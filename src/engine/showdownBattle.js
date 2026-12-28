@@ -483,8 +483,9 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(target.name + "'s Sound Veil nullified the sound skill!");
     return;
   }
-  if (actor.sleepyTurns > 0) {
+  if (actor.sleepyTurns > 0 && Number(actor.sleepySetTurn ?? -1) < state.turn) {
     actor.sleepyTurns = 0;
+    actor.sleepySetTurn = null;
     applyAilment(state, actor, "Sleep", "Drowsy Spell");
   }
   if (actor.status === "Stun") {
@@ -601,6 +602,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     applyRecordedEffect(state, actor, target, move);
     if (move.name === "Drowsy Spell" && target.hp > 0) {
       target.sleepyTurns = 1;
+      target.sleepySetTurn = state.turn;
       state.log.push(target.name + " became Sleepy and will fall asleep next turn unless it switches!");
     }
     if (move.name === "Caltrops") { state.hazards[targetSide].caltrops = Math.min(3, state.hazards[targetSide].caltrops + 1); state.log.push("Caltrops were scattered on the opposing side!"); }
@@ -945,7 +947,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     const replacement = next.left.team[Number(requested.index)];
     if (!replacement || replacement.hp <= 0 || Number(requested.index) === next.left.activeIndex) return battle;
     next.left.activeIndex = Number(requested.index);
-    if (player.sleepyTurns > 0) player.sleepyTurns = 0;
+    if (player.sleepyTurns > 0) { player.sleepyTurns = 0; player.sleepySetTurn = null; }
     const boundOpponent = next.right.team[next.right.activeIndex];
     if (boundOpponent?.soulBoundBy === "left") boundOpponent.soulBoundBy = null;
     applyEntryHazards(next, "left", next.left.team[next.left.activeIndex]);

@@ -13,7 +13,7 @@ function makeMember(entry) {
     name: eleon.name,
     hp: Number(eleon.baseStats.hp),
     maxHp: Number(eleon.baseStats.hp),
-    moves: learned.slice(0, 4)
+    moves: learned.slice(0, 4).map(move => ({ ...move, pp: Number(move.uses) > 0 ? Number(move.uses) : 20, maxPp: Number(move.uses) > 0 ? Number(move.uses) : 20 }))
   };
 }
 
@@ -39,11 +39,16 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
   };
 }
 
-function attack(state, actorSide, move, level, roll) {
+function attack(state, actorSide, move, level, roll, rng) {
   const targetSide = actorSide === "left" ? "right" : "left";
   const actor = state[actorSide].team[state[actorSide].activeIndex];
   const target = state[targetSide].team[state[targetSide].activeIndex];
-  if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move) return;
+  if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || move.pp <= 0) return;
+  move.pp -= 1;
+  if (Number(move.accuracy) > 0 && rng() * 100 >= Number(move.accuracy)) {
+    state.log.push(`${actor.name} used ${move.name}, but it missed!`);
+    return;
+  }
   const result = resolveSimpleTurn({ attacker: actor.eleon, defender: target.eleon, move, level, roll });
   if (!result.ok) {
     state.log.push(result.reason);
@@ -65,7 +70,7 @@ function attack(state, actorSide, move, level, roll) {
   }
 }
 
-export function resolveShowdownTurn(battle, action, level = 50, roll = 0.92) {
+export function resolveShowdownTurn(battle, action, level = 50, roll = 0.92, rng = Math.random) {
   if (battle.finished) return battle;
   const next = structuredClone(battle);
   const player = next.left.team[next.left.activeIndex];
@@ -83,14 +88,14 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = 0.92) {
       return next;
     }
     const enemy = next.right.team[next.right.activeIndex];
-    const enemyMove = enemy.moves.filter(move => Number(move.power) > 0).sort((a, b) => Number(b.power) - Number(a.power))[0];
-    if (enemyMove) attack(next, "right", enemyMove, level, roll);
+    const enemyMove = enemy.moves.filter(move => Number(move.power) > 0 && move.pp > 0).sort((a, b) => Number(b.power) - Number(a.power))[0];
+    if (enemyMove) attack(next, "right", enemyMove, level, roll, rng);
   } else {
     if (battle.needsSwitch) return battle;
     const move = player.moves.find(item => item.name === requested.move && Number(item.power) > 0);
     if (!move) return battle;
     const enemy = next.right.team[next.right.activeIndex];
-    const enemyMove = enemy.moves.filter(item => Number(item.power) > 0).sort((a, b) => Number(b.power) - Number(a.power))[0];
+    const enemyMove = enemy.moves.filter(item => Number(item.power) > 0 && item.pp > 0).sort((a, b) => Number(b.power) - Number(a.power))[0];
     const playerFirst = Number(player.eleon.baseStats.speed) >= Number(enemy.eleon.baseStats.speed);
     const actions = playerFirst
       ? [["left", move], ["right", enemyMove]]
@@ -101,7 +106,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = 0.92) {
       const active = next[side].team[next[side].activeIndex];
       const opposing = next[opposingSide].team[next[opposingSide].activeIndex];
       const opposingIndexBefore = next[opposingSide].activeIndex;
-      if (active?.hp > 0 && opposing?.hp > 0 && chosen) attack(next, side, chosen, level, roll);
+      if (active?.hp > 0 && opposing?.hp > 0 && chosen) attack(next, side, chosen, level, roll, rng);
       // A replacement sent out after a knockout does not get to act in the same turn.
       if (side === "left" && next.right.activeIndex !== opposingIndexBefore) break;
     }

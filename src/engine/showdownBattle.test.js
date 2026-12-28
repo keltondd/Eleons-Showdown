@@ -347,7 +347,7 @@ test("Magic Mirror reflects an incoming Special skill", () => {
   const playerBefore = battle.left.team[0].hp;
   const enemyBefore = battle.right.team[0].hp;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Magic Mirror" }, 50, 1, () => 0);
-  assert.ok(next.left.team[0].hp < playerBefore, next.log.join("\n"));
-  assert.equal(next.right.team[0].hp, enemyBefore);
+  assert.equal(next.left.team[0].hp, playerBefore, next.log.join("\n"));
+  assert.ok(next.right.team[0].hp < enemyBefore);
   assert.ok(next.log.some(line => line.includes("Magic Mirror reflected")), next.log.join("\n"));
 });

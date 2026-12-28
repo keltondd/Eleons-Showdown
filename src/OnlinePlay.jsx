@@ -405,7 +405,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom }) {
       {battle.finished&&<div className="online-battle-result"><b>{own.team.some(m=>m.hp>0)?"Victory!":"Defeat"}</b></div>}
       {submitted&&!battle.finished&&<div className="notice">Your action is locked in. The turn resolves when your opponent submits.</div>}{battleError&&<div className="online-feedback error">{battleError}</div>}
     </div>
-    <div className="panel battle-log"><div className="panel-title"><span>BATTLE LOG</span><span>LIVE · TURN {battle.turn}</span></div><div className="battle-log-scroll">{(battle.log||[]).slice(-12).map((line,i)=><p key={i} className={i===Math.min(11,(battle.log||[]).length-1)?"latest":""}>{line}</p>)}</div></div>
+    <div className="panel battle-log"><div className="panel-title battle-log-heading"><span>BATTLE LOG</span><span className="battle-log-actions"><small>LIVE · TURN {battle.turn}</small></span></div><div className="battle-log-scroll">{(battle.log||[]).slice(-12).map((line,i)=><p key={i} className={i===Math.min(11,(battle.log||[]).length-1)?"latest":""}>{line}</p>)}</div></div>
   </div>;
 }
 export default OnlinePlay;

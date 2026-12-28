@@ -56,9 +56,13 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
 function activateEntryPassive(state, member) {
   const passive = member?.passive;
   const terrain = passive === "Flowerfall" ? "Overgrown" : passive === "Rainfall" ? "Flooded" : passive === "Ashfall" ? "Burning" : null;
-  if (!terrain) return;
-  state.field = { terrain, turns: 5 };
-  state.log.push(member.name + "'s " + passive + " made the battlefield " + terrain + " for 5 turns!");
+  if (terrain) {
+    state.field = { terrain, turns: 5 };
+    state.log.push(member.name + "'s " + passive + " made the battlefield " + terrain + " for 5 turns!");
+  }
+  const side = state.left.team.includes(member) ? "left" : "right";
+  const opponent = state[side === "left" ? "right" : "left"].team[state[side === "left" ? "right" : "left"].activeIndex];
+  if (passive === "Menacing" && opponent) applyStatChange(state, opponent, "Attack", -1, passive);
 }
 
 const STAT_KEYS = {
@@ -74,8 +78,9 @@ function stageMultiplier(stage) {
 function stageStat(member, key, field = null) {
   const shell = member.passive === "Tough Shell" && key === "defense" ? 1.3 : 1;
   const terrain = member.passive === "Hydrodynamic" && key === "speed" && field?.terrain === "Flooded" ? 2 : 1;
+  const overgrown = field?.terrain === "Overgrown" && key === "defense" && (member.eleon.types ?? []).some(t => ["Flora", "Toxic"].includes(t)) ? 1.25 : 1;
   const geo = member.passive === "Geospeed" && key === "speed" && field?.terrain === "Rocky" ? 2 : 1;
-  return Number(member.eleon.baseStats[key]) * stageMultiplier(member.stages[key] ?? 0) * shell * terrain * geo;
+  return Number(member.eleon.baseStats[key]) * stageMultiplier(member.stages[key] ?? 0) * shell * terrain * geo * overgrown;
 }
 
 function applyStatChange(state, member, statLabel, amount, source) {
@@ -211,6 +216,11 @@ function applyEndTurnEffects(state) {
       state.log.push(member.name + " took " + damage + " " + member.status.toLowerCase() + " damage!");
       if (member.hp === 0) state.log.push(member.name + " was knocked out by " + member.status.toLowerCase() + "!");
     }
+    if (state.field?.terrain === "Burning" && !(member.eleon.types ?? []).includes("Fire") && member.passive !== "Extremophile") {
+      const fieldDamage = Math.max(1, Math.floor(member.maxHp / 16));
+      member.hp = Math.max(0, member.hp - fieldDamage);
+      state.log.push(member.name + " took " + fieldDamage + " damage from the Burning field!");
+    }
     if (member.tauntTurns > 0) {
       member.tauntTurns -= 1;
       if (member.tauntTurns === 0) state.log.push(member.name + " is no longer taunted.");
@@ -250,10 +260,15 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   const accuracy = Number(move.accuracy);
   const accuracyMultiplier = stageMultiplier(actor.stages.accuracy ?? 0);
-  if (accuracy > 0 && rng() * 100 >= Math.min(100, accuracy * accuracyMultiplier)) {
+  const readjusted = actor.passive === "Readjust" && actor.lastMove === move.name && actor.lastMoveMissed;
+  if (accuracy > 0 && !readjusted && rng() * 100 >= Math.min(100, accuracy * accuracyMultiplier)) {
+    actor.lastMove = move.name;
+    actor.lastMoveMissed = true;
     state.log.push(`${actor.name} used ${move.name}, but it missed!`);
     return;
   }
+  actor.lastMove = move.name;
+  actor.lastMoveMissed = false;
   if (move.category === "status" || move.power == null) {
     state.log.push(`${actor.name} used ${move.name}!`);
     if (target.passive === "Magic Rebound") {
@@ -296,6 +311,12 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (rawPower) result.damage = Math.floor(result.damage * 1.3);
   if (mastery) result.damage *= 2;
   if (sharpTeeth) result.damage = Math.floor(result.damage * 1.3);
+  const slashing = actor.passive === "Slasher" && /slash|cleave|splitter/i.test(move.name);
+  if (slashing) result.damage = Math.floor(result.damage * 1.3);
+  if (actor.passive === "See-through" && result.effectiveness > 0 && result.effectiveness < 1) {
+    result.damage = Math.floor(result.damage / result.effectiveness);
+    result.effectiveness = 1;
+  }
   const terrainMultiplier = state.field?.terrain === "Overgrown" ? (move.type === "Flora" ? 1.25 : move.type === "Water" ? 0.75 : 1) : state.field?.terrain === "Flooded" ? (move.type === "Water" ? 1.25 : move.type === "Fire" ? 0.75 : 1) : state.field?.terrain === "Burning" ? (move.type === "Fire" ? 1.25 : move.type === "Flora" ? 0.75 : 1) : 1;
   result.damage = Math.floor(result.damage * terrainMultiplier);
   if (!result.ok) {

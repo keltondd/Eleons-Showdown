@@ -798,8 +798,8 @@ test("Fairy Swarm charges for one turn before attacking", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, magicDefense: 9999, speed: 1 } };
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Fairy Swarm"] }], [{ eleon: target, moves: ["Bulk"] }]);
-  const first = resolveShowdownTurn(battle, { type: "move", move: "Fairy Swarm" }, 50, 1, () => 0.99);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Fairy Swarm" }, 50, 1, () => 0);
   const before = first.right.team[0].hp;
-  const second = resolveShowdownTurn(first, { type: "move", move: "Fairy Swarm" }, 50, 1, () => 0.99);
+  const second = resolveShowdownTurn(first, { type: "move", move: "Fairy Swarm" }, 50, 1, () => 0);
   assert.ok(second.right.team[0].hp < before);
 });

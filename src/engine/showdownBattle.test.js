@@ -788,3 +788,21 @@ test("CPU avoids self-knockout Detonate when the target is healthy", () => {
   assert.ok(next.log.some(line => line.includes("used Fireball!")), next.log.join("\n"));
   assert.ok(next.right.team[0].hp > 0);
 });
+
+test("Soul Bind releases its target when the user switches out", () => {
+  const user = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: user, moves: ["Soul Bind"] }, cascub], [{ eleon: scoraptor, moves: ["Bulk"] }]);
+  const bound = resolveShowdownTurn(battle, { type: "move", move: "Soul Bind" }, 50, 1, () => 0.99);
+  assert.equal(bound.right.team[0].soulBoundBy, "left");
+  const switched = resolveShowdownTurn(bound, { type: "switch", index: 1 }, 50, 1, () => 0.99);
+  assert.equal(switched.right.team[0].soulBoundBy, null);
+});
+
+test("Vine Bind ends when its user switches out", () => {
+  const user = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: user, moves: ["Vine Bind"] }, cascub], [{ eleon: scoraptor, moves: ["Bulk"] }]);
+  const bound = resolveShowdownTurn(battle, { type: "move", move: "Vine Bind" }, 50, 1, () => 0.99);
+  assert.ok(bound.right.team[0].bindTurns > 0);
+  const switched = resolveShowdownTurn(bound, { type: "switch", index: 1 }, 50, 1, () => 0.99);
+  assert.equal(switched.right.team[0].bindTurns, 0);
+});

@@ -162,6 +162,7 @@ function stageStat(member, key, field = null) {
 }
 
 function applyStatChange(state, member, statLabel, amount, source) {
+  if (member.passive === "Incompatible") amount *= -1;
   if (member.passive === "Unflappable" && amount < 0) { state.log.push(member.name + "'s Unflappable prevented the stat drop!"); return; }
   if (member.passive === "Agile" && String(statLabel).toLowerCase() === "speed" && amount < 0) {
     state.log.push(member.name + "'s Agile prevented its Speed from falling!");
@@ -172,6 +173,14 @@ function applyStatChange(state, member, statLabel, amount, source) {
   const before = member.stages[key] ?? 0;
   const after = Math.max(-6, Math.min(6, before + amount));
   member.stages[key] = after;
+  if (after !== before && member.passive !== "Empathy") {
+    const side = state.left.team.includes(member) ? "left" : state.right.team.includes(member) ? "right" : null;
+    const ally = side ? state[side].team[state[side].activeIndex] : null;
+    if (ally && ally !== member && ally.passive === "Empathy") {
+      ally.stages[key] = after;
+      state.log.push(ally.name + "'s Empathy copied " + member.name + "'s " + statLabel + " change!");
+    }
+  }
   if (after < before && member.passive === "Resentment" && String(source).includes("from opponent")) {
     const triggerKey = state.turn + ":" + source;
     if (member.resentmentLastTrigger !== triggerKey) {

@@ -296,6 +296,11 @@ function useMove(state, actorSide, move, level, roll, rng) {
       return;
     }
     applyRecordedEffect(state, actor, target, move);
+    if (move.name === "Doze Off") {
+      actor.status = null;
+      applyAilment(state, actor, "Sleep", move.name);
+      return;
+    }
     const taunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\d+) turns|(?:Aggravated for) (\d+) turns/i);
     if (taunt) { target.tauntTurns = Number(taunt[1] ?? taunt[2]) + 1; state.log.push(target.name + " was taunted!"); }
     const effectText = String(move.effect ?? "");

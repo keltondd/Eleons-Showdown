@@ -1,0 +1,476 @@
+{
+  "items": [
+    {
+      "name": "Aguant Berry",
+      "effect": "Consumed when negative stat stages are applied; clears the holder's negative stat modifiers.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Cryptic Kelp",
+      "effect": "At 25% HP or less, the next successful damaging skill is a guaranteed critical hit.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Dragon Berry",
+      "effect": "At 25% HP or less, the holder's next move gains +2 priority.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Endurance Nut",
+      "effect": "When hit by a Physical skill, raises Defense by 1 tier.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Gintu Root",
+      "effect": "The holder's first two-turn move executes in one turn.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Heart Berry",
+      "effect": "At 25% HP or less, raises Magic Attack by 1 tier.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Adree Bean",
+      "effect": "When hit by a super-effective skill, consumes itself to raise Attack and Magic Attack by 2 tiers.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Mistral Lotus",
+      "effect": "At 25% HP or less, restores half of maximum Health.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Reflect Gelatin",
+      "effect": "Copies the opponent's positive stat stages.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Secret Spice",
+      "effect": "At 25% HP or less, randomly raises one stat by 2 tiers.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Spike Berry",
+      "effect": "When the holder's stats are lowered, it switches out immediately.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Spring Water",
+      "effect": "Immediately recovers the holder from a move that requires a rest turn.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Stand Berry",
+      "effect": "At full Health, survives a fatal hit with 1 HP.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Sugar Cubes",
+      "effect": "At 25% HP or less, raises Speed by 1 tier.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Tempor Berry",
+      "effect": "Inside Temporal Warp, lowers the holder's Speed by 1 tier.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Thornberry",
+      "effect": "Consumed on entering battle; the holder loses half its maximum Health.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Bounceshroom",
+      "effect": "When attacked, consumes itself to force the attacker out of battle.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Citrejo Pepper",
+      "effect": "Consumed in battle to remove negative status ailments.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Cofo Bean",
+      "effect": "At 25% HP or less, the holder's next skill cannot miss.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Flight Pepper",
+      "effect": "When attacked, consumes itself to retreat from battle.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Fresh Milk",
+      "effect": "Once below half Health, restores 25% of maximum Health.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Mana Berry",
+      "effect": "When a skill runs out of PP, restores 10 PP to that skill.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Marruca Root",
+      "effect": "When hit by a Magical skill, raises Magic Defense by 1 tier.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Strength Berry",
+      "effect": "At 25% HP or less, raises Attack by 1 tier.",
+      "category": "wild",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Old Collar",
+      "effect": "Basic skills deal 20% less damage to the holder.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Snorkel Mask",
+      "effect": "Water skills deal 20% less damage to the holder.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Kineti-core",
+      "effect": "If the holder can still evolve, raises Attack and Magic Attack by 50%.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Accel-core",
+      "effect": "If the holder can still evolve, raises Speed by 50%.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Potenti-core",
+      "effect": "If the holder can still evolve, raises Defense and Magic Defense by 50%.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Power Hammer",
+      "effect": "Damaging skills deal 30% more damage; each damaging skill costs 10% of maximum Health.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Hiking Rope",
+      "effect": "Protects the holder from negative battlefield-condition effects.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Boom-horn",
+      "effect": "Sound skills deal 25% more damage.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Drain Fang",
+      "effect": "Draining skills restore 20% more Health.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Gym Weight",
+      "effect": "Punching skills deal 25% more damage.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Focus Scope",
+      "effect": "Raises skill accuracy by 10 percentage points.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Fourfold Shard",
+      "effect": "Multi-hit skills hit 4 or 5 times.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Safety Gear",
+      "effect": "When attacked, ignores the opponent's passive and held-item effects.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Carbon Scarf",
+      "effect": "Fire skills deal 20% less damage to the holder.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Garden Cowl",
+      "effect": "Flora skills deal 20% less damage to the holder.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Shiv of Overkill",
+      "effect": "Super-effective skills deal 20% more damage.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Running Watch",
+      "effect": "Kicking and other foot skills deal 25% more damage.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Calm Balm",
+      "effect": "Prevents skill/passive restrictions from limiting the holder's skill choices.",
+      "category": "crafted",
+      "type": null,
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Air Amulet",
+      "effect": "Air skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Air",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Basic Amulet",
+      "effect": "Basic skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Basic",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Bug Amulet",
+      "effect": "Bug skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Bug",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Shadow Amulet",
+      "effect": "Dark skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Dark",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Earth Amulet",
+      "effect": "Earth skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Earth",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Electric Amulet",
+      "effect": "Electric skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Electric",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Fairy Amulet",
+      "effect": "Fairy skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Fairy",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Fire Amulet",
+      "effect": "Fire skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Fire",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Flora Amulet",
+      "effect": "Flora skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Flora",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Frost Amulet",
+      "effect": "Frost skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Frost",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Martial Amulet",
+      "effect": "Martial skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Martial",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Metal Amulet",
+      "effect": "Metal skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Metal",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Mystic Amulet",
+      "effect": "Mystic skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Mystic",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Psychic Amulet",
+      "effect": "Psychic skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Psychic",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Soul Amulet",
+      "effect": "Soul skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Soul",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Toxic Amulet",
+      "effect": "Toxic skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Toxic",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    },
+    {
+      "name": "Water Amulet",
+      "effect": "Water skills deal 20% more damage.",
+      "category": "amulet",
+      "type": "Water",
+      "source": "https://bloxinformer.com/wikis/eleons/held-items/",
+      "dataStatus": "community-recorded"
+    }
+  ]
+}

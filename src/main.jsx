@@ -270,6 +270,9 @@ function App() {
     setBattleMenuTab("fight");
     setTurnSeconds(60);
   }
+  React.useEffect(() => {
+    if (page === "battle") resetBattle();
+  }, [page]);
 
   const title = NAV.find(n => n.id === page)?.label ?? "Overview";
 

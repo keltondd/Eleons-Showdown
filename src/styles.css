@@ -1332,3 +1332,57 @@
 .calc-incoming-row>div{display:grid;gap:3px;min-width:0}
 .calc-incoming-row small{color:var(--muted,#9aa3b2);font-size:11px}
 .calc-incoming-row strong{white-space:nowrap;color:var(--accent,#f0a35b);font-size:14px;font-variant-numeric:tabular-nums}
+
+
+/* Live online PvP battle interface */
+.online-battle{margin-top:16px;padding:18px;display:grid;gap:16px;border-color:#3b4560;background:linear-gradient(145deg,#151d2c,#101522)}
+.online-battle-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.online-battle-header h2{margin:3px 0;font-size:22px}
+.online-battle-header p{margin:0;color:#9eafc0;font-size:11px}
+.online-battle-field{display:grid;gap:18px;padding:18px;border:1px solid #303d52;border-radius:13px;background:radial-gradient(ellipse at 50% 45%,#24344a 0,#172336 48%,#101927 100%)}
+.online-battle-active{display:flex;align-items:center;gap:18px;min-height:92px}
+.online-battle-active.enemy{justify-content:flex-end}
+.online-battle-active.own{justify-content:flex-start}
+.online-battle-active img{width:100px;height:100px;object-fit:contain;filter:drop-shadow(0 8px 10px #0008)}
+.online-battle-eleon{width:min(100%,320px);display:grid;gap:5px;padding:11px 13px;border:1px solid #42516a;border-radius:10px;background:#0e1724e8}
+.online-battle-eleon>small:first-child{font-size:8px;letter-spacing:.12em;font-weight:800;color:#9cb2cc}
+.online-battle-eleon>b{font-size:15px;color:#f2f5fa}
+.online-battle-eleon>span{font-size:10px;color:#aab9ca}
+.online-battle-eleon>small:last-child{font-size:9px;color:#aab9ca;font-variant-numeric:tabular-nums}
+.online-hp-track{height:7px;overflow:hidden;border-radius:99px;background:#3b4657}
+.online-hp-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#42c98a,#a3dc68);transition:width .3s}
+.online-battle-rosters{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.online-battle-rosters>div{display:grid;gap:6px}
+.online-battle-rosters>div>small,.online-battle-log>small{font-size:9px;font-weight:800;letter-spacing:.1em;color:#91a6bf}
+.online-roster-member{display:flex;justify-content:space-between;gap:10px;padding:6px 9px;border-radius:6px;background:#ffffff08;color:#c9d5e2;font-size:10px}
+.online-roster-member b{font-variant-numeric:tabular-nums;color:#a8b9cd}
+.online-battle-controls{display:grid;gap:11px}
+.online-battle-control-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.online-battle-control-head b{font-size:12px;color:#f0f4fa}
+.online-battle-control-head span{font-size:10px;color:#a8b8ca}
+.online-move-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.online-move-button{display:grid;gap:4px;padding:10px 12px;text-align:left;border:1px solid #35445c;border-radius:8px;background:#1b293b;color:#e8f0f8;cursor:pointer}
+.online-move-button:hover:not(:disabled){border-color:#80a9d3;background:#24374d}
+.online-move-button:disabled{opacity:.45;cursor:not-allowed}
+.online-move-button b{font-size:11px}
+.online-move-button span,.online-move-button small{font-size:9px;color:#a9bbce}
+.online-switch-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.online-switch-row>span{display:flex;align-items:center;gap:5px;margin-right:4px;font-size:9px;font-weight:800;letter-spacing:.08em;color:#9cb1c7}
+.online-switch-row button{padding:7px 9px;border:1px solid #39465c;border-radius:7px;background:#111c2a;color:#cdd9e7;font-size:9px;cursor:pointer}
+.online-switch-row button:disabled{opacity:.4;cursor:not-allowed}
+.online-battle-result{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid #4c765e;border-radius:9px;background:#14271f;color:#9ce0b5}
+.online-battle-result b{font-size:18px}
+.online-battle-log{display:grid;gap:5px;padding:12px;border:1px solid #2c394d;border-radius:9px;background:#0d1521}
+.online-battle-log p{margin:0;font-size:10px;line-height:1.5;color:#aebdce}
+.status-pill.success{border-color:#397d5a;background:#183426;color:#9de0b4}
+@media(max-width:640px){
+ .online-battle{padding:12px;gap:12px}
+ .online-battle-field{padding:10px;gap:10px}
+ .online-battle-active{gap:8px;min-height:76px}
+ .online-battle-active img{width:68px;height:68px}
+ .online-battle-eleon{padding:8px}
+ .online-battle-eleon>b{font-size:12px}
+ .online-battle-rosters{gap:8px}
+ .online-roster-member{padding:5px 6px;font-size:9px}
+ .online-battle-control-head{align-items:flex-start;flex-direction:column;gap:4px}
+}

@@ -40,6 +40,10 @@ function consumeHeldItem(state, member, reason) {
   const item = member.heldItem;
   member.heldItem = "";
   member.itemConsumed = true;
+  if (member.passive === "Emergency Rations" && !member.emergencyRationsUsed) {
+    member.emergencyRationsUsed = true;
+    member.emergencyRestoreItem = item;
+  }
   state.log.push(member.name + " consumed " + item + (reason ? " (" + reason + ")!" : "!"));
   return item;
 }
@@ -349,6 +353,12 @@ function applyEndTurnEffects(state, rng = Math.random) {
     }
     if (itemActive(member, "Tempor Berry") && state.field?.terrain === "Temporal Warp") { applyStatChange(state, member, "Speed", -1, "Tempor Berry"); consumeHeldItem(state, member, "Temporal Warp"); }
     if (itemActive(member, "Spring Water") && member.restTurns > 0) { member.restTurns = 0; consumeHeldItem(state, member, "skipped a rest turn"); }
+    if (member.emergencyRestoreItem && !member.heldItem) {
+      member.heldItem = member.emergencyRestoreItem;
+      member.emergencyRestoreItem = null;
+      member.itemConsumed = false;
+      state.log.push(member.name + "'s Emergency Rations restored " + member.heldItem + "!");
+    }
     if (member.magicMirrorTurns > 0) member.magicMirrorTurns -= 1;
     if (member.tauntTurns > 0) {
       member.tauntTurns -= 1;
@@ -457,6 +467,15 @@ function useMove(state, actorSide, move, level, roll, rng) {
       return;
     }
     applyRecordedEffect(state, actor, target, move);
+    if (move.name === "Sleight of Hand" && target.heldItem && !actor.heldItem) {
+      if (targetPassive === "Emergency Rations" && !target.emergencyRationsUsed) {
+        target.emergencyRationsUsed = true;
+        state.log.push(target.name + "'s Emergency Rations prevented its item from being stolen!");
+      } else {
+        actor.heldItem = target.heldItem; target.heldItem = ""; target.itemConsumed = false;
+        state.log.push(actor.name + " stole " + actor.heldItem + " from " + target.name + "!");
+      }
+    }
     if (move.name === "Doze Off") {
       actor.status = null;
       applyAilment(state, actor, "Sleep", move.name);
@@ -584,6 +603,24 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (target.hp > 0 && itemActive(target, "Flight Pepper")) { consumeHeldItem(state, target, "retreated from the attack"); forceSwitchSide(state, targetSide, "Flight Pepper"); }
   triggerThresholdItem(state, actor, rng);
   triggerThresholdItem(state, target, rng);
+  if (target.hp > 0 && actor.passive === "Snatcher" && move.category === "physical" && target.heldItem && !actor.heldItem) {
+    if (targetPassive === "Emergency Rations" && !target.emergencyRationsUsed) {
+      target.emergencyRationsUsed = true;
+      state.log.push(target.name + "'s Emergency Rations prevented Snatcher from stealing its item!");
+    } else {
+      actor.heldItem = target.heldItem; target.heldItem = ""; target.itemConsumed = false;
+      state.log.push(actor.name + "'s Snatcher stole " + actor.heldItem + "!");
+    }
+  }
+  if (move.name === "Disarm" && target.heldItem) {
+    if (targetPassive === "Emergency Rations" && !target.emergencyRationsUsed) {
+      target.emergencyRationsUsed = true;
+      state.log.push(target.name + "'s Emergency Rations prevented Disarm!");
+    } else {
+      const removed = target.heldItem; target.heldItem = ""; target.itemConsumed = false;
+      state.log.push(target.name + " lost its " + removed + " to Disarm!");
+    }
+  }
   if (target.hp > 0 && targetPassive === "Abrasive" && move.category === "physical") {
     const chip = Math.max(1, Math.floor(actor.maxHp / 8));
     actor.hp = Math.max(0, actor.hp - chip);

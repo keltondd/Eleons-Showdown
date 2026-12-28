@@ -265,3 +265,10 @@
 .roster-detail-moves{display:flex;flex-wrap:wrap;gap:5px}
 .roster-detail-moves span{font-size:10px;color:#dce5f5;padding:4px 7px;border-radius:5px;background:#242e41;border:1px solid #38465e}
 .roster-detail-moves small{width:100%;font-size:9px;color:#909db4;margin-top:2px}
+
+
+.roster-toolbar{display:grid;grid-template-columns:minmax(180px,1fr) 130px 125px auto;gap:8px;align-items:center;margin-bottom:10px}
+.roster-toolbar .search-box{margin:0;min-width:0}
+.roster-toolbar select{width:100%;min-width:0;padding:10px 8px;border:1px solid #343d52;border-radius:8px;background:#171e2c;color:#dce5f5;font-size:11px}
+.roster-toolbar>span{font-size:10px;color:#8996ad;text-align:right;white-space:nowrap}
+@media(max-width:760px){.roster-toolbar{grid-template-columns:1fr 1fr}.roster-toolbar .search-box{grid-column:1/-1}.roster-toolbar>span{display:none}}

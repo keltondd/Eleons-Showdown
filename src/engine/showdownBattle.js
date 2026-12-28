@@ -296,7 +296,7 @@ function applyAilment(state, target, ailment, source) {
   return true;
 }
 
-function applyEndTurnEffects(state) {
+function applyEndTurnEffects(state, rng = Math.random) {
   for (const side of ["left", "right"]) {
     const member = state[side].team[state[side].activeIndex];
     if (!member || member.hp <= 0) continue;
@@ -306,7 +306,7 @@ function applyEndTurnEffects(state) {
       state.log.push(member.name + " took " + damage + " " + member.status.toLowerCase() + " damage!");
       if (member.hp === 0) state.log.push(member.name + " was knocked out by " + member.status.toLowerCase() + "!");
     }
-    if (state.field?.terrain === "Burning" && !(member.eleon.types ?? []).includes("Fire") && !["Extremophile", "Arcane Veil"].includes(member.passive)) {
+    if (state.field?.terrain === "Burning" && !(member.eleon.types ?? []).includes("Fire") && !["Extremophile", "Arcane Veil"].includes(member.passive) && !itemActive(member, "Hiking Rope")) {
       const fieldDamage = Math.max(1, Math.floor(member.maxHp / 16));
       member.hp = Math.max(0, member.hp - fieldDamage);
       state.log.push(member.name + " took " + fieldDamage + " damage from the Burning field!");
@@ -340,7 +340,7 @@ function applyEndTurnEffects(state) {
     if (itemActive(member, "Heart Berry") && member.hp <= member.maxHp * 0.25) { applyStatChange(state, member, "Magic Attack", 1, "Heart Berry"); consumeHeldItem(state, member, "raised Magic Attack"); }
     if (itemActive(member, "Sugar Cubes") && member.hp <= member.maxHp * 0.25) { applyStatChange(state, member, "Speed", 1, "Sugar Cubes"); consumeHeldItem(state, member, "raised Speed"); }
     if (itemActive(member, "Secret Spice") && member.hp <= member.maxHp * 0.25) {
-      const stat = ["Attack","Defense","Magic Attack","Magic Defense","Speed"][Math.floor(Math.random() * 5)];
+      const stat = ["Attack","Defense","Magic Attack","Magic Defense","Speed"][Math.floor(rng() * 5)];
       applyStatChange(state, member, stat, 2, "Secret Spice"); consumeHeldItem(state, member, "randomly raised a stat");
     }
     if (itemActive(member, "Tempor Berry") && state.field?.terrain === "Temporal Warp") { applyStatChange(state, member, "Speed", -1, "Tempor Berry"); consumeHeldItem(state, member, "Temporal Warp"); }
@@ -667,9 +667,13 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
       if (side === "left" && next.right.activeIndex !== opposingIndexBefore) break;
     }
   }
-  applyEndTurnEffects(next);
+  applyEndTurnEffects(next, rng);
   for (const side of ["left", "right"]) {
     const active = next[side].team[next[side].activeIndex];
+    if (active?.forceSwitch && alive(next[side].team)) {
+      active.forceSwitch = false;
+      forceSwitchSide(next, side, "Spike Berry");
+    }
     if (active?.passive === "Weasel Out" && active.hp > 0 && active.hp <= active.maxHp * 0.5 && alive(next[side].team)) {
       if (side === "left") {
         next.needsSwitch = true;

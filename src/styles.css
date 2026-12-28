@@ -399,3 +399,82 @@
 .forced-switch-info i{height:5px;background:#30394b;border-radius:9px;overflow:hidden}
 .forced-switch-info i em{display:block;height:100%;background:#65c99a;border-radius:9px}
 @media(max-width:620px){.forced-switch-list{grid-template-columns:1fr}}
+
+
+/* Fixed opposing battle lanes: player bottom-left, opponent top-right. */
+.showdown-field{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) minmax(0,1fr);
+  align-items:stretch;
+  gap:12px 18px;
+  min-height:410px;
+  padding:22px 26px;
+}
+.showdown-side{
+  width:min(100%,470px);
+  min-width:0;
+  gap:10px;
+}
+.showdown-side.enemy-side{
+  grid-column:2;
+  grid-row:1;
+  justify-self:end;
+  align-self:start;
+  flex-direction:row;
+}
+.showdown-side.player-side{
+  grid-column:1;
+  grid-row:2;
+  justify-self:start;
+  align-self:end;
+  flex-direction:row;
+}
+.showdown-side .showdown-active-card{
+  flex:1 1 0;
+  width:auto;
+  min-width:0;
+}
+.showdown-side .showdown-sprite{
+  width:clamp(112px,14vw,178px);
+  height:clamp(112px,14vw,178px);
+  flex:0 0 clamp(112px,14vw,178px);
+}
+.showdown-vs{
+  position:absolute;
+  left:50%;
+  top:50%;
+  z-index:3;
+  transform:translate(-50%,-50%);
+  padding:7px 13px;
+  border:1px solid #66538e;
+  border-radius:999px;
+  background:#111725e8;
+  box-shadow:0 0 28px #9875d633;
+}
+@media(max-width:760px){
+  .showdown-field{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) minmax(0,1fr);
+    min-height:390px;
+    gap:10px 8px;
+    padding:14px 10px;
+  }
+  .showdown-side.enemy-side{grid-column:2;grid-row:1;flex-direction:column;align-items:stretch;justify-self:stretch}
+  .showdown-side.player-side{grid-column:1;grid-row:2;flex-direction:column-reverse;align-items:stretch;justify-self:stretch}
+  .showdown-side .showdown-sprite{width:100%;height:clamp(82px,20vw,112px);flex:0 0 clamp(82px,20vw,112px)}
+  .showdown-side .showdown-active-card{width:100%;padding:8px}
+  .showdown-card-top{align-items:flex-start;flex-direction:column;gap:3px}
+  .showdown-card-top b{font-size:12px}
+  .showdown-card-top span{font-size:7px}
+  .showdown-hp-text{font-size:9px}
+  .showdown-vs{font-size:14px;padding:5px 9px}
+}
+@media(max-width:390px){
+  .showdown-field{min-height:360px;padding:10px 7px;gap:8px 5px}
+  .showdown-side .showdown-sprite{height:76px;flex-basis:76px}
+  .showdown-side .showdown-active-card{padding:7px}
+  .showdown-hp-track{height:6px;margin-top:7px}
+  .battle-stage-line{gap:3px}
+  .battle-stage-line span{font-size:7px;padding:2px 4px}
+}

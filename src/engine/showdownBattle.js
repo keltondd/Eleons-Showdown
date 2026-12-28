@@ -162,6 +162,14 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(actor.name + " is stunned and cannot move!");
     return;
   }
+  const targetPassive = String(target.passive ?? "");
+  const absorbType = targetPassive === "Hydrate" ? "Water" : targetPassive === "Flame Absorber" ? "Fire" : targetPassive === "Growth Absorber" ? "Flora" : null;
+  if (absorbType && move.type === absorbType) {
+    const healing = Math.min(target.maxHp - target.hp, Math.max(1, Math.floor(target.maxHp * 0.25)));
+    target.hp += healing;
+    state.log.push(target.name + "'s " + targetPassive + " absorbed " + absorbType + " and restored " + healing + " HP!");
+    return;
+  }
   const accuracy = Number(move.accuracy);
   const accuracyMultiplier = stageMultiplier(actor.stages.accuracy ?? 0);
   if (accuracy > 0 && rng() * 100 >= Math.min(100, accuracy * accuracyMultiplier)) {
@@ -196,13 +204,19 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(result.reason);
     return;
   }
-  target.hp = Math.max(0, target.hp - result.damage);
+  let finalDamage = result.damage;
+  if (target.passive === "Celestial Veil" && target.hp === target.maxHp) finalDamage = Math.floor(finalDamage * 0.5);
+  if (target.passive === "Chunky" && ["Fire", "Frost"].includes(move.type)) finalDamage = Math.floor(finalDamage * 0.5);
+  if (target.passive === "Last Stand" && target.hp === target.maxHp && finalDamage >= target.hp) {
+    target.hp = 1;
+    state.log.push(target.name + "'s Last Stand kept it standing at 1 HP!");
+  } else target.hp = Math.max(0, target.hp - finalDamage);
   if (/heals? the user by half the damage dealt/i.test(move.effect ?? "")) {
     const healing = Math.min(actor.maxHp - actor.hp, Math.floor(result.damage / 2));
     actor.hp += healing;
     if (healing > 0) state.log.push(actor.name + " drained " + healing + " HP!");
   }
-  state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""}${lowHealthBoost ? " " + passive + " boosted the attack!" : ""} ${result.damage} damage (${(result.damage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
+  state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""}${lowHealthBoost ? " " + passive + " boosted the attack!" : ""} ${finalDamage} damage (${(result.damage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
   const ailment = move.effect?.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze)/i);
   if (target.hp > 0 && ailment && rng() * 100 < Number(ailment[1])) applyAilment(state, target, ailment[2] === "Paralyze" ? "Stun" : ailment[2], move.name);
   if (target.hp > 0 && move.effect && /chance to (?:lower|raise)/i.test(move.effect)) {
@@ -233,6 +247,12 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     const replacement = next.left.team[Number(requested.index)];
     if (!replacement || replacement.hp <= 0 || Number(requested.index) === next.left.activeIndex) return battle;
     next.left.activeIndex = Number(requested.index);
+    if (player.passive === "Recompose") {
+      const healing = Math.min(player.maxHp - player.hp, Math.floor(player.maxHp / 3));
+      player.hp += healing;
+      if (healing > 0) next.log.push(player.name + "'s Recompose restored " + healing + " HP!");
+    }
+    if (player.passive === "Shed Away") player.status = null;
     next.needsSwitch = false;
     next.log.push(`Come back, ${player.name}! Go, ${replacement.name}!`);
     if (battle.needsSwitch) {

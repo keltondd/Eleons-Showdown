@@ -255,11 +255,14 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
   for (const side of ["left", "right"]) {
     const active = next[side].team[next[side].activeIndex];
     if (active && active.hp <= 0) {
-      const replacement = next[side].team.findIndex(member => member.hp > 0);
-      if (replacement >= 0) {
-        next[side].activeIndex = replacement;
-        next.log.push((side === "left" ? "You sent out " : "The opposing trainer sent out ") + next[side].team[replacement].name + "!");
-        if (side === "left") next.needsSwitch = true;
+      if (side === "left" && alive(next.left.team)) {
+        next.needsSwitch = true;
+      } else if (side === "right") {
+        const replacement = next.right.team.findIndex(member => member.hp > 0);
+        if (replacement >= 0) {
+          next.right.activeIndex = replacement;
+          next.log.push("The opposing trainer sent out " + next.right.team[replacement].name + "!");
+        }
       }
     }
   }

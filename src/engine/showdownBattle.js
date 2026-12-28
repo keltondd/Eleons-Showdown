@@ -100,9 +100,9 @@ function applyRecordedEffect(state, actor, target, move) {
       matched = applyStatChange(state, recipient, statChange[2], (statChange[1].toLowerCase() === "raises" ? 1 : -1) * Number(statChange[3]), move.name) || matched;
     }
   }
-  const heal = effect.match(/heals? (?:the user by |the user |an ally by |the target by )?(half|one third|1\\/2|1\\/3|1\\/4|25%|50%) of (?:the user's |an ally's |the target's )?max(?:imum)? (?:HP|Health)/i);
+  const heal = effect.match(/heals? (?:the user by |the user |an ally by |the target by )?(half|one third|1\/2|1\/3|1\/4|25%|50%) of (?:the user's |an ally's |the target's )?max(?:imum)? (?:HP|Health)/i);
   if (heal) {
-    const fraction = /half|50%|1\\/2/i.test(heal[1]) ? 0.5 : /one third|1\\/3/i.test(heal[1]) ? 1 / 3 : 0.25;
+    const fraction = /half|50%|1\/2/i.test(heal[1]) ? 0.5 : /one third|1\/3/i.test(heal[1]) ? 1 / 3 : 0.25;
     const recipient = /ally's|target's/i.test(heal[0]) ? target : actor;
     const amount = Math.min(recipient.maxHp - recipient.hp, Math.max(1, Math.floor(recipient.maxHp * fraction)));
     recipient.hp += amount;
@@ -119,7 +119,7 @@ function applyRecordedEffect(state, actor, target, move) {
     matched = true;
   }
   if (!multiStat && !statChange) {
-    const genericStats = [...effect.matchAll(/(raises?|boosts?|increases?|lowers?|reduces?) (?:the user's|the target's|user's|target's|its|their) (Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy)(?: by (\\d+))?(?: tier| tiers| stage| stages)?/gi)];
+    const genericStats = [...effect.matchAll(/(raises?|boosts?|increases?|lowers?|reduces?) (?:the user's|the target's|user's|target's|its|their) (Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy)(?: by (\d+))?(?: tier| tiers| stage| stages)?/gi)];
     for (const change of genericStats) {
       const recipient = /user's|its|their/i.test(change[0]) && !/target's/i.test(change[0]) ? actor : target;
       const verb = change[1].toLowerCase();

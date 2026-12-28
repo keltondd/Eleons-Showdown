@@ -713,11 +713,11 @@ test("Dispose damages the target and clears all hazards plus binding and drainin
   active.soulBoundBy = "right";
   active.leechSeededBy = "right";
   const next = resolveShowdownTurn(battle, { type: "move", move: "Dispose" }, 50, 1, () => 0.99);
-  assert.equal(next.left.team[0].hp < next.left.team[0].maxHp, true);
-  assert.deepEqual(
-    { ...next.hazards.left, windBarrier: undefined },
-    { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: undefined }
-  );
+  assert.ok(next.right.team[0].hp < next.right.team[0].maxHp, "Dispose should still deal its physical damage");
+  assert.equal(next.hazards.left.caltrops, 0);
+  assert.equal(next.hazards.left.poisonShards, false);
+  assert.equal(next.hazards.left.toxicMist, false);
+  assert.equal(next.hazards.left.tripwire, false);
   assert.equal(next.hazards.left.windBarrier, true);
   assert.equal(next.left.team[0].bindTurns, 0);
   assert.equal(next.left.team[0].bindSource, null);

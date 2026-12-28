@@ -87,3 +87,19 @@ test("Floruxie's full EleonStrat learnset includes all starting, level-up, and s
   for (const name of books) assert.equal(byName.get(name)?.skillBook, true, "Floruxie missing skill-book move " + name);
   assert.equal(floruxie.learnset.filter(move => move.skillBook).length, books.length);
 });
+
+test("all 16 Morfur evolutions inherit every Morfur level-up, machine, and egg move", () => {
+  const evolutionNames = ["Morthorn","Morfloat","Morblitz","Morspark","Morswirl","Morquartz","Morslice","Morsilk","Morfloof","Morbrave","Morgician","Morsplit","Morcrylic","Morfiesta","Mormyth","Morsanct"];
+  const expectedLevels = {"Body Bash":null,"Endear":null,"Mudball":4,"Surprise Attack":7,"Chomp":10,"Cantrip":13,"Fairy Ring":16,"Stomp":19,"Assistance":22,"Roundhouse Kick":25,"Crystal Claw":28,"Spirit Burst":31,"Incantation":34,"Guard Up":37,"Reckless Charge":40};
+  const machine = ["Head Bash","Hold Back","Slash","Corner Break","Wave Breaker","Dusty Surge","Burning Claw","Disarm","Shock Stream","Psycho Reversal","Freeze Beam","Firebreathing","Lightning Strike","Tremor"];
+  const egg = ["Doze Off","Dispose","Goading","Burning Claw","Leaf Cutter","Water Ball","Bolt","Pixie Dust","Spring Wind","Nibble","Toxic Swipe","Speed Jab","Snow Throw","Brain Wave","Drone","Tail Lash"];
+  for (const name of evolutionNames) {
+    const evo = eleonData.eleons.find(item => item.name === name);
+    assert.ok(evo, name + " exists");
+    const byName = new Map(evo.learnset.map(move => [move.name.toLowerCase(), move]));
+    for (const [move, level] of Object.entries(expectedLevels)) assert.equal(byName.get(move.toLowerCase())?.level, level, name + " missing/inaccurate inherited level-up " + move);
+    for (const move of machine) assert.equal(byName.get(move.toLowerCase())?.skillBook, true, name + " missing inherited machine move " + move);
+    for (const move of egg) assert.equal(byName.get(move.toLowerCase())?.eggMove, true, name + " missing inherited egg move " + move);
+    assert.equal(byName.get("tremor")?.inheritedFrom, "Morfur", name + " should inherit Tremor from Morfur");
+  }
+});

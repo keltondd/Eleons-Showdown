@@ -83,7 +83,7 @@
     "power": null,
     "accuracy": null,
     "uses": null,
-    "effect": "Sharply raises both Attack stats, but lowers both defenses.",
+    "effect": "Raises the user's Attack and Magic Attack by 1 tier.",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -210,7 +210,7 @@
   },
   {
     "name": "Blood Drain",
-    "type": "Toxic",
+    "type": "Soul",
     "category": "physical",
     "power": 75,
     "accuracy": 100,
@@ -633,7 +633,7 @@
     "power": 120,
     "accuracy": 100,
     "uses": 5,
-    "effect": "Strikes on the second turn; 15% chance to cause Panic.",
+    "effect": "",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -644,7 +644,7 @@
     "power": 80,
     "accuracy": 100,
     "uses": null,
-    "effect": "10% chance to Stun.",
+    "effect": "",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -760,12 +760,12 @@
   },
   {
     "name": "Diamond Dust",
-    "type": "Earth",
+    "type": "Frost",
     "category": "special",
     "power": 70,
     "accuracy": 100,
     "uses": 15,
-    "effect": "10% chance to lower Magic Defense.",
+    "effect": "",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -3318,6 +3318,94 @@
     "accuracy": 100,
     "uses": 15,
     "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Purge",
+    "type": "Soul",
+    "category": "status",
+    "power": null,
+    "accuracy": null,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Frostlash",
+    "type": "Frost",
+    "category": "special",
+    "power": 75,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Soul Punch",
+    "type": "Soul",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Shimmer Shower",
+    "type": "Fairy",
+    "category": "special",
+    "power": 65,
+    "accuracy": 85,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Star Swipe",
+    "type": "Fairy",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Stardust Comet",
+    "type": "Fairy",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 90,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Radio Wave",
+    "type": "Electric",
+    "category": "special",
+    "power": 85,
+    "accuracy": 90,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Sneak Attack",
+    "type": "Dark",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100,
+    "uses": 30,
+    "effect": "Usually goes first.",
     "source": "https://bloxinformer.com/wikis/eleons/skills/",
     "dataStatus": "community-recorded"
   }

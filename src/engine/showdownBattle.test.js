@@ -851,3 +851,27 @@ test("switching cancels a move charge", () => {
   assert.equal(switched.left.team[0].chargingMove, null);
   assert.equal(switched.left.team[0].chargeTurnsRemaining, 0);
 });
+
+
+test("Clear Mist resets stat stages on both active Eleons", () => {
+  const slowUser = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 1 } };
+  const fastCpu = { ...cascub, baseStats: { ...cascub.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: slowUser, moves: ["Clear Mist"] }], [{ eleon: fastCpu, moves: ["Bulk"] }]);
+  battle.left.team[0].stages.attack = 2;
+  battle.right.team[0].stages.defense = -2;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Clear Mist" }, 50, 1, () => 0);
+  assert.equal(next.left.team[0].stages.attack, 0);
+  assert.equal(next.right.team[0].stages.defense, 0);
+  assert.ok(next.log.some(line => line.includes("reset every active Eleon")));
+});
+
+test("Blight clears the opponent's stages without clearing the user's", () => {
+  const slowUser = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 1 } };
+  const fastCpu = { ...cascub, baseStats: { ...cascub.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: slowUser, moves: ["Blight"] }], [{ eleon: fastCpu, moves: ["Bulk"] }]);
+  battle.left.team[0].stages.attack = 2;
+  battle.right.team[0].stages.defense = -2;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Blight" }, 50, 1, () => 0);
+  assert.equal(next.left.team[0].stages.attack, 2);
+  assert.equal(next.right.team[0].stages.defense, 0);
+});

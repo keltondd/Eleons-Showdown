@@ -94,7 +94,7 @@
     "power": null,
     "accuracy": null,
     "uses": 10,
-    "effect": "Draws opponents' attacks to the user.",
+    "effect": "Lowers the target's Accuracy by 1 tier.",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -402,7 +402,7 @@
     "power": null,
     "accuracy": null,
     "uses": 20,
-    "effect": "Sets entry spikes on the opposing side; grounded Eleons take damage when switching in.",
+    "effect": "Scatters spikes on the opposing side; grounded Eleons take damage when switching in.",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -490,7 +490,7 @@
     "power": null,
     "accuracy": null,
     "uses": 15,
-    "effect": "Heals half the user's maximum HP; Earth skills can hit it for one turn.",
+    "effect": "Removes entry hazards from the user's side.",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -776,7 +776,7 @@
     "power": 60,
     "accuracy": 100,
     "uses": 10,
-    "effect": "Removes the target's held item and deals 50% more damage if it has one.",
+    "effect": "Removes the target's held item; deals 50% more damage if an item is removed.",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -919,7 +919,7 @@
     "power": null,
     "accuracy": null,
     "uses": 5,
-    "effect": "Halves Physical skill damage to the user's side for 5 turns.",
+    "effect": "Protects the user and its allies from the next damaging skill.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -930,7 +930,7 @@
     "power": null,
     "accuracy": null,
     "uses": 5,
-    "effect": "Halves Special skill damage to the user's side for 5 turns.",
+    "effect": "Protects the user and its allies from the next Special skill.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1898,7 +1898,7 @@
     "power": 75,
     "accuracy": 100,
     "uses": 15,
-    "effect": "Heals an ally by half of its maximum Health.",
+    "effect": "Damages an opponent. Used on an ally, it heals half of its maximum Health.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2074,7 +2074,7 @@
     "power": null,
     "accuracy": null,
     "uses": 10,
-    "effect": "Prevents status ailments and Stun for 5 turns.",
+    "effect": "Protects the user and its allies from status ailments for 5 turns.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2712,7 +2712,7 @@
     "power": null,
     "accuracy": null,
     "uses": 10,
-    "effect": "Poisons grounded opposing Eleons when they switch in.",
+    "effect": "Scatters shards on the opposing side. Grounded Eleons that enter are Poisoned.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2932,7 +2932,7 @@
     "power": null,
     "accuracy": 70,
     "uses": 15,
-    "effect": "Poisons grounded opposing Eleons when they switch in.",
+    "effect": "Poisons grounded Eleons that enter the opposing side.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

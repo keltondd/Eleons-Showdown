@@ -3155,9 +3155,9 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
       "title title"
       "toolbar toolbar"
       "matchup field"
-      "results incoming"
-      "counter selected"
-      "counter ko"!important;
+      "incoming results"
+      "selected counter"
+      "ko ."!important;
     align-content:start!important;
     align-items:start!important;
     gap:12px!important;

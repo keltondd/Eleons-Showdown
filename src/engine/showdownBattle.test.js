@@ -136,3 +136,20 @@ test("Unflappable prevents opponent stat drops", () => {
   assert.equal(next.right.team[0].stages.defense, 0);
   assert.ok(next.log.some(line => line.includes("Unflappable prevented")));
 });
+
+test("Magic Rebound reflects a Status move back to its user", () => {
+  const caster = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const reflector = { ...cascub, passive: "Magic Rebound" };
+  const battle = createShowdownBattle([{ eleon: caster, moves: ["Aggravate"] }], [reflector]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Aggravate" }, 50, 1, () => 0.99);
+  assert.ok(next.left.team[0].tauntTurns > 0);
+  assert.equal(next.right.team[0].tauntTurns, 0);
+  assert.ok(next.log.some(line => line.includes("reflected the Status skill")));
+});
+
+test("entry passives establish battlefield terrain", () => {
+  const scorvern = { ...scoraptor, name: "Scorvern", passive: "Ashfall" };
+  const battle = createShowdownBattle([vinuki], [scorvern]);
+  assert.equal(battle.field.terrain, "Burning");
+  assert.equal(battle.field.turns, 5);
+});

@@ -108,7 +108,7 @@ function applyRecordedEffect(state, actor, target, move) {
   let matched = /Taunts the target for \d+ turns|burn|paralyz|poison|freeze|sleep|panic/i.test(effect);
   const multiStat = effect.match(/(Raises|Lowers) (?:(?:the user's|the target's|an opponent's) )?(Attack|Defense|Magic Attack|Magic Defense|Speed) and (Attack|Defense|Magic Attack|Magic Defense|Speed) by (\d+)/i);
   if (multiStat) {
-    const recipient = /user's/i.test(effect) ? actor : target;
+    const recipient = /user's|its|their/i.test(effect) || /^Raises/i.test(effect) ? actor : target;
     const amount = (multiStat[1].toLowerCase() === "raises" ? 1 : -1) * Number(multiStat[4]);
     matched = applyStatChange(state, recipient, multiStat[2], amount, move.name) || matched;
     matched = applyStatChange(state, recipient, multiStat[3], amount, move.name) || matched;
@@ -125,7 +125,7 @@ function applyRecordedEffect(state, actor, target, move) {
   }
   const statChange = effect.match(/(Raises|Lowers) (?:(?:the user's|the target's|an opponent's) )?(Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy) by (\d+)/i);
   if (statChange && !multiStat) {
-    const recipient = /user's/i.test(effect) ? actor : target;
+    const recipient = /user's|its|their/i.test(effect) || /^Raises/i.test(effect) ? actor : target;
     const stat = statChange[2].toLowerCase();
     if (stat === "accuracy") {
       const before = recipient.stages.accuracy ?? 0;
@@ -163,7 +163,7 @@ function applyRecordedEffect(state, actor, target, move) {
   if (!multiStat && !statChange) {
     const genericStats = [...effect.matchAll(/(raises?|boosts?|increases?|lowers?|reduces?) (?:the user's|the target's|user's|target's|its|their) (Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy)(?: by (\d+))?(?: tier| tiers| stage| stages)?/gi)];
     for (const change of genericStats) {
-      const recipient = /user's|its|their/i.test(change[0]) && !/target's/i.test(change[0]) ? actor : target;
+      const recipient = /user's|its|their/i.test(change[0]) && !/target's/i.test(change[0]) || /raises|boosts|increases/i.test(change[1]) ? actor : target;
       const verb = change[1].toLowerCase();
       const amount = Number(change[3] ?? (/sharply/i.test(effect) ? 2 : /harshly/i.test(effect) ? 3 : 1));
       const delta = /lower|reduce/i.test(verb) ? -amount : amount;

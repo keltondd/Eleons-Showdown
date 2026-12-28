@@ -587,7 +587,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const ignoresBoosts = /ignores the target's (?:Defense|Magic Defense) boosts/i.test(move.effect ?? "");
   const baseDefense = Number(target.eleon.baseStats[usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]);
   const effectiveDefense = ignoresBoosts ? baseDefense : defense;
-  const moveUseMultiplier = move.name === "Thousand Cuts" ? 2 ** (actor.moveUseCounts?.[move.name] ?? 0) : 1;
+  const moveUseMultiplier = move.name === "Thousand Cuts" ? 2 ** priorMoveUses : 1;
   const terrainPowerMultiplier = move.name === "Nature Pulse" && state.field?.terrain === "Overgrown" ? 2 : 1;
   const effectiveMove = { ...move, type: effectiveType, power: move.power == null ? null : Number(move.power) * moveUseMultiplier * terrainPowerMultiplier };
   const effectiveAttacker = actor.passive === "Versatile" ? { ...actor.eleon, types: [effectiveType] } : actor.eleon;

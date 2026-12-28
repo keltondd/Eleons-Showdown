@@ -592,6 +592,11 @@ function useMove(state, actorSide, move, level, roll, rng) {
   let effectiveDefenderTypes = actor.passive === "Magnified" && effectiveType === "Fairy" ? target.eleon.types.filter(type => type !== "Flora") : [...target.eleon.types];
   if (actor.passive === "See-through") effectiveDefenderTypes = effectiveDefenderTypes.filter(type => typeEffectiveness(effectiveType, [type]) >= 1);
   if (move.name === "Elemental Fury") effectiveDefenderTypes = [];
+  if (targetPassive === "Shadow Step" && target.shadowStepAvailable && move.category !== "status") {
+    target.shadowStepAvailable = false;
+    state.log.push(target.name + "'s Shadow Step evaded the attack!");
+    return;
+  }
   const result = resolveSimpleTurn({
     attacker: { ...effectiveAttacker, baseStats: { ...actor.eleon.baseStats, [special ? "magicAttack" : "attack"]: attack } },
     defender: { ...target.eleon, types: effectiveDefenderTypes, baseStats: { ...target.eleon.baseStats, [usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },

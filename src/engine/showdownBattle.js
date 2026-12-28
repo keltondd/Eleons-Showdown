@@ -214,6 +214,18 @@ function applyRecordedEffect(state, actor, target, move) {
   if (!effect) return;
   let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paralyz|poison|freeze|sleep|panic/i.test(effect);
   const sourceFor = recipient => recipient === target && recipient !== actor ? move.name + " from opponent" : move.name;
+  if (move.name === "Clear Mist" || move.name === "Blight") {
+    const affected = ["left", "right"]
+      .map(side => state[side].team[state[side].activeIndex])
+      .filter(member => member && (move.name === "Clear Mist" || member !== actor));
+    for (const member of affected) {
+      for (const key of Object.keys(member.stages)) member.stages[key] = 0;
+    }
+    state.log.push(move.name === "Clear Mist"
+      ? "Clear Mist reset every active Eleon's stat changes!"
+      : "Blight cleared the stat changes of every other active Eleon!");
+    matched = true;
+  }
   if (/lowers the Attack of all opposing Eleons by 1 tier/i.test(effect)) {
     applyStatChange(state, target, "Attack", -1, sourceFor(target));
     matched = true;

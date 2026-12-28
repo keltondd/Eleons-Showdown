@@ -31,7 +31,7 @@
     {
       "name": "Blistering",
       "effect": "Contact attackers have a 30% chance to be Burned.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Captivating",
@@ -181,7 +181,7 @@
     {
       "name": "Menacing",
       "effect": "Lowers adjacent opponents' Attack by 1 stage on entry.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Mirage",
@@ -231,7 +231,7 @@
     {
       "name": "Readjust",
       "effect": "Cannot miss the same move twice in a row.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Recompose",
@@ -251,7 +251,7 @@
     {
       "name": "Savage",
       "effect": "Contact moves deal 30% more damage.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Scorch",
@@ -261,7 +261,7 @@
     {
       "name": "See-through",
       "effect": "Bypasses opposing resistances.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Sharp Teeth",
@@ -281,7 +281,7 @@
     {
       "name": "Slasher",
       "effect": "Slashing moves deal 30% more damage.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Snatcher",
@@ -306,7 +306,7 @@
     {
       "name": "Sound Veil",
       "effect": "Unaffected by sound-based moves.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Starfall",
@@ -341,7 +341,7 @@
     {
       "name": "Unfiltered",
       "effect": "Ignores opponent item effects.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Unflappable",

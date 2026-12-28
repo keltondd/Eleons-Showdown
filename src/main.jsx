@@ -546,7 +546,7 @@ function App() {
         const selectedMove = action.type === "struggle" ? "Struggle" : action.move;
         setBattleActionLabel(actor.name + " is preparing " + selectedMove + "…");
         setBattleAnimation("player-windup");
-        await wait(520);
+        await wait(680);
       } else {
         setBattleActionLabel("Get ready…");
         setBattleAnimation("player-switch-out");
@@ -606,15 +606,15 @@ function App() {
               const damagePercent = beforeTarget?.maxHp ? damage / beforeTarget.maxHp * 100 : 0;
               setBattleActionLabel(actorName + " used " + moveName + "!");
               setBattleAnimation(isPlayer ? "player-attack" : "opponent-attack");
-              await wait(760);
+              await wait(980);
               if (damage > 0) {
                 const staged = {...current,[targetSide]:{...current[targetSide],team:current[targetSide].team.map((member,index)=>index===current[targetSide].activeIndex?{...member,hp:afterTarget.hp}:member)}};
                 setBattle(staged);
                 setBattleActionLabel(moveName + " · " + damagePercent.toFixed(1) + "% damage");
-                await wait(620);
+                await wait(820);
               } else {
                 setBattleActionLabel(moveName + " · No HP damage");
-                await wait(420);
+                await wait(600);
               }
             }
             setBattle(resolved);

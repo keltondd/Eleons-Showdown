@@ -538,6 +538,28 @@ function App() {
       setBattleBusy(false);
     }
   }
+  function openBattleDamageCalculator() {
+    const player = getActiveMember(battle.left);
+    const opponent = getActiveMember(battle.right);
+    if (player?.eleon?.id) setCalcAttackerId(player.eleon.id);
+    if (opponent?.eleon?.id) setCalcDefenderId(opponent.eleon.id);
+    const availableDamageMoves = (player?.moves ?? [])
+      .filter(move => Number(move.power) > 0)
+      .slice(0, 4)
+      .map(move => move.name);
+    setCalcMoveNames([...availableDamageMoves, "", "", "", ""].slice(0, 4));
+    setCalcMoveDetail("");
+    setCalcLevel(50);
+    setCalcHp(opponent?.maxHp > 0 ? Math.max(1, Math.min(100, Math.round(opponent.hp / opponent.maxHp * 100))) : 100);
+    setCalcAtkStage(player?.stages?.attack ?? 0);
+    setCalcDefStage(opponent?.stages?.defense ?? 0);
+    setCalcTerrain(battle.field?.terrain && battle.field.terrain !== "Neutral" ? battle.field.terrain : "None");
+    setCalcCrit(false);
+    setCalcAttackerNature("Hardy");
+    setCalcDefenderNature("Hardy");
+    changePage("calculator");
+  }
+
   function resetBattle(playerId = battlePlayerId, enemyId = battleEnemyId, difficulty = aiDifficulty) {
     const teams = buildBattleTeams(playerId, enemyId);
     setBattle(createShowdownBattle(teams.playerTeam, teams.enemyTeam, { aiDifficulty: difficulty }));
@@ -621,7 +643,7 @@ function App() {
         </section>}
 
         {page === "battle" && <section className="page showdown-page">
-          <div className="page-title"><div><span className="eyebrow">LOCAL BATTLE SIMULATOR</span><h1>Battle Lab</h1><p>Turn-based team battles with move selection, switching, knockouts, and battle logs.</p></div><div className="battle-page-actions"><button className="btn secondary" onClick={()=>changePage("calculator")}><Calculator size={16}/> Damage Calc</button><button className="btn secondary" onClick={() => resetBattle()}><Activity size={16}/> New battle</button></div></div>
+          <div className="page-title"><div><span className="eyebrow">LOCAL BATTLE SIMULATOR</span><h1>Battle Lab</h1><p>Turn-based team battles with move selection, switching, knockouts, and battle logs.</p></div><div className="battle-page-actions"><button className="btn secondary" onClick={openBattleDamageCalculator}><Calculator size={16}/> Damage Calc</button><button className="btn secondary" onClick={() => resetBattle()}><Activity size={16}/> New battle</button></div></div>
           <Notice>Play complete local team battles against the CPU now. Your saved Team Builder lineup is used directly; the AI fields a six-member team with moves selected from each Eleon's own recorded learnset. Online PvP and ranked matchmaking are separate future features.</Notice>
           <div className="panel battle-setup"><div className="panel-title"><span>BATTLE SETTINGS</span><Users size={16}/></div><div className="field-grid three"><label>Player lead<select value={battlePlayerId} onChange={e => { setBattlePlayerId(e.target.value); resetBattle(e.target.value, battleEnemyId); }}>{roster.filter(e=>e.baseStats && e.learnset?.length).map(e => <option key={e.id} value={e.id}>{e.name}</option>)}</select></label><label>CPU lead<select value={battleEnemyId} onChange={e => { setBattleEnemyId(e.target.value); resetBattle(battlePlayerId, e.target.value); }}>{roster.filter(e=>e.baseStats && e.learnset?.length).map(e => <option key={e.id} value={e.id}>{e.name}</option>)}</select></label><label>AI difficulty<select value={aiDifficulty} onChange={e => { setAiDifficulty(e.target.value); resetBattle(battlePlayerId, battleEnemyId, e.target.value); }}><option value="easy">Easy</option><option value="standard">Standard</option><option value="expert">Expert</option></select></label></div><p className="muted">Your saved Team Builder lineup is used as your team. The CPU builds a six-Eleon roster from the remaining database, gives each Eleon a legal four-move set, and reshuffles its team for each new battle.</p></div>
           {(() => {

@@ -471,7 +471,7 @@ test("Nature Pulse doubles its power on Overgrown terrain", () => {
 
 test("Thousand Cuts doubles its power each time the user repeats it", () => {
   const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const durable = { ...cascub, baseStats: { ...cascub.baseStats, hp: 8000, defense: 9999 } };
+  const durable = { ...cascub, baseStats: { ...cascub.baseStats, hp: 8000, defense: 150, speed: 1 } };
   const battle = createShowdownBattle([{ eleon: fast, moves: ["Thousand Cuts"] }], [durable]);
   const first = resolveShowdownTurn(battle, { type: "move", move: "Thousand Cuts" }, 50, 1, () => 0.1);
   const firstDamage = battle.right.team[0].hp - first.right.team[0].hp;

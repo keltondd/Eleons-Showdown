@@ -2583,5 +2583,16 @@
     "effect": "",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Pixie Prance",
+    "type": "Fairy",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100,
+    "uses": 30,
+    "effect": "Always goes first.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
   }
 ]

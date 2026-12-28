@@ -261,3 +261,38 @@ test("Honor Guard reduces damage to the whole allied team", () => {
   assert.ok(line);
   assert.ok(next.right.team[0].hp < before);
 });
+
+test("Drain Seed damages the target and heals its user at turn end", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Drain Seed"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
+  battle.left.team[0].hp = 10;
+  const targetBefore = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Drain Seed" }, 50, 1, () => 0);
+  assert.equal(next.right.team[0].leechSeededBy, "left");
+  assert.ok(next.right.team[0].hp < targetBefore);
+  assert.ok(next.left.team[0].hp > 10);
+});
+
+test("Slugger boosts punching skills", () => {
+  const slugger = { ...vinuki, passive: "Slugger", baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: slugger, moves: ["Poison Punch"] }], [cascub]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Poison Punch" }, 50, 1, () => 0.99);
+  assert.ok(next.log.some(line => line.includes("Slugger boosted punching damage")));
+});
+
+test("Purify clears the user's status and negative stat stages", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Purify"] }], [cascub]);
+  battle.left.team[0].status = "Burn";
+  battle.left.team[0].stages.defense = -2;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Purify" });
+  assert.equal(next.left.team[0].status, null);
+  assert.equal(next.left.team[0].stages.defense, 0);
+});
+
+test("Somniloquy can be used while its user is asleep", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Somniloquy"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
+  battle.left.team[0].status = "Sleep";
+  battle.left.team[0].statusTurns = 2;
+  const before = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Somniloquy" }, 50, 1, () => 0.99);
+  assert.ok(next.right.team[0].hp < before);
+});

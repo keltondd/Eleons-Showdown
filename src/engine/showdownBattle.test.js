@@ -671,7 +671,7 @@ test("Clear Landing removes all entry hazards from the user's side", () => {
   const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Clear Landing"] }], [cascub]);
   battle.hazards.left = { caltrops: 2, poisonShards: true, toxicMist: true, tripwire: true };
   const next = resolveShowdownTurn(battle, { type: "move", move: "Clear Landing" }, 50, 1, () => 0.99);
-  assert.deepEqual(next.hazards.left, { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false });
+  assert.deepEqual(next.hazards.left, { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: false });
 });
 
 test("Thermal Shield blocks the next Fire attack", () => {
@@ -688,16 +688,16 @@ test("Thermal Shield blocks the next Fire attack", () => {
 });
 
 test("Wind Barrier blocks one opposing priority attack", () => {
-  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000, defense: 9999 } };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Pixie Prance"] }], [{ eleon: defender, moves: ["Wind Barrier", "Bulk"] }]);
-  const barrier = resolveShowdownTurn(battle, { type: "move", move: "Pixie Prance" }, 50, 1, () => 0.99);
+  const user = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 1, hp: 5000, defense: 9999 } };
+  const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: user, moves: ["Wind Barrier", "Bulk"] }], [{ eleon: attacker, moves: ["Pixie Prance"] }]);
+  const barrier = resolveShowdownTurn(battle, { type: "move", move: "Wind Barrier" }, 50, 1, () => 0.99);
   assert.equal(barrier.hazards.left.windBarrier, true);
   const before = barrier.left.team[0].hp;
-  barrier.right.team[0].moves[0].pp = 0;
-  const blocked = resolveShowdownTurn(barrier, { type: "move", move: "Pixie Prance" }, 50, 1, () => 0.99);
+  const blocked = resolveShowdownTurn(barrier, { type: "move", move: "Bulk" }, 50, 1, () => 0.99);
   assert.equal(blocked.left.team[0].hp, before);
   assert.equal(blocked.hazards.left.windBarrier, false);
+  assert.ok(blocked.log.some(line => line.includes("Wind Barrier blocked Pixie Prance")));
 });
 
 test("Devastation destroys active protective barriers", () => {

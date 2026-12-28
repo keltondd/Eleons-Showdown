@@ -151,7 +151,7 @@
     {
       "name": "Incompatible",
       "effect": "Stat-stage boosts and drops are reversed.",
-      "implementation": "implemented"
+      "implementation": "catalogued-not-implemented"
     },
     {
       "name": "Last Stand",

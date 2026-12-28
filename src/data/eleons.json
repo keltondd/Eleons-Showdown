@@ -1454,7 +1454,7 @@
           "effect": "10% chance to Stun or lower Attack by 1.",
           "source": "https://eleonadventure.com/skills",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": 35
         },
         {
           "name": "Cuddle",
@@ -1566,7 +1566,7 @@
           "effect": "",
           "source": "https://eleonadventure.com/skills",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": 11
         },
         {
           "name": "Life Steal",
@@ -1626,7 +1626,7 @@
           "effect": "Ignores the target's defensive boosts.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": 40
         },
         {
           "name": "Psychokinesis",
@@ -1638,7 +1638,7 @@
           "effect": "",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": 31
         },
         {
           "name": "Reclaim",
@@ -1650,7 +1650,7 @@
           "effect": "If the target survives, the user rests next turn.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": 36
         },
         {
           "name": "Revitalize",
@@ -1662,7 +1662,7 @@
           "effect": "Heals the user by half of its maximum Health.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": 39
         },
         {
           "name": "Spring Wind",
@@ -1686,7 +1686,7 @@
           "effect": "Inflicts Paralysis.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": 25
         },
         {
           "name": "Surprise Attack",
@@ -1784,7 +1784,7 @@
           "effect": "Creates Overgrown field for 5 turns: Flora +25%, Water −25%, and sturdier Flora/Toxic Eleons.",
           "source": "https://eleonadventure.com/pedia/floruxie",
           "dataStatus": "community-recorded-skill-book",
-          "level": null,
+          "level": 27,
           "skillBook": true
         },
         {

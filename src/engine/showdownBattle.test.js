@@ -595,3 +595,43 @@ test("multi-hit attacks stop immediately when an early strike knocks out the tar
   assert.ok(next.log.some(line => line.includes("The attack hit 1 time!")));
   assert.equal(next.right.team[0].hp, 0);
 });
+
+test("multi-hit moves respect the target's remaining HP on every strike", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, attack: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 1, defense: 1, speed: 1 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Pellet Pelt"] }], [target]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Pellet Pelt" }, 50, 1, () => 0.99);
+  assert.equal(next.log.filter(line => /^Hit \d+ dealt \d+ damage!$/.test(line)).length, 1);
+  assert.equal(next.right.team[0].hp, 0);
+});
+
+test("Hold Back leaves a target at one HP", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, attack: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 100, defense: 1, speed: 1 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Hold Back"] }], [target]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Hold Back" }, 50, 1, () => 0.99);
+  assert.equal(next.right.team[0].hp, 1);
+  assert.ok(!next.log.some(line => line.includes("was knocked out")));
+});
+
+test("a move with recoil applies recoil based on damage dealt", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, attack: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, speed: 1 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Head Bash"] }], [target]);
+  const before = battle.left.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Head Bash" }, 50, 1, () => 0.99);
+  assert.ok(next.left.team[0].hp < before);
+  assert.ok(next.log.some(line => line.includes("recoil damage")));
+});
+
+test("a rest-turn move prevents the user from acting on the following turn", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, attack: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, speed: 1 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Obliterate"] }], [target]);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Obliterate" }, 50, 1, () => 0.99);
+  assert.equal(first.left.team[0].restTurns, 1);
+  const before = first.right.team[0].hp;
+  const second = resolveShowdownTurn(first, { type: "move", move: "Obliterate" }, 50, 1, () => 0.99);
+  assert.equal(second.right.team[0].hp, before);
+  assert.ok(second.log.some(line => line.includes("must rest and cannot move")));
+});

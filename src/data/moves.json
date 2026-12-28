@@ -2917,11 +2917,11 @@
   {
     "name": "Gravelrocks",
     "type": "Earth",
-    "category": "status",
-    "power": null,
-    "accuracy": null,
-    "uses": 10,
-    "effect": "Sets Rocky terrain for 5 turns.",
+    "category": "physical",
+    "power": 15,
+    "accuracy": 90,
+    "uses": 20,
+    "effect": "",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

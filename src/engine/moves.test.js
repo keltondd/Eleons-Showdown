@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import moves from "../data/moves.json" with { type: "json" };
+import { readFileSync } from "node:fs";
+const moves = JSON.parse(readFileSync(new URL("../data/moves.json", import.meta.url), "utf8"));
 
 test("community skill snapshot has unique names and source attribution", () => {
-  assert.equal(moves.length, 76);
+  assert.equal(moves.length, 82);
   assert.equal(new Set(moves.map(move => move.name)).size, moves.length);
   for (const move of moves) {
     assert.ok(move.name && move.type && move.category);
@@ -15,7 +16,7 @@ test("community skill snapshot has unique names and source attribution", () => {
   }
 });
 
-test("recorded skill accuracy and uses remain nullable when the source has no value", () => {
+test("recorded accuracy and uses remain nullable when the source has no value", () => {
   const abyssal = moves.find(move => move.name === "Abyssal Edge");
   const aid = moves.find(move => move.name === "Aid");
   assert.equal(abyssal.accuracy, null);

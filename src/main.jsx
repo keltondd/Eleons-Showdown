@@ -76,7 +76,7 @@ function App() {
   React.useEffect(() => save("es-team-name", teamName), [teamName]);
 
   const filteredRoster = useMemo(() => roster.filter(e => (e.name || "").toLowerCase().includes(search.toLowerCase())), [roster, search]);
-  const filteredMoves = useMemo(() => starterMoves.filter(m => m.name.toLowerCase().includes(moveSearch.toLowerCase()) || m.type.toLowerCase().includes(moveSearch.toLowerCase())), [moveSearch]);
+  const filteredMoves = useMemo(() => starterMoves.filter(m => m.name.toLowerCase().includes(moveSearch.toLowerCase()) || m.type.toLowerCase().includes(moveSearch.toLowerCase()) || m.category.toLowerCase().includes(moveSearch.toLowerCase()) || (m.effect || "").toLowerCase().includes(moveSearch.toLowerCase())), [moveSearch]);
   const teamCount = team.filter(s => s.eleon).length;
   const result = useMemo(() => {
     const stat = move.category === "magic" || move.category === "special" ? attacker.magicAttack : attacker.attack;
@@ -200,11 +200,11 @@ function App() {
         </section>}
 
         {page === "moves" && <section className="page">
-          <div className="page-title"><div><span className="eyebrow">SKILL REFERENCE</span><h1>Move Database</h1><p>Move reference currently includes the starter learnsets; the complete catalogue is being added in verified batches.</p></div></div>
-          <Notice>This is a partial starter-move dataset, not the full move catalogue. Status effects are listed but not yet implemented in the battle engine.</Notice>
+          <div className="page-title"><div><span className="eyebrow">SKILL REFERENCE</span><h1>Move Database</h1><p>Browse 82 community-recorded skills with power, accuracy, uses, and known effects.</p></div></div>
+          <Notice>Partial community snapshot: 82 of 332 recorded skills. Data is unofficial and may change; status effects are reference-only until their mechanics are implemented.</Notice>
           <div className="database-toolbar"><div className="search-box"><Search size={17}/><input placeholder="Search moves or types..." value={moveSearch} onChange={e=>setMoveSearch(e.target.value)}/></div><span className="counter">{filteredMoves.length} MOVES</span></div>
-          <div className="database-grid">{filteredMoves.map(m=><article className="database-card" key={m.name}><div className="database-art"><Zap size={26}/></div><div className="database-info"><h3>{m.name}</h3><div className="type-row"><span className="type-chip">{m.type}</span><span className="type-chip">{m.category}</span></div><div className="mini-stats">Power {m.power ?? "—"} · Accuracy {m.accuracy ?? "—"} · Uses {m.uses ?? "—"}</div></div></article>)}</div>
-          <p className="muted">Source records: <a href="https://eleonsatlas.com/eleons/vinuki/" target="_blank" rel="noreferrer">Vinuki</a>, <a href="https://eleonsatlas.com/eleons/cascub/" target="_blank" rel="noreferrer">Cascub</a>, and <a href="https://eleonsatlas.com/eleons/scoraptor/" target="_blank" rel="noreferrer">Scoraptor</a>.</p>
+          <div className="database-grid">{filteredMoves.map(m=><article className="database-card" key={m.name}><div className="database-art"><Zap size={26}/></div><div className="database-info"><h3>{m.name}</h3><div className="type-row"><span className="type-chip">{m.type}</span><span className="type-chip">{m.category}</span></div><div className="mini-stats">Power {m.power ?? "—"} · Accuracy {m.accuracy ?? "—"} · Uses {m.uses ?? "—"}</div>{m.effect && <p className="muted">{m.effect}</p>}<small><a href={m.source} target="_blank" rel="noreferrer">community source</a></small></div></article>)}</div>
+          <p className="muted">Source: <a href="https://eleonadventure.com/skills" target="_blank" rel="noreferrer">Eleons Wiki skills list</a>. Player-recorded snapshot, not official developer data.</p>
         </section>}
 
         {page === "types" && <section className="page">

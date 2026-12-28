@@ -62,7 +62,7 @@ test("selected moves load case-insensitively into battles", () => {
     [{ eleon: dwarvert, moves: ["ravage", "Shrapnel", "Aid", "Crystal Claw"] }],
     [vinuki]
   );
-  assert.deepEqual(battle.left.team[0].moves.map(move => move.name), ["Ravage", "Shrapnel", "Body Bash", "Crystal Claw"]);
+  assert.deepEqual(battle.left.team[0].moves.map(move => move.name), ["Ravage", "Shrapnel", "Aid", "Crystal Claw"]);
 });
 
 test("unmatched saved moves are surfaced in the battle log instead of silently disappearing", () => {

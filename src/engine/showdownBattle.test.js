@@ -875,3 +875,12 @@ test("Blight clears the opponent's stages without clearing the user's", () => {
   assert.equal(next.left.team[0].stages.attack, 2);
   assert.equal(next.right.team[0].stages.defense, 0);
 });
+
+
+test("Cultivate creates Overgrown terrain for five turns", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Cultivate"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Cultivate" }, 50, 1, () => 0);
+  assert.equal(next.field.terrain, "Overgrown");
+  assert.equal(next.field.turns, 5);
+  assert.ok(next.log.some(line => line.includes("made the battlefield Overgrown")));
+});

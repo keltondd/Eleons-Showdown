@@ -234,6 +234,11 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const target = state[targetSide].team[state[targetSide].activeIndex];
   if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || move.pp <= 0) return;
   move.pp -= 1;
+  const soundMove = move.sound === true || /shriek|bellow|resonant|stridulation|eerie aura|hiss|howl|wail/i.test(move.name);
+  if (target.passive === "Sound Veil" && soundMove) {
+    state.log.push(target.name + "'s Sound Veil nullified the sound skill!");
+    return;
+  }
   if (actor.status === "Stun") {
     actor.status = null;
     state.log.push(actor.name + " is stunned and cannot move!");
@@ -312,7 +317,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (mastery) result.damage *= 2;
   if (sharpTeeth) result.damage = Math.floor(result.damage * 1.3);
   const slashing = actor.passive === "Slasher" && /slash|cleave|splitter/i.test(move.name);
-  if (slashing) result.damage = Math.floor(result.damage * 1.3);
+  const savage = actor.passive === "Savage" && move.category === "physical";
+  if (slashing || savage) result.damage = Math.floor(result.damage * 1.3);
   if (actor.passive === "See-through" && result.effectiveness > 0 && result.effectiveness < 1) {
     result.damage = Math.floor(result.damage / result.effectiveness);
     result.effectiveness = 1;
@@ -335,9 +341,12 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.hp += healing;
     if (healing > 0) state.log.push(actor.name + " drained " + healing + " HP!");
   }
-  state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""}${lowHealthBoost ? " " + passive + " boosted the attack!" : ""} ${finalDamage} damage (${(result.damage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
+  state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""}${lowHealthBoost ? " " + passive + " boosted the attack!" : ""}${savage ? " Savage boosted contact damage!" : ""} ${finalDamage} damage (${(result.damage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
   const ailment = move.effect?.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze)/i);
   if (target.hp > 0 && ailment && rng() * 100 < Number(ailment[1])) applyAilment(state, target, ailment[2] === "Paralyze" ? "Stun" : ailment[2], move.name);
+  if (target.hp > 0 && target.passive === "Blistering" && move.category === "physical" && rng() < 0.3) {
+    applyAilment(state, actor, "Burn", target.name + "'s Blistering");
+  }
   if (target.hp > 0 && move.effect && /chance to (?:lower|raise)/i.test(move.effect)) {
     const chance = Number(move.effect.match(/(\d+)% chance/i)?.[1] ?? 0);
     if (chance && rng() * 100 < chance) applyRecordedEffect(state, actor, target, move);

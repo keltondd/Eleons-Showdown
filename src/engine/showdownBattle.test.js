@@ -604,6 +604,7 @@ test("Forcefield blocks the next damaging move and then expires", () => {
   const shielded = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
   assert.equal(shielded.right.team[0].shieldTurns, 1);
   const before = shielded.right.team[0].hp;
+  shielded.right.team[0].moves[0].pp = 0;
   const blocked = resolveShowdownTurn(shielded, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
   assert.equal(blocked.right.team[0].hp, before);
   assert.equal(blocked.right.team[0].shieldTurns, 0);
@@ -616,6 +617,7 @@ test("Mystic Shield blocks the next Special move", () => {
   const shielded = resolveShowdownTurn(battle, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
   assert.equal(shielded.right.team[0].magicShieldTurns, 1);
   const before = shielded.right.team[0].hp;
+  shielded.right.team[0].moves[0].pp = 0;
   const blocked = resolveShowdownTurn(shielded, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
   assert.equal(blocked.right.team[0].hp, before);
   assert.equal(blocked.right.team[0].magicShieldTurns, 0);

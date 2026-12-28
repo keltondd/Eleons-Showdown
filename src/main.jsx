@@ -268,7 +268,7 @@ function App() {
                 {battle.needsSwitch && !battle.finished && <div className="forced-switch-list">{playerBench.filter(member=>member.hp>0).map(member=><button key={member.index} className="btn secondary" onClick={()=>runBattleAction({type:"switch",index:member.index})}>Send out {member.name}</button>)}</div>}
                 {battle.finished && <button className="btn primary" onClick={()=>resetBattle()}>Rematch</button>}
               </div>
-              <div className="panel battle-log"><div className="panel-title"><span>BATTLE LOG</span><Clock3 size={16}/></div><div className="battle-log-scroll">{battle.log.slice(-12).reverse().map((line,i)=><p key={i}>{line}</p>)}</div></div>
+              <div className="panel battle-log"><div className="panel-title"><span>BATTLE LOG</span><Clock3 size={16}/></div><div className="battle-log-scroll">{battle.log.slice(-12).map((line,i)=><p key={battle.log.length-12+i} className={i===Math.min(11,battle.log.length-1)?"latest":""}>{line}</p>)}</div></div>
             </>;
           })()}
         </section>}

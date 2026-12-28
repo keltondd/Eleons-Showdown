@@ -1214,10 +1214,13 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
       const opposingSide = side === "left" ? "right" : "left";
       const active = next[side].team[next[side].activeIndex];
       const opposing = next[opposingSide].team[next[opposingSide].activeIndex];
+      const opposingIndexBefore = next[opposingSide].activeIndex;
       if (active?.hp > 0 && opposing?.hp > 0 && chosen) {
         if (active.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(active.name + " is taunted and must use an attacking move!");
         else useMove(next, side, chosen, level, roll, rng);
       }
+      // A knocked-out active Eleon cannot use its already-selected move after being replaced.
+      if (next[opposingSide].activeIndex !== opposingIndexBefore) break;
     }
   } else {
     for (const side of ["left", "right"]) {

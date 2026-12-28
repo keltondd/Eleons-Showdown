@@ -489,7 +489,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   const priorMoveUses = Number(actor.moveUseCounts?.[move.name] ?? 0);
   const effectiveType = actor.passive === "Firepower" && move.type === "Basic" ? "Fire" : actor.passive === "Enlighten" && move.type === "Basic" ? "Fairy" : move.type;
-  const piercesBarriers = /cuts through barriers|strikes through protection/i.test(move.effect ?? "");
+  const piercesBarriers = move.name === "Devastation" || /cuts through barriers|strikes through protection/i.test(move.effect ?? "");
   const damagingMove = move.category !== "status" && move.power != null;
   if (damagingMove && !piercesBarriers && target.shieldTurns > 0) {
     target.shieldTurns = 0;
@@ -636,13 +636,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.hazards[actorSide].windBarrier = true;
     state.log.push(actor.name + " raised a Wind Barrier against opposing priority skills!");
   }
-  if (move.name === "Devastation") {
-    target.shieldTurns = 0;
-    target.magicShieldTurns = 0;
-    target.thermalShieldTurns = 0;
-    state.hazards[targetSide].windBarrier = false;
-    state.log.push(move.name + " destroyed the opposing protective barriers!");
-  }
   if (move.name === "Doze Off") {
       actor.status = null;
       applyAilment(state, actor, "Sleep", move.name);
@@ -731,6 +724,13 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (!result.ok) {
     state.log.push(result.reason);
     return;
+  }
+  if (move.name === "Devastation") {
+    target.shieldTurns = 0;
+    target.magicShieldTurns = 0;
+    target.thermalShieldTurns = 0;
+    state.hazards[targetSide].windBarrier = false;
+    state.log.push("Devastation destroyed the opposing protective barriers!");
   }
   const multiHit = /hits multiple times|hits 2 to 5 times|hits twice/i.test(move.effect ?? "");
   const hitCount = multiHit ? (itemActive(actor, "Fourfold Shard") ? 4 + Math.floor(rng() * 2) : /hits twice/i.test(move.effect ?? "") ? 2 : 2 + Math.floor(rng() * 4)) : 1;

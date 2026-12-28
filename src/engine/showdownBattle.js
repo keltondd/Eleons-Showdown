@@ -140,9 +140,10 @@ function applyRecordedEffect(state, actor, target, move) {
       matched = applyStatChange(state, recipient, statChange[2], (statChange[1].toLowerCase() === "raises" ? 1 : -1) * Number(statChange[3]), move.name) || matched;
     }
   }
-  const heal = effect.match(/(?:heals?|restores?|recovers?) (?:the user by |the user |an ally by |the target by )?(half|one third|25%|50%|95%) of (?:the user's |its |an ally's |the target's )?max(?:imum)? (?:HP|Health)/i) || (effect.includes("1/3") ? [effect, "one third"] : effect.includes("1/4") ? [effect, "25%"] : effect.includes("1/2") ? [effect, "half"] : null);
+  let heal = effect.match(/(?:heals?|restores?|recovers?) (?:the user by |the user |an ally by |the target by )?(half|one third|25%|50%|95%) of (?:the user's |its |an ally's |the target's )?max(?:imum)? (?:HP|Health)/i) || (effect.includes("1/3") ? [effect, "one third"] : effect.includes("1/4") ? [effect, "25%"] : effect.includes("1/2") ? [effect, "half"] : null);
+  if (/when used on an ally|if used on an ally/i.test(effect)) heal = null;
   if (heal) {
-    const fraction = /half|50%/i.test(heal[1]) ? 0.5 : /one third/i.test(heal[1]) ? 1 / 3 : 0.25;
+    const fraction = /half|50%/i.test(heal[1]) ? 0.5 : /one third/i.test(heal[1]) ? 1 / 3 : /95%/i.test(heal[1]) ? 0.95 : 0.25;
     const recipient = /ally's|target's/i.test(heal[0]) ? target : actor;
     const amount = Math.min(recipient.maxHp - recipient.hp, Math.max(1, Math.floor(recipient.maxHp * fraction)));
     recipient.hp += amount;

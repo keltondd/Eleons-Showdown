@@ -2502,3 +2502,91 @@
  .page:has(>.showdown-field)>.showdown-field{min-height:340px!important}
  .page:has(>.showdown-field)>.battle-log{min-height:300px!important}
 }
+
+
+/* Battle Lab: keep the arena and move controls in separate grid rows.
+   The opponent roster sits directly above the battle log in the right column. */
+@media(min-width:901px) {
+  .page:has(>.showdown-field) {
+    display:grid!important;
+    grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr)!important;
+    grid-template-rows:minmax(350px,auto) minmax(320px,1fr)!important;
+    gap:14px!important;
+    align-items:stretch!important;
+    align-content:stretch!important;
+    min-height:calc(100vh - 100px)!important;
+    height:auto!important;
+    overflow:visible!important;
+  }
+  .page:has(>.showdown-field)>.showdown-field {
+    grid-column:1!important;grid-row:1!important;
+    min-width:0!important;width:100%!important;
+    min-height:350px!important;height:100%!important;
+    align-self:stretch!important;
+    margin:0!important;
+  }
+  .page:has(>.showdown-field)>.showdown-command {
+    grid-column:1!important;grid-row:2!important;
+    min-width:0!important;width:100%!important;
+    height:auto!important;min-height:0!important;
+    align-self:start!important;
+    margin:0!important;
+    overflow:visible!important;
+  }
+  .page:has(>.showdown-field)>.opponent-team-strip {
+    grid-column:2!important;grid-row:1!important;
+    align-self:stretch!important;
+    min-width:0!important;width:100%!important;
+    margin:0!important;
+  }
+  .page:has(>.showdown-field)>.battle-log {
+    grid-column:2!important;grid-row:2!important;
+    min-width:0!important;width:100%!important;
+    min-height:320px!important;height:100%!important;
+    max-height:none!important;
+    display:flex!important;flex-direction:column!important;
+    align-self:stretch!important;
+    margin:0!important;overflow:hidden!important;
+  }
+  .page:has(>.showdown-field)>.battle-log .battle-log-scroll {
+    flex:1 1 auto!important;min-height:0!important;
+    max-height:none!important;overflow-y:auto!important;
+  }
+  .page:has(>.showdown-field)>.opponent-team-strip {
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    align-content:start!important;
+    gap:8px!important;
+    padding:12px!important;
+    border:1px solid #34485b!important;
+    border-radius:12px!important;
+    background:#172536!important;
+  }
+  .page:has(>.showdown-field)>.opponent-team-strip>small {
+    grid-column:1/-1!important;
+    color:#a9bfce!important;font-size:9px!important;
+    font-weight:800!important;letter-spacing:.12em!important;
+  }
+}
+@media(max-width:900px) {
+  .page:has(>.showdown-field) {
+    display:flex!important;flex-direction:column!important;
+    height:auto!important;min-height:0!important;overflow:visible!important;
+  }
+  .page:has(>.showdown-field)>.showdown-field,
+  .page:has(>.showdown-field)>.showdown-command,
+  .page:has(>.showdown-field)>.opponent-team-strip,
+  .page:has(>.showdown-field)>.battle-log {
+    position:relative!important;inset:auto!important;
+    width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;
+    grid-column:auto!important;grid-row:auto!important;
+  }
+  .page:has(>.showdown-field)>.showdown-field {min-height:340px!important}
+  .page:has(>.showdown-field)>.opponent-team-strip {
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:7px!important;
+  }
+  .page:has(>.showdown-field)>.battle-log {min-height:260px!important}
+  .page:has(>.showdown-field)>.battle-log .battle-log-scroll {max-height:220px!important}
+}

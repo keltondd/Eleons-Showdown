@@ -39,6 +39,7 @@ npm test
 This is an early client foundation, not a completed online game.
 
 - The calculator is a configurable preview and is not certified against the live Eleons battle engine.
+- Battle Lab now runs a local starter-vs-starter practice battle using the documented base damage equation and reference type chart; it is not a full implementation of status effects, passives, held items, stat stages, or multiplayer battle rules.
 - The Battle Lab uses generic demonstration damage and is not an authoritative Eleons battle implementation.
 - Imported records are marked unverified unless the importer receives `verified: true`.
 - Do not use unverified records or preview damage for ranked competitive play.
@@ -73,6 +74,10 @@ Example:
   }
 ]
 ```
+
+## Hosting
+
+A GitHub Actions workflow builds, tests, and deploys the static client to GitHub Pages. Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** in the repository if Pages is not already enabled. The expected project URL is `https://keltondd.github.io/Eleons-Showdown/` after the deployment workflow succeeds.
 
 ## Roadmap
 

@@ -119,3 +119,5 @@
 .battle-field-status{display:flex;align-items:center;gap:10px;margin:12px 0;padding:10px 14px;border:1px solid #39324e;border-radius:9px;background:#191522;color:#a99fbd;font-size:10px;letter-spacing:.08em}
 .battle-field-status b{color:#e6dcff;font-size:12px;letter-spacing:.02em}
 .battle-field-status small{margin-left:auto;color:#aaa0b8;font-size:10px}
+
+.battle-item{display:inline-flex;align-items:center;margin-left:6px;padding:2px 7px;border:1px solid #6b7394;border-radius:999px;color:#d5ddff;background:#28304a;font-size:10px;font-weight:700;letter-spacing:.04em}

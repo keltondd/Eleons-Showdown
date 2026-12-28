@@ -473,9 +473,15 @@ function applyEndTurnEffects(state, rng = Math.random) {
 }
 
 function movePriorityValue(move, user) {
-  const normal = /usually goes first|usually moves first|before it can react|explosive speed|always goes first/i.test(move?.effect ?? "") || (user?.passive === "Quick Wit" && move?.category === "status") ? 1 : 0;
-  const berry = itemActive(user, "Dragon Berry") && user.hp <= user.maxHp * 0.25 ? 2 : 0;
-  return Math.max(normal, berry);
+  const effect = String(move?.effect ?? "").toLowerCase();
+  // "Usually goes first" is a standard priority bracket; "always" is a
+  // higher bracket so it still outruns ordinary priority attacks.
+  const movePriority = /always goes first|before it can react|explosive speed/.test(effect)
+    ? 2
+    : /usually goes first|usually moves first/.test(effect) ? 1 : 0;
+  const passivePriority = user?.passive === "Quick Wit" && move?.category === "status" ? 1 : 0;
+  const berryPriority = itemActive(user, "Dragon Berry") && user.hp <= user.maxHp * 0.25 ? 2 : 0;
+  return Math.max(movePriority, passivePriority, berryPriority);
 }
 
 function useMove(state, actorSide, move, level, roll, rng) {
@@ -1029,9 +1035,14 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     const enemyMove = enemy.chargingMove ? enemy.moves.find(item => item.name === enemy.chargingMove) : chooseCpuMove(enemy, player);
     const playerPriority = movePriorityValue(move, player);
     const enemyPriority = movePriorityValue(enemyMove, enemy);
+    const playerSpeed = stageStat(player, "speed", next.field);
+    const enemySpeed = stageStat(enemy, "speed", next.field);
+    const speedTie = playerSpeed === enemySpeed;
     const playerFirst = playerPriority !== enemyPriority
       ? playerPriority > enemyPriority
-      : (next.field?.terrain === "Temporal Warp" ? stageStat(player, "speed", next.field) <= stageStat(enemy, "speed", next.field) : stageStat(player, "speed", next.field) >= stageStat(enemy, "speed", next.field));
+      : speedTie
+        ? rng() < 0.5
+        : (next.field?.terrain === "Temporal Warp" ? playerSpeed < enemySpeed : playerSpeed > enemySpeed);
     const actions = playerFirst
       ? [["left", move], ["right", enemyMove]]
       : [["right", enemyMove], ["left", move]];

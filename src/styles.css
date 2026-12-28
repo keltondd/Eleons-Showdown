@@ -489,3 +489,17 @@
 @keyframes eleon-player-strike{0%{transform:translateX(0) scale(1)}42%{transform:translateX(34px) translateY(-8px) scale(1.07)}100%{transform:translateX(0) scale(1)}}
 @keyframes eleon-opponent-strike{0%{transform:translateX(0) scale(1)}42%{transform:translateX(-34px) translateY(8px) scale(1.07)}100%{transform:translateX(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.battle-animation-player-attack .player-sprite.battle-attack,.battle-animation-player-attack .enemy-sprite.battle-hit,.battle-animation-opponent-attack .enemy-sprite.battle-attack,.battle-animation-opponent-attack .player-sprite.battle-hit,.battle-animation-player-switch .player-sprite.battle-switch-in{animation:none!important}}
+
+
+/* Put the player sprite at the outside lower-left and face the opponent. */
+.showdown-side.player-side .showdown-sprite{order:0}
+.showdown-side.player-side .showdown-active-card{order:1}
+.showdown-side.enemy-side .showdown-active-card{order:0}
+.showdown-side.enemy-side .showdown-sprite{order:1}
+.showdown-side.enemy-side .showdown-sprite img{transform:scaleX(-1)}
+@media(max-width:760px){
+  .showdown-side.player-side .showdown-sprite{order:0}
+  .showdown-side.player-side .showdown-active-card{order:1}
+  .showdown-side.enemy-side .showdown-active-card{order:0}
+  .showdown-side.enemy-side .showdown-sprite{order:1}
+}

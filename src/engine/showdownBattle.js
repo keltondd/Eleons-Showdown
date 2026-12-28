@@ -22,6 +22,9 @@ function makeMember(entry) {
     itemConsumed: false,
     sureHit: false,
     shadowStepAvailable: true,
+    statusProtectedTurns: 0,
+    shieldTurns: 0,
+    magicShieldTurns: 0,
     hp: Number(eleon.baseStats.hp),
     maxHp: Number(eleon.baseStats.hp),
     status: null,
@@ -54,6 +57,18 @@ function itemActive(member, name) {
   return member?.heldItem === name && !member.itemConsumed;
 }
 
+function applyEntryHazards(state, side, member) {
+  const hazards = state.hazards?.[side];
+  if (!hazards || !member || member.hp <= 0) return;
+  const grounded = !(member.eleon.types ?? []).includes("Air");
+  if (grounded && hazards.caltrops > 0) {
+    const damage = Math.max(1, Math.floor(member.maxHp * (hazards.caltrops / 8)));
+    member.hp = Math.max(0, member.hp - damage);
+    state.log.push(member.name + " took " + damage + " damage from Caltrops!");
+  }
+  if (grounded && (hazards.poisonShards || hazards.toxicMist)) applyAilment(state, member, "Poison", hazards.toxicMist ? "Toxic Mist" : "Poison Shards");
+}
+
 function forceSwitchSide(state, side, source) {
   const active = state[side].team[state[side].activeIndex];
   const replacement = nextAlive(state[side].team, state[side].activeIndex);
@@ -64,6 +79,7 @@ function forceSwitchSide(state, side, source) {
   } else {
     state.right.activeIndex = replacement;
     state.log.push(active.name + " was forced out by " + source + "! " + state.right.team[replacement].name + " entered.");
+    applyEntryHazards(state, "right", state.right.team[replacement]);
     activateEntryPassive(state, state.right.team[replacement]);
   }
   return true;
@@ -268,6 +284,11 @@ function applyRecordedEffect(state, actor, target, move) {
       matched = true;
     }
   }
+  if (/protects? the user and its allies from status ailments|status protection for 5 turns/i.test(effect) || move.name === "Ward") {
+    actor.statusProtectedTurns = 5;
+    state.log.push(actor.name + " is protected from status conditions for 5 turns!");
+    matched = true;
+  }
   if (/reflects? incoming Special skills/i.test(effect)) {
     actor.magicMirrorTurns = 1;
     state.log.push(actor.name + " raised a Magic Mirror for the next Special skill!");
@@ -287,6 +308,10 @@ function applyRecordedEffect(state, actor, target, move) {
 
 
 function applyAilment(state, target, ailment, source) {
+  if (target.statusProtectedTurns > 0) {
+    state.log.push(target.name + "'s Ward prevented the status condition!");
+    return false;
+  }
   if (target.passive === "Crystal Clear") {
     state.log.push(target.name + "'s Crystal Clear prevented the status condition!");
     return false;
@@ -374,6 +399,7 @@ function applyEndTurnEffects(state, rng = Math.random) {
       state.log.push(member.name + "'s Emergency Rations restored " + member.heldItem + "!");
     }
     if (member.magicMirrorTurns > 0) member.magicMirrorTurns -= 1;
+    if (member.statusProtectedTurns > 0) member.statusProtectedTurns -= 1;
     if (member.tauntTurns > 0) {
       member.tauntTurns -= 1;
       if (member.tauntTurns === 0) state.log.push(member.name + " is no longer taunted.");
@@ -481,6 +507,9 @@ function useMove(state, actorSide, move, level, roll, rng) {
       return;
     }
     applyRecordedEffect(state, actor, target, move);
+    if (move.name === "Caltrops") { state.hazards[targetSide].caltrops = Math.min(3, state.hazards[targetSide].caltrops + 1); state.log.push("Caltrops were scattered on the opposing side!"); }
+    if (move.name === "Poison Shards") { state.hazards[targetSide].poisonShards = true; state.log.push("Poison Shards were scattered on the opposing side!"); }
+    if (move.name === "Toxic Mist") { state.hazards[targetSide].toxicMist = true; state.log.push("A Toxic Mist now covers the opposing side!"); }
     if (move.name === "Sleight of Hand" && target.heldItem && !actor.heldItem) {
       if (targetPassive === "Emergency Rations" && !target.emergencyRationsUsed) {
         target.emergencyRationsUsed = true;
@@ -490,7 +519,17 @@ function useMove(state, actorSide, move, level, roll, rng) {
         state.log.push(actor.name + " stole " + actor.heldItem + " from " + target.name + "!");
       }
     }
-    if (move.name === "Doze Off") {
+    if (move.name === "Forcefield") {
+    actor.shieldTurns = 1;
+    state.log.push(actor.name + " is protected by Forcefield!");
+    matched = true;
+  }
+  if (move.name === "Mystic Shield") {
+    actor.magicShieldTurns = 1;
+    state.log.push(actor.name + " is protected from the next Special skill!");
+    matched = true;
+  }
+  if (move.name === "Doze Off") {
       actor.status = null;
       applyAilment(state, actor, "Sleep", move.name);
       return;
@@ -647,6 +686,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.hp = Math.max(0, actor.hp - recoil);
     state.log.push(actor.name + " lost " + recoil + " HP to " + target.name + "'s Ricochet!");
   }
+  if (target.hp > 0 && move.name === "Hurl") forceSwitchSide(state, targetSide, "Hurl");
+  if (target.hp > 0 && (move.name === "Round Trip" || move.name === "Vanishing Strike")) forceSwitchSide(state, actorSide, move.name);
   if (target.hp > 0 && targetPassive === "Abrasive" && move.category === "physical") {
     const chip = Math.max(1, Math.floor(actor.maxHp / 8));
     actor.hp = Math.max(0, actor.hp - chip);
@@ -771,6 +812,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
         if (replacement >= 0) {
           next.right.activeIndex = replacement;
           next.log.push("The opposing trainer sent out " + next.right.team[replacement].name + "!");
+          applyEntryHazards(next, "right", next.right.team[replacement]);
           activateEntryPassive(next, next.right.team[replacement]);
         }
       }

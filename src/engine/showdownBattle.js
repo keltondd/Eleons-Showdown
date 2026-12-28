@@ -311,7 +311,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const effectiveType = actor.passive === "Enlighten" && move.type === "Basic" ? "Fairy" : move.type;
   const targetPassive = String(target.passive ?? "");
   const absorbType = targetPassive === "Hydrate" ? "Water" : targetPassive === "Flame Absorber" ? "Fire" : targetPassive === "Growth Absorber" ? "Flora" : null;
-  if (absorbType && move.type === absorbType) {
+  if (absorbType && effectiveType === absorbType) {
     const healing = Math.min(target.maxHp - target.hp, Math.max(1, Math.floor(target.maxHp * 0.25)));
     target.hp += healing;
     state.log.push(target.name + "'s " + targetPassive + " absorbed " + absorbType + " and restored " + healing + " HP!");
@@ -345,7 +345,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const effectiveAccuracy = Math.max(30, accuracy - (target.passive === "Captivating" ? 10 : 0));
   const readjusted = actor.passive === "Readjust" && actor.lastMove === move.name && actor.lastMoveMissed;
   const pointBlank = actor.passive === "Point Blank" && move.category === "special";
-  const galeAccuracy = actor.passive === "Gale Storm" && move.type === "Air";
+  const galeAccuracy = actor.passive === "Gale Storm" && effectiveType === "Air";
   const protectedByGale = (state.field?.terrain === "Gale Storm" && state.field.sourceSide === targetSide || target.passive === "Mirage") && movePriorityValue(move, actor) > 0;
   if (protectedByGale) {
     state.log.push(target.name + " was protected from the priority skill by Gale Storm!");
@@ -392,29 +392,32 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (actor.passive === "Floromancy" && special && state.field?.terrain === "Overgrown") attack *= 1.3;
   if (actor.passive === "Thermal Power" && !special && state.field?.terrain === "Burning") attack *= 1.3;
   if (actor.passive === "Gale Storm" && effectiveType === "Air") attack *= 1.5;
-  if (actor.passive === "Incendiary" && move.type === "Fire") attack *= actor.incendiaryBoost ?? 1;
+  if (actor.passive === "Incendiary" && effectiveType === "Fire") attack *= actor.incendiaryBoost ?? 1;
   const criticalChance = /high critical-hit chance/i.test(move.effect ?? "") ? 0.25 : 1 / 24;
   const critical = rng() < criticalChance;
   const ignoresBoosts = /ignores the target's (?:Defense|Magic Defense) boosts/i.test(move.effect ?? "");
   const baseDefense = Number(target.eleon.baseStats[special ? "magicDefense" : "defense"]);
   const effectiveDefense = ignoresBoosts ? baseDefense : defense;
+  const effectiveMove = effectiveType === move.type ? move : { ...move, type: effectiveType };
+  const effectiveAttacker = actor.passive === "Versatile" ? { ...actor.eleon, types: [effectiveType] } : actor.eleon;
+  const effectiveDefenderTypes = actor.passive === "Magnified" && effectiveType === "Fairy" ? target.eleon.types.filter(type => type !== "Flora") : target.eleon.types;
   const result = resolveSimpleTurn({
-    attacker: { ...actor.eleon, baseStats: { ...actor.eleon.baseStats, [special ? "magicAttack" : "attack"]: attack } },
-    defender: { ...target.eleon, types: actor.passive === "Magnified" && move.type === "Fairy" ? target.eleon.types.filter(type => type !== "Flora") : target.eleon.types, baseStats: { ...target.eleon.baseStats, [special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },
-    move, level, roll: roll ?? (0.85 + rng() * 0.15)
+    attacker: { ...effectiveAttacker, baseStats: { ...actor.eleon.baseStats, [special ? "magicAttack" : "attack"]: attack } },
+    defender: { ...target.eleon, types: effectiveDefenderTypes, baseStats: { ...target.eleon.baseStats, [special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },
+    move: effectiveMove, level, roll: roll ?? (0.85 + rng() * 0.15)
   });
   if (critical) result.damage = Math.floor(result.damage * 1.5);
   const passive = String(actor.passive ?? "");
-  const lowHealthBoost = actor.hp <= actor.maxHp * 0.25 && ((passive === "Grow" && move.type === "Flora") || (passive === "Drench" && move.type === "Water") || (passive === "Scorch" && move.type === "Fire"));
+  const lowHealthBoost = actor.hp <= actor.maxHp * 0.25 && ((passive === "Grow" && effectiveType === "Flora") || (passive === "Drench" && effectiveType === "Water") || (passive === "Scorch" && effectiveType === "Fire"));
   if (lowHealthBoost) result.damage = Math.floor(result.damage * 1.5);
   const rawPower = actor.passive === "Raw Power";
-  const mastery = actor.passive === "Mastery" && (actor.eleon.types ?? []).includes(move.type);
+  const mastery = actor.passive === "Mastery" && (actor.eleon.types ?? []).includes(effectiveType);
   const sharpTeeth = actor.passive === "Sharp Teeth" && /bite|chomp|fang|maw/i.test(move.name);
   const slugger = actor.passive === "Slugger" && /punch|jab/i.test(move.name);
   if (rawPower) result.damage = Math.floor(result.damage * 1.3);
   if (actor.passive === "Amplifier" && soundMove) result.damage = Math.floor(result.damage * 1.3);
   if (mastery) result.damage *= 2;
-  if (actor.passive === "Enlighten" && move.type === "Basic") result.damage = Math.floor(result.damage * 1.3);
+  if (actor.passive === "Enlighten" && effectiveType === "Fairy") result.damage = Math.floor(result.damage * 1.3);
   if (actor.passive === "Two Heads") result.damage = Math.floor(result.damage * 1.25);
   if (actor.adrenalineBoost > 1) { result.damage = Math.floor(result.damage * actor.adrenalineBoost); actor.adrenalineBoost = 1; }
   if (sharpTeeth || slugger) result.damage = Math.floor(result.damage * 1.3);
@@ -425,7 +428,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     result.damage = Math.floor(result.damage / result.effectiveness);
     result.effectiveness = 1;
   }
-  const terrainMultiplier = state.field?.terrain === "Overgrown" ? (move.type === "Flora" ? 1.25 : move.type === "Water" ? 0.75 : 1) : state.field?.terrain === "Flooded" ? (move.type === "Water" ? 1.25 : move.type === "Fire" ? 0.75 : 1) : state.field?.terrain === "Burning" ? (move.type === "Fire" ? 1.25 : move.type === "Flora" ? 0.75 : 1) : 1;
+  const terrainMultiplier = state.field?.terrain === "Overgrown" ? (effectiveType === "Flora" ? 1.25 : effectiveType === "Water" ? 0.75 : 1) : state.field?.terrain === "Flooded" ? (effectiveType === "Water" ? 1.25 : effectiveType === "Fire" ? 0.75 : 1) : state.field?.terrain === "Burning" ? (effectiveType === "Fire" ? 1.25 : effectiveType === "Flora" ? 0.75 : 1) : state.field?.terrain === "Icy" && effectiveType === "Frost" ? 1.25 : state.field?.terrain === "Rocky" && effectiveType === "Earth" ? 1.25 : state.field?.terrain === "Enchanted" && effectiveType === "Fairy" ? 1.25 : 1;
   result.damage = Math.floor(result.damage * terrainMultiplier);
   if (!result.ok) {
     state.log.push(result.reason);

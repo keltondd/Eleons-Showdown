@@ -3236,8 +3236,15 @@
         "Earth"
       ],
       "rarity": "Rare",
-      "baseStats": null,
-      "baseStatTotal": null,
+      "baseStats": {
+        "hp": 58,
+        "attack": 25,
+        "defense": 43,
+        "magicAttack": 110,
+        "magicDefense": 60,
+        "speed": 46
+      },
+      "baseStatTotal": 342,
       "passive": "Cheerful",
       "hiddenPassive": "",
       "learnset": [],
@@ -3245,7 +3252,7 @@
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/dwarvert.webp",
       "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
       "verified": false,
-      "dataStatus": "community-index-only"
+      "dataStatus": "community-recorded-full-stats-learnset"
     },
     {
       "id": "durgeode",
@@ -3254,17 +3261,24 @@
       "types": [
         "Earth"
       ],
-      "rarity": "New",
-      "baseStats": null,
-      "baseStatTotal": null,
-      "passive": "",
-      "hiddenPassive": "",
+      "rarity": "Rare",
+      "baseStats": {
+        "hp": 165,
+        "attack": 78,
+        "defense": 100,
+        "magicAttack": 73,
+        "magicDefense": 35,
+        "speed": 75
+      },
+      "baseStatTotal": 526,
+      "passive": "Mastery",
+      "hiddenPassive": "Crystal Clear",
       "learnset": [],
       "source": "https://eleon.wiki/database/eleons/durgeode",
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
       "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
       "verified": false,
-      "dataStatus": "community-index-only"
+      "dataStatus": "community-recorded-full-stats-learnset"
     },
     {
       "id": "petulip",

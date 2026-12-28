@@ -4,7 +4,7 @@ import { createMatch, legalActions, resolveMatchTurn, TURN_SECONDS } from "./mat
 import records from "../data/eleons.json" with { type: "json" };
 
 const base = records.eleons;
-const makeTeam = (lead = 0) => { const order=[base[lead], ...base.filter((_,i)=>i!==lead)]; return [...order, ...Array.from({length:3},(_,i)=>({...base[i],id:`${base[i].id}-${i}`,name:`${base[i].name} ${i}`}))]; };
+const makeTeam = (lead = 0) => { const order=[base[lead], ...base.filter((_,i)=>i!==lead)].slice(0,3); return [...order, ...base.slice(3,6).map((eleon,i)=>({...eleon,id:`${eleon.id}-bench-${i}`,name:`${eleon.name} Bench ${i}`}))]; };
 
 test("creates singles and doubles with six roster slots and a 60 second clock", () => {
   const match=createMatch({teams:[makeTeam(),makeTeam()],now:1000});

@@ -1,0 +1,32 @@
+{
+  "source": "https://eleonsatlas.com/abilities/",
+  "attribution": "Community-recorded ability descriptions. Verify against in-game behavior before ranked use.",
+  "status": "community-recorded",
+  "passives": [
+    {
+      "name": "Grow",
+      "effect": "When this Eleon is at 25% HP or less, Flora moves deal 50% more damage.",
+      "implemented": true
+    },
+    {
+      "name": "Drench",
+      "effect": "When this Eleon is at 25% HP or less, Water moves deal 50% more damage.",
+      "implemented": true
+    },
+    {
+      "name": "Scorch",
+      "effect": "When this Eleon is at 25% HP or less, Fire moves deal 50% more damage.",
+      "implemented": true
+    },
+    {
+      "name": "Floromancy",
+      "effect": "Magic moves deal 30% more damage on an Overgrown battlefield.",
+      "implemented": false
+    },
+    {
+      "name": "Hydrodynamic",
+      "effect": "Speed doubles on a Flooded battlefield.",
+      "implemented": false
+    }
+  ]
+}

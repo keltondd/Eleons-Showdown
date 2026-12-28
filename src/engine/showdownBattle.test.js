@@ -127,3 +127,12 @@ test("Last Stand leaves a full-health Eleon at one HP instead of fainting", () =
   assert.equal(next.right.team[0].hp, 1);
   assert.ok(next.log.some(line => line.includes("Last Stand")));
 });
+
+test("Unflappable prevents opponent stat drops", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const defender = { ...cascub, passive: "Unflappable" };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Bellow"] }], [defender]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bellow" }, 50, 1, () => 0.99);
+  assert.equal(next.right.team[0].stages.attack, 0);
+  assert.ok(next.log.some(line => line.includes("Unflappable prevented")));
+});

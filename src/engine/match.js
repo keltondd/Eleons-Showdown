@@ -36,7 +36,7 @@ export function legalActions(match, sideIndex, actorSlot = 0) {
   if (!side || !Number.isInteger(actorSlot) || actorSlot < 0 || actorSlot >= side.activeCount) return [];
   const teamIndex = side.active[actorSlot];
   const actor = side.team[teamIndex];
-  if (!actor || actor.hp <= 0 || match.status !== "active") return [];
+  if (!actor || match.status !== "active") return [];
   const moves = actor.learnset.filter(m => Number(m.power) > 0).map(m => ({
     type: "move", actorSlot, moveName: m.name, supported: true
   }));

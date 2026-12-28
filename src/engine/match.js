@@ -39,7 +39,7 @@ export function legalActions(match, sideIndex, actorSlot = 0) {
   if (!actor || match.status !== "active") return [];
   const moves = actor.hp > 0 ? actor.learnset.filter(m => Number(m.power) > 0).map(m => ({
     type: "move", actorSlot, moveName: m.name, supported: true
-  }));
+  })) : [];
   const switches = side.team.map((eleon, index) => ({ eleon, index }))
     .filter(({ eleon, index }) => eleon.hp > 0 && !side.active.includes(index))
     .map(({ eleon, index }) => ({ type: "switch", actorSlot, benchSlot: index, name: eleon.name }));

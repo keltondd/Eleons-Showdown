@@ -97,9 +97,13 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = 0.92) {
       : [["right", enemyMove], ["left", move]];
     for (const [side, chosen] of actions) {
       if (next.finished || next.needsSwitch) break;
+      const opposingSide = side === "left" ? "right" : "left";
       const active = next[side].team[next[side].activeIndex];
-      const opposing = next[side === "left" ? "right" : "left"].team[next[side === "left" ? "right" : "left"].activeIndex];
+      const opposing = next[opposingSide].team[next[opposingSide].activeIndex];
+      const opposingIndexBefore = next[opposingSide].activeIndex;
       if (active?.hp > 0 && opposing?.hp > 0 && chosen) attack(next, side, chosen, level, roll);
+      // A replacement sent out after a knockout does not get to act in the same turn.
+      if (side === "left" && next.right.activeIndex !== opposingIndexBefore) break;
     }
   }
   if (!alive(next.left.team) || !alive(next.right.team)) {

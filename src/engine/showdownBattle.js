@@ -467,6 +467,9 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.status = null;
     state.log.push(actor.name + " thawed out!");
   }
+  const priorMoveUses = Number(actor.moveUseCounts?.[move.name] ?? 0);
+  actor.moveUseCounts ??= {};
+  actor.moveUseCounts[move.name] = priorMoveUses + 1;
   const effectiveType = actor.passive === "Firepower" && move.type === "Basic" ? "Fire" : actor.passive === "Enlighten" && move.type === "Basic" ? "Fairy" : move.type;
   const absorbType = ["Hydrate","Hydro Absorber"].includes(targetPassive) ? "Water" : targetPassive === "Flame Absorber" ? "Fire" : targetPassive === "Growth Absorber" ? "Flora" : null;
   if (absorbType && effectiveType === absorbType) {

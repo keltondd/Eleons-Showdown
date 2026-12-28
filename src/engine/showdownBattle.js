@@ -829,7 +829,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.hp = 0;
     state.log.push(actor.name + " was knocked out by Detonate!");
   }
-  const recoilText = String(move.effect ?? "").match(/takes (half|33%|10%) of (?:the )?damage dealt(?: as recoil)?/i);
+  const recoilText = String(move.effect ?? "").match(/takes (half|33%|10%) (?:of )?(?:the )?damage dealt(?: as recoil)?/i);
   if (recoilText && finalDamage > 0) {
     const fraction = /half/i.test(recoilText[1]) ? 0.5 : Number(recoilText[1].replace("%", "")) / 100;
     const recoil = Math.max(1, Math.floor(finalDamage * fraction));

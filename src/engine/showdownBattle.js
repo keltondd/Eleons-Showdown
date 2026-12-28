@@ -129,10 +129,6 @@ function activateEntryPassive(state, member) {
     for (const key of Object.keys(member.stages)) member.stages[key] = Math.max(member.stages[key], opponent.stages[key] ?? 0);
     consumeHeldItem(state, member, "copied the opponent's positive stat stages");
   }
-  if (passive === "Flowerfall") {
-    state.field = { terrain: "Overgrown", turns: 5 };
-    state.log.push(member.name + "'s Flowerfall made the battlefield Overgrown!");
-  }
   if (passive === "Starfall") {
     state.field = { terrain: "Enchanted", turns: 5 };
     state.log.push(member.name + "'s Starfall enchanted the battlefield for 5 turns!");

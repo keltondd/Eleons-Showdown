@@ -5,6 +5,7 @@ import "./styles.css";
 import starterData from "./data/eleons.json";
 import eleonIndex from "./data/eleonIndex.json";
 import starterMoves from "./data/moves.json";
+import heldItemData from "./data/items.json";
 import { TYPES, TYPE_CHART, typeEffectiveness } from "./data/typeChart.js";
 import { resolveSimpleTurn } from "./engine/eleonDamage.js";
 import { createShowdownBattle, resolveShowdownTurn, getActiveMember } from "./engine/showdownBattle.js";
@@ -107,6 +108,11 @@ function App() {
       ? { ...slot, eleon: { ...slot.eleon, passive: passiveName } }
       : slot));
   }
+  function updateHeldItem(slotNumber, itemName) {
+    setTeam(old => old.map(slot => slot.slot === slotNumber && slot.eleon
+      ? { ...slot, eleon: { ...slot.eleon, heldItem: itemName } }
+      : slot));
+  }
   function importRoster(event) {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -153,7 +159,7 @@ function App() {
   }
   function buildBattleTeams(playerId = battlePlayerId, enemyId = battleEnemyId) {
     const complete = roster.filter(e => e.baseStats && Array.isArray(e.learnset));
-    const picked = team.filter(slot => slot.eleon?.baseStats && Array.isArray(slot.eleon.learnset)).map(slot => ({ ...slot.eleon, moves: slot.moves ?? [] }));
+    const picked = team.filter(slot => slot.eleon?.baseStats && Array.isArray(slot.eleon.learnset)).map(slot => ({ ...slot.eleon, moves: slot.moves ?? [], heldItem: slot.eleon.heldItem ?? "" }));
     const lead = complete.find(e => e.id === playerId) ?? starterData.eleons[0];
     const playerTeam = picked.length ? picked : [lead];
     const playerIds = new Set(playerTeam.map(e => e.id));
@@ -194,7 +200,7 @@ function App() {
         {page === "team" && <section className="page">
           <div className="page-title"><div><span className="eyebrow">PREPARE FOR BATTLE</span><h1>Team Builder</h1><p>Assemble a squad of up to six Eleons. Your team is saved in this browser.</p></div><button className="btn secondary" onClick={exportTeam}><Download size={16}/> Export team</button></div>
           <div className="team-toolbar"><input value={teamName} onChange={e => setTeamName(e.target.value)} aria-label="Team name"/><span className="counter">{teamCount} / 6 MEMBERS</span></div>
-          <div className="team-grid">{team.map(slot => <div className="team-slot" key={slot.slot}>{slot.eleon ? <><div className="slot-number">SLOT {String(slot.slot).padStart(2,"0")}</div><div className="eleon-placeholder">{slot.eleon.sprite ? <img src={slot.eleon.sprite} alt={slot.eleon.name} /> : <Sparkles size={28}/>}</div><h3>{slot.eleon.name}</h3><div className="type-row">{(slot.eleon.types || []).map(t => <span className="type-chip" key={t}>{t}</span>)}</div><div className="slot-meta">{slot.eleon.rarity || "Rarity unknown"}</div><label className="passive-select">PASSIVE<select value={slot.eleon.passive ?? ""} onChange={e => updatePassive(slot.slot, e.target.value)}><option value="">No passive recorded</option>{[slot.eleon.passive, slot.eleon.hiddenPassive].filter((value, index, list) => value && list.indexOf(value) === index).map(value => <option key={value} value={value}>{value}</option>)}</select></label><div className="moveset-preview"><b>MOVESET</b>{(slot.moves ?? []).filter(Boolean).length ? (slot.moves ?? []).filter(Boolean).map((name, i) => <span key={`${name}-${i}`}>{name}</span>) : <small>No moves selected</small>}</div><div className="slot-actions"><button onClick={() => setEditingSlot(slot.slot)}>Change</button><button onClick={() => setEditingMovesSlot(slot.slot)}>Moveset</button><button className="icon-button danger" onClick={() => updateSlot(slot.slot, null)} aria-label="Remove Eleon"><Trash2 size={15}/></button></div></> : <><div className="slot-number">SLOT {String(slot.slot).padStart(2,"0")}</div><div className="add-circle"><Plus size={25}/></div><h3>Empty slot</h3><p>Add an Eleon to your team</p><button className="btn small secondary" onClick={() => setEditingSlot(slot.slot)}>Select Eleon</button></>}</div>)}</div>
+          <div className="team-grid">{team.map(slot => <div className="team-slot" key={slot.slot}>{slot.eleon ? <><div className="slot-number">SLOT {String(slot.slot).padStart(2,"0")}</div><div className="eleon-placeholder">{slot.eleon.sprite ? <img src={slot.eleon.sprite} alt={slot.eleon.name} /> : <Sparkles size={28}/>}</div><h3>{slot.eleon.name}</h3><div className="type-row">{(slot.eleon.types || []).map(t => <span className="type-chip" key={t}>{t}</span>)}</div><div className="slot-meta">{slot.eleon.rarity || "Rarity unknown"}</div><label className="passive-select">PASSIVE<select value={slot.eleon.passive ?? ""} onChange={e => updatePassive(slot.slot, e.target.value)}><option value="">No passive recorded</option>{[slot.eleon.passive, slot.eleon.hiddenPassive].filter((value, index, list) => value && list.indexOf(value) === index).map(value => <option key={value} value={value}>{value}</option>)}</select></label><label className="passive-select">HELD ITEM<select value={slot.eleon.heldItem ?? ""} onChange={e => updateHeldItem(slot.slot, e.target.value)}><option value="">No held item</option>{heldItemData.items.map(item => <option key={item.name} value={item.name}>{item.name}</option>)}</select></label><div className="moveset-preview"><b>MOVESET</b>{(slot.moves ?? []).filter(Boolean).length ? (slot.moves ?? []).filter(Boolean).map((name, i) => <span key={`${name}-${i}`}>{name}</span>) : <small>No moves selected</small>}</div><div className="slot-actions"><button onClick={() => setEditingSlot(slot.slot)}>Change</button><button onClick={() => setEditingMovesSlot(slot.slot)}>Moveset</button><button className="icon-button danger" onClick={() => updateSlot(slot.slot, null)} aria-label="Remove Eleon"><Trash2 size={15}/></button></div></> : <><div className="slot-number">SLOT {String(slot.slot).padStart(2,"0")}</div><div className="add-circle"><Plus size={25}/></div><h3>Empty slot</h3><p>Add an Eleon to your team</p><button className="btn small secondary" onClick={() => setEditingSlot(slot.slot)}>Select Eleon</button></>}</div>)}</div>
           {editingSlot && <div className="modal-backdrop" onClick={() => setEditingSlot(null)}><div className="modal" onClick={e => e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">TEAM SLOT {editingSlot}</span><h2>Select an Eleon</h2></div><button className="icon-button" onClick={() => setEditingSlot(null)}><X/></button></div><div className="search-box"><Search size={17}/><input placeholder="Search all indexed Eleons..." value={search} onChange={e => setSearch(e.target.value)}/></div>{filteredRoster.length ? <div className="roster-results">{filteredRoster.map(e => <button key={e.id} className="roster-result" onClick={() => updateSlot(editingSlot, e)}><div className="result-avatar">{e.sprite ? <img src={e.sprite} alt="" /> : <Sparkles/>}</div><div><b>{e.name}</b><small>{(e.types || []).join(" / ") || "Types not supplied"} · {e.rarity}</small></div><ChevronRight size={17}/></button>)}</div> : <EmptyState title="No matching Eleons" body="Import your EleonStrat-compatible JSON roster in the Database section first."/>}</div></div>}
           {editingMovesSlot !== null && (() => {
             const slot = team.find(item => item.slot === editingMovesSlot);

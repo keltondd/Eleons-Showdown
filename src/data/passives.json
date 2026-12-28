@@ -106,7 +106,7 @@
     {
       "name": "Gale Storm",
       "effect": "Creates Gale Storm on entry; Air moves gain 50% damage and never miss.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Geospeed",

@@ -179,8 +179,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (move.category === "status" || move.power == null) {
     state.log.push(`${actor.name} used ${move.name}!`);
     applyRecordedEffect(state, actor, target, move);
-    const taunt = move.effect?.match(/Taunts the target for (\d+) turns/i);
-    if (taunt) { target.tauntTurns = Number(taunt[1]) + 1; state.log.push(target.name + " was taunted!"); }
+    const taunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\d+) turns|(?:Aggravated for) (\d+) turns/i);
+    if (taunt) { target.tauntTurns = Number(taunt[1] ?? taunt[2]) + 1; state.log.push(target.name + " was taunted!"); }
+    const guaranteed = String(move.effect ?? "").match(/(?:inflicting (?:them|the target) with a |(?:the target is )?)(Burn|Poison|Stun|Paralyze|Freeze|Sleep|Panic)(?:ed)?\b/i);
+    if (guaranteed && target.passive !== "Crystal Clear") applyAilment(state, target, guaranteed[1].toLowerCase() === "paralyze" ? "Stun" : guaranteed[1], move.name);
     return;
   }
   const special = move.category === "special" || move.category === "magic";
@@ -270,7 +272,12 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     if (!move) return battle;
     const enemy = next.right.team[next.right.activeIndex];
     const enemyMove = enemy.moves.filter(item => item.pp > 0).sort((a, b) => Number(b.power ?? 0) - Number(a.power ?? 0))[0];
-    const playerFirst = stageStat(player, "speed") >= stageStat(enemy, "speed");
+    const movePriority = item => /usually goes first|usually moves first|before it can react|explosive speed/i.test(item?.effect ?? "") ? 1 : 0;
+    const playerPriority = movePriority(move);
+    const enemyPriority = movePriority(enemyMove);
+    const playerFirst = playerPriority !== enemyPriority
+      ? playerPriority > enemyPriority
+      : stageStat(player, "speed") >= stageStat(enemy, "speed");
     const actions = playerFirst
       ? [["left", move], ["right", enemyMove]]
       : [["right", enemyMove], ["left", move]];

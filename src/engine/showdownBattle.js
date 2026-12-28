@@ -277,7 +277,7 @@ function applyRecordedEffect(state, actor, target, move) {
   const secondaryMulti = extraEffectText.match(/(raises?|boosts?|lowers?|reduces?)[\s\S]*?(Attack|Defense|Magic Attack|Magic Defense|Speed)\s+and\s+(Attack|Defense|Magic Attack|Magic Defense|Speed)\s+by\s+(\d+)/i);
   if (secondaryMulti) {
     const recipient = /target's|opponent/i.test(secondaryMulti[0]) ? target : actor;
-    const delta = /lower|reduce/i.test(secondaryMulti[1]) ? -Number(secondaryMulti[5]) : Number(secondaryMulti[4]);
+    const delta = /lower|reduce/i.test(secondaryMulti[1]) ? -Number(secondaryMulti[4]) : Number(secondaryMulti[4]);
     applyStatChange(state, recipient, secondaryMulti[2], delta, move.name);
     applyStatChange(state, recipient, secondaryMulti[3], delta, move.name);
     matched = true;

@@ -251,3 +251,17 @@
 .roster-detail-ability b{font-size:12px;color:#e4e8f4;margin-bottom:5px}
 .roster-add-button{width:100%;margin-top:auto}
 @media(max-width:760px){.roster-picker-layout{grid-template-columns:1fr}.roster-results{max-height:38vh}.roster-detail{position:static}.roster-detail-art{height:110px}}
+
+
+.roster-detail-stats>div{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:5px}
+.roster-detail-stats>div>em{grid-column:1/-1;display:block;height:4px;border-radius:4px;background:#2b3446;overflow:hidden}
+.roster-detail-stats>div>em>u{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#7e68d7,#63c9b5);text-decoration:none}
+.roster-detail-stats>div:nth-child(1)>em>u{background:#54c98d}
+.roster-detail-stats>div:nth-child(2)>em>u{background:#e18a68}
+.roster-detail-stats>div:nth-child(3)>em>u{background:#d5bd72}
+.roster-detail-stats>div:nth-child(4)>em>u{background:#9c83e8}
+.roster-detail-stats>div:nth-child(5)>em>u{background:#6dbbd5}
+.roster-detail-stats>div:nth-child(6)>em>u{background:#e1a4ce}
+.roster-detail-moves{display:flex;flex-wrap:wrap;gap:5px}
+.roster-detail-moves span{font-size:10px;color:#dce5f5;padding:4px 7px;border-radius:5px;background:#242e41;border:1px solid #38465e}
+.roster-detail-moves small{width:100%;font-size:9px;color:#909db4;margin-top:2px}

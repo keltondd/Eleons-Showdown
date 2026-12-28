@@ -146,6 +146,11 @@ function useMove(state, actorSide, move, level, roll, rng) {
     return;
   }
   target.hp = Math.max(0, target.hp - result.damage);
+  if (/heals? the user by half the damage dealt/i.test(move.effect ?? "")) {
+    const healing = Math.min(actor.maxHp - actor.hp, Math.floor(result.damage / 2));
+    actor.hp += healing;
+    if (healing > 0) state.log.push(actor.name + " drained " + healing + " HP!");
+  }
   state.log.push(`${actor.name} used ${move.name}! ${result.damage} damage (${(result.damage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
   if (target.hp > 0 && move.effect && /chance to (?:lower|raise)/i.test(move.effect)) {
     const chance = Number(move.effect.match(/(\d+)% chance/i)?.[1] ?? 0);

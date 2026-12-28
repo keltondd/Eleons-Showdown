@@ -1010,3 +1010,82 @@
 .hazard-ground-caltrops>b,.hazard-ground-poison>b{font-size:8px;letter-spacing:.03em}
 .hazard-ground-caltrops>small,.hazard-ground-poison>small{font-size:8px;color:#c2b5d8}
 @media(max-width:640px){.battle-hazard-lanes{inset:auto 1% 2% 1%;gap:2%}.battle-hazard-lane{min-height:58px;gap:4px}.hazard-ground-tripwire,.hazard-ground-caltrops,.hazard-ground-poison{gap:3px;padding:3px 5px;min-height:30px}.hazard-ground-props i{font-size:17px}.hazard-ground-caltrops>b,.hazard-ground-poison>b,.hazard-ground-tripwire span{font-size:7px}}
+
+
+
+/* Visible hazard markers for both halves of the battlefield */
+.battle-hazard-lanes{
+  position:absolute;
+  z-index:8;
+  left:3%;
+  right:3%;
+  bottom:5%;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:5%;
+  align-items:end;
+  perspective:520px;
+  pointer-events:none;
+}
+.battle-hazard-lane{
+  min-width:0;
+  min-height:46px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:7px;
+  transform:rotateX(10deg);
+  transform-origin:bottom center;
+}
+.battle-hazard-ground{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  min-width:92px;
+  min-height:43px;
+  padding:5px 10px;
+  border:1px solid #ffffff55;
+  border-radius:8px;
+  background:linear-gradient(180deg,#101827ed,#080d17f5);
+  box-shadow:0 4px 14px #000c,inset 0 1px #ffffff20;
+  color:#f4f6fb;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.045em;
+  text-align:center;
+  text-shadow:0 1px 3px #000;
+  white-space:nowrap;
+}
+.battle-hazard-ground b{font-size:10px;line-height:1.15}
+.battle-hazard-ground small{font-size:9px;font-weight:700;color:#d1d9e8;line-height:1.1}
+.hazard-ground-tripwire{border-color:#e0c477bb;color:#ffe5a0}
+.hazard-ground-tripwire>i{
+  position:absolute;
+  top:12px;
+  width:28%;
+  height:2px;
+  background:#e6ce8c;
+  box-shadow:0 0 5px #f4d98b;
+}
+.hazard-ground-tripwire>i:nth-child(1){left:8%;transform:rotate(12deg)}
+.hazard-ground-tripwire>i:nth-child(2){left:36%;transform:rotate(-8deg)}
+.hazard-ground-tripwire>i:nth-child(3){right:8%;transform:rotate(10deg)}
+.hazard-ground-tripwire span{font-size:9px;margin-top:10px}
+.hazard-ground-caltrops{border-color:#b8c5d8bb;color:#f0f4fa}
+.hazard-ground-poison{border-color:#b78ae8cc;color:#ead8ff}
+.hazard-ground-props{display:flex;align-items:center;justify-content:center;gap:5px;min-height:18px}
+.hazard-ground-props i{font-style:normal;font-size:17px;line-height:1;color:#dbe4f2;text-shadow:0 0 7px #b9d5ff99}
+.hazard-ground-poison .hazard-ground-props i{color:#d5a5ff;text-shadow:0 0 8px #b66cff}
+.hazard-lane-right .battle-hazard-ground{transform:skewX(-3deg)}
+@media(max-width:640px){
+  .battle-hazard-lanes{left:1%;right:1%;bottom:3%;gap:2%}
+  .battle-hazard-lane{gap:4px;min-height:38px}
+  .battle-hazard-ground{min-width:74px;min-height:37px;padding:4px 6px;font-size:9px}
+  .battle-hazard-ground b{font-size:9px}
+  .battle-hazard-ground small{font-size:8px}
+  .hazard-ground-props i{font-size:14px}
+}

@@ -2605,5 +2605,148 @@
     "effect": "Raises the user's Defense by 2 tiers.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Energy Flow",
+    "type": "Flora",
+    "category": "status",
+    "power": null,
+    "accuracy": null,
+    "uses": 10,
+    "effect": "Heals the user by one third of its maximum Health.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Tornado",
+    "type": "Air",
+    "category": "special",
+    "power": 110,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Goading",
+    "type": "Martial",
+    "category": "status",
+    "power": null,
+    "accuracy": null,
+    "uses": 10,
+    "effect": "Taunts the target for 3 turns.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Purify",
+    "type": "Toxic",
+    "category": "status",
+    "power": null,
+    "accuracy": null,
+    "uses": 5,
+    "effect": "Removes the user's status ailments and negative stat stages.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Toxic Swipe",
+    "type": "Toxic",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100,
+    "uses": 20,
+    "effect": "",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Stone Throw",
+    "type": "Earth",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100,
+    "uses": 20,
+    "effect": "",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Spray Sludge",
+    "type": "Toxic",
+    "category": "special",
+    "power": 55,
+    "accuracy": 100,
+    "uses": 20,
+    "effect": "",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Stone Spike",
+    "type": "Earth",
+    "category": "physical",
+    "power": 85,
+    "accuracy": 100,
+    "uses": 10,
+    "effect": "",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Poison Punch",
+    "type": "Toxic",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 100,
+    "uses": 15,
+    "effect": "",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Poison Shards",
+    "type": "Toxic",
+    "category": "status",
+    "power": null,
+    "accuracy": null,
+    "uses": 10,
+    "effect": "Poisons grounded opposing Eleons when they switch in.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Granite Slam",
+    "type": "Earth",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Steam Blast",
+    "type": "Fire",
+    "category": "special",
+    "power": 85,
+    "accuracy": 100,
+    "uses": 10,
+    "effect": "",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Ooze Deluge",
+    "type": "Toxic",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100,
+    "uses": 10,
+    "effect": "",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
   }
 ]

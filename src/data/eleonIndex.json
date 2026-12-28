@@ -264,7 +264,14 @@
         "Earth"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 85,
+        "attack": 20,
+        "defense": 75,
+        "magicAttack": 25,
+        "magicDefense": 70,
+        "speed": 25
+      },
       "baseStatTotal": 300,
       "passive": "Abrasive",
       "hiddenPassive": "",
@@ -284,7 +291,14 @@
         "Flora"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 110,
+        "attack": 50,
+        "defense": 110,
+        "magicAttack": 45,
+        "magicDefense": 105,
+        "speed": 35
+      },
       "baseStatTotal": 455,
       "passive": "Abrasive",
       "hiddenPassive": "",
@@ -561,7 +575,14 @@
         "Toxic"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 61,
+        "attack": 43,
+        "defense": 46,
+        "magicAttack": 82,
+        "magicDefense": 48,
+        "speed": 65
+      },
       "baseStatTotal": 345,
       "passive": "Point Blank",
       "hiddenPassive": "",
@@ -581,7 +602,14 @@
         "Toxic"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 88,
+        "attack": 55,
+        "defense": 62,
+        "magicAttack": 106,
+        "magicDefense": 69,
+        "speed": 115
+      },
       "baseStatTotal": 495,
       "passive": "Point Blank",
       "hiddenPassive": "",
@@ -601,7 +629,14 @@
         "Mystic"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 77,
+        "attack": 21,
+        "defense": 23,
+        "magicAttack": 44,
+        "magicDefense": 49,
+        "speed": 66
+      },
       "baseStatTotal": 280,
       "passive": "Shed Away",
       "hiddenPassive": "",
@@ -621,7 +656,14 @@
         "Mystic"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 81,
+        "attack": 33,
+        "defense": 89,
+        "magicAttack": 93,
+        "magicDefense": 94,
+        "speed": 97
+      },
       "baseStatTotal": 487,
       "passive": "Shed Away",
       "hiddenPassive": "",
@@ -680,7 +722,14 @@
         "Soul"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 58,
+        "attack": 39,
+        "defense": 55,
+        "magicAttack": 53,
+        "magicDefense": 68,
+        "speed": 52
+      },
       "baseStatTotal": 325,
       "passive": "Observant",
       "hiddenPassive": "",
@@ -699,7 +748,14 @@
         "Soul"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 84,
+        "attack": 48,
+        "defense": 78,
+        "magicAttack": 75,
+        "magicDefense": 101,
+        "speed": 84
+      },
       "baseStatTotal": 470,
       "passive": "Observant",
       "hiddenPassive": "",
@@ -719,7 +775,14 @@
         "Basic"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 48,
+        "attack": 45,
+        "defense": 35,
+        "magicAttack": 40,
+        "magicDefense": 42,
+        "speed": 95
+      },
       "baseStatTotal": 305,
       "passive": "Weasel Out",
       "hiddenPassive": "",
@@ -739,7 +802,14 @@
         "Basic"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 72,
+        "attack": 75,
+        "defense": 60,
+        "magicAttack": 55,
+        "magicDefense": 62,
+        "speed": 126
+      },
       "baseStatTotal": 450,
       "passive": "Quick Wit",
       "hiddenPassive": "",
@@ -958,7 +1028,14 @@
         "Fairy"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 58,
+        "attack": 24,
+        "defense": 42,
+        "magicAttack": 62,
+        "magicDefense": 71,
+        "speed": 56
+      },
       "baseStatTotal": 313,
       "passive": "Hydrate",
       "hiddenPassive": "",
@@ -978,7 +1055,14 @@
         "Fairy"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 78,
+        "attack": 31,
+        "defense": 56,
+        "magicAttack": 83,
+        "magicDefense": 96,
+        "speed": 72
+      },
       "baseStatTotal": 416,
       "passive": "Hydrate",
       "hiddenPassive": "",
@@ -998,7 +1082,14 @@
         "Fairy"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 104,
+        "attack": 37,
+        "defense": 65,
+        "magicAttack": 108,
+        "magicDefense": 122,
+        "speed": 76
+      },
       "baseStatTotal": 512,
       "passive": "Captivating",
       "hiddenPassive": "",
@@ -1055,7 +1146,14 @@
         "Fairy"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 75,
+        "attack": 29,
+        "defense": 65,
+        "magicAttack": 68,
+        "magicDefense": 78,
+        "speed": 50
+      },
       "baseStatTotal": 365,
       "passive": "Emergency Rations",
       "hiddenPassive": "",
@@ -1074,7 +1172,14 @@
         "Fairy"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 105,
+        "attack": 39,
+        "defense": 88,
+        "magicAttack": 103,
+        "magicDefense": 105,
+        "speed": 60
+      },
       "baseStatTotal": 500,
       "passive": "Emergency Rations",
       "hiddenPassive": "",
@@ -1153,7 +1258,14 @@
         "Basic"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 62,
+        "attack": 40,
+        "defense": 45,
+        "magicAttack": 60,
+        "magicDefense": 55,
+        "speed": 60
+      },
       "baseStatTotal": 322,
       "passive": "Versatile",
       "hiddenPassive": "",
@@ -1172,7 +1284,14 @@
         "Flora"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 85,
+        "attack": 125,
+        "defense": 75,
+        "magicAttack": 45,
+        "magicDefense": 80,
+        "speed": 120
+      },
       "baseStatTotal": 530,
       "passive": "Grow",
       "hiddenPassive": "",
@@ -1191,7 +1310,14 @@
         "Water"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 85,
+        "attack": 45,
+        "defense": 80,
+        "magicAttack": 125,
+        "magicDefense": 75,
+        "speed": 120
+      },
       "baseStatTotal": 530,
       "passive": "Hydrate",
       "hiddenPassive": "",
@@ -1210,7 +1336,14 @@
         "Fire"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 80,
+        "attack": 110,
+        "defense": 45,
+        "magicAttack": 115,
+        "magicDefense": 45,
+        "speed": 135
+      },
       "baseStatTotal": 530,
       "passive": "Scorch",
       "hiddenPassive": "",
@@ -1229,7 +1362,14 @@
         "Electric"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 50,
+        "attack": 105,
+        "defense": 75,
+        "magicAttack": 100,
+        "magicDefense": 70,
+        "speed": 130
+      },
       "baseStatTotal": 530,
       "passive": "Superconductor",
       "hiddenPassive": "",
@@ -1248,7 +1388,14 @@
         "Frost"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 85,
+        "attack": 25,
+        "defense": 85,
+        "magicAttack": 80,
+        "magicDefense": 155,
+        "speed": 100
+      },
       "baseStatTotal": 530,
       "passive": "Chunky",
       "hiddenPassive": "",
@@ -1267,7 +1414,14 @@
         "Earth"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 85,
+        "attack": 80,
+        "defense": 155,
+        "magicAttack": 25,
+        "magicDefense": 85,
+        "speed": 100
+      },
       "baseStatTotal": 530,
       "passive": "Geospeed",
       "hiddenPassive": "",
@@ -1286,7 +1440,14 @@
         "Metal"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 55,
+        "attack": 150,
+        "defense": 150,
+        "magicAttack": 40,
+        "magicDefense": 55,
+        "speed": 80
+      },
       "baseStatTotal": 530,
       "passive": "Slasher",
       "hiddenPassive": "",
@@ -1305,7 +1466,14 @@
         "Bug"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 75,
+        "attack": 65,
+        "defense": 115,
+        "magicAttack": 110,
+        "magicDefense": 55,
+        "speed": 110
+      },
       "baseStatTotal": 530,
       "passive": "See-through",
       "hiddenPassive": "",
@@ -1324,7 +1492,14 @@
         "Air"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 120,
+        "attack": 60,
+        "defense": 65,
+        "magicAttack": 65,
+        "magicDefense": 70,
+        "speed": 150
+      },
       "baseStatTotal": 530,
       "passive": "Gale Glider",
       "hiddenPassive": "",
@@ -1343,7 +1518,14 @@
         "Martial"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 100,
+        "attack": 165,
+        "defense": 100,
+        "magicAttack": 45,
+        "magicDefense": 35,
+        "speed": 85
+      },
       "baseStatTotal": 530,
       "passive": "Adrenaline Rush",
       "hiddenPassive": "",
@@ -1362,7 +1544,14 @@
         "Psychic"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 75,
+        "attack": 70,
+        "defense": 55,
+        "magicAttack": 130,
+        "magicDefense": 90,
+        "speed": 110
+      },
       "baseStatTotal": 530,
       "passive": "Magic Rebound",
       "hiddenPassive": "",
@@ -1381,7 +1570,14 @@
         "Dark"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 110,
+        "attack": 105,
+        "defense": 75,
+        "magicAttack": 45,
+        "magicDefense": 75,
+        "speed": 120
+      },
       "baseStatTotal": 530,
       "passive": "Two Heads",
       "hiddenPassive": "",
@@ -1400,7 +1596,14 @@
         "Toxic"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 145,
+        "attack": 65,
+        "defense": 35,
+        "magicAttack": 120,
+        "magicDefense": 140,
+        "speed": 25
+      },
       "baseStatTotal": 530,
       "passive": "Toxic Skin",
       "hiddenPassive": "",
@@ -1419,7 +1622,14 @@
         "Fairy"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 85,
+        "attack": 200,
+        "defense": 45,
+        "magicAttack": 65,
+        "magicDefense": 65,
+        "speed": 70
+      },
       "baseStatTotal": 530,
       "passive": "Radiant Absorption",
       "hiddenPassive": "",
@@ -1438,7 +1648,14 @@
         "Mystic"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 85,
+        "attack": 65,
+        "defense": 45,
+        "magicAttack": 200,
+        "magicDefense": 65,
+        "speed": 70
+      },
       "baseStatTotal": 530,
       "passive": "Detox",
       "hiddenPassive": "",
@@ -1457,7 +1674,14 @@
         "Soul"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 111,
+        "attack": 82,
+        "defense": 63,
+        "magicAttack": 130,
+        "magicDefense": 62,
+        "speed": 82
+      },
       "baseStatTotal": 530,
       "passive": "Life Drainer",
       "hiddenPassive": "",
@@ -1477,7 +1701,14 @@
         "Soul"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 67,
+        "attack": 55,
+        "defense": 73,
+        "magicAttack": 29,
+        "magicDefense": 52,
+        "speed": 66
+      },
       "baseStatTotal": 342,
       "passive": "Magnified",
       "hiddenPassive": "",
@@ -1497,7 +1728,14 @@
         "Soul"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 80,
+        "attack": 83,
+        "defense": 100,
+        "magicAttack": 62,
+        "magicDefense": 67,
+        "speed": 93
+      },
       "baseStatTotal": 485,
       "passive": "Magnified",
       "hiddenPassive": "",
@@ -1557,7 +1795,14 @@
         "Basic"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 67,
+        "attack": 71,
+        "defense": 43,
+        "magicAttack": 28,
+        "magicDefense": 51,
+        "speed": 74
+      },
       "baseStatTotal": 334,
       "passive": "Snatcher",
       "hiddenPassive": "",
@@ -1577,7 +1822,14 @@
         "Martial"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 92,
+        "attack": 102,
+        "defense": 81,
+        "magicAttack": 40,
+        "magicDefense": 75,
+        "speed": 95
+      },
       "baseStatTotal": 485,
       "passive": "Mastery",
       "hiddenPassive": "",
@@ -1596,7 +1848,14 @@
         "Earth"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 48,
+        "attack": 27,
+        "defense": 45,
+        "magicAttack": 62,
+        "magicDefense": 58,
+        "speed": 40
+      },
       "baseStatTotal": 280,
       "passive": "Crystal Clear",
       "hiddenPassive": "",
@@ -1615,7 +1874,14 @@
         "Earth"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 40,
+        "attack": 20,
+        "defense": 105,
+        "magicAttack": 50,
+        "magicDefense": 105,
+        "speed": 70
+      },
       "baseStatTotal": 390,
       "passive": "Crystal Clear",
       "hiddenPassive": "",
@@ -1635,7 +1901,14 @@
         "Fairy"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 91,
+        "attack": 45,
+        "defense": 88,
+        "magicAttack": 116,
+        "magicDefense": 112,
+        "speed": 68
+      },
       "baseStatTotal": 520,
       "passive": "Crystal Clear",
       "hiddenPassive": "",
@@ -1695,7 +1968,14 @@
         "Metal"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 98,
+        "attack": 11,
+        "defense": 99,
+        "magicAttack": 19,
+        "magicDefense": 102,
+        "speed": 12
+      },
       "baseStatTotal": 341,
       "passive": "Celestial Veil",
       "hiddenPassive": "",
@@ -1715,7 +1995,14 @@
         "Metal"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 106,
+        "attack": 13,
+        "defense": 107,
+        "magicAttack": 109,
+        "magicDefense": 114,
+        "speed": 14
+      },
       "baseStatTotal": 463,
       "passive": "Celestial Veil",
       "hiddenPassive": "",
@@ -1735,7 +2022,14 @@
         "Metal"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 117,
+        "attack": 15,
+        "defense": 118,
+        "magicAttack": 121,
+        "magicDefense": 123,
+        "speed": 16
+      },
       "baseStatTotal": 510,
       "passive": "Celestial Veil",
       "hiddenPassive": "",
@@ -1754,8 +2048,15 @@
         "Metal"
       ],
       "rarity": "Common",
-      "baseStats": null,
-      "baseStatTotal": 230,
+      "baseStats": {
+        "hp": 58,
+        "attack": 165,
+        "defense": 30,
+        "magicAttack": 25,
+        "magicDefense": 25,
+        "speed": 30
+      },
+      "baseStatTotal": 333,
       "passive": "Raw Power",
       "hiddenPassive": "",
       "learnset": [],
@@ -1774,7 +2075,14 @@
         "Martial"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 58,
+        "attack": 165,
+        "defense": 30,
+        "magicAttack": 25,
+        "magicDefense": 25,
+        "speed": 30
+      },
       "baseStatTotal": 333,
       "passive": "Raw Power",
       "hiddenPassive": "",
@@ -1794,7 +2102,14 @@
         "Flora"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 103,
+        "attack": 66,
+        "defense": 86,
+        "magicAttack": 66,
+        "magicDefense": 86,
+        "speed": 50
+      },
       "baseStatTotal": 457,
       "passive": "Chunky",
       "hiddenPassive": "",
@@ -1814,7 +2129,14 @@
         "Psychic"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 52,
+        "attack": 32,
+        "defense": 30,
+        "magicAttack": 82,
+        "magicDefense": 55,
+        "speed": 69
+      },
       "baseStatTotal": 320,
       "passive": "Ill Fortune",
       "hiddenPassive": "",
@@ -1834,7 +2156,14 @@
         "Psychic"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 87,
+        "attack": 39,
+        "defense": 68,
+        "magicAttack": 112,
+        "magicDefense": 91,
+        "speed": 97
+      },
       "baseStatTotal": 494,
       "passive": "Ill Fortune",
       "hiddenPassive": "",
@@ -1854,7 +2183,14 @@
         "Psychic"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 115,
+        "attack": 23,
+        "defense": 79,
+        "magicAttack": 31,
+        "magicDefense": 108,
+        "speed": 17
+      },
       "baseStatTotal": 373,
       "passive": "Poisonous",
       "hiddenPassive": "",
@@ -1874,7 +2210,14 @@
         "Psychic"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 132,
+        "attack": 39,
+        "defense": 92,
+        "magicAttack": 76,
+        "magicDefense": 121,
+        "speed": 43
+      },
       "baseStatTotal": 503,
       "passive": "Poisonous",
       "hiddenPassive": "",
@@ -1894,7 +2237,14 @@
         "Dark"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 48,
+        "attack": 60,
+        "defense": 72,
+        "magicAttack": 85,
+        "magicDefense": 62,
+        "speed": 70
+      },
       "baseStatTotal": 397,
       "passive": "Observant",
       "hiddenPassive": "",
@@ -1914,7 +2264,14 @@
         "Dark"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 69,
+        "attack": 77,
+        "defense": 89,
+        "magicAttack": 111,
+        "magicDefense": 94,
+        "speed": 97
+      },
       "baseStatTotal": 537,
       "passive": "Observant",
       "hiddenPassive": "",
@@ -1934,7 +2291,14 @@
         "Basic"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 130,
+        "attack": 60,
+        "defense": 60,
+        "magicAttack": 35,
+        "magicDefense": 50,
+        "speed": 30
+      },
       "baseStatTotal": 365,
       "passive": "Chunky",
       "hiddenPassive": "",
@@ -1954,7 +2318,14 @@
         "Basic"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 160,
+        "attack": 120,
+        "defense": 70,
+        "magicAttack": 60,
+        "magicDefense": 100,
+        "speed": 35
+      },
       "baseStatTotal": 545,
       "passive": "Chunky",
       "hiddenPassive": "",
@@ -1974,7 +2345,14 @@
         "Water"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 58,
+        "attack": 32,
+        "defense": 61,
+        "magicAttack": 68,
+        "magicDefense": 58,
+        "speed": 50
+      },
       "baseStatTotal": 327,
       "passive": "Hydrodynamic",
       "hiddenPassive": "",
@@ -1994,7 +2372,14 @@
         "Earth"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 90,
+        "attack": 42,
+        "defense": 94,
+        "magicAttack": 112,
+        "magicDefense": 94,
+        "speed": 66
+      },
       "baseStatTotal": 498,
       "passive": "Hydrodynamic",
       "hiddenPassive": "",
@@ -2013,7 +2398,14 @@
         "Flora"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 57,
+        "attack": 39,
+        "defense": 48,
+        "magicAttack": 62,
+        "magicDefense": 54,
+        "speed": 58
+      },
       "baseStatTotal": 318,
       "passive": "Grow",
       "hiddenPassive": "",
@@ -2033,7 +2425,14 @@
         "Fairy"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 78,
+        "attack": 42,
+        "defense": 69,
+        "magicAttack": 118,
+        "magicDefense": 91,
+        "speed": 81
+      },
       "baseStatTotal": 479,
       "passive": "Grow",
       "hiddenPassive": "",
@@ -2053,7 +2452,14 @@
         "Dark"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 95,
+        "attack": 88,
+        "defense": 80,
+        "magicAttack": 40,
+        "magicDefense": 76,
+        "speed": 100
+      },
       "baseStatTotal": 479,
       "passive": "Grow",
       "hiddenPassive": "",
@@ -2073,8 +2479,15 @@
         "Fairy"
       ],
       "rarity": "Common",
-      "baseStats": null,
-      "baseStatTotal": null,
+      "baseStats": {
+        "hp": 105,
+        "attack": 35,
+        "defense": 120,
+        "magicAttack": 50,
+        "magicDefense": 50,
+        "speed": 70
+      },
+      "baseStatTotal": 430,
       "passive": "Poisonous",
       "hiddenPassive": "",
       "learnset": [],
@@ -2093,7 +2506,14 @@
         "Fairy"
       ],
       "rarity": "Common",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 120,
+        "attack": 35,
+        "defense": 120,
+        "magicAttack": 50,
+        "magicDefense": 50,
+        "speed": 70
+      },
       "baseStatTotal": 445,
       "passive": "Hydrate",
       "hiddenPassive": "",
@@ -2113,7 +2533,14 @@
         "Soul"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 46,
+        "attack": 34,
+        "defense": 33,
+        "magicAttack": 29,
+        "magicDefense": 39,
+        "speed": 73
+      },
       "baseStatTotal": 254,
       "passive": "Unfiltered",
       "hiddenPassive": "",
@@ -2133,7 +2560,14 @@
         "Soul"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 62,
+        "attack": 43,
+        "defense": 57,
+        "magicAttack": 49,
+        "magicDefense": 60,
+        "speed": 78
+      },
       "baseStatTotal": 349,
       "passive": "Unfiltered",
       "hiddenPassive": "",
@@ -2153,7 +2587,14 @@
         "Soul"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 80,
+        "attack": 57,
+        "defense": 74,
+        "magicAttack": 94,
+        "magicDefense": 85,
+        "speed": 96
+      },
       "baseStatTotal": 486,
       "passive": "Readjust",
       "hiddenPassive": "",
@@ -2172,7 +2613,14 @@
         "Water"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 49,
+        "attack": 54,
+        "defense": 40,
+        "magicAttack": 37,
+        "magicDefense": 42,
+        "speed": 86
+      },
       "baseStatTotal": 308,
       "passive": "Life Drainer",
       "hiddenPassive": "",
@@ -2192,7 +2640,14 @@
         "Dark"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 64,
+        "attack": 74,
+        "defense": 52,
+        "magicAttack": 59,
+        "magicDefense": 55,
+        "speed": 103
+      },
       "baseStatTotal": 407,
       "passive": "Life Drainer",
       "hiddenPassive": "",
@@ -2212,7 +2667,14 @@
         "Dark"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 80,
+        "attack": 99,
+        "defense": 70,
+        "magicAttack": 79,
+        "magicDefense": 72,
+        "speed": 123
+      },
       "baseStatTotal": 523,
       "passive": "Life Drainer",
       "hiddenPassive": "",
@@ -2231,7 +2693,14 @@
         "Flora"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 60,
+        "attack": 30,
+        "defense": 45,
+        "magicAttack": 80,
+        "magicDefense": 55,
+        "speed": 40
+      },
       "baseStatTotal": 310,
       "passive": "Unfiltered",
       "hiddenPassive": "",
@@ -2251,7 +2720,14 @@
         "Mystic"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 80,
+        "attack": 75,
+        "defense": 50,
+        "magicAttack": 100,
+        "magicDefense": 60,
+        "speed": 55
+      },
       "baseStatTotal": 420,
       "passive": "Two Heads",
       "hiddenPassive": "",
@@ -2271,7 +2747,14 @@
         "Mystic"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 95,
+        "attack": 130,
+        "defense": 70,
+        "magicAttack": 135,
+        "magicDefense": 90,
+        "speed": 80
+      },
       "baseStatTotal": 600,
       "passive": "Incendiary",
       "hiddenPassive": "",
@@ -2290,7 +2773,14 @@
         "Bug"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 106,
+        "attack": 91,
+        "defense": 85,
+        "magicAttack": 44,
+        "magicDefense": 65,
+        "speed": 33
+      },
       "baseStatTotal": 424,
       "passive": "Chunky",
       "hiddenPassive": "",
@@ -2310,7 +2800,14 @@
         "Electric"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 106,
+        "attack": 120,
+        "defense": 80,
+        "magicAttack": 54,
+        "magicDefense": 60,
+        "speed": 94
+      },
       "baseStatTotal": 514,
       "passive": "Adrenaline Rush",
       "hiddenPassive": "",
@@ -2330,7 +2827,14 @@
         "Fairy"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 42,
+        "attack": 25,
+        "defense": 35,
+        "magicAttack": 68,
+        "magicDefense": 48,
+        "speed": 66
+      },
       "baseStatTotal": 284,
       "passive": "Altruistic",
       "hiddenPassive": "",
@@ -2350,7 +2854,14 @@
         "Fairy"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 58,
+        "attack": 34,
+        "defense": 49,
+        "magicAttack": 96,
+        "magicDefense": 70,
+        "speed": 89
+      },
       "baseStatTotal": 396,
       "passive": "Altruistic",
       "hiddenPassive": "",
@@ -2370,7 +2881,14 @@
         "Fairy"
       ],
       "rarity": "Rare",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 75,
+        "attack": 39,
+        "defense": 60,
+        "magicAttack": 128,
+        "magicDefense": 94,
+        "speed": 116
+      },
       "baseStatTotal": 512,
       "passive": "Starfall",
       "hiddenPassive": "",
@@ -2446,7 +2964,14 @@
         "Flora"
       ],
       "rarity": "Mythical",
-      "baseStats": null,
+      "baseStats": {
+        "hp": 65,
+        "attack": 145,
+        "defense": 62,
+        "magicAttack": 33,
+        "magicDefense": 45,
+        "speed": 140
+      },
       "baseStatTotal": 490,
       "passive": "Floromancy",
       "hiddenPassive": "",

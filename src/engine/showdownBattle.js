@@ -74,6 +74,7 @@ function forceSwitchSide(state, side, source) {
   const active = state[side].team[state[side].activeIndex];
   const replacement = nextAlive(state[side].team, state[side].activeIndex);
   if (replacement < 0) return false;
+  if (active?.cannotSwitch) { state.log.push(active.name + " cannot switch out!"); return false; }
   if (side === "left") {
     state.needsSwitch = true;
     state.log.push(active.name + " was forced to switch by " + source + "!");
@@ -294,6 +295,12 @@ function applyRecordedEffect(state, actor, target, move) {
   if (/protects? the user and its allies from status ailments|status protection for 5 turns/i.test(effect) || move.name === "Ward") {
     actor.statusProtectedTurns = 5;
     state.log.push(actor.name + " is protected from status conditions for 5 turns!");
+    matched = true;
+  }
+  const terrainMove = { Wildfire: "Burning", Flooding: "Flooded", Cultivate: "Overgrown", "Temporal Warp": "Temporal Warp", "Level Terrain": "Rocky" }[move.name];
+  if (terrainMove) {
+    state.field = { terrain: terrainMove, turns: 5 };
+    state.log.push(move.name + " changed the battlefield to " + terrainMove + " for 5 turns!");
     matched = true;
   }
   if (move.name === "Flutter Dance") {
@@ -786,7 +793,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     const enemyPriority = movePriorityValue(enemyMove, enemy);
     const playerFirst = playerPriority !== enemyPriority
       ? playerPriority > enemyPriority
-      : stageStat(player, "speed", next.field) >= stageStat(enemy, "speed", next.field);
+      : (next.field?.terrain === "Temporal Warp" ? stageStat(player, "speed", next.field) <= stageStat(enemy, "speed", next.field) : stageStat(player, "speed", next.field) >= stageStat(enemy, "speed", next.field));
     const actions = playerFirst
       ? [["left", move], ["right", enemyMove]]
       : [["right", enemyMove], ["left", move]];

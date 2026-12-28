@@ -1454,3 +1454,129 @@
 .team-chip-button.fainted{cursor:not-allowed}
 .showdown-team-strip>div:first-child{position:relative}
 @media(max-width:600px){.showdown-team-strip>div:first-child .team-chip-button{min-height:54px;padding:7px}}
+
+
+/* ===== Showdown-inspired battle interface refresh (offline + online) ===== */
+:root{--sd-ink:#202a35;--sd-muted:#667482;--sd-line:#c6d0d8;--sd-panel:#f4f6f7;--sd-white:#fff;--sd-green:#dce9dc;--sd-green-deep:#b8d0bb;--sd-blue:#3d6d91}
+.page:has(>.showdown-field){display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,365px);column-gap:16px;row-gap:12px;align-items:start}
+.page:has(>.showdown-field)>.page-title,.page:has(>.showdown-field)>.panel:not(.showdown-command):not(.battle-log),.page:has(>.showdown-field)>.notice{grid-column:1/-1}
+.page:has(>.showdown-field)>.showdown-field{grid-column:1;grid-row:auto;min-height:380px}
+.page:has(>.showdown-field)>.battle-field-status,.page:has(>.showdown-field)>.showdown-team-strip,.page:has(>.showdown-field)>.battle-log{grid-column:1}
+.page:has(>.showdown-field)>.showdown-command{grid-column:2;grid-row:3 / span 4;position:sticky;top:14px;min-width:0}
+.showdown-field{position:relative;isolation:isolate;overflow:hidden;border:2px solid #aebdc4!important;border-radius:9px!important;background:linear-gradient(180deg,#e7edf0 0%,#dce8e2 52%,#cbdccf 100%)!important;box-shadow:0 3px 0 #aab8be,0 10px 28px #07131c22!important;padding:22px 24px!important;min-height:370px}
+.showdown-field:before{content:"";position:absolute;inset:42% 0 0;background:radial-gradient(ellipse at 50% 100%,#b0cdb3 0,#c5d9c8 48%,#d4e2d7 100%);border-top:1px solid #a9c1ae;z-index:-1}
+.showdown-field:after{z-index:0}
+.battlefield-label{position:absolute;left:14px;top:12px;z-index:4;color:#536474!important;font-size:10px!important;font-weight:900;letter-spacing:.12em}
+.arena-atmosphere{opacity:.16!important;filter:saturate(.35)}
+.showdown-side{position:relative;z-index:2;display:flex;align-items:center;gap:14px}
+.showdown-side.enemy-side{justify-content:flex-end;margin:16px 4% 0 22%}
+.showdown-side.player-side{justify-content:flex-start;margin:4px 22% 0 4%}
+.showdown-active-card{width:min(290px,100%)!important;padding:12px 14px!important;border:1px solid #9eabb4!important;border-radius:7px!important;background:#f8faf9f2!important;box-shadow:0 3px 9px #26384420!important;color:var(--sd-ink)!important}
+.showdown-card-top{color:#263847!important;font-size:14px!important}
+.showdown-card-top b{font-size:15px}
+.showdown-card-top span{color:#657583!important;font-size:8px!important;font-weight:900;letter-spacing:.08em}
+.showdown-hp-track{height:9px!important;margin-top:9px!important;background:#d6dfe2!important;border:1px solid #b8c4c9}
+.showdown-hp-track i{background:linear-gradient(90deg,#66b66b,#93ca66)!important}
+.showdown-hp-track i.low{background:linear-gradient(90deg,#d7a64b,#d76c52)!important}
+.showdown-hp-text{color:#657482!important;font-size:10px!important;font-weight:700}
+.showdown-types span{border:1px solid #aeb9c0!important;border-radius:4px!important;background:#e9eef0!important;color:#405463!important;font-weight:800}
+.showdown-sprite{width:clamp(125px,17vw,190px)!important;height:clamp(125px,17vw,190px)!important;filter:drop-shadow(0 7px 5px #31434a35)!important}
+.showdown-sprite img{object-fit:contain}
+.showdown-team-strip{gap:10px!important}
+.showdown-team-strip>div{padding:10px!important;gap:5px!important;border:1px solid #c5ced4!important;border-radius:7px!important;background:#eef2f3!important}
+.showdown-team-strip>div>small{color:#526473!important;font-size:9px!important;font-weight:900!important}
+.team-chip{display:flex!important;align-items:center;gap:6px;padding:5px 6px!important;border:1px solid #c3cdd2!important;border-radius:5px!important;background:#fff!important}
+.team-chip span{color:#344653!important;font-weight:750}
+.team-chip .team-chip-art{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center}
+.team-chip-art img{width:100%;height:100%;object-fit:contain}
+.team-chip i{flex:1;min-width:22px;margin:0!important;background:#e0e5e7!important}
+.team-chip i b{background:#70b77b!important}
+.team-chip.active{border-color:#548baf!important;background:#e4f0f8!important;box-shadow:inset 3px 0 #548baf}
+.team-chip.fainted{background:#e6e8e9!important}
+.battle-field-status{margin:0!important;padding:8px 12px!important;border:1px solid #c6d0d5!important;border-radius:6px!important;background:#edf2f3!important;color:#40515e!important}
+.battle-field-status span{font-size:8px!important;font-weight:900;letter-spacing:.1em;color:#657683}
+.battle-field-status b{color:#2c485b!important;font-size:11px}
+.showdown-command{padding:16px!important;border:1px solid #b9c5cc!important;border-radius:8px!important;background:#f2f5f6!important;box-shadow:0 4px 15px #142b3a18!important;color:#273744!important}
+.showdown-command-head{align-items:flex-start!important;margin-bottom:10px!important}
+.showdown-command-head h3{font:800 21px/1.1 system-ui,sans-serif!important;color:#253746!important}
+.showdown-command .eyebrow{color:#648096!important;font-size:9px;font-weight:900;letter-spacing:.13em}
+.command-hint{color:#647583!important;font-size:9px!important}
+.turn-clock-track{height:4px!important;background:#d7e0e3!important;border-radius:8px;overflow:hidden;margin:8px 0 12px}
+.turn-clock-track i{display:block;height:100%;background:#629cba}
+.battle-menu-tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 10px!important;border-bottom:1px solid #d1d9dd!important;margin-bottom:10px}
+.battle-menu-tabs button{padding:7px 12px!important;border:1px solid #6b91a8!important;border-radius:5px!important;background:#e0edf4!important;color:#315a74!important;font-size:10px!important;font-weight:950!important;letter-spacing:.08em}
+.showdown-moves{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.showdown-move{min-height:88px;align-content:start;padding:10px!important;border:1px solid #c4cdd2!important;border-left:4px solid #8296a3!important;border-radius:6px!important;background:#fff!important;color:#253744!important;box-shadow:0 1px 2px #172c3810!important}
+.showdown-move:hover:not(:disabled){transform:translateY(-1px);border-color:#668da6!important;background:#f5fafc!important;box-shadow:0 3px 9px #203d501a!important}
+.showdown-move b{font-size:12px!important;color:#263d4c!important}
+.showdown-move span{color:#52718a!important;font-size:9px!important;font-weight:850}
+.showdown-move small{color:#788691!important;font-size:8px!important}
+.showdown-move .move-effect-preview{color:#687783!important;font-size:9px!important;line-height:1.35}
+.showdown-move[data-type="flora"]{border-left-color:#65a66b!important}
+.showdown-move[data-type="fire"]{border-left-color:#d87958!important}
+.showdown-move[data-type="water"]{border-left-color:#5b9bc9!important}
+.showdown-move[data-type="basic"]{border-left-color:#98a2a8!important}
+.showdown-move[data-type="electric"]{border-left-color:#d2b34f!important}
+.showdown-move[data-type="earth"]{border-left-color:#ad8a5c!important}
+.showdown-move[data-type="air"]{border-left-color:#82a8bb!important}
+.showdown-move[data-type="soul"]{border-left-color:#9479ba!important}
+.showdown-move[data-type="dark"]{border-left-color:#6e687e!important}
+.showdown-move[data-type="light"]{border-left-color:#c4b66b!important}
+.showdown-move[data-type="ice"]{border-left-color:#73b9c2!important}
+.showdown-move[data-type="toxic"]{border-left-color:#8c9d59!important}
+.showdown-move:disabled{opacity:.42!important}
+.battle-log{padding:11px 14px!important;border:1px solid #c5cfd4!important;border-radius:7px!important;background:#f5f7f8!important}
+.battle-log .panel-title{color:#4b6070!important;font-size:9px!important;font-weight:900;letter-spacing:.1em}
+.battle-log-scroll{max-height:145px!important}
+.battle-log-scroll p{padding:6px 8px!important;border-bottom:1px solid #e0e5e8!important;color:#536573!important;font-size:10px!important}
+.battle-log-scroll p.latest{background:#e6eff3!important;border-left:3px solid #7199b0!important;color:#2f4859!important}
+.battle-stage-line span{border-radius:4px!important;font-size:8px!important}
+.passive-chip{border-radius:4px!important}
+.battle-card-hazard{border-radius:4px!important}
+.forced-switch-list{display:grid!important;grid-template-columns:1fr 1fr;gap:7px!important}
+.forced-switch-card{min-width:0!important;padding:8px!important;border:1px solid #c3cdd2!important;border-radius:6px!important;background:#fff!important;color:#2e4352!important}
+.forced-switch-info b{color:#2e4352!important;font-size:10px}
+.forced-switch-info small{color:#6a7a85!important;font-size:8px}
+.showdown-command .notice{background:#e6edf1!important;color:#4e6574!important;border-color:#c4d0d6!important}
+.showdown-command .btn.primary{background:#416f8c!important;border-color:#416f8c!important}
+.showdown-command .btn.secondary{background:#fff!important;border-color:#c3cdd2!important;color:#3c5363!important}
+
+/* Online battle shares the exact same board, status, roster and command layout. */
+.online-battle.showdown-online-battle{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(310px,365px)!important;column-gap:16px!important;row-gap:12px!important;padding:0!important;border:0!important;background:transparent!important;align-items:start}
+.online-battle.showdown-online-battle>.showdown-field{grid-column:1;grid-row:1;min-height:370px}
+.online-battle.showdown-online-battle>.battle-field-status{grid-column:1;grid-row:2}
+.online-battle.showdown-online-battle>.showdown-team-strip{grid-column:1;grid-row:3}
+.online-battle.showdown-online-battle>.showdown-command{grid-column:2;grid-row:1 / span 3;position:sticky;top:14px;min-width:0}
+.online-battle.showdown-online-battle>.battle-log{grid-column:1;grid-row:4}
+.online-battle.showdown-online-battle .showdown-field{margin:0}
+.online-battle.showdown-online-battle .showdown-command .notice{margin-top:10px}
+.online-battle.showdown-online-battle .online-battle-result{border-radius:6px;background:#e1f0e5;color:#39754b;border-color:#a8cdb1}
+.online-battle.showdown-online-battle .online-feedback.error{background:#f8e8e8;color:#984e4e;border-color:#dcb5b5}
+@media(max-width:980px){
+ .page:has(>.showdown-field){grid-template-columns:minmax(0,1fr)}
+ .page:has(>.showdown-field)>.showdown-command{grid-column:1;grid-row:auto;position:static}
+ .online-battle.showdown-online-battle{grid-template-columns:minmax(0,1fr)!important}
+ .online-battle.showdown-online-battle>.showdown-command{grid-column:1;grid-row:auto;position:static}
+ .online-battle.showdown-online-battle>.showdown-field,.online-battle.showdown-online-battle>.battle-field-status,.online-battle.showdown-online-battle>.showdown-team-strip,.online-battle.showdown-online-battle>.battle-log{grid-column:1;grid-row:auto}
+}
+@media(max-width:600px){
+ .showdown-field,.online-battle.showdown-online-battle .showdown-field{min-height:310px!important;padding:28px 9px 12px!important}
+ .showdown-side{gap:5px!important}
+ .showdown-side.enemy-side{margin:12px 0 0 9%!important}
+ .showdown-side.player-side{margin:0 9% 0 0!important}
+ .showdown-active-card{padding:8px!important;width:min(60%,250px)!important}
+ .showdown-card-top{font-size:11px!important}
+ .showdown-card-top b{font-size:12px}
+ .showdown-card-top span{font-size:7px!important}
+ .showdown-sprite{width:clamp(84px,25vw,125px)!important;height:clamp(84px,25vw,125px)!important}
+ .showdown-team-strip{grid-template-columns:1fr!important}
+ .showdown-team-strip>div{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .showdown-moves{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .showdown-move{min-height:78px;padding:8px!important}
+ .showdown-move b{font-size:10px!important}
+ .showdown-move span,.showdown-move small{font-size:8px!important}
+ .showdown-command{padding:12px!important}
+ .showdown-command-head h3{font-size:18px!important}
+ .forced-switch-list{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){.showdown-move{transition:none!important}}

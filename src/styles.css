@@ -2153,3 +2153,177 @@
   .showdown-page .showdown-command .showdown-moves {grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .showdown-page .showdown-team-strip>div {grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+
+
+/* Stable, non-overlapping simulator layout shared by Battle Lab and PvP. */
+.showdown-page,
+.online-battle.showdown-online-battle {
+  display:grid!important;
+  grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr)!important;
+  grid-auto-flow:row!important;
+  align-items:start!important;
+  gap:14px 18px!important;
+  min-width:0!important;
+}
+.showdown-page>*,
+.online-battle.showdown-online-battle>* {
+  min-width:0!important;
+  max-width:100%!important;
+  grid-row:auto;
+}
+.showdown-page>.page-title {grid-column:1/-1!important;grid-row:1!important}
+.showdown-page>.notice {grid-column:1/-1!important;grid-row:2!important}
+.showdown-page>.showdown-command {grid-column:1!important;grid-row:3!important}
+.showdown-page>.showdown-field {grid-column:1!important;grid-row:4!important}
+.showdown-page>.battle-field-status {grid-column:1!important;grid-row:5!important}
+.showdown-page>.showdown-team-strip {grid-column:1!important;grid-row:6!important}
+.showdown-page>.opponent-team-strip {grid-column:2!important;grid-row:3!important}
+.showdown-page>.battle-log {grid-column:2!important;grid-row:4 / span 3!important}
+.showdown-page>.battle-setup {grid-column:1/-1!important;grid-row:7!important}
+.online-battle.showdown-online-battle>.showdown-command {grid-column:1!important;grid-row:1!important}
+.online-battle.showdown-online-battle>.showdown-field {grid-column:1!important;grid-row:2!important}
+.online-battle.showdown-online-battle>.battle-field-status {grid-column:1!important;grid-row:3!important}
+.online-battle.showdown-online-battle>.showdown-team-strip {grid-column:1!important;grid-row:4!important}
+.online-battle.showdown-online-battle>.opponent-team-strip {grid-column:2!important;grid-row:1!important}
+.online-battle.showdown-online-battle>.battle-log {grid-column:2!important;grid-row:2 / span 3!important}
+.showdown-command {
+  position:relative!important;
+  inset:auto!important;
+  z-index:2!important;
+  width:100%!important;
+  height:auto!important;
+  overflow:visible!important;
+  margin:0!important;
+}
+.showdown-command .showdown-moves {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.showdown-command .showdown-move {
+  min-width:0!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:92px!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+.showdown-team-strip {
+  position:relative!important;
+  inset:auto!important;
+  z-index:1!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  margin:0!important;
+  padding:12px!important;
+  overflow:visible!important;
+  clear:both!important;
+}
+.showdown-team-strip>div {
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  overflow:visible!important;
+}
+.showdown-team-strip>div>small {grid-column:1/-1!important}
+.showdown-team-strip .team-chip {
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  position:relative!important;
+}
+.showdown-team-strip .team-chip-name {
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+.opponent-team-strip,
+.battle-log,
+.battle-field-status {
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  margin:0!important;
+}
+.battle-field-status {
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:7px 12px!important;
+  min-height:0!important;
+  padding:8px 12px!important;
+  border-radius:9px!important;
+  font-size:12px!important;
+}
+.battle-field-status>span {
+  font-size:9px!important;
+  letter-spacing:.1em!important;
+}
+.battlefield-label {display:none!important}
+.showdown-field {
+  min-width:0!important;
+  width:100%!important;
+  margin:0!important;
+  overflow:hidden!important;
+}
+.battle-log {
+  align-self:stretch!important;
+  min-height:320px!important;
+  max-height:620px!important;
+  overflow:hidden!important;
+}
+.battle-log-scroll {
+  min-width:0!important;
+  max-height:540px!important;
+  overflow:auto!important;
+  overflow-wrap:anywhere!important;
+}
+.battle-setup {
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+@media(max-width:899px) {
+  .showdown-page,
+  .online-battle.showdown-online-battle {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+  }
+  .showdown-page>.page-title,
+  .showdown-page>.notice,
+  .showdown-page>.showdown-command,
+  .showdown-page>.showdown-field,
+  .showdown-page>.battle-field-status,
+  .showdown-page>.showdown-team-strip,
+  .showdown-page>.opponent-team-strip,
+  .showdown-page>.battle-log,
+  .showdown-page>.battle-setup,
+  .online-battle.showdown-online-battle>.showdown-command,
+  .online-battle.showdown-online-battle>.showdown-field,
+  .online-battle.showdown-online-battle>.battle-field-status,
+  .online-battle.showdown-online-battle>.showdown-team-strip,
+  .online-battle.showdown-online-battle>.opponent-team-strip,
+  .online-battle.showdown-online-battle>.battle-log {
+    grid-column:1!important;
+    grid-row:auto!important;
+  }
+  .showdown-team-strip>div {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  .battle-log {min-height:220px!important;max-height:380px!important}
+}
+@media(max-width:480px) {
+  .showdown-command .showdown-moves {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .showdown-team-strip>div {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .opponent-team-strip {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}

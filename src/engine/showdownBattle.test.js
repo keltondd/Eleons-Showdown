@@ -336,3 +336,14 @@ test("Soft Served restores the next Eleon's PP when it faints", () => {
   assert.equal(next.right.activeIndex, 1);
   assert.equal(next.right.team[1].moves[0].pp, next.right.team[1].moves[0].maxPp);
 });
+
+test("Magic Mirror reflects an incoming Special skill", () => {
+  const fastVinuki = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: fastVinuki, moves: ["Magic Mirror"] }], [{ eleon: scoraptor, moves: ["Fireball"] }]);
+  const playerBefore = battle.left.team[0].hp;
+  const enemyBefore = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Magic Mirror" }, 50, 1, () => 0.99);
+  assert.ok(next.left.team[0].hp < playerBefore);
+  assert.equal(next.right.team[0].hp, enemyBefore);
+  assert.ok(next.log.some(line => line.includes("Magic Mirror reflected")));
+});

@@ -249,7 +249,7 @@ function applyRecordedEffect(state, actor, target, move) {
     }
   }
   const extraEffectText = multiStat ? effect.slice(effect.indexOf(multiStat[0]) + multiStat[0].length) : statChange ? effect.slice(effect.indexOf(statChange[0]) + statChange[0].length) : effect;
-  const secondaryMulti = extraEffectText.match(/(?:but|,|and)?\s*(raises?|boosts?|lowers?|reduces?)\s+(?:(?:its|the user's|their|the target's)\s+)?(Attack|Defense|Magic Attack|Magic Defense|Speed)\s+and\s+(Attack|Defense|Magic Attack|Magic Defense|Speed)\s+by\s+(\d+)/i);
+  const secondaryMulti = extraEffectText.match(/(raises?|boosts?|lowers?|reduces?)[\s\S]*?(Attack|Defense|Magic Attack|Magic Defense|Speed)\s+and\s+(Attack|Defense|Magic Attack|Magic Defense|Speed)\s+by\s+(\d+)/i);
   if (secondaryMulti) {
     const recipient = /target's|opponent/i.test(secondaryMulti[0]) ? target : actor;
     const delta = /lower|reduce/i.test(secondaryMulti[1]) ? -Number(secondaryMulti[4]) : Number(secondaryMulti[4]);

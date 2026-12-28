@@ -1302,3 +1302,12 @@
 .ability-select-option small{font-size:9px;line-height:1.45;color:#aeb8cb;white-space:normal}
 .ability-select-empty{padding:12px;text-align:center;color:#929db2;font-size:10px}
 .passive-select .ability-select{font-weight:500}
+
+
+/* Held-item picker: keep each item's effect directly beneath its name. */
+.item-select-label{position:relative;z-index:12}
+.held-item-select .searchable-select-option{align-items:flex-start;padding:10px}
+.held-item-select .searchable-select-option>span{gap:4px}
+.held-item-select .searchable-select-option b{font-size:11px;color:#eee8fa}
+.held-item-select .searchable-select-option small{display:block;white-space:normal;line-height:1.45;color:#aeb8cb;font-size:9px}
+.held-item-select .searchable-select-menu{max-height:320px}

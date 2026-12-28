@@ -549,7 +549,7 @@ test("Taunt allows Struggle when the user has no usable attacking move", () => {
   battle.left.team[0].tauntTurns = 2;
   const before = battle.right.team[0].hp;
   const next = resolveShowdownTurn(battle, { type: "struggle" }, 50, 1, () => 0.99);
-  assert.ok(next.right.team[0].hp < before);
+  assert.ok(next.right.team[0].hp < before, next.log.join("\n"));
   assert.ok(next.log.some(line => line.includes("used Struggle")));
 });
 

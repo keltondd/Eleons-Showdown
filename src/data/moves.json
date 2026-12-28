@@ -3518,5 +3518,16 @@
     "effect": "No type can resist this skill.",
     "source": "https://bloxinformer.com/wikis/eleons/skills/",
     "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Raise Spirits",
+    "type": "Soul",
+    "category": "status",
+    "power": null,
+    "accuracy": null,
+    "uses": null,
+    "effect": "Raises Attack and Magic Attack by 1 for the user's side.",
+    "source": "https://eleonadventure.com/skill-books",
+    "dataStatus": "community-recorded-skill-book"
   }
 ]

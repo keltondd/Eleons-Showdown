@@ -68,3 +68,23 @@ test("multi-stat status effects change each listed stat once", () => {
   assert.equal(next.right.team[0].stages.defense, -1);
   assert.equal(next.right.team[0].stages.magicDefense, -1);
 });
+
+test("chance-based burn applies and deals end-of-turn damage", () => {
+  const fastVinuki = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: fastVinuki, moves: ["Blaze Punch"] }], [cascub]);
+  const before = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Blaze Punch" }, 50, null, () => 0);
+  assert.equal(next.right.team[0].status, "Burn");
+  assert.ok(next.right.team[0].hp < before);
+  assert.ok(next.log.some(line => line.includes("burn damage")));
+});
+
+test("taunt prevents a status move until its counter expires", () => {
+  const fastVinuki = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: fastVinuki, moves: ["Aggravate", "Bulk"] }], [cascub]);
+  const taunted = resolveShowdownTurn(battle, { type: "move", move: "Aggravate" }, 50, 0.92, () => 0);
+  assert.equal(taunted.right.team[0].tauntTurns, 3);
+  const attempted = resolveShowdownTurn(taunted, { type: "move", move: "Bulk" }, 50, 0.92, () => 0);
+  assert.equal(attempted.left.team[0].stages.defense, 0);
+  assert.ok(attempted.log.some(line => line.includes("is taunted")));
+});

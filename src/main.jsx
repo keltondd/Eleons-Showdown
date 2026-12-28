@@ -21,7 +21,12 @@ const NAV = [
 const EMPTY_TEAM = Array.from({ length: 6 }, (_, i) => ({ slot: i + 1, eleon: null }));
 const DEFAULT_MOVE = { name: "Custom move", power: 50, category: "physical", type: "Basic", accuracy: 100 };
 
-function createStarterBattle() {\n  const make = (eleon) => ({ eleon, name: eleon.name, hp: eleon.baseStats.hp, maxHp: eleon.baseStats.hp });\n  return { left: make(starterData.eleons[0]), right: make(starterData.eleons[2]), log: ["Local starter battle ready. Each side uses its first damaging level-up move."], turn: 1, finished: false };\n}\n\nfunction readSaved(key, fallback) {
+function createStarterBattle() {
+  const make = (eleon) => ({ eleon, name: eleon.name, hp: eleon.baseStats.hp, maxHp: eleon.baseStats.hp });
+  return { left: make(starterData.eleons[0]), right: make(starterData.eleons[2]), log: ["Local starter battle ready. Each side uses its first damaging level-up move."], turn: 1, finished: false };
+}
+
+function readSaved(key, fallback) {
   try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
   catch { return fallback; }
 }

@@ -139,3 +139,9 @@
 
 .battle-log-scroll p.latest{color:#f3edff;background:linear-gradient(90deg,#34294a55,transparent);padding-left:8px;border-left:2px solid #a58ae9}
 .battle-log-scroll{display:flex;flex-direction:column;gap:1px;scrollbar-color:#46516a #121925;scrollbar-width:thin}
+
+.turn-clock-track{height:3px;background:#252e40;border-radius:9px;overflow:hidden;margin:-5px 0 13px}
+.turn-clock-track i{display:block;height:100%;background:linear-gradient(90deg,#8c77c7,#bca5f3);border-radius:9px;transition:width .25s linear}
+.turn-clock-track i.urgent{background:linear-gradient(90deg,#b75c61,#ff9b80);animation:clock-pulse .7s ease-in-out infinite alternate}
+.command-hint.urgent{color:#ff9b80;animation:clock-pulse .7s ease-in-out infinite alternate}
+@keyframes clock-pulse{from{opacity:.65}to{opacity:1}}

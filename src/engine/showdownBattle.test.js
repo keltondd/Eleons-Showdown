@@ -893,3 +893,38 @@ test("Concentration raises Accuracy and Allure lowers opposing Accuracy", () => 
   const lowered = resolveShowdownTurn(focused, { type: "move", move: "Allure" }, 50, 1, () => 0);
   assert.equal(lowered.right.team[0].stages.accuracy, -1);
 });
+
+
+test("priority skills act before a much faster normal attack", () => {
+  const slowPlayer = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 1 } };
+  const fastCpu = { ...cascub, baseStats: { ...cascub.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: slowPlayer, moves: ["Pixie Prance"] }], [{ eleon: fastCpu, moves: ["Bulk"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Pixie Prance" }, 50, 1, () => 0);
+  const playerAction = next.log.findIndex(line => line.includes("Vinuki used Pixie Prance"));
+  const cpuAction = next.log.findIndex(line => line.includes("Cascub used"));
+  assert.ok(playerAction >= 0);
+  assert.ok(cpuAction >= 0);
+  assert.ok(playerAction < cpuAction);
+});
+
+test("higher priority brackets outrun ordinary priority attacks", () => {
+  const slowPlayer = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 1 } };
+  const fastCpu = { ...cascub, baseStats: { ...cascub.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: slowPlayer, moves: ["Cnidoblast"] }], [{ eleon: fastCpu, moves: ["Pixie Prance"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Cnidoblast" }, 50, 1, () => 0);
+  const cpuAction = next.log.findIndex(line => line.includes("Cascub used Pixie Prance"));
+  const playerAction = next.log.findIndex(line => line.includes("Vinuki used Cnidoblast"));
+  assert.ok(cpuAction >= 0);
+  assert.ok(playerAction >= 0);
+  assert.ok(cpuAction < playerAction);
+});
+
+test("equal-Speed Eleons use a randomized turn-order tie break", () => {
+  const sameSpeedPlayer = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 100 } };
+  const sameSpeedCpu = { ...cascub, baseStats: { ...cascub.baseStats, speed: 100 } };
+  const battle = createShowdownBattle([{ eleon: sameSpeedPlayer, moves: ["Bulk"] }], [{ eleon: sameSpeedCpu, moves: ["Bulk"] }]);
+  const leftFirst = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0);
+  const rightFirst = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0.99);
+  assert.ok(leftFirst.log.findIndex(line => line.includes("Vinuki used Bulk")) < leftFirst.log.findIndex(line => line.includes("Cascub used Bulk")));
+  assert.ok(rightFirst.log.findIndex(line => line.includes("Cascub used Bulk")) < rightFirst.log.findIndex(line => line.includes("Vinuki used Bulk")));
+});

@@ -776,3 +776,30 @@ test("Detonate damages the opponent and knocks out its user", () => {
   assert.ok(next.right.team[0].hp < before);
   assert.ok(next.finished);
 });
+
+test("Premeditate charges for two turns before dealing damage", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, magicDefense: 9999, speed: 1 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Premeditate"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Premeditate" }, 50, 1, () => 0.99);
+  const hpAfterFirst = first.right.team[0].hp;
+  assert.equal(first.left.team[0].chargeTurns, 2);
+  const ppAfterFirst = first.left.team[0].moves[0].pp;
+  const second = resolveShowdownTurn(first, { type: "move", move: "Premeditate" }, 50, 1, () => 0.99);
+  assert.equal(second.right.team[0].hp, hpAfterFirst);
+  assert.equal(second.left.team[0].chargeTurns, 1);
+  assert.equal(second.left.team[0].moves[0].pp, ppAfterFirst);
+  const third = resolveShowdownTurn(second, { type: "move", move: "Premeditate" }, 50, 1, () => 0.99);
+  assert.ok(third.right.team[0].hp < hpAfterFirst);
+  assert.equal(third.left.team[0].chargeMove, null);
+});
+
+test("Fairy Swarm charges for one turn before attacking", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, magicDefense: 9999, speed: 1 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Fairy Swarm"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Fairy Swarm" }, 50, 1, () => 0.99);
+  const before = first.right.team[0].hp;
+  const second = resolveShowdownTurn(first, { type: "move", move: "Fairy Swarm" }, 50, 1, () => 0.99);
+  assert.ok(second.right.team[0].hp < before);
+});

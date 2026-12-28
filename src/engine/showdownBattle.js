@@ -75,6 +75,27 @@ function applyEntryHazards(state, side, member) {
   if (hazards.tripwire) applyStatChange(state, member, "Speed", -1, "Tripwire");
 }
 
+function applyHazardRemovalEffects(state, actor, actorSide, move) {
+  const effect = String(move.effect ?? "");
+  if (/clears? (?:all )?(?:entry )?hazards|removes? (?:all )?(?:entry )?hazards/i.test(effect)) {
+    const hazards = state.hazards[actorSide];
+    hazards.caltrops = 0;
+    hazards.poisonShards = false;
+    hazards.toxicMist = false;
+    hazards.tripwire = false;
+    state.log.push(actor.name + " cleared all entry hazards from its side!");
+  }
+  if (/frees? (?:the user|allies|the user's side).*binding/i.test(effect) || ["Blow Away", "Dispose"].includes(move.name)) {
+    for (const member of state[actorSide].team) {
+      member.bindTurns = 0;
+      member.bindSource = null;
+      member.soulBoundBy = null;
+      member.leechSeededBy = null;
+    }
+    state.log.push(actor.name + " freed its side from binding and draining effects!");
+  }
+}
+
 function forceSwitchSide(state, side, source) {
   const active = state[side].team[state[side].activeIndex];
   const replacement = nextAlive(state[side].team, state[side].activeIndex);
@@ -649,18 +670,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
       state.hazards[targetSide].tripwire = true;
       state.log.push("Tripwire was placed on the opposing side!");
     }
-    if (["Clear Landing", "Blow Away", "Dispose"].includes(move.name)) {
-      state.hazards[actorSide] = { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: false };
-      state.log.push(actor.name + " cleared the entry hazards from its side!");
-    }
-    if (["Blow Away", "Dispose"].includes(move.name)) {
-      const team = state[actorSide].team;
-      for (const member of team) {
-        member.bindTurns = 0;
-        if (member.soulBoundBy) member.soulBoundBy = null;
-      }
-      state.log.push(actor.name + " freed its side from binding effects!");
-    }
+    applyHazardRemovalEffects(state, actor, actorSide, move);
     if (move.name === "Vine Bind" && target.hp > 0) {
       target.bindTurns = 3;
       target.bindSource = actorSide;
@@ -865,6 +875,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (healing > 0) state.log.push(actor.name + " drained " + healing + " HP!");
   }
   state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""}${lowHealthBoost ? " " + passive + " boosted the attack!" : ""}${savage ? " Savage boosted contact damage!" : ""}${slugger ? " Slugger boosted punching damage!" : ""} ${finalDamage} damage (${(finalDamage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
+  applyHazardRemovalEffects(state, actor, actorSide, move);
   if (move.name === "Destruction Beam") {
     const cost = Math.max(1, Math.floor(actor.maxHp / 2));
     actor.hp = Math.max(0, actor.hp - cost);

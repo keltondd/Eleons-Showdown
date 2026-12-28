@@ -478,10 +478,11 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const ignoreTargetItem = actor.passive === "Unfiltered" || itemActive(actor, "Safety Gear");
   const targetPassive = itemActive(actor, "Safety Gear") ? "" : String(target.passive ?? "");
   const releasingCharge = actor.chargingMove === move.name;
+  const isStartingCharge = !releasingCharge && /charges for (one|two) turns?/i.test(move.effect ?? "");
   if (!releasingCharge) move.pp -= 1;
   if (!releasingCharge && move.pp === 0 && itemActive(actor, "Mana Berry")) { move.pp = Math.min(move.maxPp, 10); consumeHeldItem(state, actor, "restored skill PP"); }
   const soundMove = move.sound === true || /shriek|bellow|resonant|stridulation|eerie aura|hiss|howl|wail|melodic burst|furious roar/i.test(move.name);
-  if (targetPassive === "Sound Veil" && soundMove) {
+  if (!isStartingCharge && targetPassive === "Sound Veil" && soundMove) {
     state.log.push(target.name + "'s Sound Veil nullified the sound skill!");
     return;
   }
@@ -526,48 +527,48 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const effectiveType = actor.passive === "Firepower" && move.type === "Basic" ? "Fire" : actor.passive === "Enlighten" && move.type === "Basic" ? "Fairy" : move.type;
   const piercesBarriers = move.name === "Devastation" || /cuts through barriers|strikes through protection/i.test(move.effect ?? "");
   const damagingMove = move.category !== "status" && move.power != null;
-  if (damagingMove && !piercesBarriers && target.shieldTurns > 0) {
+  if (!isStartingCharge && damagingMove && !piercesBarriers && target.shieldTurns > 0) {
     target.shieldTurns = 0;
     state.log.push(target.name + "'s Forcefield blocked " + move.name + "!");
     return;
   }
-  if (damagingMove && !piercesBarriers && (move.category === "special" || move.category === "magic") && target.magicShieldTurns > 0) {
+  if (!isStartingCharge && damagingMove && !piercesBarriers && (move.category === "special" || move.category === "magic") && target.magicShieldTurns > 0) {
     target.magicShieldTurns = 0;
     state.log.push(target.name + "'s Mystic Shield blocked " + move.name + "!");
     return;
   }
-  if (move.category !== "status" && move.power != null && effectiveType === "Fire" && target.thermalShieldTurns > 0) {
+  if (!isStartingCharge && move.category !== "status" && move.power != null && effectiveType === "Fire" && target.thermalShieldTurns > 0) {
     target.thermalShieldTurns = 0;
     state.log.push(target.name + "'s Thermal Shield blocked " + move.name + "!");
     return;
   }
   const absorbType = ["Hydrate","Hydro Absorber"].includes(targetPassive) ? "Water" : targetPassive === "Flame Absorber" ? "Fire" : targetPassive === "Growth Absorber" ? "Flora" : null;
-  if (absorbType && effectiveType === absorbType) {
+  if (!isStartingCharge && absorbType && effectiveType === absorbType) {
     const healing = Math.min(target.maxHp - target.hp, Math.max(1, Math.floor(target.maxHp * 0.25)));
     target.hp += healing;
     state.log.push(target.name + "'s " + targetPassive + " absorbed " + absorbType + " and restored " + healing + " HP!");
     return;
   }
-  if (targetPassive === "Incendiary" && effectiveType === "Fire") {
+  if (!isStartingCharge && targetPassive === "Incendiary" && effectiveType === "Fire") {
     target.incendiaryBoost = 1.5;
     state.log.push(target.name + "'s Incendiary absorbed Fire and boosted its Fire damage!");
     return;
   }
-  if (targetPassive === "Superconductor" && effectiveType === "Electric") {
+  if (!isStartingCharge && targetPassive === "Superconductor" && effectiveType === "Electric") {
     applyStatChange(state, target, "Magic Attack", 1, "Superconductor");
     state.log.push(target.name + "'s Superconductor absorbed Electric!");
     return;
   }
-  if (targetPassive === "Radiant Absorption" && effectiveType === "Fairy") {
+  if (!isStartingCharge && targetPassive === "Radiant Absorption" && effectiveType === "Fairy") {
     state.log.push(target.name + "'s Radiant Absorption nullified Fairy damage!");
     return;
   }
-  if (targetPassive === "Gale Glider" && effectiveType === "Air") {
+  if (!isStartingCharge && targetPassive === "Gale Glider" && effectiveType === "Air") {
     applyStatChange(state, target, "Speed", 1, "Gale Glider");
     state.log.push(target.name + "'s Gale Glider absorbed Air!");
     return;
   }
-  if (targetPassive === "Detox" && effectiveType === "Toxic") {
+  if (!isStartingCharge && targetPassive === "Detox" && effectiveType === "Toxic") {
     state.log.push(target.name + "'s Detox nullified Toxic damage!");
     return;
   }
@@ -591,7 +592,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     return;
   }
   const neverMisses = /never misses/i.test(move.effect ?? "");
-  if (accuracy > 0 && !neverMisses && !pointBlank && !galeAccuracy && !cofoSureHit && !readjusted && rng() * 100 >= Math.min(100, effectiveAccuracy * accuracyMultiplier)) {
+  if (!isStartingCharge && accuracy > 0 && !neverMisses && !pointBlank && !galeAccuracy && !cofoSureHit && !readjusted && rng() * 100 >= Math.min(100, effectiveAccuracy * accuracyMultiplier)) {
     actor.lastMove = move.name;
     actor.lastMoveMissed = true;
     state.log.push(`${actor.name} used ${move.name}, but it missed!`);

@@ -546,11 +546,11 @@ function App() {
         const selectedMove = action.type === "struggle" ? "Struggle" : action.move;
         setBattleActionLabel(actor.name + " is preparing " + selectedMove + "…");
         setBattleAnimation("player-windup");
-        await wait(380);
+        await wait(520);
       } else {
         setBattleActionLabel("Get ready…");
         setBattleAnimation("player-switch-out");
-        await wait(220);
+        await wait(300);
       }
       const resolved = resolveShowdownTurn(current, action);
       const actionLines = resolved.log.slice(current.log.length);
@@ -580,12 +580,12 @@ function App() {
           setBattle(faintedView);
           setBattleActionLabel(actionLines.find(line => line.includes("was knocked out")) || attackLine || "The opposing Eleon fainted!");
           setBattleAnimation("enemy-faint");
-          await wait(760);
+          await wait(900);
           setBattle(resolved);
           const sendOutLine = actionLines.find(line => line.includes("sent out") || line.includes("Go,"));
           setBattleActionLabel(sendOutLine || ("The opposing trainer sent out " + getActiveMember(resolved.right).name + "!"));
           setBattleAnimation("enemy-switch-in");
-          await wait(820);
+          await wait(950);
         } else {
           setBattle(resolved);
           if (attackLine) {
@@ -595,13 +595,13 @@ function App() {
             setBattleActionLabel(actionLines.at(-1) || "The move had no effect.");
             setBattleAnimation("player-impact");
           }
-          await wait(720);
+          await wait(980);
         }
       } else {
         setBattle(resolved);
         setBattleActionLabel(actionLines.find(line => line.includes("Go,") || line.includes("Come back")) || "Eleon switched!");
         setBattleAnimation("player-switch-in");
-        await wait(560);
+        await wait(700);
       }
       setBattleAnimation("");
       setBattleActionLabel("");

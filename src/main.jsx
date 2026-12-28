@@ -204,22 +204,22 @@ function App() {
     return { playerTeam, enemyTeam: enemyTeam.length ? enemyTeam : [starterData.eleons.find(e => e.name === "Scoraptor")] };
   }
   function runBattleAction(action) {
-    setBattle(current => {
-      const resolved = resolveShowdownTurn(current, action);
-      let animation = action.type === "switch" ? "player-switch" : "action";
-      if (action.type === "move" || action.type === "struggle") {
-        const actionLines = resolved.log.slice(current.log.length);
-        const attackLine = actionLines.find(line => line.includes(" used "));
-        if (attackLine) {
-          const actorName = attackLine.split(" used ")[0];
-          const actorSide = current.left.team.some(member => member.name === actorName) ? "player" : "opponent";
-          animation = actorSide + "-attack";
-        }
+    const current = battle;
+    const resolved = resolveShowdownTurn(current, action);
+    let animation = action.type === "switch" ? "player-switch" : "action";
+    if (action.type === "move" || action.type === "struggle") {
+      const actionLines = resolved.log.slice(current.log.length);
+      const attackLine = actionLines.find(line => line.includes(" used "));
+      if (attackLine) {
+        const actorName = attackLine.split(" used ")[0];
+        const playerMoveLine = actionLines.find(line => line.includes(" used " + (action.move || "Struggle") + "!"));
+        const actorSide = playerMoveLine === attackLine || current.left.team[current.left.activeIndex]?.name === actorName ? "player" : "opponent";
+        animation = actorSide + "-attack";
       }
-      setBattleAnimation(animation);
-      window.setTimeout(() => setBattleAnimation(active => active === animation ? "" : active), 820);
-      return resolved;
-    });
+    }
+    setBattle(resolved);
+    setBattleAnimation(animation);
+    window.setTimeout(() => setBattleAnimation(active => active === animation ? "" : active), 820);
     setBattleMenuTab("fight");
   }
   function resetBattle(playerId = battlePlayerId, enemyId = battleEnemyId) {

@@ -1,7 +1,7 @@
 import { resolveSimpleTurn } from "./eleonDamage.js";
 import starterData from "../data/eleons.json" with { type: "json" };
 
-export function createPracticeBattle(player = starterData.eleons[0], enemy = starterData.eleons[2]) {
+export function createPracticeBattle(player = starterData.eleons[0], enemy = starterData.eleons.find(e => e.name === "Scoraptor")) {
   const make = (eleon) => ({ eleon, name: eleon.name, hp: eleon.baseStats.hp, maxHp: eleon.baseStats.hp });
   return {
     left: make(player),

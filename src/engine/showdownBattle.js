@@ -106,6 +106,10 @@ function applyRecordedEffect(state, actor, target, move) {
   const effect = String(move.effect ?? "");
   if (!effect) return;
   let matched = /Taunts the target for \d+ turns|burn|paralyz|poison|freeze|sleep|panic/i.test(effect);
+  if (/lowers the Attack of all opposing Eleons by 1 tier/i.test(effect)) {
+    applyStatChange(state, target, "Attack", -1, move.name);
+    matched = true;
+  }
   const multiStat = effect.match(/(Raises|Lowers) (?:(?:the user's|the target's|an opponent's) )?(Attack|Defense|Magic Attack|Magic Defense|Speed) and (Attack|Defense|Magic Attack|Magic Defense|Speed) by (\d+)/i);
   if (multiStat) {
     const recipient = /user's|its|their/i.test(effect) || /^Raises/i.test(effect) ? actor : target;
@@ -136,7 +140,7 @@ function applyRecordedEffect(state, actor, target, move) {
       matched = applyStatChange(state, recipient, statChange[2], (statChange[1].toLowerCase() === "raises" ? 1 : -1) * Number(statChange[3]), move.name) || matched;
     }
   }
-  const heal = effect.match(/heals? (?:the user by |the user |an ally by |the target by )?(half|one third|25%|50%) of (?:the user's |its |an ally's |the target's )?max(?:imum)? (?:HP|Health)/i) || (effect.includes("1/3") ? [effect, "one third"] : effect.includes("1/4") ? [effect, "25%"] : effect.includes("1/2") ? [effect, "half"] : null);
+  const heal = effect.match(/(?:heals?|restores?|recovers?) (?:the user by |the user |an ally by |the target by )?(half|one third|25%|50%|95%) of (?:the user's |its |an ally's |the target's )?max(?:imum)? (?:HP|Health)/i) || (effect.includes("1/3") ? [effect, "one third"] : effect.includes("1/4") ? [effect, "25%"] : effect.includes("1/2") ? [effect, "half"] : null);
   if (heal) {
     const fraction = /half|50%/i.test(heal[1]) ? 0.5 : /one third/i.test(heal[1]) ? 1 / 3 : 0.25;
     const recipient = /ally's|target's/i.test(heal[0]) ? target : actor;

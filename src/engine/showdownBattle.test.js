@@ -1010,11 +1010,11 @@ test("PvP resolves both players' selected moves into one shared turn", () => {
 test("PvP switching is synchronized and the opposing move targets the new Eleon", () => {
   const battle = createShowdownBattle(
     [{ eleon: vinuki, moves: ["Bulk"] }, { eleon: cascub, moves: ["Bulk"] }],
-    [{ eleon: scoraptor, moves: ["Bulk"] }],
+    [{ eleon: scoraptor, moves: ["Surprise Attack"] }],
     { isPvP: true }
   );
-  const next = resolveShowdownPvPTurn(battle, { type: "switch", index: 1 }, { type: "move", move: "Bully" });
+  const next = resolveShowdownPvPTurn(battle, { type: "switch", index: 1 }, { type: "move", move: "Surprise Attack" }, 50, null, () => 0.5);
   assert.equal(getActiveMember(next.left).name, "Cascub");
-  assert.equal(next.left.team[1].stages.defense, -1);
+  assert.ok(next.left.team[1].hp < next.left.team[1].maxHp);
   assert.equal(next.turn, 2);
 });

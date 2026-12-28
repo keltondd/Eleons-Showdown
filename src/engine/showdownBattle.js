@@ -467,7 +467,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.status = null;
     state.log.push(actor.name + " thawed out!");
   }
-  const effectiveType = actor.passive === "Enlighten" && move.type === "Basic" ? "Fairy" : move.type;
+  const effectiveType = actor.passive === "Firepower" && move.type === "Basic" ? "Fire" : actor.passive === "Enlighten" && move.type === "Basic" ? "Fairy" : move.type;
   const absorbType = ["Hydrate","Hydro Absorber"].includes(targetPassive) ? "Water" : targetPassive === "Flame Absorber" ? "Fire" : targetPassive === "Growth Absorber" ? "Flora" : null;
   if (absorbType && effectiveType === absorbType) {
     const healing = Math.min(target.maxHp - target.hp, Math.max(1, Math.floor(target.maxHp * 0.25)));
@@ -519,6 +519,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   actor.lastMove = move.name;
   actor.lastMoveMissed = false;
+  actor.moveUseCounts ??= {};
+  actor.moveUseCounts[move.name] = (actor.moveUseCounts[move.name] ?? 0) + 1;
   actor.moveUseCounts ??= {};
   actor.moveUseCounts[move.name] = (actor.moveUseCounts[move.name] ?? 0) + 1;
   if (cofoSureHit) { actor.sureHit = false; if (itemActive(actor, "Cofo Bean")) consumeHeldItem(state, actor, "guaranteed hit"); }
@@ -587,7 +589,9 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const ignoresBoosts = /ignores the target's (?:Defense|Magic Defense) boosts/i.test(move.effect ?? "");
   const baseDefense = Number(target.eleon.baseStats[usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]);
   const effectiveDefense = ignoresBoosts ? baseDefense : defense;
-  const effectiveMove = effectiveType === move.type ? move : { ...move, type: effectiveType };
+  const moveUseMultiplier = move.name === "Thousand Cuts" ? 2 ** (actor.moveUseCounts?.[move.name] ?? 0) : 1;
+  const terrainPowerMultiplier = move.name === "Nature Pulse" && state.field?.terrain === "Overgrown" ? 2 : 1;
+  const effectiveMove = { ...move, type: effectiveType, power: move.power == null ? null : Number(move.power) * moveUseMultiplier * terrainPowerMultiplier };
   const effectiveAttacker = actor.passive === "Versatile" ? { ...actor.eleon, types: [effectiveType] } : actor.eleon;
   let effectiveDefenderTypes = actor.passive === "Magnified" && effectiveType === "Fairy" ? target.eleon.types.filter(type => type !== "Flora") : [...target.eleon.types];
   if (actor.passive === "See-through") effectiveDefenderTypes = effectiveDefenderTypes.filter(type => typeEffectiveness(effectiveType, [type]) >= 1);

@@ -40,7 +40,7 @@ const BATTLEFIELDS = [
 ];
 function getBaseStatTotal(eleon) {
   const keys = ["hp", "attack", "defense", "magicAttack", "magicDefense", "speed"];
-  if (!eleon?.baseStats || !keys.every(key => Number.isFinite(Number(eleon.baseStats[key])))) return null;
+  if (!eleon?.baseStats || !keys.every(key => eleon.baseStats[key] !== null && eleon.baseStats[key] !== undefined && eleon.baseStats[key] !== "" && Number.isFinite(Number(eleon.baseStats[key])))) return null;
   return keys.reduce((total, key) => total + Number(eleon.baseStats[key]), 0);
 }
 function nextBattlefield(currentId) {

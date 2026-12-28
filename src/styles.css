@@ -883,3 +883,22 @@
 .dex-detail-stat.stat-hp b,.dex-detail-stat.stat-attack b,.dex-detail-stat.stat-defense b,.dex-detail-stat.stat-magicAttack b,.dex-detail-stat.stat-magicDefense b,.dex-detail-stat.stat-speed b{color:var(--stat-color)}
 .dex-detail-stat.stat-hp i em,.dex-detail-stat.stat-attack i em,.dex-detail-stat.stat-defense i em,.dex-detail-stat.stat-magicAttack i em,.dex-detail-stat.stat-magicDefense i em,.dex-detail-stat.stat-speed i em{background:var(--stat-color)}
 .dex-detail-stat.stat-hp,.dex-detail-stat.stat-attack,.dex-detail-stat.stat-defense,.dex-detail-stat.stat-magicAttack,.dex-detail-stat.stat-magicDefense,.dex-detail-stat.stat-speed{border:1px solid color-mix(in srgb,var(--stat-color) 24%,transparent);background:linear-gradient(110deg,var(--stat-soft),#171f2d 58%)}
+
+
+/* Multi-team library */
+.team-library{margin:16px 0 12px;padding:15px 17px;border:1px solid #303b50;background:linear-gradient(145deg,#151e2d,#111825)}
+.team-library-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.team-library-heading h3{font:700 20px 'Barlow Condensed';margin:2px 0;color:#f0effa}
+.team-library-heading p{font-size:10px;color:#93a0b5;margin:3px 0 0}
+.saved-team-list{display:flex;gap:8px;flex-wrap:wrap}
+.saved-team-card{display:flex;align-items:stretch;min-width:160px;max-width:260px;border:1px solid #344158;border-radius:8px;background:#101827;overflow:hidden;transition:border-color .16s ease,background .16s ease}
+.saved-team-card.active{border-color:#a48be8;background:linear-gradient(120deg,#292343,#151d2c);box-shadow:inset 0 0 0 1px #a48be833}
+.saved-team-select{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:5px;padding:10px 12px;border:0;background:transparent;color:#e9eaf5;text-align:left;cursor:pointer}
+.saved-team-name{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:800}
+.saved-team-select small{font-size:9px;color:#98a6bc}
+.saved-team-delete{display:grid;place-items:center;width:34px;border:0;border-left:1px solid #303b50;background:transparent;color:#8290a7;cursor:pointer}
+.saved-team-delete:hover:not(:disabled){background:#47242d;color:#ff9b9b}
+.saved-team-delete:disabled{opacity:.25;cursor:not-allowed}
+.saved-team-card.active .saved-team-delete{border-left-color:#51466d}
+.team-toolbar{display:flex;align-items:center;gap:12px}
+@media(max-width:600px){.team-library{padding:12px}.team-library-heading{align-items:flex-start}.team-library-heading .btn{flex:none}.saved-team-card{min-width:calc(50% - 4px);max-width:none;flex:1}.saved-team-name{max-width:calc(100% - 4px)}.team-toolbar{align-items:stretch;flex-direction:column;gap:7px}}

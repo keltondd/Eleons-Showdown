@@ -1694,3 +1694,151 @@
  .showdown-side .showdown-active-card{width:min(92%,340px)!important}
  .showdown-side .showdown-sprite{margin-top:0!important}
 }
+
+
+/* Battle layout pass: separate the opponent roster, arena and move controls. */
+.page:has(>.showdown-field) {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-items:start!important;
+  gap:14px!important;
+}
+.page:has(>.showdown-field)>.showdown-field,
+.page:has(>.showdown-field)>.battle-field-status,
+.page:has(>.showdown-field)>.showdown-team-strip,
+.page:has(>.showdown-field)>.showdown-command,
+.page:has(>.showdown-field)>.battle-log {
+  grid-column:1!important;
+  grid-row:auto!important;
+  width:100%;
+  min-width:0;
+}
+.page:has(>.showdown-field)>.showdown-command {
+  position:relative!important;
+  top:auto!important;
+  height:auto!important;
+  margin-top:2px!important;
+  z-index:4!important;
+}
+.page:has(>.showdown-field)>.showdown-team-strip {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  position:relative!important;
+  z-index:8!important;
+  gap:12px!important;
+  overflow:visible!important;
+}
+.page:has(>.showdown-field)>.showdown-team-strip>div {
+  min-width:0!important;
+  position:relative!important;
+  z-index:1!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-content:start!important;
+  gap:8px!important;
+  overflow:visible!important;
+}
+.page:has(>.showdown-field)>.showdown-team-strip>div>small {
+  grid-column:1/-1!important;
+}
+.page:has(>.showdown-field)>.showdown-team-strip>div:last-child {
+  z-index:3!important;
+}
+.page:has(>.showdown-field)>.showdown-team-strip .team-chip {
+  z-index:2!important;
+  min-width:0!important;
+}
+.page:has(>.showdown-field)>.showdown-field {
+  z-index:1!important;
+  overflow:visible!important;
+}
+.showdown-side .showdown-active-card {
+  order:0!important;
+  position:relative!important;
+  z-index:6!important;
+  width:min(100%,360px)!important;
+}
+.showdown-side .showdown-sprite {
+  order:1!important;
+  position:relative!important;
+  z-index:2!important;
+}
+.showdown-active-card .showdown-hp-track {
+  display:block!important;
+  margin-top:10px!important;
+}
+.showdown-command .showdown-moves {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+}
+.showdown-command .showdown-move {
+  min-height:104px!important;
+}
+.online-battle.showdown-online-battle {
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:14px!important;
+  align-items:start!important;
+}
+.online-battle.showdown-online-battle>.showdown-field,
+.online-battle.showdown-online-battle>.battle-field-status,
+.online-battle.showdown-online-battle>.showdown-team-strip,
+.online-battle.showdown-online-battle>.showdown-command,
+.online-battle.showdown-online-battle>.battle-log {
+  grid-column:1!important;
+  grid-row:auto!important;
+  width:100%;
+  min-width:0;
+}
+.online-battle.showdown-online-battle>.showdown-command {
+  position:relative!important;
+  top:auto!important;
+  z-index:4!important;
+}
+.online-battle.showdown-online-battle>.showdown-team-strip {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  position:relative!important;
+  z-index:8!important;
+  gap:12px!important;
+  overflow:visible!important;
+}
+.online-battle.showdown-online-battle>.showdown-team-strip>div {
+  min-width:0!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-content:start!important;
+  gap:8px!important;
+  position:relative!important;
+  z-index:2!important;
+  overflow:visible!important;
+}
+.online-battle.showdown-online-battle>.showdown-team-strip>div>small {
+  grid-column:1/-1!important;
+}
+.online-battle.showdown-online-battle>.showdown-team-strip>div:last-child {
+  z-index:3!important;
+}
+.online-battle.showdown-online-battle .showdown-side .showdown-active-card {
+  order:0!important;
+  position:relative!important;
+  z-index:6!important;
+  width:min(100%,360px)!important;
+}
+.online-battle.showdown-online-battle .showdown-side .showdown-sprite {
+  order:1!important;
+  z-index:2!important;
+}
+@media(max-width:700px) {
+  .page:has(>.showdown-field)>.showdown-team-strip,
+  .online-battle.showdown-online-battle>.showdown-team-strip {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .page:has(>.showdown-field)>.showdown-team-strip>div,
+  .online-battle.showdown-online-battle>.showdown-team-strip>div {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  .showdown-command .showdown-moves {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}

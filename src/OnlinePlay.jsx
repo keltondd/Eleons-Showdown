@@ -76,6 +76,16 @@ function OnlinePlay({ team, teamName }) {
     return () => { alive = false; listener.subscription.unsubscribe(); };
   }, [refreshSocial]);
 
+  useEffect(() => {
+    const userId = session?.user?.id;
+    if (!userId) return undefined;
+    const channel = supabase.channel("eleon-social-" + userId)
+      .on("postgres_changes", { event: "*", schema: "public", table: "es_friend_requests", filter: "recipient_id=eq." + userId }, () => refreshSocial(userId))
+      .on("postgres_changes", { event: "*", schema: "public", table: "es_friendships", filter: "user_id=eq." + userId }, () => refreshSocial(userId))
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [session?.user?.id, refreshSocial]);
+
   const refreshRoom = useCallback(async (roomId) => {
     const [{ data: roomData }, { data: players }] = await Promise.all([
       supabase.from("es_battle_rooms").select("*").eq("id", roomId).maybeSingle(),
@@ -120,7 +130,7 @@ function OnlinePlay({ team, teamName }) {
       if (authMode === "signup") {
         const { data, error: authError } = await supabase.auth.signUp({
           email: email.trim(), password,
-          options: { data: { username: username.trim() } }
+          options: { data: { username: username.trim() }, emailRedirectTo: window.location.origin + window.location.pathname }
         });
         if (authError) throw authError;
         if (!data.session) setMessage("Account created. Check your email to confirm your address, then sign in.");

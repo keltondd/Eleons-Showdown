@@ -362,88 +362,49 @@ function OnlinePlay({ team, teamName }) {
 }
 
 function OnlineBattle({ room, roomPlayers, userId, refreshRoom }) {
-  const [actionBusy, setActionBusy] = useState(false);
-  const [battleError, setBattleError] = useState("");
-  const resolvingTurn = useRef(null);
-  const battle = room.battle_state;
-  const players = [...roomPlayers].sort((a,b) => a.seat - b.seat);
-  const myPlayer = players.find(player => player.user_id === userId);
-  const mySide = myPlayer?.seat === 1 ? "left" : "right";
-  const opponentSide = mySide === "left" ? "right" : "left";
-  const ownBattleSide = battle?.[mySide];
-  const opposingBattleSide = battle?.[opponentSide];
-  const active = ownBattleSide ? getActiveMember(ownBattleSide) : null;
-  const opposing = opposingBattleSide ? getActiveMember(opposingBattleSide) : null;
-  const submitted = Boolean(room.pending_actions?.[userId]);
-  const submittedCount = Object.keys(room.pending_actions || {}).length;
-  const isHost = room.host_id === userId;
-
-  useEffect(() => {
-    if (!isHost || room.status !== "active" || !battle || players.length !== 2 || submittedCount !== 2) return;
-    const turn = Number(room.current_turn || battle.turn || 1);
-    if (resolvingTurn.current === turn) return;
-    resolvingTurn.current = turn;
-    const leftId = players[0].user_id;
-    const rightId = players[1].user_id;
-    const leftAction = room.pending_actions?.[leftId];
-    const rightAction = room.pending_actions?.[rightId];
-    if (!leftAction || !rightAction) { resolvingTurn.current = null; return; }
-    const nextBattle = resolveShowdownPvPTurn(battle, leftAction, rightAction);
-    let alive = true;
-    (async () => {
-      const { error: advanceError } = await supabase.rpc("es_advance_room_battle", {
-        p_room_id: room.id,
-        p_turn: turn,
-        p_battle_state: nextBattle,
-        p_finished: Boolean(nextBattle.finished)
-      });
-      if (!alive) return;
-      if (advanceError) {
-        if (!String(advanceError.message || "").toLowerCase().includes("already been resolved")) setBattleError(advanceError.message);
-      } else {
-        setBattleError("");
-        await refreshRoom(room.id);
-      }
-      resolvingTurn.current = null;
-    })();
-    return () => { alive = false; };
-  }, [isHost, room.id, room.status, room.current_turn, room.pending_actions, room.battle_state, submittedCount, players.length, players[0]?.user_id, players[1]?.user_id, refreshRoom]);
-
-  async function submitAction(action) {
-    if (submitted || actionBusy || room.status !== "active") return;
-    setActionBusy(true); setBattleError("");
-    const { error: submitError } = await supabase.rpc("es_submit_room_action", {
-      p_room_id: room.id,
-      p_turn: Number(room.current_turn || battle.turn || 1),
-      p_action: action
-    });
-    if (submitError) setBattleError(submitError.message);
-    else await refreshRoom(room.id);
-    setActionBusy(false);
+  const [actionBusy,setActionBusy]=useState(false), [battleError,setBattleError]=useState(""), [menuTab,setMenuTab]=useState("fight");
+  const resolvingTurn=useRef(null), battle=room.battle_state, players=[...roomPlayers].sort((a,b)=>a.seat-b.seat);
+  const me=players.find(p=>p.user_id===userId), mySide=me?.seat===1?"left":"right", enemySide=mySide==="left"?"right":"left";
+  const own=battle?.[mySide], enemy=battle?.[enemySide], active=own?getActiveMember(own):null, opposing=enemy?getActiveMember(enemy):null;
+  const submitted=Boolean(room.pending_actions?.[userId]), submittedCount=Object.keys(room.pending_actions||{}).length, isHost=room.host_id===userId;
+  useEffect(()=>{
+    if(!isHost||room.status!=="active"||!battle||players.length!==2||submittedCount!==2)return;
+    const turn=Number(room.current_turn||battle.turn||1); if(resolvingTurn.current===turn)return; resolvingTurn.current=turn;
+    const left=room.pending_actions?.[players[0].user_id], right=room.pending_actions?.[players[1].user_id];
+    if(!left||!right){resolvingTurn.current=null;return;}
+    const next=resolveShowdownPvPTurn(battle,left,right); let alive=true;
+    (async()=>{const {error}=await supabase.rpc("es_advance_room_battle",{p_room_id:room.id,p_turn:turn,p_battle_state:next,p_finished:Boolean(next.finished)});
+      if(!alive)return; if(error){if(!String(error.message||"").toLowerCase().includes("already been resolved"))setBattleError(error.message);}
+      else{setBattleError("");setMenuTab("fight");await refreshRoom(room.id);} resolvingTurn.current=null;})();
+    return()=>{alive=false;};
+  },[isHost,room.id,room.status,room.current_turn,room.pending_actions,room.battle_state,submittedCount,players.length,players[0]?.user_id,players[1]?.user_id,refreshRoom]);
+  async function submitAction(action){
+    if(submitted||actionBusy||room.status!=="active")return;setActionBusy(true);setBattleError("");
+    const {error}=await supabase.rpc("es_submit_room_action",{p_room_id:room.id,p_turn:Number(room.current_turn||battle.turn||1),p_action:action});
+    if(error)setBattleError(error.message);else await refreshRoom(room.id);setActionBusy(false);
   }
-
-  if (!battle || !active || !opposing) return <div className="online-battle panel"><p>Preparing the shared battle…</p></div>;
-  const ownTeam = ownBattleSide.team || [];
-  const enemyTeam = opposingBattleSide.team || [];
-  const resultText = battle.finished ? (ownTeam.some(member => member.hp > 0) ? "Victory!" : "Defeat") : "";
-  return <div className="online-battle panel">
-    <div className="online-battle-header"><div><span className="eyebrow">LIVE FRIENDLY BATTLE</span><h2>Turn {battle.turn}</h2><p>{players[0]?.profile?.username || "Player 1"} vs {players[1]?.profile?.username || "Player 2"}</p></div><span className={room.status === "completed" ? "status-pill success" : "status-pill warning"}>{room.status === "completed" ? "COMPLETED" : "LIVE"}</span></div>
-    <div className="online-battle-field">
-      <div className="online-battle-active enemy"><div className="online-battle-eleon"><small>OPPONENT</small><b>{opposing.name}</b><span>{opposing.eleon.types?.join(" / ")}</span><div className="online-hp-track"><i style={{width: Math.max(0, opposing.hp / opposing.maxHp * 100) + "%"}}/></div><small>{opposing.hp} / {opposing.maxHp} HP</small></div>{opposing.eleon.sprite && <img src={opposing.eleon.sprite} alt={opposing.name}/>}</div>
-      <div className="online-battle-active own">{active.eleon.sprite && <img src={active.eleon.sprite} alt={active.name}/>}<div className="online-battle-eleon"><small>YOUR ELEON</small><b>{active.name}</b><span>{active.eleon.types?.join(" / ")}</span><div className="online-hp-track"><i style={{width: Math.max(0, active.hp / active.maxHp * 100) + "%"}}/></div><small>{active.hp} / {active.maxHp} HP</small></div></div>
+  if(!battle||!active||!opposing)return <div className="panel showdown-command"><p>Preparing the shared battle…</p></div>;
+  const hp=m=>Math.max(0,m.hp/Math.max(1,m.maxHp)*100), ownBench=own.team.map((m,index)=>({...m,index})).filter(m=>m.index!==own.activeIndex);
+  const enemyTeam=enemy.team||[], ownHazards=battle.hazards?.[mySide]||{}, enemyHazards=battle.hazards?.[enemySide]||{}, waiting=submitted||actionBusy;
+  const hazard=h=><>{(Number(h.caltrops)||0)>0&&<span className="battle-card-hazard caltrops-counter">✣ Caltrops <b>{h.caltrops}×</b></span>}{h.tripwire&&<span className="battle-card-hazard">⌁ Tripwire</span>}{h.poisonShards&&<span className="battle-card-hazard poison-counter">◆ Poison Shards</span>}</>;
+  const opponentName=players.find(p=>p.user_id!==userId)?.profile?.username||"OPPONENT";
+  const sideCard=(member,isEnemy,hazards)=><div className={"showdown-active-card"+(isEnemy?" enemy-information-hover":"")}><div className="showdown-card-top"><b>{member.name}</b><span>{isEnemy?opponentName:"YOUR ACTIVE ELEON"}</span></div><div className="showdown-hp-track"><i className={hp(member)<=20?"low":""} style={{width:hp(member)+"%"}}/></div><div className="showdown-hp-text">{member.hp} / {member.maxHp} HP · {hp(member).toFixed(1)}%</div><div className="battle-card-hazards">{hazard(hazards)}</div><div className="battle-stage-line">{member.passive&&<span className="passive-chip">ABILITY · {member.passive}</span>}{Object.entries(member.stages||{}).filter(([,v])=>v!==0).map(([key,value])=><span key={key}>{key.replace("magic","M. ")} {value>0?"+":""}{value}</span>)}{member.status&&<span className={"battle-status status-"+member.status.toLowerCase()}>{member.status.toUpperCase()}</span>}{member.heldItem&&<span className="battle-item">ITEM: {member.heldItem}</span>}</div><div className="showdown-types">{(member.eleon.types||[]).map(type=><span className={"type-chip type-"+type.toLowerCase()} key={type}>{type}</span>)}</div></div>;
+  return <div className="online-battle showdown-online-battle">
+    <div className="showdown-field arena-abyss"><div className="battlefield-label"><b>Online Arena</b>{battle.field?.terrain&&<span className="battlefield-condition-pill"><i aria-hidden="true"/> {battle.field.terrain}{battle.field.turns>0?" · "+battle.field.turns+" TURNS":" · ACTIVE"}</span>}</div><div className="arena-atmosphere atmosphere-abyss" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/></div>
+      <div className="showdown-side enemy-side">{sideCard(opposing,true,enemyHazards)}<div className="showdown-sprite enemy-sprite">{opposing.eleon.sprite?<img src={opposing.eleon.sprite} alt={opposing.name}/>:"?"}</div></div>
+      <div className="showdown-side player-side"><div className="showdown-sprite player-sprite">{active.eleon.sprite?<img src={active.eleon.sprite} alt={active.name}/>:"?"}</div>{sideCard(active,false,ownHazards)}</div>
     </div>
-    <div className="online-battle-rosters">
-      <div><small>YOUR TEAM</small>{ownTeam.map((member,index)=><div className="online-roster-member" key={member.name+index}><span>{member.name}</span><b>{member.hp}/{member.maxHp}</b></div>)}</div>
-      <div><small>OPPONENT TEAM</small>{enemyTeam.map((member,index)=><div className="online-roster-member" key={member.name+index}><span>{member.name}</span><b>{member.hp}/{member.maxHp}</b></div>)}</div>
+    <div className="battle-field-status"><span>FIELD CONDITION</span><b>{battle.field?.terrain??"Neutral"}</b>{battle.field?.turns>0&&<small>{battle.field.turns} turns remaining</small>}</div>
+    <div className="showdown-team-strip"><div><small>YOUR TEAM</small>{own.team.map((m,i)=><div className={"team-chip "+(m.hp<=0?"fainted":i===own.activeIndex?"active":"")} key={m.eleon.id||m.name+i}><span className="team-chip-art">{m.eleon.sprite?<img src={m.eleon.sprite} alt=""/>:"?"}</span><span className="team-chip-name">{m.eleon.name||m.name}</span><i><b style={{width:hp(m)+"%"}}/></i></div>)}</div><div><small>OPPONENT TEAM</small>{enemyTeam.map((m,i)=><div className={"team-chip "+(m.hp<=0?"fainted":i===enemy.activeIndex?"active":"")} key={m.eleon.id||m.name+i}><span className="team-chip-art">{m.eleon.sprite?<img src={m.eleon.sprite} alt=""/>:"?"}</span><span className="team-chip-name">{m.eleon.name||m.name}</span><i><b style={{width:hp(m)+"%"}}/></i></div>)}</div></div>
+    <div className="showdown-command panel"><div className="showdown-command-head"><div><span className="eyebrow">TURN {battle.turn}</span><h3>{battle.finished?"Battle over":battle.needsSwitch?"Choose a replacement!":"What will "+active.name+" do?"}</h3></div><span className="command-hint">{battle.finished?"Match complete":battle.needsSwitch?"Your active Eleon fainted":submitted?"Action submitted · waiting for opponent":submittedCount?"Opponent has submitted":"Choose one action this turn"}</span></div>
+      {!battle.finished&&!battle.needsSwitch&&<div className="battle-menu-tabs"><button className={menuTab==="fight"?"selected":""} onClick={()=>setMenuTab("fight")}>FIGHT</button><button className={menuTab==="eleons"?"selected":""} onClick={()=>setMenuTab("eleons")}>ELEONS</button></div>}
+      {!battle.finished&&!battle.needsSwitch&&menuTab==="fight"&&<div className="showdown-moves">{active.moves.map((m,i)=><button key={m.name+i} data-type={(m.type||"Basic").toLowerCase().replace(/[^a-z0-9]+/g,"-")} className="showdown-move" title={m.effect||m.name} disabled={waiting||m.pp<=0} onClick={()=>submitAction({type:"move",move:m.name})}><b>{m.name}</b><span>{m.type} · {m.category}</span><small>{m.category==="status"?"STATUS":"POWER "+(m.power??"—")} · ACC {m.accuracy??"—"} · PP {m.pp}/{m.maxPp}</small>{m.effect&&<em className="move-effect-preview">{m.effect}</em>}</button>)}</div>}
+      {!battle.finished&&!battle.needsSwitch&&menuTab==="eleons"&&<div className="showdown-switches eleons-switch-panel"><b>CHOOSE AN ELEON</b>{ownBench.map(m=><button className="battle-switch-card" key={m.index} disabled={waiting||m.hp<=0} onClick={()=>submitAction({type:"switch",index:m.index})}><span className="battle-switch-art">{m.eleon.sprite?<img src={m.eleon.sprite} alt=""/>:"?"}</span><span className="battle-switch-info"><strong>{m.name}</strong><small>{m.hp<=0?"FAINTED":m.hp+"/"+m.maxHp+" HP"}</small><i><em style={{width:hp(m)+"%"}}/></i><span className="battle-switch-types">{(m.eleon.types||[]).map(t=><b className={"type-chip type-"+t.toLowerCase()} key={t}>{t}</b>)}</span></span></button>)}</div>}
+      {battle.needsSwitch&&!battle.finished&&<div className="forced-switch-list">{ownBench.filter(m=>m.hp>0).map(m=><button key={m.index} className="btn secondary forced-switch-card" disabled={waiting} onClick={()=>submitAction({type:"switch",index:m.index})}><span className="forced-switch-art">{m.eleon.sprite?<img src={m.eleon.sprite} alt=""/>:"?"}</span><span className="forced-switch-info"><b>Send out {m.name}</b><small>{m.hp} / {m.maxHp} HP</small><i><em style={{width:hp(m)+"%"}}/></i><small>{(m.eleon.types||[]).join(" / ")}</small></span></button>)}</div>}
+      {battle.finished&&<div className="online-battle-result"><b>{own.team.some(m=>m.hp>0)?"Victory!":"Defeat"}</b></div>}
+      {submitted&&!battle.finished&&<div className="notice">Your action is locked in. The turn resolves when your opponent submits.</div>}{battleError&&<div className="online-feedback error">{battleError}</div>}
     </div>
-    {battle.finished || room.status === "completed" ? <div className="online-battle-result"><Trophy/><b>{resultText || "Battle complete"}</b></div> : <div className="online-battle-controls">
-      <div className="online-battle-control-head"><b>{submitted ? "Action submitted" : "Choose your action"}</b><span>{submitted ? "Waiting for opponent…" : submittedCount ? "Opponent has submitted" : "Both players choose once per turn"}</span></div>
-      <div className="online-move-grid">{active.moves.map((item,index)=><button key={item.name+index} className="online-move-button" disabled={submitted || actionBusy || item.pp <= 0} onClick={()=>submitAction({type:"move",move:item.name})}><b>{item.name}</b><span>{item.type} · {item.category}</span><small>{item.pp}/{item.maxPp} PP</small></button>)}</div>
-      <div className="online-switch-row"><span><ArrowLeftRight size={14}/> SWITCH ELEON</span>{ownTeam.map((member,index)=>index!==ownBattleSide.activeIndex && <button key={member.name+index} disabled={submitted || actionBusy || member.hp<=0} onClick={()=>submitAction({type:"switch",index})}>{member.name} · {member.hp} HP</button>)}</div>
-      {battleError && <div className="online-feedback error">{battleError}</div>}
-    </div>}
-    <div className="online-battle-log"><small>BATTLE LOG</small>{(battle.log || []).slice(-7).map((line,index)=><p key={index}>{line}</p>)}</div>
+    <div className="panel battle-log"><div className="panel-title"><span>BATTLE LOG</span><span>LIVE · TURN {battle.turn}</span></div><div className="battle-log-scroll">{(battle.log||[]).slice(-12).map((line,i)=><p key={i} className={i===Math.min(11,(battle.log||[]).length-1)?"latest":""}>{line}</p>)}</div></div>
   </div>;
 }
-
 export default OnlinePlay;

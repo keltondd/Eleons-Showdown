@@ -1676,3 +1676,21 @@
  .showdown-move,.team-chip,.showdown-hp-track i,.team-chip i b{transition:none!important}
  .battle-hit img,.battle-attack img,.battle-faint img,.battle-switch-in img{animation:none!important}
 }
+
+
+/* Battle layout correction: keep roster cards readable and HP panels above sprites. */
+.showdown-side{flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important}
+.showdown-side .showdown-active-card{order:0!important;position:relative!important;z-index:5!important;width:min(100%,340px)!important}
+.showdown-side .showdown-sprite{order:1!important;position:relative!important;z-index:2!important}
+.showdown-side.enemy-side,.showdown-side.player-side{margin:8px 0!important}
+.showdown-field{isolation:isolate;overflow:visible!important}
+.showdown-field:before,.showdown-field:after{pointer-events:none}
+.showdown-team-strip{position:relative!important;z-index:6!important;min-width:0;overflow:visible!important}
+.showdown-team-strip>div{position:relative;z-index:1;min-width:0;overflow:visible!important}
+.showdown-team-strip>div:last-child{z-index:3}
+.showdown-team-strip .team-chip{position:relative;z-index:1;min-width:0}
+.showdown-command{position:relative;z-index:2;min-width:0}
+@media(max-width:600px){
+ .showdown-side .showdown-active-card{width:min(92%,340px)!important}
+ .showdown-side .showdown-sprite{margin-top:0!important}
+}

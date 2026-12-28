@@ -673,3 +673,42 @@ test("Clear Landing removes all entry hazards from the user's side", () => {
   const next = resolveShowdownTurn(battle, { type: "move", move: "Clear Landing" }, 50, 1, () => 0.99);
   assert.deepEqual(next.hazards.left, { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false });
 });
+
+test("Thermal Shield blocks the next Fire attack", () => {
+  const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000, magicDefense: 9999 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Fireball"] }], [{ eleon: defender, moves: ["Thermal Shield", "Bulk"] }]);
+  const shielded = resolveShowdownTurn(battle, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
+  assert.equal(shielded.right.team[0].thermalShieldTurns, 1);
+  const before = shielded.right.team[0].hp;
+  shielded.right.team[0].moves[0].pp = 0;
+  const blocked = resolveShowdownTurn(shielded, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
+  assert.equal(blocked.right.team[0].hp, before);
+  assert.equal(blocked.right.team[0].thermalShieldTurns, 0);
+});
+
+test("Wind Barrier blocks one opposing priority attack", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000, defense: 9999 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Pixie Prance"] }], [{ eleon: defender, moves: ["Wind Barrier", "Bulk"] }]);
+  const barrier = resolveShowdownTurn(battle, { type: "move", move: "Pixie Prance" }, 50, 1, () => 0.99);
+  assert.equal(barrier.hazards.left.windBarrier, true);
+  const before = barrier.left.team[0].hp;
+  barrier.right.team[0].moves[0].pp = 0;
+  const blocked = resolveShowdownTurn(barrier, { type: "move", move: "Pixie Prance" }, 50, 1, () => 0.99);
+  assert.equal(blocked.left.team[0].hp, before);
+  assert.equal(blocked.hazards.left.windBarrier, false);
+});
+
+test("Devastation destroys active protective barriers", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Devastation"] }], [cascub]);
+  battle.right.team[0].shieldTurns = 1;
+  battle.right.team[0].magicShieldTurns = 1;
+  battle.right.team[0].thermalShieldTurns = 1;
+  battle.hazards.right.windBarrier = true;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Devastation" }, 50, 1, () => 0.99);
+  assert.equal(next.right.team[0].shieldTurns, 0);
+  assert.equal(next.right.team[0].magicShieldTurns, 0);
+  assert.equal(next.right.team[0].thermalShieldTurns, 0);
+  assert.equal(next.hazards.right.windBarrier, false);
+});

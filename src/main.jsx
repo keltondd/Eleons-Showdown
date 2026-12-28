@@ -92,7 +92,7 @@ function App() {
 
   function changePage(id) { setPage(id); setMobileNav(false); }
   function updateSlot(slot, eleon) {
-    setTeam(old => old.map(s => s.slot === slot ? { ...s, eleon } : s));
+    setTeam(old => old.map(s => s.slot === slot ? { ...s, eleon, moves: s.eleon?.id === eleon?.id ? (s.moves ?? []) : [] } : s));
     setEditingSlot(null);
   }
   function updateMoveset(slotNumber, moveIndex, moveName) {

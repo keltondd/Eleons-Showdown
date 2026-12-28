@@ -1321,3 +1321,11 @@
 .battle-setup-action{display:flex;align-items:center}
 .battle-setup-warning{margin-top:10px;border-color:#80633b;color:#f0d5a6}
 .battle-setup-warning .text-button{margin-left:8px}
+
+.calc-incoming-panel{margin-top:18px;padding:18px}
+.calc-incoming-note{color:var(--muted,#9aa3b2);font-size:12px;margin:8px 0 12px}
+.calc-incoming-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.calc-incoming-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:10px;background:rgba(255,255,255,.025)}
+.calc-incoming-row>div{display:grid;gap:3px;min-width:0}
+.calc-incoming-row small{color:var(--muted,#9aa3b2);font-size:11px}
+.calc-incoming-row strong{white-space:nowrap;color:var(--accent,#f0a35b);font-size:14px;font-variant-numeric:tabular-nums}

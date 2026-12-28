@@ -385,7 +385,7 @@ test("Hydro Absorber absorbs Water skills and restores HP", () => {
   battle.right.team[0].hp -= 30;
   const before = battle.right.team[0].hp;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Water Ball" }, 50, 1, () => 0.99);
-  assert.ok(next.right.team[0].hp > before);
+  assert.equal(next.right.team[0].hp, Math.min(next.right.team[0].maxHp, before + Math.floor(next.right.team[0].maxHp / 4)));
   assert.ok(next.log.some(line => line.includes("absorbed Water")));
 });
 
@@ -420,4 +420,58 @@ test("Firepower converts Basic skills to Fire and boosts their damage", () => {
   const next = resolveShowdownTurn(battle, { type: "move", move: "Body Bash" }, 50, 1, () => 0.99);
   assert.ok(next.right.team[0].hp < before);
   assert.ok(next.log.some(line => line.includes("Firepower")));
+});
+
+test("Solid reduces super-effective damage by 25 percent", () => {
+  const fast = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
+  const normalBattle = createShowdownBattle([{ eleon: fast, moves: ["Fireball"] }], [vinuki]);
+  const solidBattle = createShowdownBattle([{ eleon: fast, moves: ["Fireball"] }], [{ ...vinuki, passive: "Solid" }]);
+  const normalBefore = normalBattle.right.team[0].hp;
+  const solidBefore = solidBattle.right.team[0].hp;
+  const normal = resolveShowdownTurn(normalBattle, { type: "move", move: "Fireball" }, 50, 1, () => 0);
+  const solid = resolveShowdownTurn(solidBattle, { type: "move", move: "Fireball" }, 50, 1, () => 0);
+  assert.ok(solidBefore - solid.right.team[0].hp < normalBefore - normal.right.team[0].hp);
+});
+
+test("Arcane Veil prevents residual Poison and Leech Seed damage", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Bulk"] }], [cascub]);
+  const member = battle.left.team[0];
+  member.passive = "Arcane Veil";
+  member.status = "Poison";
+  member.leechSeededBy = "right";
+  const before = member.hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0.99);
+  assert.equal(next.left.team[0].hp, before);
+});
+
+test("Extremophile ignores Burning battlefield damage", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Bulk"] }], [cascub]);
+  battle.left.team[0].passive = "Extremophile";
+  battle.field = { terrain: "Burning", turns: 3 };
+  const before = battle.left.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0.99);
+  assert.equal(next.left.team[0].hp, before);
+});
+
+test("Nature Pulse doubles its power on Overgrown terrain", () => {
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const normal = createShowdownBattle([{ eleon: fast, moves: ["Nature Pulse"] }], [{ ...cascub, types: ["Basic"] }]);
+  const overgrown = createShowdownBattle([{ eleon: fast, moves: ["Nature Pulse"] }], [{ ...cascub, types: ["Basic"] }]);
+  overgrown.field = { terrain: "Overgrown", turns: 5 };
+  const normalBefore = normal.right.team[0].hp;
+  const fieldBefore = overgrown.right.team[0].hp;
+  const normalNext = resolveShowdownTurn(normal, { type: "move", move: "Nature Pulse" }, 50, 1, () => 0.99);
+  const fieldNext = resolveShowdownTurn(overgrown, { type: "move", move: "Nature Pulse" }, 50, 1, () => 0.99);
+  assert.ok(fieldBefore - fieldNext.right.team[0].hp > normalBefore - normalNext.right.team[0].hp);
+});
+
+test("Thousand Cuts doubles its power each time the user repeats it", () => {
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const durable = { ...cascub, baseStats: { ...cascub.baseStats, hp: 8000, defense: 9999 } };
+  const battle = createShowdownBattle([{ eleon: fast, moves: ["Thousand Cuts"] }], [durable]);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Thousand Cuts" }, 50, 1, () => 0.99);
+  const firstDamage = battle.right.team[0].hp - first.right.team[0].hp;
+  const second = resolveShowdownTurn(first, { type: "move", move: "Thousand Cuts" }, 50, 1, () => 0.99);
+  const secondDamage = first.right.team[0].hp - second.right.team[0].hp;
+  assert.ok(secondDamage > firstDamage);
 });

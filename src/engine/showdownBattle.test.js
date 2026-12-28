@@ -803,3 +803,25 @@ test("Fairy Swarm charges for one turn before attacking", () => {
   const second = resolveShowdownTurn(first, { type: "move", move: "Fairy Swarm" }, 50, 1, () => 0);
   assert.ok(second.right.team[0].hp < before);
 });
+
+test("Drowsy Spell makes the target fall asleep on its next action", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Drowsy Spell"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  const drowsy = resolveShowdownTurn(battle, { type: "move", move: "Drowsy Spell" }, 50, 1, () => 0.99);
+  assert.equal(drowsy.right.team[0].sleepyTurns, 1);
+  const next = resolveShowdownTurn(drowsy, { type: "move", move: "Drowsy Spell" }, 50, 1, () => 0.99);
+  assert.equal(next.right.team[0].status, "Sleep");
+  assert.ok(next.log.some(line => line.includes("is asleep and cannot move")));
+});
+
+test("Deluge Heal restores more HP on Flooded terrain", () => {
+  const user = { ...vinuki, baseStats: { ...vinuki.baseStats, hp: 100, speed: 999 } };
+  const normal = createShowdownBattle([{ eleon: user, moves: ["Deluge Heal"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
+  normal.left.team[0].hp = 10;
+  const flooded = structuredClone(normal);
+  flooded.field = { terrain: "Flooded", turns: 4 };
+  const normalNext = resolveShowdownTurn(normal, { type: "move", move: "Deluge Heal" }, 50, 1, () => 0.99);
+  const floodedNext = resolveShowdownTurn(flooded, { type: "move", move: "Deluge Heal" }, 50, 1, () => 0.99);
+  assert.ok(floodedNext.left.team[0].hp - 10 > normalNext.left.team[0].hp - 10);
+});

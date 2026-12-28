@@ -124,7 +124,7 @@ test("Hydrate absorbs Water moves and restores HP", () => {
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Foam"] }], [defender]);
   battle.right.team[0].hp = 30;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Foam" }, 50, 1, () => 0.99);
-  assert.ok(next.right.team[0].hp > 30);
+  assert.ok(next.right.team[0].hp > 30, next.log.join("\n"));
   assert.ok(next.log.some(line => line.includes("Hydrate absorbed Water")));
 });
 
@@ -133,7 +133,7 @@ test("Last Stand leaves a full-health Eleon at one HP instead of fainting", () =
   const defender = { ...cascub, passive: "Last Stand", baseStats: { ...cascub.baseStats, hp: 20, magicDefense: 1 } };
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Mini Fireball"] }], [defender]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Mini Fireball" }, 50, 1, () => 0.99);
-  assert.equal(next.right.team[0].hp, 1);
+  assert.equal(next.right.team[0].hp, 1, next.log.join("\n"));
   assert.ok(next.log.some(line => line.includes("Last Stand")));
 });
 
@@ -211,7 +211,7 @@ test("Sound Veil blocks sound-based skills", () => {
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Shriek"] }], [defender]);
   const before = battle.right.team[0].hp;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Shriek" }, 50, 1, () => 0.99);
-  assert.equal(next.right.team[0].hp, before);
+  assert.equal(next.right.team[0].hp, before, next.log.join("\n"));
   assert.ok(next.log.some(line => line.includes("Sound Veil nullified")));
 });
 

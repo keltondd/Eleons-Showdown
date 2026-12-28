@@ -71,7 +71,7 @@
     {
       "name": "Emergency Rations",
       "effect": "Once per battle, prevents item removal or restores a consumed item.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Empathy",
@@ -286,7 +286,7 @@
     {
       "name": "Snatcher",
       "effect": "Can steal an opponent's item on contact if it has no item.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Snowfall",

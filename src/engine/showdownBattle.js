@@ -193,16 +193,17 @@ function applyRecordedEffect(state, actor, target, move) {
   const effect = String(move.effect ?? "");
   if (!effect) return;
   let matched = /Taunts the target for \d+ turns|burn|paralyz|poison|freeze|sleep|panic/i.test(effect);
+  const sourceFor = recipient => recipient === target && recipient !== actor ? move.name + " from opponent" : move.name;
   if (/lowers the Attack of all opposing Eleons by 1 tier/i.test(effect)) {
-    applyStatChange(state, target, "Attack", -1, move.name);
+    applyStatChange(state, target, "Attack", -1, sourceFor(target));
     matched = true;
   }
   const multiStat = effect.match(/(Raises|Lowers) (?:(?:the user's|the target's|an opponent's) )?(Attack|Defense|Magic Attack|Magic Defense|Speed) and (Attack|Defense|Magic Attack|Magic Defense|Speed) by (\d+)/i);
   if (multiStat) {
     const recipient = /user's|its|their/i.test(effect) || /^Raises/i.test(effect) ? actor : target;
     const amount = (multiStat[1].toLowerCase() === "raises" ? 1 : -1) * Number(multiStat[4]);
-    matched = applyStatChange(state, recipient, multiStat[2], amount, move.name) || matched;
-    matched = applyStatChange(state, recipient, multiStat[3], amount, move.name) || matched;
+    matched = applyStatChange(state, recipient, multiStat[2], amount, sourceFor(recipient)) || matched;
+    matched = applyStatChange(state, recipient, multiStat[3], amount, sourceFor(recipient)) || matched;
   }
   if (/(?:sharply raises? (?:both )?Attack stats|raises? (?:both )?Attack and Magic Attack sharply)/i.test(effect)) {
     applyStatChange(state, actor, "Attack", 2, move.name);
@@ -224,7 +225,7 @@ function applyRecordedEffect(state, actor, target, move) {
       state.log.push(`${recipient.name}'s Accuracy changed!`);
       matched = true;
     } else {
-      matched = applyStatChange(state, recipient, statChange[2], (statChange[1].toLowerCase() === "raises" ? 1 : -1) * Number(statChange[3]), move.name) || matched;
+      matched = applyStatChange(state, recipient, statChange[2], (statChange[1].toLowerCase() === "raises" ? 1 : -1) * Number(statChange[3]), sourceFor(recipient)) || matched;
     }
   }
   let heal = effect.match(/(?:heals?|restores?|recovers?) (?:the user by |the user |an ally by |the target by )?(half|one third|25%|50%|95%) of (?:the user's |its |an ally's |the target's )?max(?:imum)? (?:HP|Health)/i) || (effect.includes("1/3") ? [effect, "one third"] : effect.includes("1/4") ? [effect, "25%"] : effect.includes("1/2") ? [effect, "half"] : null);

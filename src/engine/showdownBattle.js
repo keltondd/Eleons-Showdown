@@ -118,7 +118,6 @@ function activateEntryPassive(state, member) {
     state.field = { terrain, turns: 5 };
     state.log.push(member.name + "'s " + passive + " made the battlefield " + terrain + " for 5 turns!");
   }
-  const opponent = state[side === "left" ? "right" : "left"].team[state[side === "left" ? "right" : "left"].activeIndex];
   if (passive === "Menacing" && opponent) applyStatChange(state, opponent, "Attack", -1, passive);
   if (passive === "Unnerving" && opponent) applyStatChange(state, opponent, "Magic Attack", -1, passive);
 }

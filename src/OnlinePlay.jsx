@@ -259,11 +259,11 @@ function OnlinePlay({ team, teamName }) {
     setBusy(true); setError("");
     const roster = Array.isArray(mySeat.team) ? mySeat.team : [];
     const leadIndex = Math.max(0, Math.min(selectedLeadIndex, roster.length - 1));
-    const selectedLead = roster[leadIndex];
-    const orderedTeam = ready && selectedLead ? [selectedLead, ...roster.filter((_, index) => index !== leadIndex)] : roster;
-    const { error: readyError } = await supabase.from("es_room_players")
-      .update(ready ? { ready: true, team: orderedTeam } : { ready: false })
-      .eq("room_id", room.id).eq("user_id", session.user.id);
+    const { error: readyError } = await supabase.rpc("es_set_room_lead", {
+      p_room_id: room.id,
+      p_lead_index: leadIndex,
+      p_ready: ready
+    });
     if (readyError) setError(readyError.message);
     else { if (ready) setSelectedLeadIndex(0); await refreshRoom(room.id); }
     setBusy(false);

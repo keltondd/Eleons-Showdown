@@ -884,3 +884,12 @@ test("Cultivate creates Overgrown terrain for five turns", () => {
   assert.equal(next.field.turns, 5);
   assert.ok(next.log.some(line => line.includes("made the battlefield Overgrown")));
 });
+
+
+test("Concentration raises Accuracy and Allure lowers opposing Accuracy", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Concentration", "Allure"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
+  const focused = resolveShowdownTurn(battle, { type: "move", move: "Concentration" }, 50, 1, () => 0);
+  assert.equal(focused.left.team[0].stages.accuracy, 2);
+  const lowered = resolveShowdownTurn(focused, { type: "move", move: "Allure" }, 50, 1, () => 0);
+  assert.equal(lowered.right.team[0].stages.accuracy, -1);
+});

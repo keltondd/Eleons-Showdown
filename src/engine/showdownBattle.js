@@ -61,11 +61,14 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
 function activateEntryPassive(state, member) {
   const passive = member?.passive;
   const terrain = passive === "Flowerfall" ? "Overgrown" : passive === "Rainfall" ? "Flooded" : passive === "Ashfall" ? "Burning" : passive === "Snowfall" ? "Icy" : null;
-  if (terrain) {
+  const side = state.left.team.includes(member) ? "left" : "right";
+  if (passive === "Gale Storm") {
+    state.field = { terrain: "Gale Storm", turns: 0, sourceSide: side };
+    state.log.push(member.name + "'s Gale Storm empowered Air skills and blocked priority attacks!");
+  } else if (terrain) {
     state.field = { terrain, turns: 5 };
     state.log.push(member.name + "'s " + passive + " made the battlefield " + terrain + " for 5 turns!");
   }
-  const side = state.left.team.includes(member) ? "left" : "right";
   const opponent = state[side === "left" ? "right" : "left"].team[state[side === "left" ? "right" : "left"].activeIndex];
   if (passive === "Menacing" && opponent) applyStatChange(state, opponent, "Attack", -1, passive);
   if (passive === "Unnerving" && opponent) applyStatChange(state, opponent, "Magic Attack", -1, passive);
@@ -90,6 +93,10 @@ function stageStat(member, key, field = null) {
 }
 
 function applyStatChange(state, member, statLabel, amount, source) {
+  if (member.passive === "Agile" && String(statLabel).toLowerCase() === "speed" && amount < 0) {
+    state.log.push(member.name + "'s Agile prevented its Speed from falling!");
+    return true;
+  }
   if (member.passive === "Unflappable" && amount < 0) {
     state.log.push(member.name + "'s Unflappable prevented the stat drop!");
     return true;
@@ -208,6 +215,10 @@ function applyRecordedEffect(state, actor, target, move) {
 
 
 function applyAilment(state, target, ailment, source) {
+  if (target.passive === "Agile" && ailment === "Stun") {
+    state.log.push(target.name + "'s Agile prevented Paralysis!");
+    return false;
+  }
   if (target.status) {
     state.log.push(target.name + " is already affected by " + target.status + ".");
     return false;
@@ -263,7 +274,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const target = state[targetSide].team[state[targetSide].activeIndex];
   if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || move.pp <= 0) return;
   move.pp -= 1;
-  const soundMove = move.sound === true || /shriek|bellow|resonant|stridulation|eerie aura|hiss|howl|wail/i.test(move.name);
+  const soundMove = move.sound === true || /shriek|bellow|resonant|stridulation|eerie aura|hiss|howl|wail|melodic burst|furious roar/i.test(move.name);
   if (target.passive === "Sound Veil" && soundMove) {
     state.log.push(target.name + "'s Sound Veil nullified the sound skill!");
     return;
@@ -320,7 +331,13 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const effectiveAccuracy = Math.max(30, accuracy - (target.passive === "Captivating" ? 10 : 0));
   const readjusted = actor.passive === "Readjust" && actor.lastMove === move.name && actor.lastMoveMissed;
   const pointBlank = actor.passive === "Point Blank" && move.category === "special";
-  if (accuracy > 0 && !pointBlank && !readjusted && rng() * 100 >= Math.min(100, effectiveAccuracy * accuracyMultiplier)) {
+  const galeAccuracy = actor.passive === "Gale Storm" && move.type === "Air";
+  const protectedByGale = state.field?.terrain === "Gale Storm" && state.field.sourceSide === targetSide && movePriorityValue(move) > 0;
+  if (protectedByGale) {
+    state.log.push(target.name + " was protected from the priority skill by Gale Storm!");
+    return;
+  }
+  if (accuracy > 0 && !pointBlank && !galeAccuracy && !readjusted && rng() * 100 >= Math.min(100, effectiveAccuracy * accuracyMultiplier)) {
     actor.lastMove = move.name;
     actor.lastMoveMissed = true;
     state.log.push(`${actor.name} used ${move.name}, but it missed!`);
@@ -355,6 +372,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const defense = stageStat(target, special ? "magicDefense" : "defense");
   if (actor.passive === "Floromancy" && special && state.field?.terrain === "Overgrown") attack *= 1.3;
   if (actor.passive === "Thermal Power" && !special && state.field?.terrain === "Burning") attack *= 1.3;
+  if (actor.passive === "Gale Storm" && move.type === "Air") attack *= 1.5;
   if (actor.passive === "Incendiary" && move.type === "Fire") attack *= actor.incendiaryBoost ?? 1;
   const criticalChance = /high critical-hit chance/i.test(move.effect ?? "") ? 0.25 : 1 / 24;
   const critical = rng() < criticalChance;

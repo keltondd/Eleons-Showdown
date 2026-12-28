@@ -2642,3 +2642,110 @@
  .page:has(>.showdown-field)>.opponent-team-strip .opponent-damage-calc {grid-column:1/-1!important}
  .battle-move-callout {max-width:48%!important;font-size:10px!important;padding:7px 9px!important}
 }
+
+
+/* Online battles use the same two-column Battle Lab layout:
+   arena above move selection; opponent roster above the live log. */
+@media(min-width:901px) {
+  .online-battle.showdown-online-battle {
+    display:grid!important;
+    grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr)!important;
+    grid-template-rows:minmax(350px,auto) auto minmax(320px,1fr)!important;
+    gap:14px!important;
+    align-items:stretch!important;
+    min-height:calc(100vh - 100px)!important;
+    width:100%!important;
+  }
+  .online-battle.showdown-online-battle>.showdown-field {
+    grid-column:1!important;grid-row:1!important;
+    min-width:0!important;width:100%!important;
+    min-height:350px!important;height:100%!important;
+    margin:0!important;
+  }
+  .online-battle.showdown-online-battle>.showdown-command {
+    grid-column:1!important;grid-row:2!important;
+    min-width:0!important;width:100%!important;
+    height:auto!important;min-height:0!important;
+    align-self:start!important;margin:0!important;
+    display:flex!important;flex-direction:column!important;gap:12px!important;
+  }
+  .online-battle.showdown-online-battle>.battle-field-status {
+    grid-column:1!important;grid-row:3!important;
+    min-width:0!important;width:100%!important;
+    margin:0!important;
+  }
+  .online-battle.showdown-online-battle>.showdown-team-strip {
+    grid-column:1!important;grid-row:4!important;
+    min-width:0!important;width:100%!important;margin:0!important;
+  }
+  .online-battle.showdown-online-battle>.opponent-team-strip {
+    grid-column:2!important;grid-row:1!important;
+    min-width:0!important;width:100%!important;
+    margin:0!important;align-self:stretch!important;
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    align-content:start!important;gap:8px!important;
+    padding:12px!important;border:1px solid #34485b!important;
+    border-radius:12px!important;background:#172536!important;
+  }
+  .online-battle.showdown-online-battle>.opponent-team-strip>small {
+    grid-column:1/-1!important;color:#a9bfce!important;
+    font-size:9px!important;font-weight:800!important;letter-spacing:.12em!important;
+  }
+  .online-battle.showdown-online-battle>.battle-log {
+    grid-column:2!important;grid-row:2 / span 3!important;
+    min-width:0!important;width:100%!important;
+    min-height:320px!important;height:100%!important;
+    max-height:none!important;display:flex!important;
+    flex-direction:column!important;align-self:stretch!important;
+    margin:0!important;overflow:hidden!important;
+  }
+  .online-battle.showdown-online-battle>.battle-log .battle-log-scroll {
+    flex:1 1 auto!important;min-height:0!important;
+    max-height:none!important;overflow-y:auto!important;
+  }
+}
+.online-battle.showdown-online-battle .showdown-command .showdown-moves {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;width:100%!important;min-width:0!important;
+}
+.online-battle.showdown-online-battle .showdown-command .showdown-move {
+  width:100%!important;min-width:0!important;min-height:92px!important;
+  height:auto!important;white-space:normal!important;overflow-wrap:anywhere!important;
+}
+.online-battle.showdown-online-battle .showdown-team-strip,
+.online-battle.showdown-online-battle .opponent-team-strip,
+.online-battle.showdown-online-battle .battle-field-status {
+  position:relative!important;inset:auto!important;height:auto!important;
+}
+.online-battle.showdown-online-battle .battle-log-heading {
+  display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:12px!important;
+}
+@media(max-width:900px) {
+  .online-battle.showdown-online-battle {
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;min-height:0!important;gap:12px!important;
+  }
+  .online-battle.showdown-online-battle>.showdown-field,
+  .online-battle.showdown-online-battle>.showdown-command,
+  .online-battle.showdown-online-battle>.battle-field-status,
+  .online-battle.showdown-online-battle>.showdown-team-strip,
+  .online-battle.showdown-online-battle>.opponent-team-strip,
+  .online-battle.showdown-online-battle>.battle-log {
+    position:relative!important;inset:auto!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;grid-column:auto!important;grid-row:auto!important;
+    margin:0!important;
+  }
+  .online-battle.showdown-online-battle>.showdown-field {min-height:340px!important}
+  .online-battle.showdown-online-battle>.opponent-team-strip {
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:7px!important;
+  }
+  .online-battle.showdown-online-battle>.battle-log {min-height:260px!important}
+  .online-battle.showdown-online-battle>.battle-log .battle-log-scroll {max-height:220px!important}
+}
+@media(max-width:480px) {
+  .online-battle.showdown-online-battle .showdown-command .showdown-moves {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .online-battle.showdown-online-battle>.opponent-team-strip {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}

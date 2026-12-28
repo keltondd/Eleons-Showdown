@@ -3272,8 +3272,8 @@
         "speed": 75
       },
       "baseStatTotal": 526,
-      "passive": "Mastery",
-      "hiddenPassive": "Crystal Clear",
+      "passive": "Crystal Clear",
+      "hiddenPassive": "",
       "learnset": [],
       "source": "https://eleon.wiki/database/eleons/durgeode",
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
@@ -3608,8 +3608,8 @@
         "speed": 76
       },
       "baseStatTotal": 526,
-      "passive": "Resentment",
-      "hiddenPassive": "Crystal Clear",
+      "passive": "Crystal Clear",
+      "hiddenPassive": "",
       "source": "https://eleon.wiki/base-stats/",
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
       "dataStatus": "community-recorded-variant"
@@ -3632,7 +3632,7 @@
         "speed": 76
       },
       "baseStatTotal": 526,
-      "passive": "Cheerful",
+      "passive": "Crystal Clear",
       "hiddenPassive": "",
       "source": "https://eleon.wiki/base-stats/",
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
@@ -3656,7 +3656,7 @@
         "speed": 165
       },
       "baseStatTotal": 526,
-      "passive": "Incompatible",
+      "passive": "Crystal Clear",
       "hiddenPassive": "",
       "source": "https://eleon.wiki/base-stats/",
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
@@ -3680,8 +3680,8 @@
         "speed": 35
       },
       "baseStatTotal": 526,
-      "passive": "Empathy",
-      "hiddenPassive": "Crystal Clear",
+      "passive": "Crystal Clear",
+      "hiddenPassive": "",
       "source": "https://eleon.wiki/base-stats/",
       "sprite": "https://eleon.wiki/images/db/thumbs/eleons/durgeode.webp",
       "dataStatus": "community-recorded-variant"

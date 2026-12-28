@@ -3298,5 +3298,27 @@
     "effect": "",
     "source": "https://bloxinformer.com/wikis/eleons/skills/",
     "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Dusty Surge",
+    "type": "Earth",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100,
+    "uses": 20,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Sap Siphon",
+    "type": "Flora",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 100,
+    "uses": 15,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
   }
 ]

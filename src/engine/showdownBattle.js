@@ -364,6 +364,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
       applyAilment(state, actor, "Sleep", move.name);
       return;
     }
+    if (/drains? 1\/16 of (?:the opposing|opposing) Eleons'? maximum Health each turn/i.test(move.effect ?? "")) {
+      target.leechSeededBy = actorSide;
+      state.log.push(target.name + " was seeded and will lose HP each turn!");
+    }
     const taunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\d+) turns|(?:Aggravated for) (\d+) turns/i);
     if (taunt) { target.tauntTurns = Number(taunt[1] ?? taunt[2]) + 1; state.log.push(target.name + " was taunted!"); }
     const effectText = String(move.effect ?? "");

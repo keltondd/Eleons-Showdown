@@ -44,8 +44,18 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
     turn: 1,
     finished: false,
     needsSwitch: false,
+    field: { terrain: null, turns: 0 },
     log: [`Battle started! ${left.length} vs ${right.length}. ${left[0].name} entered the battle!`, `The opposing ${right[0].name} appeared!`]
   };
+}
+
+
+function activateEntryPassive(state, member) {
+  const passive = member?.passive;
+  const terrain = passive === "Flowerfall" ? "Overgrown" : passive === "Rainfall" ? "Flooded" : passive === "Ashfall" ? "Burning" : null;
+  if (!terrain) return;
+  state.field = { terrain, turns: 5 };
+  state.log.push(member.name + "'s " + passive + " made the battlefield " + terrain + " for 5 turns!");
 }
 
 const STAT_KEYS = {
@@ -58,9 +68,11 @@ function stageMultiplier(stage) {
   return value >= 0 ? (2 + value) / 2 : 2 / (2 - value);
 }
 
-function stageStat(member, key) {
+function stageStat(member, key, field = null) {
   const shell = member.passive === "Tough Shell" && key === "defense" ? 1.3 : 1;
-  return Number(member.eleon.baseStats[key]) * stageMultiplier(member.stages[key] ?? 0) * shell;
+  const terrain = member.passive === "Hydrodynamic" && key === "speed" && field?.terrain === "Flooded" ? 2 : 1;
+  const geo = member.passive === "Geospeed" && key === "speed" && field?.terrain === "Rocky" ? 2 : 1;
+  return Number(member.eleon.baseStats[key]) * stageMultiplier(member.stages[key] ?? 0) * shell * terrain * geo;
 }
 
 function applyStatChange(state, member, statLabel, amount, source) {
@@ -113,6 +125,12 @@ function applyRecordedEffect(state, actor, target, move) {
     const amount = Math.min(recipient.maxHp - recipient.hp, Math.max(1, Math.floor(recipient.maxHp * fraction)));
     recipient.hp += amount;
     state.log.push(`${recipient.name} restored ${amount} HP!`);
+    matched = true;
+  }
+  const terrain = effect.match(/(?:Makes|sets?|floods?) the battlefield (Overgrown|Flooded|Burning) for (\d+) turns/i);
+  if (terrain) {
+    state.field = { terrain: terrain[1], turns: Number(terrain[2]) };
+    state.log.push("The battlefield became " + terrain[1] + " for " + terrain[2] + " turns!");
     matched = true;
   }
   if (/clears? (?:all |every )?(?:of the user's )?stat changes|resets? every Eleon's stat changes/i.test(effect)) {
@@ -218,8 +236,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
     return;
   }
   const special = move.category === "special" || move.category === "magic";
-  const attack = stageStat(actor, special ? "magicAttack" : "attack");
+  let attack = stageStat(actor, special ? "magicAttack" : "attack");
   const defense = stageStat(target, special ? "magicDefense" : "defense");
+  if (actor.passive === "Floromancy" && special && state.field?.terrain === "Overgrown") attack *= 1.3;
+  if (actor.passive === "Thermal Power" && !special && state.field?.terrain === "Burning") attack *= 1.3;
   const criticalChance = /high critical-hit chance/i.test(move.effect ?? "") ? 0.25 : 1 / 24;
   const critical = rng() < criticalChance;
   const ignoresBoosts = /ignores the target's (?:Defense|Magic Defense) boosts/i.test(move.effect ?? "");
@@ -240,6 +260,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (rawPower) result.damage = Math.floor(result.damage * 1.3);
   if (mastery) result.damage *= 2;
   if (sharpTeeth) result.damage = Math.floor(result.damage * 1.3);
+  const terrainMultiplier = state.field?.terrain === "Overgrown" ? (move.type === "Flora" ? 1.25 : move.type === "Water" ? 0.75 : 1) : state.field?.terrain === "Flooded" ? (move.type === "Water" ? 1.25 : move.type === "Fire" ? 0.75 : 1) : state.field?.terrain === "Burning" ? (move.type === "Fire" ? 1.25 : move.type === "Flora" ? 0.75 : 1) : 1;
+  result.damage = Math.floor(result.damage * terrainMultiplier);
   if (!result.ok) {
     state.log.push(result.reason);
     return;
@@ -272,6 +294,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
       if (replacement >= 0) {
         state.right.activeIndex = replacement;
         state.log.push(`The opposing trainer sent out ${state.right.team[replacement].name}!`);
+        activateEntryPassive(state, state.right.team[replacement]);
       }
     } else {
       state.needsSwitch = alive(state.left.team);
@@ -287,6 +310,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     const replacement = next.left.team[Number(requested.index)];
     if (!replacement || replacement.hp <= 0 || Number(requested.index) === next.left.activeIndex) return battle;
     next.left.activeIndex = Number(requested.index);
+    activateEntryPassive(next, next.left.team[next.left.activeIndex]);
     if (player.passive === "Recompose") {
       const healing = Math.min(player.maxHp - player.hp, Math.floor(player.maxHp / 3));
       player.hp += healing;
@@ -315,7 +339,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     const enemyPriority = movePriority(enemyMove);
     const playerFirst = playerPriority !== enemyPriority
       ? playerPriority > enemyPriority
-      : stageStat(player, "speed") >= stageStat(enemy, "speed");
+      : stageStat(player, "speed", next.field) >= stageStat(enemy, "speed", next.field);
     const actions = playerFirst
       ? [["left", move], ["right", enemyMove]]
       : [["right", enemyMove], ["left", move]];
@@ -331,6 +355,10 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     }
   }
   applyEndTurnEffects(next);
+  if (next.field?.turns > 0) {
+    next.field.turns -= 1;
+    if (next.field.turns === 0) { next.log.push("The " + next.field.terrain + " battlefield condition ended."); next.field.terrain = null; }
+  }
   for (const side of ["left", "right"]) {
     const active = next[side].team[next[side].activeIndex];
     if (active && active.hp <= 0) {
@@ -341,6 +369,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
         if (replacement >= 0) {
           next.right.activeIndex = replacement;
           next.log.push("The opposing trainer sent out " + next.right.team[replacement].name + "!");
+          activateEntryPassive(next, next.right.team[replacement]);
         }
       }
     }

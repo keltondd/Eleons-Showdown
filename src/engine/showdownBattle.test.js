@@ -342,7 +342,7 @@ test("Magic Mirror reflects an incoming Special skill", () => {
   const battle = createShowdownBattle([{ eleon: fastVinuki, moves: ["Magic Mirror"] }], [{ eleon: scoraptor, moves: ["Fireball"] }]);
   const playerBefore = battle.left.team[0].hp;
   const enemyBefore = battle.right.team[0].hp;
-  const next = resolveShowdownTurn(battle, { type: "move", move: "Magic Mirror" }, 50, 1, () => 0.99);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Magic Mirror" }, 50, 1, () => 0);
   assert.ok(next.left.team[0].hp < playerBefore);
   assert.equal(next.right.team[0].hp, enemyBefore);
   assert.ok(next.log.some(line => line.includes("Magic Mirror reflected")));

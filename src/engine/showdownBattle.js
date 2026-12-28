@@ -654,26 +654,42 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(result.reason);
     return;
   }
-  let finalDamage = result.damage;
-  const multiHit = /hits multiple times|hits 2 to 5 times/i.test(move.effect ?? "");
-  const hitCount = multiHit ? (itemActive(actor, "Fourfold Shard") ? 4 + Math.floor(rng() * 2) : 2 + Math.floor(rng() * 4)) : 1;
-  if (multiHit && !itemActive(actor, "Fourfold Shard")) finalDamage = Math.floor(finalDamage * hitCount);
-  if (targetPassive === "Celestial Veil" && target.hp === target.maxHp) finalDamage = Math.floor(finalDamage * 0.5);
-  if (targetPassive === "Chunky" && ["Fire", "Frost"].includes(move.type)) finalDamage = Math.floor(finalDamage * 0.5);
-  if (result.effectiveness > 1 && targetPassive === "Solid") finalDamage = Math.floor(finalDamage * 0.75);
+  const multiHit = /hits multiple times|hits 2 to 5 times|hits twice/i.test(move.effect ?? "");
+  const hitCount = multiHit ? (itemActive(actor, "Fourfold Shard") ? 4 + Math.floor(rng() * 2) : /hits twice/i.test(move.effect ?? "") ? 2 : 2 + Math.floor(rng() * 4)) : 1;
   const honorGuard = state[targetSide].team.some(member => member.hp > 0 && member.passive === "Honor Guard");
-  if (honorGuard) finalDamage = Math.floor(finalDamage * 0.9);
-  if (result.effectiveness > 1 && targetPassive === "Cheerful") finalDamage = Math.floor(finalDamage * 0.75);
-  if (special && target.magicMirrorTurns > 0) {
+  let finalDamage = 0;
+  let reflectedDamage = 0;
+  let landedHits = 0;
+  for (let hit = 1; hit <= hitCount && target.hp > 0; hit += 1) {
+    let hitDamage = result.damage;
+    if (targetPassive === "Celestial Veil" && target.hp === target.maxHp) hitDamage = Math.floor(hitDamage * 0.5);
+    if (targetPassive === "Chunky" && ["Fire", "Frost"].includes(effectiveType)) hitDamage = Math.floor(hitDamage * 0.5);
+    if (result.effectiveness > 1 && targetPassive === "Solid") hitDamage = Math.floor(hitDamage * 0.75);
+    if (honorGuard) hitDamage = Math.floor(hitDamage * 0.9);
+    if (result.effectiveness > 1 && targetPassive === "Cheerful") hitDamage = Math.floor(hitDamage * 0.75);
+    hitDamage = Math.max(1, hitDamage);
+    landedHits += 1;
+    if (special && target.magicMirrorTurns > 0) {
+      reflectedDamage += hitDamage;
+      finalDamage += hitDamage;
+      if (multiHit) state.log.push("Hit " + hit + " was reflected!");
+      continue;
+    }
+    if (targetPassive === "Last Stand" && target.hp === target.maxHp && hitDamage >= target.hp) {
+      target.hp = 1;
+      state.log.push(target.name + "'s Last Stand kept it standing at 1 HP!");
+    } else target.hp = Math.max(0, target.hp - hitDamage);
+    finalDamage += hitDamage;
+    if (multiHit) state.log.push("Hit " + hit + " dealt " + hitDamage + " damage!");
+    if (target.hp === 0) break;
+  }
+  if (reflectedDamage > 0) {
     target.magicMirrorTurns = 0;
-    actor.hp = Math.max(0, actor.hp - finalDamage);
-    state.log.push(target.name + "'s Magic Mirror reflected " + finalDamage + " damage back to " + actor.name + "!");
+    actor.hp = Math.max(0, actor.hp - reflectedDamage);
+    state.log.push(target.name + "'s Magic Mirror reflected " + reflectedDamage + " damage back to " + actor.name + "!");
     return;
   }
-  if (targetPassive === "Last Stand" && target.hp === target.maxHp && finalDamage >= target.hp) {
-    target.hp = 1;
-    state.log.push(target.name + "'s Last Stand kept it standing at 1 HP!");
-  } else target.hp = Math.max(0, target.hp - finalDamage);
+  if (multiHit) state.log.push("The attack hit " + landedHits + " time" + (landedHits === 1 ? "" : "s") + "!");
   if (move.struggle) {
     const recoil = Math.max(1, Math.floor(finalDamage / 4));
     actor.hp = Math.max(0, actor.hp - recoil);
@@ -702,7 +718,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.hp += healing;
     if (healing > 0) state.log.push(actor.name + " drained " + healing + " HP!");
   }
-  state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""}${lowHealthBoost ? " " + passive + " boosted the attack!" : ""}${savage ? " Savage boosted contact damage!" : ""}${slugger ? " Slugger boosted punching damage!" : ""} ${finalDamage} damage (${(result.damage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
+  state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""}${lowHealthBoost ? " " + passive + " boosted the attack!" : ""}${savage ? " Savage boosted contact damage!" : ""}${slugger ? " Slugger boosted punching damage!" : ""} ${finalDamage} damage (${(finalDamage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
   const ailment = move.effect?.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze)/i);
   if (target.hp > 0 && ailment && rng() * 100 < Number(ailment[1])) applyAilment(state, target, ailment[2] === "Paralyze" ? "Stun" : ailment[2], move.name);
   if (target.hp > 0 && targetPassive === "Blistering" && move.category === "physical" && rng() < 0.3) {

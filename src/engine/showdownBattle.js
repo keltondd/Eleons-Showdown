@@ -11,14 +11,17 @@ function makeMember(entry) {
   if (!eleon?.baseStats || !Array.isArray(eleon.learnset)) return null;
   const chosen = Array.isArray(entry?.moves) ? entry.moves.filter(Boolean) : [];
   // A set may only contain moves in this Eleon's own recorded learnset.
-  // The global move catalog is reference data, never a source of legal moves.
+  // Resolve names case-insensitively so older saved teams do not silently lose moves.
   const legalLearnset = eleon.learnset.filter(move => move && typeof move.name === "string");
+  const resolved = chosen.map(name => legalLearnset.find(move => move.name.trim().toLowerCase() === String(name).trim().toLowerCase()));
+  const missingMoves = chosen.filter((name, index) => !resolved[index]).map(String);
   const learned = chosen.length
-    ? chosen.map(name => legalLearnset.find(move => move.name === name)).filter(Boolean)
+    ? resolved.filter(Boolean)
     : legalLearnset.filter(move => Number(move.power) > 0).slice(0, 4);
   return {
     eleon,
     name: eleon.name,
+    missingMoves,
     passive: eleon.passive ?? "",
     hiddenPassive: eleon.hiddenPassive ?? "",
     heldItem: eleon.heldItem || "",
@@ -128,6 +131,9 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
   const left = (Array.isArray(playerTeam) ? playerTeam : [playerTeam]).map(makeMember).filter(Boolean);
   const right = (Array.isArray(enemyTeam) ? enemyTeam : [enemyTeam]).map(makeMember).filter(Boolean);
   if (!left.length || !right.length) throw new TypeError("Both battle teams need at least one Eleon with base stats and a learnset.");
+  const moveWarnings = [...left, ...right]
+    .filter(member => member.missingMoves?.length)
+    .map(member => member.name + " could not load saved move(s): " + member.missingMoves.join(", "));
   const battle = {
     left: { team: left, activeIndex: 0 },
     right: { team: right, activeIndex: 0 },
@@ -137,7 +143,7 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
     needsSwitch: false,
     field: { terrain: null, turns: 0 },
     hazards: { left: { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: false }, right: { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: false } },
-    log: [`Battle started! ${left.length} vs ${right.length}. ${left[0].name} entered the battle!`, `The opposing ${right[0].name} appeared!`]
+    log: [`Battle started! ${left.length} vs ${right.length}. ${left[0].name} entered the battle!`, `The opposing ${right[0].name} appeared!`, ...moveWarnings]
   };
   activateEntryPassive(battle, left[0]);
   activateEntryPassive(battle, right[0]);

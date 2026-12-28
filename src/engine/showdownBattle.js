@@ -783,7 +783,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
 }
 function chooseCpuMove(member, target) {
-  const available = (member?.moves ?? []).filter(move => move.pp > 0);
+  const available = (member?.moves ?? []).filter(move => move.pp > 0 && !(member.tauntTurns > 0 && (move.category === "status" || move.power == null)));
   if (!available.length) return { name: "Struggle", type: "Basic", category: "physical", power: 50, accuracy: 100, pp: 1, maxPp: 1, effect: "A last-resort attack. The user takes recoil damage.", struggle: true };
   return available.map(move => {
     if (move.category === "status" || move.power == null) {

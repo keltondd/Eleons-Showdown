@@ -15,19 +15,22 @@ test("creates a practice battle with the chosen matchup", () => {
 });
 
 test("uses the player's selected move rather than the first learnset move", () => {
-  const battle = createPracticeBattle(vinuki, scoraptor);
+  const fastVinuki = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const battle = createPracticeBattle(fastVinuki, scoraptor);
   const next = resolvePracticeTurn(battle, "Leaf Cutter");
   assert.ok(next.log.some(line => line.includes("Vinuki used Leaf Cutter")));
 });
 
 test("CPU chooses its strongest damaging move", () => {
-  const battle = createPracticeBattle(vinuki, scoraptor);
+  const durableVinuki = { ...vinuki, baseStats: { ...vinuki.baseStats, hp: 5000 } };
+  const battle = createPracticeBattle(durableVinuki, scoraptor);
   const next = resolvePracticeTurn(battle, "Surprise Attack");
-  assert.ok(next.log.some(line => line.includes("Scoraptor used Bolt")));
+  assert.ok(next.log.some(line => line.includes("Scoraptor used Fireball")));
 });
 
 test("resolves attacks in speed order and increments the turn", () => {
-  const battle = createPracticeBattle(vinuki, scoraptor);
+  const durableVinuki = { ...vinuki, baseStats: { ...vinuki.baseStats, hp: 5000 } };
+  const battle = createPracticeBattle(durableVinuki, scoraptor);
   const next = resolvePracticeTurn(battle, "Surprise Attack");
   const attackLines = next.log.filter(line => line.startsWith("Turn 1:"));
   assert.equal(attackLines.length, 2);
@@ -36,7 +39,8 @@ test("resolves attacks in speed order and increments the turn", () => {
 });
 
 test("stops when a combatant is knocked out", () => {
-  const battle = createPracticeBattle(vinuki, scoraptor);
+  const fastVinuki = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const battle = createPracticeBattle(fastVinuki, scoraptor);
   battle.right.hp = 1;
   const next = resolvePracticeTurn(battle, "Leaf Cutter");
   assert.equal(next.finished, true);

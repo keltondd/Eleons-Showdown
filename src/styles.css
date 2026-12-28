@@ -97,3 +97,7 @@
 .showdown-sprite.battle-attack{animation:eleonAttack .62s ease-in-out}
 .showdown-sprite.battle-hit{animation:eleonHit .62s ease-in-out}
 .showdown-field.battle-impact-active:after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;border:2px solid #d7c5ff;border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none;box-shadow:0 0 18px #a47aff,0 0 42px #6bc9ef;animation:impactBurst .58s ease-out}
+
+.battle-stage-line{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;min-height:8px}
+.battle-stage-line span{font-size:8px;font-weight:700;color:#d4c1ff;background:#302747;border:1px solid #59447e;border-radius:9px;padding:2px 5px}
+.battle-stage-line .battle-status{color:#ffc7a4;background:#432c25;border-color:#80513c}

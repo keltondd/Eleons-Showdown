@@ -811,7 +811,7 @@ test("Vine Bind ends when its user switches out", () => {
 test("Fairy Swarm charges for one turn, then strikes without spending PP twice", () => {
   const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Fairy Swarm"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
   const startingHp = battle.right.team[0].hp;
-  const first = resolveShowdownTurn(battle, { type: "move", move: "Fairy Swarm" }, 50, 1, () => 0);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Fairy Swarm" }, 50, 1, () => 0.99);
   assert.equal(first.left.team[0].chargingMove, "Fairy Swarm");
   assert.equal(first.left.team[0].moves[0].pp, battle.left.team[0].moves[0].pp - 1);
   assert.equal(first.right.team[0].hp, startingHp);

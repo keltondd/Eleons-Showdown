@@ -136,3 +136,6 @@
 .showdown-moves{grid-template-columns:repeat(2,minmax(0,1fr))}
 .showdown-move{min-height:96px;align-content:start}
 @media(max-width:640px){.battle-menu-tabs button{flex:1}.pokemon-switch-panel{grid-template-columns:1fr}.showdown-moves{grid-template-columns:1fr 1fr}.showdown-move{min-height:88px;padding:9px}}
+
+.battle-log-scroll p.latest{color:#f3edff;background:linear-gradient(90deg,#34294a55,transparent);padding-left:8px;border-left:2px solid #a58ae9}
+.battle-log-scroll{display:flex;flex-direction:column;gap:1px;scrollbar-color:#46516a #121925;scrollbar-width:thin}

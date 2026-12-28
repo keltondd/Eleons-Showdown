@@ -83,6 +83,8 @@ function applyHazardRemovalEffects(state, actor, actorSide, move) {
     hazards.poisonShards = false;
     hazards.toxicMist = false;
     hazards.tripwire = false;
+    // Keep the hazard state shape stable while preserving an active Wind Barrier.
+    hazards.windBarrier ??= false;
     state.log.push(actor.name + " cleared all entry hazards from its side!");
   }
   if (/frees? (?:the user|allies|the user's side).*binding/i.test(effect) || ["Blow Away", "Dispose"].includes(move.name)) {

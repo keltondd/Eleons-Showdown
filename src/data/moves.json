@@ -858,6 +858,17 @@
     "dataStatus": "community-recorded"
   },
   {
+    "name": "Drone",
+    "type": "Metal",
+    "category": "special",
+    "power": 40,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "Deals damage and has no other effect.",
+    "source": "https://eleonsatlas.com/moves/drone/",
+    "dataStatus": "community-recorded"
+  },
+  {
     "name": "Drowsy Spell",
     "type": "Psychic",
     "category": "status",
@@ -3187,6 +3198,17 @@
     "uses": 15,
     "effect": "",
     "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Tail Lash",
+    "type": "Mystic",
+    "category": "physical",
+    "power": 35,
+    "accuracy": 95,
+    "uses": null,
+    "effect": "Hits twice.",
+    "source": "https://eleonsatlas.com/moves/tail-lash/",
     "dataStatus": "community-recorded"
   },
   {

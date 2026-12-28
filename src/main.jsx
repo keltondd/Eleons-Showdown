@@ -625,8 +625,16 @@ function App() {
     setBattleMenuTab("fight");
     setTurnSeconds(60);
   }
+  const battleInitialized = React.useRef(false);
   React.useEffect(() => {
-    if (page === "battle") resetBattle();
+    if (page !== "battle") return;
+    // Keep the same generated opponent team when navigating away and back.
+    // A new team is generated on first entry, after a completed battle, or
+    // when the player explicitly presses "Generate new battle".
+    if (!battleInitialized.current || battle.finished) {
+      resetBattle();
+      battleInitialized.current = true;
+    }
   }, [page]);
 
   const title = NAV.find(n => n.id === page)?.label ?? "Overview";
@@ -704,7 +712,7 @@ function App() {
         {page === "battle" && <section className="page showdown-page">
           <div className="page-title"><div><span className="eyebrow">LOCAL BATTLE SIMULATOR</span><h1>Battle Lab</h1><p>Turn-based team battles with move selection, switching, knockouts, and battle logs.</p></div><div className="battle-page-actions"><button className="btn secondary" onClick={openBattleDamageCalculator}><Calculator size={16}/> Damage Calc</button><button className="btn secondary" onClick={() => resetBattle()}><Activity size={16}/> New battle</button></div></div>
           <Notice>Battle Lab automatically loads your active Team Builder team, including its selected moves, abilities, and held items. The CPU generates a fresh six-Eleon PvP-style team with randomized legal moves, abilities, and held items for every battle.</Notice>
-          <div className="panel battle-setup"><div className="panel-title"><span>BATTLE SETTINGS</span><Users size={16}/></div><div className="field-grid three"><div className="battle-selected-team"><small>YOUR SELECTED TEAM</small><b>{teamName}</b><span>{team.filter(slot => slot.eleon).map(slot => slot.eleon.name).join(" · ") || "No Eleons selected yet"}</span></div><label>AI difficulty<select value={aiDifficulty} onChange={e => { setAiDifficulty(e.target.value); resetBattle(e.target.value); }}><option value="easy">Easy</option><option value="standard">Standard</option><option value="expert">Expert</option></select></label><div className="battle-setup-action"><button className="btn primary" onClick={() => resetBattle()}><Activity size={16}/> Generate new battle</button></div></div>{battleSetupError && <div className="notice battle-setup-warning">{battleSetupError} <button className="text-button" onClick={() => changePage("team")}>Open Team Builder</button></div>}<p className="muted">Your active saved team is used exactly as configured. The CPU chooses six different eligible Eleons from the remaining roster and assigns each a randomized held item and a legal four-move set.</p></div>
+          <div className="panel battle-setup"><div className="panel-title"><span>BATTLE SETTINGS</span><Users size={16}/></div><div className="field-grid three"><div className="battle-selected-team"><small>YOUR SELECTED TEAM</small><b>{teamName}</b><span>{team.filter(slot => slot.eleon).map(slot => slot.eleon.name).join(" · ") || "No Eleons selected yet"}</span></div><label>AI difficulty<select value={aiDifficulty} onChange={e => setAiDifficulty(e.target.value)}><option value="easy">Easy</option><option value="standard">Standard</option><option value="expert">Expert</option></select></label><div className="battle-setup-action"><button className="btn primary" onClick={() => resetBattle()}><Activity size={16}/> Generate new battle</button></div></div>{battleSetupError && <div className="notice battle-setup-warning">{battleSetupError} <button className="text-button" onClick={() => changePage("team")}>Open Team Builder</button></div>}<p className="muted">Your active saved team is used exactly as configured. The CPU chooses six different eligible Eleons from the remaining roster and assigns each a randomized held item and a legal four-move set.</p></div>
           {!battleSetupError && (() => {
             const player = getActiveMember(battle.left);
             const enemy = getActiveMember(battle.right);

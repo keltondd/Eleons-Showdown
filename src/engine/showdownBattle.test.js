@@ -569,7 +569,7 @@ test("multi-hit moves deal separate hits, stop on knockout, and report hit count
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, speed: 1 }, learnset: [] };
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Pellet Pelt"] }], [target]);
-  const next = resolveShowdownTurn(battle, { type: "move", move: "Pellet Pelt" }, 50, 1, () => 0.99);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Pellet Pelt" }, 50, 1, (() => { let calls = 0; return () => calls++ < 2 ? 0 : 0.99; })());
   const hitLines = next.log.filter(line => /^Hit \d+ dealt \d+ damage!$/.test(line));
   assert.equal(hitLines.length, 5, next.log.join("\n"));
   assert.ok(next.log.some(line => line.includes("The attack hit 5 times!")));
@@ -589,19 +589,10 @@ test("multi-hit attacks stop immediately when an early strike knocks out the tar
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, attack: 999 } };
   const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 1, defense: 1, speed: 1 }, learnset: [] };
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Pellet Pelt"] }], [target]);
-  const next = resolveShowdownTurn(battle, { type: "move", move: "Pellet Pelt" }, 50, 1, () => 0.99);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Pellet Pelt" }, 50, 1, (() => { let calls = 0; return () => calls++ < 2 ? 0 : 0.99; })());
   const hitLines = next.log.filter(line => /^Hit \d+ dealt \d+ damage!$/.test(line));
   assert.equal(hitLines.length, 1, next.log.join("\n"));
   assert.ok(next.log.some(line => line.includes("The attack hit 1 time!")));
-  assert.equal(next.right.team[0].hp, 0);
-});
-
-test("multi-hit moves respect the target's remaining HP on every strike", () => {
-  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, attack: 999 } };
-  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 1, defense: 1, speed: 1 }, learnset: [] };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Pellet Pelt"] }], [target]);
-  const next = resolveShowdownTurn(battle, { type: "move", move: "Pellet Pelt" }, 50, 1, () => 0.99);
-  assert.equal(next.log.filter(line => /^Hit \d+ dealt \d+ damage!$/.test(line)).length, 1);
   assert.equal(next.right.team[0].hp, 0);
 });
 

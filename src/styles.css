@@ -866,3 +866,20 @@
  .dex-detail-stat-grid,.dex-detail-move-list{grid-template-columns:1fr}
  .dex-card-stats{gap:4px}
 }
+
+
+/* Stat identity colors: consistent across team builder and Eleon database */
+.stat-hp{--stat-color:#65c987;--stat-soft:rgba(101,201,135,.13)}
+.stat-attack{--stat-color:#ef7777;--stat-soft:rgba(239,119,119,.13)}
+.stat-defense{--stat-color:#e9ad61;--stat-soft:rgba(233,173,97,.13)}
+.stat-magicAttack{--stat-color:#6da9f5;--stat-soft:rgba(109,169,245,.13)}
+.stat-magicDefense{--stat-color:#54c6bd;--stat-soft:rgba(84,198,189,.13)}
+.stat-speed{--stat-color:#d58be9;--stat-soft:rgba(213,139,233,.13)}
+.team-base-stat.stat-hp>b,.team-base-stat.stat-attack>b,.team-base-stat.stat-defense>b,.team-base-stat.stat-magicAttack>b,.team-base-stat.stat-magicDefense>b,.team-base-stat.stat-speed>b{color:var(--stat-color)}
+.team-base-stat.stat-hp>i>em,.team-base-stat.stat-attack>i>em,.team-base-stat.stat-defense>i>em,.team-base-stat.stat-magicAttack>i>em,.team-base-stat.stat-magicDefense>i>em,.team-base-stat.stat-speed>i>em{background:var(--stat-color)}
+.dex-card-stats span[class*="stat-"]{background:var(--stat-soft);border:1px solid color-mix(in srgb,var(--stat-color) 24%,transparent)}
+.dex-card-stats span[class*="stat-"] i{color:var(--stat-color)}
+.dex-card-stats span[class*="stat-"] b{color:#f2f4fa}
+.dex-detail-stat.stat-hp b,.dex-detail-stat.stat-attack b,.dex-detail-stat.stat-defense b,.dex-detail-stat.stat-magicAttack b,.dex-detail-stat.stat-magicDefense b,.dex-detail-stat.stat-speed b{color:var(--stat-color)}
+.dex-detail-stat.stat-hp i em,.dex-detail-stat.stat-attack i em,.dex-detail-stat.stat-defense i em,.dex-detail-stat.stat-magicAttack i em,.dex-detail-stat.stat-magicDefense i em,.dex-detail-stat.stat-speed i em{background:var(--stat-color)}
+.dex-detail-stat.stat-hp,.dex-detail-stat.stat-attack,.dex-detail-stat.stat-defense,.dex-detail-stat.stat-magicAttack,.dex-detail-stat.stat-magicDefense,.dex-detail-stat.stat-speed{border:1px solid color-mix(in srgb,var(--stat-color) 24%,transparent);background:linear-gradient(110deg,var(--stat-soft),#171f2d 58%)}

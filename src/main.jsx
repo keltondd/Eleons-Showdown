@@ -322,7 +322,7 @@ function App() {
     if(attackerAbility==="Adrenaline Rush") boost(2,"Adrenaline Rush ×2 (assumed active)");
     const stab=(calcAttacker?.types??[]).includes(effectiveType)?1.5:1;
     let eff=typeEffectiveness(effectiveType,calcDefender?.types??[]);
-    if(defenderAbility==="See-through") eff=eff>1?1:eff;
+    if(defenderAbility==="See-through") eff=eff<1?1:eff;
     const terrain=calcTerrain==="Overgrown"?(effectiveType==="Flora"?1.25:effectiveType==="Water"?.75:1):calcTerrain==="Gale Storm"?(effectiveType==="Air"?1.5:1):1;
     let defenseAbilityMultiplier=1;
     if(defenderAbility==="Tough Shell") defenseAbilityMultiplier*=1.3;

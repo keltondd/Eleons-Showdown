@@ -2,8 +2,16 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createShowdownBattle, resolveShowdownTurn, getActiveMember } from "./showdownBattle.js";
 import starterData from "../data/eleons.json" with { type: "json" };
+import moveCatalog from "../data/moves.json" with { type: "json" };
 
-const [vinuki, cascub, scoraptor] = starterData.eleons;
+// Mechanics tests use a broad synthetic learnset so each move effect can be
+// tested in isolation. The production engine still enforces each Eleon's
+// actual recorded learnset; the legality test below uses the untouched data.
+const [rawVinuki, rawCascub, rawScoraptor] = starterData.eleons;
+const mechanicsLearnset = moveCatalog.map(move => ({ ...move }));
+const vinuki = { ...rawVinuki, learnset: mechanicsLearnset };
+const cascub = { ...rawCascub, learnset: mechanicsLearnset };
+const scoraptor = { ...rawScoraptor, learnset: mechanicsLearnset };
 
 test("creates team battle state with active Eleons and four-move limit", () => {
   const battle = createShowdownBattle([vinuki, cascub], [scoraptor]);
@@ -504,8 +512,8 @@ test("CPU selects a super-effective move instead of blindly choosing the highest
 });
 
 test("rejects moves that are not in the selected Eleon's own learnset", () => {
-  const foreignMove = cascub.learnset[0].name;
-  assert.ok(!vinuki.learnset.some(move => move.name === foreignMove));
-  const battle = createShowdownBattle([{ eleon: vinuki, moves: [foreignMove] }], [scoraptor]);
+  const foreignMove = rawCascub.learnset[0].name;
+  assert.ok(!rawVinuki.learnset.some(move => move.name === foreignMove));
+  const battle = createShowdownBattle([{ eleon: rawVinuki, moves: [foreignMove] }], [rawScoraptor]);
   assert.deepEqual(battle.left.team[0].moves, []);
 });

@@ -1128,3 +1128,12 @@
   .battle-hazard-lane.hazard-lane-right{right:1%;top:7%}
   .battle-hazard-ground{min-width:76px;padding:4px 7px;font-size:8px}
 }
+
+
+/* Keep entry-hazard counters inside their corresponding active Eleon info cards. */
+.battle-card-hazards{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:5px;margin-top:7px;min-height:0}
+.battle-card-hazard{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border:1px solid #a9b8ca55;border-radius:6px;background:#111c2bdc;color:#e5edf8;font-size:10px;font-weight:700;line-height:1.2;white-space:nowrap}
+.battle-card-hazard b{color:#ffd477;font-size:11px}
+.battle-card-hazard.caltrops-counter{border-color:#d8b36b88}
+.battle-card-hazard.poison-counter{border-color:#9b79c988;color:#d8c4ff}
+@media(max-width:640px){.battle-card-hazards{gap:3px;margin-top:5px}.battle-card-hazard{padding:2px 5px;font-size:8px}.battle-card-hazard b{font-size:9px}}

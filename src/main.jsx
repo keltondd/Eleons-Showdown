@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Swords, Users, Calculator, BookOpen, Trophy, Settings, Search, Plus, Trash2, Upload, ChevronRight, Zap, Shield, Heart, Activity, Clock3, Sparkles, Menu, X, Download, Info } from "lucide-react";
 import "./styles.css";
 import starterData from "./data/eleons.json";
+import starterMoves from "./data/moves.json";
 import { TYPES, TYPE_CHART, typeEffectiveness } from "./data/typeChart.js";
 
 const NAV = [
@@ -12,6 +13,7 @@ const NAV = [
   { id: "battle", label: "Battle Lab", icon: Swords },
   { id: "dex", label: "Eleon Database", icon: BookOpen },
   { id: "types", label: "Type Chart", icon: Shield },
+  { id: "moves", label: "Move Database", icon: Zap },
   { id: "ranked", label: "Competitive", icon: Trophy }
 ];
 
@@ -44,6 +46,7 @@ function App() {
   const [search, setSearch] = useState("");
   const [chartAttack, setChartAttack] = useState("Fire");
   const [chartDefend, setChartDefend] = useState("Flora");
+  const [moveSearch, setMoveSearch] = useState("");
   const [editingSlot, setEditingSlot] = useState(null);
   const [importMessage, setImportMessage] = useState("");
   const [attacker, setAttacker] = useState({ name: "Your attacker", level: 45, attack: 80, magicAttack: 80 });
@@ -63,6 +66,7 @@ function App() {
   React.useEffect(() => save("es-team-name", teamName), [teamName]);
 
   const filteredRoster = useMemo(() => roster.filter(e => (e.name || "").toLowerCase().includes(search.toLowerCase())), [roster, search]);
+  const filteredMoves = useMemo(() => starterMoves.filter(m => m.name.toLowerCase().includes(moveSearch.toLowerCase()) || m.type.toLowerCase().includes(moveSearch.toLowerCase())), [moveSearch]);
   const teamCount = team.filter(s => s.eleon).length;
   const result = useMemo(() => {
     const stat = move.category === "magic" ? attacker.magicAttack : attacker.attack;
@@ -191,6 +195,14 @@ function App() {
           <div className="database-toolbar"><div className="search-box"><Search size={17}/><input placeholder="Search your imported roster..." value={search} onChange={e => setSearch(e.target.value)}/></div><span className="counter">{roster.length} RECORDS</span></div>
           {filteredRoster.length ? <div className="database-grid">{filteredRoster.map(e => <article className="database-card" key={e.id}><div className="database-art"><Sparkles size={28}/><span>#{String(e.number).padStart(3,"0")}</span></div><div className="database-info"><h3>{e.name}</h3><div className="type-row">{(e.types || []).map(t => <span className="type-chip" key={t}>{t}</span>)}</div><p>{e.rarity || "Rarity not supplied"}</p><small>{e.verified ? "Source verified" : "Unverified import"} · {e.source}</small>{e.baseStats && <div className="mini-stats">HP {e.baseStats.hp ?? "—"} · ATK {e.baseStats.attack ?? "—"} · DEF {e.baseStats.defense ?? "—"}</div>}</div><button className="icon-button danger" onClick={() => setRoster(old => old.filter(x => x.id !== e.id))}><Trash2 size={15}/></button></article>)}</div> : <EmptyState title="Your Eleon database is waiting" body="Import a JSON file containing Eleon records to populate the encyclopedia and use those records in your team builder."/>}
           <div className="panel import-help"><h3>Expected JSON format</h3><pre>{JSON.stringify([{id:"vinuki",number:1,name:"Vinuki",types:["Flora"],rarity:"Rare",baseStats:{hp:55,attack:20,defense:40,magicAttack:80,magicDefense:50,speed:65},passive:"",hiddenPassive:"",learnset:[],source:"EleonStrat URL",verified:false}],null,2)}</pre><button className="text-button" onClick={() => { const sample = [{id:"example-eleon",number:0,name:"Example Eleon (replace with verified data)",types:[],rarity:"Unverified",baseStats:null,learnset:[],source:"Demo placeholder",verified:false}]; const blob=new Blob([JSON.stringify(sample,null,2)],{type:"application/json"}); const u=URL.createObjectURL(blob); const a=document.createElement("a");a.href=u;a.download="eleons-import-template.json";a.click();URL.revokeObjectURL(u); }}>Download import template <Download size={14}/></button></div>
+        </section>}
+
+        {page === "moves" && <section className="page">
+          <div className="page-title"><div><span className="eyebrow">SKILL REFERENCE</span><h1>Move Database</h1><p>Moves currently included from the three starter Eleon learnsets.</p></div></div>
+          <Notice>This is a partial starter-move dataset, not the full move catalogue. Status effects are listed but not yet implemented in the battle engine.</Notice>
+          <div className="database-toolbar"><div className="search-box"><Search size={17}/><input placeholder="Search moves or types..." value={moveSearch} onChange={e=>setMoveSearch(e.target.value)}/></div><span className="counter">{filteredMoves.length} MOVES</span></div>
+          <div className="database-grid">{filteredMoves.map(m=><article className="database-card" key={m.name}><div className="database-art"><Zap size={26}/></div><div className="database-info"><h3>{m.name}</h3><div className="type-row"><span className="type-chip">{m.type}</span><span className="type-chip">{m.category}</span></div><div className="mini-stats">Power {m.power ?? "—"} · Accuracy {m.accuracy ?? "—"} · Uses {m.uses ?? "—"}</div></div></article>)}</div>
+          <p className="muted">Source records: <a href="https://eleonsatlas.com/eleons/vinuki/" target="_blank" rel="noreferrer">Vinuki</a>, <a href="https://eleonsatlas.com/eleons/cascub/" target="_blank" rel="noreferrer">Cascub</a>, and <a href="https://eleonsatlas.com/eleons/scoraptor/" target="_blank" rel="noreferrer">Scoraptor</a>.</p>
         </section>}
 
         {page === "types" && <section className="page">

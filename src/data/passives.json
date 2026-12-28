@@ -196,7 +196,7 @@
     {
       "name": "Observant",
       "effect": "Reveals the opponent's held item.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Point Blank",
@@ -341,7 +341,7 @@
     {
       "name": "Unfiltered",
       "effect": "Ignores opponent item effects.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Unflappable",

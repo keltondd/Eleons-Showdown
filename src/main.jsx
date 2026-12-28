@@ -69,8 +69,8 @@ function App() {
   const filteredMoves = useMemo(() => starterMoves.filter(m => m.name.toLowerCase().includes(moveSearch.toLowerCase()) || m.type.toLowerCase().includes(moveSearch.toLowerCase())), [moveSearch]);
   const teamCount = team.filter(s => s.eleon).length;
   const result = useMemo(() => {
-    const stat = move.category === "magic" ? attacker.magicAttack : attacker.attack;
-    const defenseStat = move.category === "magic" ? defender.magicDefense : defender.defense;
+    const stat = move.category === "magic" || move.category === "special" ? attacker.magicAttack : attacker.attack;
+    const defenseStat = move.category === "magic" || move.category === "special" ? defender.magicDefense : defender.defense;
     const base = (((2 * attacker.level / 5 + 2) * move.power * stat / Math.max(1, defenseStat)) / 50) + 2;
     const modifier = Number(mods.stab) * Number(mods.effectiveness) * Number(mods.other) * Number(mods.critical);
     const min = Math.floor(base * modifier * 0.85);

@@ -576,10 +576,16 @@ function App() {
           const faintSide = opponentWasKnockedOut ? "right" : "left";
           const faintName = current[faintSide].team[current[faintSide].activeIndex]?.name;
           const faintedView = {...resolved,[faintSide]:{...resolved[faintSide],activeIndex:current[faintSide].activeIndex}};
+          const moveLine = attackLines[0];
+          if (moveLine) {
+            setBattleActionLabel(moveLine);
+            setBattleAnimation(actorSide === "player" ? "player-attack" : "opponent-attack");
+            await wait(720);
+          }
           setBattle(faintedView);
           setBattleActionLabel(actionLines.find(line => line.includes("was knocked out")) || attackLines.at(-1) || "An Eleon was knocked out!");
           setBattleAnimation(faintSide === "right" ? "enemy-faint" : "player-faint");
-          await wait(560);
+          await wait(650);
           setBattle(resolved);
           const replacementLine = actionLines.find(line => line.includes("sent out") || line.includes("Go,"));
           if (replacementLine) {
@@ -588,18 +594,23 @@ function App() {
             await wait(520);
           }
         } else {
-          setBattle(resolved);
-          for (const line of attackLines) {
-            const actorName = line.split(" used ")[0];
-            const isPlayer = current.left.team.some(member => member.name === actorName);
-            setBattleActionLabel(line);
-            setBattleAnimation(isPlayer ? "player-attack" : "opponent-attack");
-            await wait(430);
-          }
-          if (!attackLines.length) {
+          if (attackLines.length) {
+            for (const line of attackLines) {
+              const actorName = line.split(" used ")[0];
+              const isPlayer = current.left.team.some(member => member.name === actorName);
+              setBattleActionLabel(line);
+              setBattleAnimation(isPlayer ? "player-attack" : "opponent-attack");
+              await wait(720);
+            }
+            // Apply HP/status changes only after the move announcement and attack
+            // animation have had time to read clearly.
+            setBattle(resolved);
+            await wait(220);
+          } else {
+            setBattle(resolved);
             setBattleActionLabel(actionLines.at(-1) || "The move had no effect.");
             setBattleAnimation("player-impact");
-            await wait(360);
+            await wait(520);
           }
         }
       } else {

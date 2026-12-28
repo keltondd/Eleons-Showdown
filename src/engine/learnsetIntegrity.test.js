@@ -74,3 +74,16 @@ test("unmatched saved moves are surfaced in the battle log instead of silently d
   );
   assert.ok(battle.log.some(line => line.includes("could not load saved move(s): Old Move Name")));
 });
+
+test("Floruxie's full EleonStrat learnset includes all starting, level-up, and skill-book moves", () => {
+  const floruxie = eleonData.eleons.find(item => item.name === "Floruxie");
+  assert.ok(floruxie);
+  const byName = new Map(floruxie.learnset.map(move => [move.name, move]));
+  const starting = ["Floral Hex", "Premeditate", "Devitalize", "Cuddle", "Brain Wave", "Drain Seed", "Spring Wind", "Flora Blast", "Incantation", "Forcefield", "Bloom Bomb", "Mystic Shield", "Life Steal", "Parasite Fangs", "Enchantment", "Swipe", "Surprise Attack"];
+  const levelUp = {"Leaf Cutter":11,"Static Shock":25,"Cultivate":27,"Psychokinesis":31,"Nature Pulse":34,"Counter Punch":35,"Reclaim":36,"Temporal Warp":38,"Revitalize":39,"Psionic Surge":40};
+  const books = ["Guard Up","Corner Break","Aggravate","Hold Back","Vine Bind","Cultivate","Ooze Deluge","Psycho Reversal","Spirit Burst","Freeze Beam","Raise Spirits","Aid","Drowsy Spell"];
+  for (const name of starting) assert.ok(byName.has(name), "Floruxie missing starting move " + name);
+  for (const [name, level] of Object.entries(levelUp)) assert.equal(byName.get(name)?.level, level, "Floruxie level for " + name);
+  for (const name of books) assert.equal(byName.get(name)?.skillBook, true, "Floruxie missing skill-book move " + name);
+  assert.equal(floruxie.learnset.filter(move => move.skillBook).length, books.length);
+});

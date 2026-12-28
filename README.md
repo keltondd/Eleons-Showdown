@@ -29,7 +29,8 @@ npm test
 - Team export as JSON.
 - JSON roster import and searchable local encyclopedia.
 - Configurable percentage damage preview calculator.
-- Local battle sandbox.
+- Local practice battle with source-linked starter Eleon sprites, animated attack movement, hit reactions, and an impact burst.
+- Source-attributed starter artwork rendered in the team builder, database, matchup selector, and battle arena.
 - Competitive mode preview for planned Singles and Doubles ladders.
 - Tested battle/competitive primitives: HP and damage percentages, damage ranges, team validation, separate Singles/Doubles ratings, provisional Elo, rank tiers, widening matchmaking search windows, and soft seasonal resets.
 - GitHub Actions CI runs the tests and production build on pushes and pull requests.
@@ -90,4 +91,6 @@ A GitHub Actions workflow builds, tests, and deploys the static client to GitHub
 
 ## Data attribution
 
-Before shipping imported EleonStrat, EleonDB, or wiki data, verify the relevant source's current reuse terms and include the required attribution. Preserve source URLs and verification metadata in the imported dataset.
+The initial three starter stat/learnset records are sourced from Eleons Atlas, an unofficial fan reference. The starter sprite URLs are hosted by Eleons Atlas and are credited in `src/data/eleons.json`; the creature artwork belongs to Eleon Co. The current sprites are hotlinked rather than copied into this repository.
+
+The broader Eleon roster and full move catalogue still require source-backed ingestion and validation. Community-recorded stats are not official developer-published values. Before redistributing artwork or importing larger datasets, verify the relevant source's reuse terms and preserve source URLs and verification metadata.

@@ -747,3 +747,32 @@ test("Acid Crash, Reckless Charge, and Head Bash apply their recorded recoil per
     assert.ok(Math.abs((before - next.left.team[0].hp) - Math.floor(Number(recoilLine.match(/took (\d+)/)?.[1] ?? 0))) < 1);
   }
 });
+
+test("Hold Back leaves the target with at least one HP", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, attack: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 100, defense: 1, speed: 1 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Hold Back"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Hold Back" }, 50, 1, () => 0.99);
+  assert.equal(next.right.team[0].hp, 1);
+  assert.ok(!next.log.some(line => line.includes("was knocked out")));
+});
+
+test("Destruction Beam costs half the user's maximum HP after it hits", () => {
+  const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999, hp: 200 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, magicDefense: 9999, speed: 1 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Destruction Beam"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Destruction Beam" }, 50, 1, () => 0.99);
+  assert.equal(next.left.team[0].hp, 100);
+  assert.ok(next.log.some(line => line.includes("lost 100 HP from Destruction Beam")));
+});
+
+test("Detonate damages the opponent and knocks out its user", () => {
+  const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999, hp: 200 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, magicDefense: 9999, speed: 1 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Detonate"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  const before = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Detonate" }, 50, 1, () => 0.99);
+  assert.equal(next.left.team[0].hp, 0);
+  assert.ok(next.right.team[0].hp < before);
+  assert.ok(next.finished);
+});

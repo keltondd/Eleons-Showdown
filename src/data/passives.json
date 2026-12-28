@@ -126,7 +126,7 @@
     {
       "name": "Honor Guard",
       "effect": "Allies take 10% less damage from attacks.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Hydrate",

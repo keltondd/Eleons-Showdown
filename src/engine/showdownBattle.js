@@ -757,6 +757,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
       if (multiHit) state.log.push("Hit " + hit + " was reflected!");
       continue;
     }
+    if (/does not faint the target|leaving it with at least 1 HP/i.test(move.effect ?? "")) hitDamage = Math.min(hitDamage, Math.max(0, target.hp - 1));
     if (targetPassive === "Last Stand" && target.hp === target.maxHp && hitDamage >= target.hp) {
       target.hp = 1;
       state.log.push(target.name + "'s Last Stand kept it standing at 1 HP!");
@@ -801,6 +802,15 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (healing > 0) state.log.push(actor.name + " drained " + healing + " HP!");
   }
   state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""}${lowHealthBoost ? " " + passive + " boosted the attack!" : ""}${savage ? " Savage boosted contact damage!" : ""}${slugger ? " Slugger boosted punching damage!" : ""} ${finalDamage} damage (${(finalDamage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
+  if (move.name === "Destruction Beam") {
+    const cost = Math.max(1, Math.floor(actor.maxHp / 2));
+    actor.hp = Math.max(0, actor.hp - cost);
+    state.log.push(actor.name + " lost " + cost + " HP from Destruction Beam!");
+  }
+  if (move.name === "Detonate") {
+    actor.hp = 0;
+    state.log.push(actor.name + " was knocked out by Detonate!");
+  }
   const recoilText = String(move.effect ?? "").match(/takes (half|33%|10%) of (?:the )?damage dealt(?: as recoil)?/i);
   if (recoilText && finalDamage > 0) {
     const fraction = /half/i.test(recoilText[1]) ? 0.5 : Number(recoilText[1].replace("%", "")) / 100;

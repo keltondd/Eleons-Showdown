@@ -79,6 +79,7 @@ function forceSwitchSide(state, side, source) {
   const replacement = nextAlive(state[side].team, state[side].activeIndex);
   if (replacement < 0) return false;
   if (active?.cannotSwitch || active?.bindTurns > 0 || active?.soulBoundBy) { state.log.push(active.name + " cannot switch out!"); return false; }
+  if (active) { active.chargingMove = null; active.chargeTurnsRemaining = 0; }
   if (side === "left") {
     state.needsSwitch = true;
     state.log.push(active.name + " was forced to switch by " + source + "!");

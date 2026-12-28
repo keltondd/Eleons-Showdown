@@ -81,7 +81,7 @@ function applyRecordedEffect(state, actor, target, move) {
     matched = applyStatChange(state, recipient, multiStat[3], amount, move.name) || matched;
   }
   const statChange = effect.match(/(Raises|Lowers) (?:(?:the user's|the target's|an opponent's) )?(Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy) by (\d+)/i);
-  if (statChange) {
+  if (statChange && !multiStat) {
     const recipient = /user's/i.test(effect) ? actor : target;
     const stat = statChange[2].toLowerCase();
     if (stat === "accuracy") {

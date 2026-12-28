@@ -542,12 +542,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (move.name === "Forcefield") {
     actor.shieldTurns = 1;
     state.log.push(actor.name + " is protected by Forcefield!");
-    matched = true;
   }
   if (move.name === "Mystic Shield") {
     actor.magicShieldTurns = 1;
     state.log.push(actor.name + " is protected from the next Special skill!");
-    matched = true;
   }
   if (move.name === "Doze Off") {
       actor.status = null;

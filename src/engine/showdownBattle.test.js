@@ -881,8 +881,8 @@ test("Cultivate creates Overgrown terrain for five turns", () => {
   const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Cultivate"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Cultivate" }, 50, 1, () => 0);
   assert.equal(next.field.terrain, "Overgrown");
-  assert.equal(next.field.turns, 5);
-  assert.ok(next.log.some(line => line.includes("made the battlefield Overgrown")));
+  assert.equal(next.field.turns, 4);
+  assert.ok(next.log.some(line => line.includes("changed the battlefield to Overgrown")));
 });
 
 

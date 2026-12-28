@@ -60,12 +60,13 @@ export function resolveMatchTurn(match, actionsBySide, { now = Date.now(), rolls
       if (!action || action.actorSlot !== actorSlot) throw new TypeError("Action actorSlot must match its active slot.");
       const actorIndex = side.active[actorSlot];
       const actor = side.team[actorIndex];
-      if (!actor || actor.hp <= 0) throw new Error("Fainted Eleons cannot act.");
+      if (!actor) throw new Error("Missing active Eleon.");
       if (action.type === "switch") {
         if (!Number.isInteger(action.benchSlot) || !side.team[action.benchSlot] || side.team[action.benchSlot].hp <= 0 || side.active.includes(action.benchSlot)) {
           throw new Error("Invalid switch target.");
         }
       } else if (action.type === "move") {
+        if (actor.hp <= 0) throw new Error("A fainted Eleon must switch before it can act.");
         const move = actor.learnset.find(m => m.name === action.moveName);
         if (!move || !Number(move.power) || move.category === "status") throw new Error("Choose a supported damaging move from this Eleon's learnset.");
         const targetSide = next.sides[1 - sideIndex];

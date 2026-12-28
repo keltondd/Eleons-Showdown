@@ -770,3 +770,34 @@
 .ability-card .database-info p{font-size:11px;line-height:1.5;color:#c0c8d7}
 .ability-card .database-info small{display:block;margin-top:7px;color:#9c8acb}
 @media(max-width:760px){.battle-stage-line .battle-ability-description{font-size:8px}.ability-card{gap:9px;padding:10px}.ability-card .database-art{height:42px;width:42px}}
+
+
+/* Team sharing controls: plain text sets and native team JSON. */
+.team-file-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.team-import-panel{margin:14px 0 18px;padding:13px 15px;border:1px solid #343b50;border-radius:10px;background:linear-gradient(145deg,#141a28,#101520)}
+.team-import-panel>summary{display:flex;align-items:center;gap:9px;color:#dcd5f2;font-size:12px;font-weight:800;cursor:pointer;list-style:none}
+.team-import-panel>summary::-webkit-details-marker{display:none}
+.team-import-panel>summary:after{content:"+";margin-left:auto;color:#a991e8;font-size:19px}
+.team-import-panel[open]>summary:after{content:"−"}
+.team-import-panel>p{margin:10px 0;color:#9ba7bc;font-size:10px;line-height:1.6}
+.team-import-panel textarea{display:block;width:100%;min-height:150px;resize:vertical;padding:12px;border:1px solid #343d50;border-radius:7px;background:#090f18;color:#e4e8f1;font:11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;outline:none}
+.team-import-panel textarea:focus{border-color:#9279d1;box-shadow:0 0 0 2px #9279d122}
+.team-import-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
+.team-import-message{margin-top:10px;color:#a9d9bd;font-size:10px;line-height:1.5}
+.team-import-panel .upload-btn{position:relative;overflow:hidden}
+.team-import-panel .upload-btn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.team-file-actions .btn{white-space:nowrap}
+
+/* Move execution now has a readable wind-up, impact, and recovery beat. */
+.showdown-sprite.battle-windup{animation:eleonWindup .38s ease-in-out both}
+.showdown-sprite.battle-switch-out{animation:eleonSwitchOut .22s ease-in both}
+.showdown-sprite.battle-switch-in{animation:eleonSwitchIn .56s cubic-bezier(.2,.8,.25,1) both}
+@keyframes eleonWindup{0%{transform:translateX(0) scale(1);filter:brightness(1) drop-shadow(0 12px 12px #0009)}55%{transform:translateX(-9px) scale(.94);filter:brightness(1.22) drop-shadow(0 0 14px #a78bfa99)}100%{transform:translateX(5px) scale(1.04);filter:brightness(1.35) drop-shadow(0 0 20px #a78bfa99)}}
+@keyframes eleonSwitchOut{to{opacity:.25;transform:translateX(-24px) scale(.86);filter:blur(2px)}}
+@keyframes eleonSwitchIn{0%{opacity:.2;transform:translateX(28px) scale(.82);filter:blur(3px)}70%{opacity:1;transform:translateX(-4px) scale(1.04);filter:blur(0)}100%{opacity:1;transform:translateX(0) scale(1)}}
+.battle-action-banner{position:absolute;z-index:8;left:50%;top:48%;transform:translate(-50%,-50%);max-width:min(80%,440px);padding:10px 17px;border:1px solid #bba8ee88;border-radius:9px;background:#090e1beF;box-shadow:0 8px 30px #0009,0 0 24px #9878d544;color:#f5f1ff;text-align:center;font-size:12px;font-weight:800;line-height:1.45;pointer-events:none;animation:battleCallout .22s ease-out both}
+@keyframes battleCallout{from{opacity:0;transform:translate(-50%,-42%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.showdown-move{transition:transform .18s ease,border-color .18s ease,background .18s ease,opacity .18s ease}
+.showdown-field .showdown-hp-track i,.team-chip i b{transition:width .58s cubic-bezier(.2,.7,.25,1)}
+@media(max-width:760px){.team-file-actions{width:100%;justify-content:flex-start}.team-file-actions .btn{flex:1}.team-import-actions>*{flex:1;justify-content:center}.battle-action-banner{font-size:10px;max-width:88%;padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){.showdown-sprite.battle-windup,.showdown-sprite.battle-switch-out,.showdown-sprite.battle-switch-in,.battle-action-banner{animation:none!important}.showdown-field .showdown-hp-track i,.team-chip i b{transition:none}}

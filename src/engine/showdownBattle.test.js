@@ -211,3 +211,16 @@ test("Savage boosts physical skill damage", () => {
   const next = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
   assert.ok(next.log.some(line => line.includes("Savage boosted contact damage")));
 });
+
+test("Bellow lowers the opponent's Attack", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Bellow"] }], [cascub]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bellow" });
+  assert.equal(next.right.team[0].stages.attack, -1);
+});
+
+test("Revitalize restores half of the user's maximum Health", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Revitalize"] }], [cascub]);
+  battle.left.team[0].hp = 10;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Revitalize" });
+  assert.equal(next.left.team[0].hp, 37);
+});

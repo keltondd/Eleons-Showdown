@@ -601,7 +601,7 @@ test("multi-hit attacks stop immediately when the first strike knocks out the ta
 test("Forcefield blocks the next damaging move and then expires", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const shieldBearer = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, speed: 1 } };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Swipe"] }], [{ eleon: shieldBearer, moves: ["Forcefield"] }]);
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Swipe"] }], [{ eleon: shieldBearer, moves: ["Forcefield", "Bulk"] }]);
   const shielded = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
   assert.equal(shielded.right.team[0].shieldTurns, 1);
   const before = shielded.right.team[0].hp;
@@ -615,7 +615,7 @@ test("Forcefield blocks the next damaging move and then expires", () => {
 test("Mystic Shield blocks the next Special move", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const shieldBearer = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, magicDefense: 9999, speed: 1 } };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Fireball"] }], [{ eleon: shieldBearer, moves: ["Mystic Shield"] }]);
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Fireball"] }], [{ eleon: shieldBearer, moves: ["Mystic Shield", "Bulk"] }]);
   const shielded = resolveShowdownTurn(battle, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
   assert.equal(shielded.right.team[0].magicShieldTurns, 1);
   const before = shielded.right.team[0].hp;

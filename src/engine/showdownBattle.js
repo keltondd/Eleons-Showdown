@@ -480,6 +480,18 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   const priorMoveUses = Number(actor.moveUseCounts?.[move.name] ?? 0);
   const effectiveType = actor.passive === "Firepower" && move.type === "Basic" ? "Fire" : actor.passive === "Enlighten" && move.type === "Basic" ? "Fairy" : move.type;
+  const piercesBarriers = /cuts through barriers|strikes through protection/i.test(move.effect ?? "");
+  const damagingMove = move.category !== "status" && move.power != null;
+  if (damagingMove && !piercesBarriers && target.shieldTurns > 0) {
+    target.shieldTurns = 0;
+    state.log.push(target.name + "'s Forcefield blocked " + move.name + "!");
+    return;
+  }
+  if (damagingMove && !piercesBarriers && (move.category === "special" || move.category === "magic") && target.magicShieldTurns > 0) {
+    target.magicShieldTurns = 0;
+    state.log.push(target.name + "'s Mystic Shield blocked " + move.name + "!");
+    return;
+  }
   const absorbType = ["Hydrate","Hydro Absorber"].includes(targetPassive) ? "Water" : targetPassive === "Flame Absorber" ? "Fire" : targetPassive === "Growth Absorber" ? "Flora" : null;
   if (absorbType && effectiveType === absorbType) {
     const healing = Math.min(target.maxHp - target.hp, Math.max(1, Math.floor(target.maxHp * 0.25)));
@@ -523,10 +535,16 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(target.name + " was protected from the priority skill by Gale Storm!");
     return;
   }
-  if (accuracy > 0 && !pointBlank && !galeAccuracy && !cofoSureHit && !readjusted && rng() * 100 >= Math.min(100, effectiveAccuracy * accuracyMultiplier)) {
+  const neverMisses = /never misses/i.test(move.effect ?? "");
+  if (accuracy > 0 && !neverMisses && !pointBlank && !galeAccuracy && !cofoSureHit && !readjusted && rng() * 100 >= Math.min(100, effectiveAccuracy * accuracyMultiplier)) {
     actor.lastMove = move.name;
     actor.lastMoveMissed = true;
     state.log.push(`${actor.name} used ${move.name}, but it missed!`);
+    if (/if it misses, the user loses half its maximum HP/i.test(move.effect ?? "")) {
+      const penalty = Math.max(1, Math.floor(actor.maxHp / 2));
+      actor.hp = Math.max(0, actor.hp - penalty);
+      state.log.push(actor.name + " lost " + penalty + " HP because the attack missed!");
+    }
     return;
   }
   actor.lastMove = move.name;

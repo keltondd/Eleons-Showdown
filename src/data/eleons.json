@@ -28871,6 +28871,18 @@
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
+        },
+        {
+          "name": "Moonbeam",
+          "type": "Fairy",
+          "category": "special",
+          "power": 90,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "",
+          "source": "https://bloxinformer.com/wikis/eleons/skills/",
+          "dataStatus": "community-recorded",
+          "level": null
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/steingrat/",

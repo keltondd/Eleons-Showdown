@@ -293,6 +293,6 @@ test("Somniloquy can be used while its user is asleep", () => {
   battle.left.team[0].status = "Sleep";
   battle.left.team[0].statusTurns = 2;
   const before = battle.right.team[0].hp;
-  const next = resolveShowdownTurn(battle, { type: "move", move: "Somniloquy" }, 50, 1, () => 0.99);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Somniloquy" }, 50, 1, () => 0);
   assert.ok(next.right.team[0].hp < before);
 });

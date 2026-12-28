@@ -298,7 +298,7 @@
   },
   {
     "name": "Breach",
-    "type": "Water",
+    "type": "Basic",
     "category": "physical",
     "power": 40,
     "accuracy": 100,
@@ -369,7 +369,7 @@
     "power": 80,
     "accuracy": 100,
     "uses": 15,
-    "effect": "15% chance to Burn.",
+    "effect": "",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -424,7 +424,7 @@
     "power": 65,
     "accuracy": 100,
     "uses": 20,
-    "effect": "10% chance to Paralyze.",
+    "effect": "",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -1095,7 +1095,7 @@
     "power": null,
     "accuracy": null,
     "uses": 5,
-    "effect": "Sets the battlefield Flooded for 5 turns. Water skills are 25% stronger and Fire skills are 25% weaker.",
+    "effect": "Sets the battlefield Flooded for 5 turns.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1194,7 +1194,7 @@
     "power": 60,
     "accuracy": 100,
     "uses": 20,
-    "effect": "Hits all other Eleons on the field.",
+    "effect": "",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1260,7 +1260,7 @@
     "power": 90,
     "accuracy": 100,
     "uses": 10,
-    "effect": "10% chance to Burn.",
+    "effect": "10% chance to Burn the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1271,7 +1271,7 @@
     "power": 110,
     "accuracy": 70,
     "uses": null,
-    "effect": "30% chance to Paralyze.",
+    "effect": "",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1347,8 +1347,8 @@
     "category": "special",
     "power": 80,
     "accuracy": 100,
-    "uses": 15,
-    "effect": "Ignores the target's defensive boosts.",
+    "uses": null,
+    "effect": "",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2018,7 +2018,7 @@
     "category": "special",
     "power": 90,
     "accuracy": 100,
-    "uses": 10,
+    "uses": null,
     "effect": "15% chance to Freeze the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
@@ -2129,7 +2129,7 @@
     "power": null,
     "accuracy": null,
     "uses": 15,
-    "effect": "Restores Health to the user.",
+    "effect": "Restores 25% of the user's maximum Health.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3238,6 +3238,61 @@
     "type": "Soul",
     "category": "physical",
     "power": 95,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Water Ball",
+    "type": "Water",
+    "category": "special",
+    "power": 65,
+    "accuracy": 90,
+    "uses": 20,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Spiral Drain",
+    "type": "Water",
+    "category": "special",
+    "power": 75,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "Heals the user by half the damage dealt.",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Tidal Wave",
+    "type": "Water",
+    "category": "special",
+    "power": 85,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Echo Strike",
+    "type": "Air",
+    "category": "special",
+    "power": 75,
+    "accuracy": null,
+    "uses": null,
+    "effect": "",
+    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Thunder Rush",
+    "type": "Electric",
+    "category": "physical",
+    "power": 120,
     "accuracy": 100,
     "uses": null,
     "effect": "",

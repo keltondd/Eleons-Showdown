@@ -801,7 +801,7 @@ test("Soul Bind releases its target when the user switches out", () => {
 test("Vine Bind ends when its user switches out", () => {
   const user = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const battle = createShowdownBattle([{ eleon: user, moves: ["Vine Bind"] }, cascub], [{ eleon: scoraptor, moves: ["Bulk"] }]);
-  const bound = resolveShowdownTurn(battle, { type: "move", move: "Vine Bind" }, 50, 1, () => 0.99);
+  const bound = resolveShowdownTurn(battle, { type: "move", move: "Vine Bind" }, 50, 1, () => 0);
   assert.ok(bound.right.team[0].bindTurns > 0);
   const switched = resolveShowdownTurn(bound, { type: "switch", index: 1 }, 50, 1, () => 0.99);
   assert.equal(switched.right.team[0].bindTurns, 0);

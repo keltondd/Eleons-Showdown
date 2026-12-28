@@ -483,7 +483,7 @@ test("Thousand Cuts doubles its power each time the user repeats it", () => {
 
 test("Incompatible reverses both positive and negative stat-stage changes", () => {
   const altered = { ...vinuki, name: "Incompatible test", passive: "Incompatible", learnset: vinuki.learnset };
-  const battle = createShowdownBattle([altered], [scoraptor]);
+  const battle = createShowdownBattle([{ eleon: altered, moves: ["Bulk"] }], [scoraptor]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0.99);
   assert.ok(next.left.team[0].stages.defense < 0);
   assert.ok(next.log.some(line => line.includes("Defense fell")));

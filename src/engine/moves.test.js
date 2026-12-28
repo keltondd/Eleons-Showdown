@@ -8,7 +8,7 @@ test("community skill snapshot has unique names and source attribution", () => {
   assert.equal(new Set(moves.map(move => move.name)).size, moves.length);
   for (const move of moves) {
     assert.ok(move.name && move.type && move.category);
-    assert.equal(move.dataStatus, "community-recorded");
+    assert.ok(["community-recorded", "community-recorded-skill-book"].includes(move.dataStatus), `${move.name} has an unsupported source status`);
     assert.match(move.source, /^https:\/\/(?:eleonadventure\.com\/skills|eleonsatlas\.com\/moves|eleon\.wiki\/database\/eleons|bloxinformer\.com\/wikis\/eleons\/skills)/);
     assert.ok(["physical", "special", "status"].includes(move.category));
     if (move.category === "status") assert.equal(move.power, null);

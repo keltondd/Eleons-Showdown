@@ -26,6 +26,20 @@ const EMPTY_TEAM = Array.from({ length: 6 }, (_, i) => ({ slot: i + 1, eleon: nu
 const DEFAULT_MOVE = { name: "Custom move", power: 50, category: "physical", type: "Basic", accuracy: 100 };
 const PASSIVE_LOOKUP = new Map(passiveData.passives.map(passive => [passive.name, passive]));
 const ITEM_LOOKUP = new Map(heldItemData.items.map(item => [item.name, item]));
+const BATTLEFIELDS = [
+  { id: "verdant", name: "Verdant Wilds", detail: "Ancient forest · drifting spores" },
+  { id: "volcanic", name: "Ashen Caldera", detail: "Volcanic basin · falling embers" },
+  { id: "glacial", name: "Frostfall Expanse", detail: "Frozen plain · icy haze" },
+  { id: "ruins", name: "Forgotten Ruins", detail: "Overgrown temple · broken pillars" },
+  { id: "crystal", name: "Prism Cavern", detail: "Crystal grotto · refracted light" },
+  { id: "coastal", name: "Tidal Reach", detail: "Coastal shelf · rolling mist" },
+  { id: "sky", name: "Stormspire Summit", detail: "Skybound arena · distant lightning" },
+  { id: "abyss", name: "Abyssal Hollow", detail: "Shadowed wasteland · eerie glow" }
+];
+function nextBattlefield(currentId) {
+  const choices = BATTLEFIELDS.filter(arena => arena.id !== currentId);
+  return choices[Math.floor(Math.random() * choices.length)] ?? BATTLEFIELDS[0];
+}
 
 function readSaved(key, fallback) {
   try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
@@ -75,6 +89,7 @@ function App() {
   const [mods, setMods] = useState({ stab: 1.5, effectiveness: 1, other: 1, critical: 1 });
   const [battle, setBattle] = useState(() => createShowdownBattle([starterData.eleons.find(e => e.name === "Vinuki")], [starterData.eleons.find(e => e.name === "Scoraptor")]));
   const [battleAnimation, setBattleAnimation] = useState("");
+  const [battlefield, setBattlefield] = useState(() => BATTLEFIELDS[Math.floor(Math.random() * BATTLEFIELDS.length)]);
   const battleLogRef = React.useRef(null);
   React.useEffect(() => { const log = battleLogRef.current; if (log) log.scrollTo({ top: log.scrollHeight, behavior: "smooth" }); }, [battle.log.length]);
   const [turnSeconds, setTurnSeconds] = useState(60);
@@ -224,6 +239,7 @@ function App() {
   function resetBattle(playerId = battlePlayerId, enemyId = battleEnemyId) {
     const teams = buildBattleTeams(playerId, enemyId);
     setBattle(createShowdownBattle(teams.playerTeam, teams.enemyTeam));
+    setBattlefield(current => nextBattlefield(current?.id));
     setBattleMenuTab("fight");
     setTurnSeconds(60);
   }
@@ -282,7 +298,8 @@ function App() {
             const playerBench = battle.left.team.map((member, index) => ({...member,index})).filter(item => item.index !== battle.left.activeIndex);
             const enemyBench = battle.right.team.map((member, index) => ({...member,index}));
             return <>
-              <div className={`showdown-field ${battleAnimation ? "battle-impact-active battle-animation-" + battleAnimation : ""}`}>
+              <div className={`showdown-field arena-${battlefield.id} ${battleAnimation ? "battle-impact-active battle-animation-" + battleAnimation : ""}`}>
+                <div className="battlefield-label"><b>{battlefield.name}</b><span>{battlefield.detail}</span></div>
                 <div className="showdown-side enemy-side"><div className="showdown-active-card"><div className="showdown-card-top"><b>{enemy.name}</b><span>OPPOSING ELEON</span></div><div className="showdown-hp-track"><i className={hpPercent(enemy) <= 20 ? "low" : ""} style={{width:`${hpPercent(enemy)}%`}}/></div><div className="showdown-hp-text">{enemy.hp} / {enemy.maxHp} HP · {hpPercent(enemy).toFixed(1)}%</div><div className="battle-stage-line"><span className="passive-chip" title={PASSIVE_LOOKUP.get(enemy.passive)?.effect || "No verified description recorded."}>ABILITY · {enemy.passive || "Unknown"}{PASSIVE_LOOKUP.get(enemy.passive)?.implementation !== "implemented" && enemy.passive ? " · DATA ONLY" : ""}</span>{Object.entries(enemy.stages).filter(([,value])=>value!==0).map(([key,value])=><span key={key}>{key.replace("magic","M. ")} {value>0?"+":""}{value}</span>)}{enemy.status && <span className={"battle-status status-" + enemy.status.toLowerCase()}>{enemy.status.toUpperCase()}</span>}{enemy.heldItem && <span className="battle-item" title={ITEM_LOOKUP.get(enemy.heldItem)?.effect || "No recorded item description."}>ITEM: {enemy.heldItem}</span>}{enemy.tauntTurns > 0 && <span className="battle-status status-taunt">TAUNT {enemy.tauntTurns}</span>}</div><div className="showdown-types">{(enemy.eleon.types || []).map(type=><span className={`type-chip type-${type.toLowerCase()}`} key={type}>{type}</span>)}</div></div><div className={`showdown-sprite enemy-sprite ${battleAnimation === "player-attack" ? "battle-hit" : battleAnimation === "opponent-attack" ? "battle-attack" : ""}`}>{enemy.eleon.sprite ? <img src={enemy.eleon.sprite} alt={enemy.name}/> : <Shield size={58}/>}</div></div>
                 <div className="showdown-vs">VS</div>
                 <div className="showdown-side player-side"><div className={`showdown-sprite player-sprite ${battleAnimation === "opponent-attack" ? "battle-hit" : battleAnimation === "player-attack" ? "battle-attack" : battleAnimation === "player-switch" ? "battle-switch-in" : ""}`}>{player.eleon.sprite ? <img src={player.eleon.sprite} alt={player.name}/> : <Sparkles size={58}/>}</div><div className="showdown-active-card"><div className="showdown-card-top"><b>{player.name}</b><span>YOUR ACTIVE ELEON</span></div><div className="showdown-hp-track"><i className={hpPercent(player) <= 20 ? "low" : ""} style={{width:`${hpPercent(player)}%`}}/></div><div className="showdown-hp-text">{player.hp} / {player.maxHp} HP · {hpPercent(player).toFixed(1)}%</div><div className="battle-stage-line"><span className="passive-chip" title={PASSIVE_LOOKUP.get(player.passive)?.effect || "No verified description recorded."}>ABILITY · {player.passive || "Unknown"}{PASSIVE_LOOKUP.get(player.passive)?.implementation !== "implemented" && player.passive ? " · DATA ONLY" : ""}</span>{Object.entries(player.stages).filter(([,value])=>value!==0).map(([key,value])=><span key={key}>{key.replace("magic","M. ")} {value>0?"+":""}{value}</span>)}{player.status && <span className={"battle-status status-" + player.status.toLowerCase()}>{player.status.toUpperCase()}</span>}{player.heldItem && <span className="battle-item" title={ITEM_LOOKUP.get(player.heldItem)?.effect || "No recorded item description."}>ITEM: {player.heldItem}</span>}{player.tauntTurns > 0 && <span className="battle-status status-taunt">TAUNT {player.tauntTurns}</span>}</div><div className="showdown-types">{(player.eleon.types || []).map(type=><span className={`type-chip type-${type.toLowerCase()}`} key={type}>{type}</span>)}</div></div></div>

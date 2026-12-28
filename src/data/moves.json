@@ -1095,7 +1095,7 @@
     "power": null,
     "accuracy": null,
     "uses": 5,
-    "effect": "Floods the battlefield for 5 turns.",
+    "effect": "Sets the battlefield Flooded for 5 turns. Water skills are 25% stronger and Fire skills are 25% weaker.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

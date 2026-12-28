@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 const moves = JSON.parse(readFileSync(new URL("../data/moves.json", import.meta.url), "utf8"));
 
 test("community skill snapshot has unique names and source attribution", () => {
-  assert.equal(moves.length, 82);
+  assert.ok(moves.length >= 150);
   assert.equal(new Set(moves.map(move => move.name)).size, moves.length);
   for (const move of moves) {
     assert.ok(move.name && move.type && move.category);

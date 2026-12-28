@@ -139,7 +139,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const result = resolveSimpleTurn({
     attacker: { ...actor.eleon, baseStats: { ...actor.eleon.baseStats, [special ? "magicAttack" : "attack"]: attack } },
     defender: { ...target.eleon, baseStats: { ...target.eleon.baseStats, [special ? "magicDefense" : "defense"]: defense } },
-    move, level, roll
+    move, level, roll: roll ?? (0.85 + rng() * 0.15)
   });
   if (!result.ok) {
     state.log.push(result.reason);
@@ -171,7 +171,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     }
   }
 }
-export function resolveShowdownTurn(battle, action, level = 50, roll = 0.92, rng = Math.random) {
+export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng = Math.random) {
   if (battle.finished) return battle;
   const next = structuredClone(battle);
   const player = next.left.team[next.left.activeIndex];

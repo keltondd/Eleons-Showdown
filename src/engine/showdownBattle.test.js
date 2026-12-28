@@ -564,3 +564,23 @@ test("taunted CPU uses Struggle when its only recorded move is a status move", (
   assert.ok(next.log.some(line => line.includes("Cascub used Struggle!")));
   assert.ok(next.left.team[0].hp < before);
 });
+
+test("multi-hit moves deal separate hits, stop on knockout, and report hit count", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, speed: 1 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Pellet Pelt"] }], [target]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Pellet Pelt" }, 50, 1, () => 0.99);
+  const hitLines = next.log.filter(line => /^Hit \\d+ dealt \\d+ damage!$/.test(line));
+  assert.equal(hitLines.length, 5, next.log.join("\\n"));
+  assert.ok(next.log.some(line => line.includes("The attack hit 5 times!")));
+  assert.ok(next.right.team[0].hp < battle.right.team[0].hp);
+});
+
+test("fixed two-hit moves always strike exactly twice", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, speed: 1 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Double Sting"] }], [target]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Double Sting" }, 50, 1, () => 0.99);
+  assert.equal(next.log.filter(line => /^Hit \\d+ dealt \\d+ damage!$/.test(line)).length, 2);
+  assert.ok(next.log.some(line => line.includes("The attack hit 2 times!")));
+});

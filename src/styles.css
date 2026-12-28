@@ -1386,3 +1386,26 @@
  .online-roster-member{padding:5px 6px;font-size:9px}
  .online-battle-control-head{align-items:flex-start;flex-direction:column;gap:4px}
 }
+
+
+/* Pre-battle scouting and lead selection */
+.online-lead-preview{display:grid;gap:13px;margin-top:16px;padding:15px;border:1px solid #35445a;border-radius:12px;background:#101a29}
+.online-lead-preview-head{display:grid;gap:5px}
+.online-lead-preview-head>b{font-size:15px;color:#f0f4fa}
+.online-lead-preview-head>p{margin:0;color:#9eafc2;font-size:11px;line-height:1.5}
+.online-lead-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.online-lead-team{display:grid;align-content:start;gap:6px;min-width:0}
+.online-lead-team-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 4px}
+.online-lead-team-title>b{font-size:11px;color:#e3eaf3}
+.online-lead-team-title>span{font-size:8px;font-weight:800;letter-spacing:.08em;color:#91a8c2}
+.online-lead-member{display:flex;align-items:center;gap:9px;width:100%;min-width:0;padding:8px 9px;text-align:left;border:1px solid #344258;border-radius:8px;background:#182536;color:#dce6f1}
+.online-lead-member:not(:disabled){cursor:pointer}
+.online-lead-member:not(:disabled):hover{border-color:#7395bb;background:#203149}
+.online-lead-member.selected{border-color:#76a9d8;background:#20364e;box-shadow:inset 3px 0 #76a9d8}
+.online-lead-member:disabled{opacity:.82}
+.online-lead-member img{width:38px;height:38px;flex:0 0 38px;object-fit:contain}
+.online-lead-member>span{display:grid;gap:3px;min-width:0;flex:1}
+.online-lead-member>span>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.online-lead-member>span>small{font-size:8px;color:#9eb1c6}
+.online-lead-member>em{font-size:8px;font-style:normal;font-weight:900;letter-spacing:.07em;color:#a9d7ff}
+@media(max-width:600px){.online-lead-columns{grid-template-columns:1fr}.online-lead-preview{padding:11px}}

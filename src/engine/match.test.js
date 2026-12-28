@@ -22,10 +22,10 @@ test("offers learned damaging moves and legal bench switches", () => {
 });
 
 test("resolves attacks, advances turn, and respects speed order", () => {
-  const teams=[makeTeam(),makeTeam(2)];
+  const teams=[makeTeam(1),makeTeam(2)];
   const match=createMatch({teams,now:1000});
   const next=resolveMatchTurn(match,[
-    [{type:"move",actorSlot:0,moveName:"Devitalize"}],
+    [{type:"move",actorSlot:0,moveName:"Body Bash"}],
     [{type:"move",actorSlot:0,moveName:"Mini Fireball"}]
   ],{now:2000});
   assert.equal(next.turn,2);

@@ -930,9 +930,9 @@
       "dataStatus": "community-index-only"
     },
     {
-      "id": "baasleep",
+      "id": "baantasleep",
       "number": 49,
-      "name": "Baasleep",
+      "name": "Baantasleep",
       "types": [
         "Fire",
         "Fairy"
@@ -943,8 +943,8 @@
       "passive": "Incendiary",
       "hiddenPassive": "",
       "learnset": [],
-      "source": "https://eleon.wiki/database/eleons/baasleep",
-      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/baasleep.webp",
+      "source": "https://eleon.wiki/database/eleons/baantasleep",
+      "sprite": "https://eleon.wiki/images/db/thumbs/eleons/baantasleep.webp",
       "spriteSource": "Eleons game artwork via Eleon Wiki; original art belongs to Eleon Co.",
       "verified": false,
       "dataStatus": "community-index-only"

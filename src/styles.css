@@ -109,3 +109,6 @@
 .showdown-move small{font-variant-numeric:tabular-nums}
 .showdown-command{border-color:#45415d;box-shadow:0 12px 30px #0002}
 .battle-log-scroll p:first-child{color:#f0e9ff;border-left:2px solid #9a7bda;padding-left:9px;background:linear-gradient(90deg,#32274755,transparent)}
+
+.passive-chip{display:inline-flex;align-items:center;padding:3px 7px;border:1px solid #76639a;border-radius:5px;background:#29213a;color:#d6c4ff;font-size:9px;font-weight:800;letter-spacing:.06em}
+.showdown-active-card .battle-stage-line{display:flex;flex-wrap:wrap;gap:5px;align-items:center}

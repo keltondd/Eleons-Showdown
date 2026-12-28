@@ -708,7 +708,8 @@ function App() {
           <div className="panel"><div className="field-grid"><label>Move type<select value={chartAttack} onChange={e=>setChartAttack(e.target.value)}>{TYPES.map(t=><option key={t}>{t}</option>)}</select></label><label>Defending type<select value={chartDefend} onChange={e=>setChartDefend(e.target.value)}>{TYPES.map(t=><option key={t}>{t}</option>)}</select></label><div className="result-panel"><span className="eyebrow">MATCHUP</span><h2>{typeEffectiveness(chartAttack,[chartDefend]).toFixed(2)}×</h2><p>{chartAttack} into {chartDefend}</p></div></div></div>
           <div className="panel" style={{overflowX:"auto"}}><table className="type-table"><thead><tr><th>MOVE ↓ / TARGET →</th>{TYPES.map(t=><th key={t}>{t}</th>)}</tr></thead><tbody>{TYPES.map(a=><tr key={a}><th>{a}</th>{TYPES.map(d=><td key={d} className={TYPE_CHART[a][d]===2?"super":TYPE_CHART[a][d]===0.5?"resist":TYPE_CHART[a][d]===0?"immune":""}>{TYPE_CHART[a][d]===1?"—":TYPE_CHART[a][d]===0.5?"½×":TYPE_CHART[a][d]===0?"0×":TYPE_CHART[a][d]+"×"}</td>)}</tr>)}</tbody></table></div>
           <p className="muted">Source: <a href="https://eleonsatlas.com/types/" target="_blank" rel="noreferrer">Eleons Atlas Type Chart</a>. Against dual types, multiply both matchup values.</p>
-        </section>}\n
+        </section>}
+
         {page === "ranked" && <OnlinePlay team={team} teamName={teamName}/>}
       </div>
       <footer className="footer"><span>ELEONS SHOWDOWN <b>v0.1.0</b></span><span>COMMUNITY REFERENCE DATA · VERIFY BEFORE COMPETITIVE USE</span></footer>

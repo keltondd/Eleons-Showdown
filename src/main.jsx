@@ -1,0 +1,198 @@
+import React, { useMemo, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { Swords, Users, Calculator, BookOpen, Trophy, Settings, Search, Plus, Trash2, Upload, ChevronRight, Zap, Shield, Heart, Activity, Clock3, Sparkles, Menu, X, Download, Info } from "lucide-react";
+import "./styles.css";
+
+const NAV = [
+  { id: "home", label: "Overview", icon: Activity },
+  { id: "team", label: "Team Builder", icon: Users },
+  { id: "calculator", label: "Damage Calculator", icon: Calculator },
+  { id: "battle", label: "Battle Lab", icon: Swords },
+  { id: "dex", label: "Eleon Database", icon: BookOpen },
+  { id: "ranked", label: "Competitive", icon: Trophy }
+];
+
+const EMPTY_TEAM = Array.from({ length: 6 }, (_, i) => ({ slot: i + 1, eleon: null }));
+const DEFAULT_MOVE = { name: "Custom move", power: 50, category: "physical", type: "Basic", accuracy: 100 };
+
+function readSaved(key, fallback) {
+  try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
+  catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+}
+function Stat({ label, value, icon: Icon }) {
+  return <div className="stat"><span className="stat-icon"><Icon size={15}/></span><div><small>{label}</small><strong>{value}</strong></div></div>;
+}
+function Notice({ children }) {
+  return <div className="notice"><Info size={17}/><span>{children}</span></div>;
+}
+function EmptyState({ title, body }) {
+  return <div className="empty-state"><div className="empty-icon"><Sparkles size={22}/></div><h3>{title}</h3><p>{body}</p></div>;
+}
+
+function App() {
+  const [page, setPage] = useState("home");
+  const [mobileNav, setMobileNav] = useState(false);
+  const [roster, setRoster] = useState(() => readSaved("es-roster", []));
+  const [team, setTeam] = useState(() => readSaved("es-team", EMPTY_TEAM));
+  const [teamName, setTeamName] = useState(() => readSaved("es-team-name", "My Showdown Team"));
+  const [search, setSearch] = useState("");
+  const [editingSlot, setEditingSlot] = useState(null);
+  const [importMessage, setImportMessage] = useState("");
+  const [attacker, setAttacker] = useState({ name: "Your attacker", level: 45, attack: 80, magicAttack: 80 });
+  const [defender, setDefender] = useState({ name: "Opponent", hp: 180, defense: 70, magicDefense: 70 });
+  const [move, setMove] = useState({ ...DEFAULT_MOVE });
+  const [mods, setMods] = useState({ stab: 1.5, effectiveness: 1, other: 1, critical: 1 });
+  const [battle, setBattle] = useState({
+    left: { name: "Challenger", hp: 180, maxHp: 180, attack: 80, defense: 65, move: "Impact", power: 50 },
+    right: { name: "Training Dummy", hp: 180, maxHp: 180, attack: 70, defense: 70, move: "Counter", power: 45 },
+    log: ["Battle Lab ready. This sandbox uses a generic demonstration formula, not verified live-game rules."],
+    turn: 1,
+    finished: false
+  });
+
+  React.useEffect(() => save("es-roster", roster), [roster]);
+  React.useEffect(() => save("es-team", team), [team]);
+  React.useEffect(() => save("es-team-name", teamName), [teamName]);
+
+  const filteredRoster = useMemo(() => roster.filter(e => (e.name || "").toLowerCase().includes(search.toLowerCase())), [roster, search]);
+  const teamCount = team.filter(s => s.eleon).length;
+  const result = useMemo(() => {
+    const stat = move.category === "magic" ? attacker.magicAttack : attacker.attack;
+    const defenseStat = move.category === "magic" ? defender.magicDefense : defender.defense;
+    const base = (((2 * attacker.level / 5 + 2) * move.power * stat / Math.max(1, defenseStat)) / 50) + 2;
+    const modifier = Number(mods.stab) * Number(mods.effectiveness) * Number(mods.other) * Number(mods.critical);
+    const min = Math.floor(base * modifier * 0.85);
+    const max = Math.floor(base * modifier);
+    const hp = Math.max(1, Number(defender.hp));
+    return { min, max, minPct: min / hp * 100, maxPct: max / hp * 100, hits: max > 0 ? Math.ceil(hp / max) : Infinity };
+  }, [attacker, defender, move, mods]);
+
+  function changePage(id) { setPage(id); setMobileNav(false); }
+  function updateSlot(slot, eleon) {
+    setTeam(old => old.map(s => s.slot === slot ? { ...s, eleon } : s));
+    setEditingSlot(null);
+  }
+  function importRoster(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        const records = Array.isArray(parsed) ? parsed : parsed.eleons;
+        if (!Array.isArray(records)) throw new Error("Expected an array or an { eleons: [] } object.");
+        const cleaned = records.filter(e => e && typeof e.name === "string").map((e, i) => ({
+          id: String(e.id ?? e.number ?? e.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") ?? i),
+          number: Number(e.number ?? i + 1),
+          name: e.name,
+          types: Array.isArray(e.types) ? e.types : [],
+          rarity: e.rarity ?? "Unspecified",
+          baseStats: e.baseStats ?? e.stats ?? null,
+          passive: e.passive ?? "",
+          hiddenPassive: e.hiddenPassive ?? "",
+          learnset: Array.isArray(e.learnset) ? e.learnset : [],
+          source: e.source ?? "User import",
+          verified: Boolean(e.verified)
+        }));
+        if (!cleaned.length) throw new Error("No valid Eleon records found.");
+        setRoster(old => {
+          const byId = new Map(old.map(e => [e.id, e]));
+          cleaned.forEach(e => byId.set(e.id, e));
+          return [...byId.values()];
+        });
+        setImportMessage(`Imported ${cleaned.length} Eleon records.`);
+      } catch (error) { setImportMessage(error.message || "Could not read that JSON file."); }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
+  }
+  function exportTeam() {
+    const payload = { format: "eleons-showdown-team-v1", name: teamName, slots: team };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = "eleons-showdown-team.json"; a.click(); URL.revokeObjectURL(url);
+  }
+  function runBattleTurn() {
+    if (battle.finished) return;
+    const next = structuredClone(battle);
+    const damage = Math.max(1, Math.floor((next.left.power * next.left.attack / Math.max(1, next.right.defense)) * 0.8));
+    next.right.hp = Math.max(0, next.right.hp - damage);
+    next.log.push(`Turn ${next.turn}: ${next.left.name} used ${next.left.move} — ${damage} demo damage (${(damage / next.right.maxHp * 100).toFixed(1)}% max HP).`);
+    if (next.right.hp === 0) {
+      next.finished = true; next.log.push(`${next.left.name} wins the sandbox battle!`);
+    } else {
+      const counter = Math.max(1, Math.floor(next.right.power * next.right.attack / Math.max(1, next.left.defense) * 0.8));
+      next.left.hp = Math.max(0, next.left.hp - counter);
+      next.log.push(`${next.right.name} retaliated for ${counter} demo damage.`);
+      if (next.left.hp === 0) { next.finished = true; next.log.push(`${next.right.name} wins the sandbox battle!`); }
+    }
+    next.turn += 1; setBattle(next);
+  }
+  function resetBattle() {
+    setBattle({ left: { name: "Challenger", hp: 180, maxHp: 180, attack: 80, defense: 65, move: "Impact", power: 50 }, right: { name: "Training Dummy", hp: 180, maxHp: 180, attack: 70, defense: 70, move: "Counter", power: 45 }, log: ["Battle Lab reset. This is a generic demo, not verified live-game rules."], turn: 1, finished: false });
+  }
+
+  const title = NAV.find(n => n.id === page)?.label ?? "Overview";
+
+  return <div className="app-shell">
+    <aside className={`sidebar ${mobileNav ? "open" : ""}`}>
+      <div className="brand"><div className="brand-mark"><Swords size={22}/></div><div><b>ELEONS</b><span>SHOWDOWN</span></div><button className="mobile-close" onClick={() => setMobileNav(false)}><X size={18}/></button></div>
+      <div className="side-label">PLAY</div>
+      <nav>{NAV.map(item => <button key={item.id} className={page === item.id ? "nav-item active" : "nav-item"} onClick={() => changePage(item.id)}><item.icon size={18}/><span>{item.label}</span>{item.id === "ranked" && <span className="soon">SOON</span>}</button>)}</nav>
+      <div className="sidebar-bottom"><div className="online-dot"></div><span>SHOWDOWN CLIENT</span><small>EARLY ACCESS · v0.1</small></div>
+    </aside>
+    {mobileNav && <button className="scrim" onClick={() => setMobileNav(false)} aria-label="Close navigation"/>}
+    <main className="main">
+      <header className="topbar"><button className="mobile-menu" onClick={() => setMobileNav(true)}><Menu size={20}/></button><div className="breadcrumbs">SHOWDOWN <ChevronRight size={14}/> <strong>{title.toUpperCase()}</strong></div><div className="top-actions"><span className="status-pill"><i/> LOCAL MODE</span><div className="avatar">K</div></div></header>
+      <div className="content">
+        {page === "home" && <section className="page">
+          <div className="hero"><div className="hero-copy"><div className="eyebrow"><span/> THE COMPETITIVE ELEON ARENA</div><h1>BUILD YOUR TEAM.<br/><em>OWN THE ARENA.</em></h1><p>Prepare your roster, theorycraft your damage, and get ready to battle. Your showdown starts here.</p><div className="hero-buttons"><button className="btn primary" onClick={() => changePage("team")}><Users size={17}/> Build a team</button><button className="btn ghost" onClick={() => changePage("calculator")}><Calculator size={17}/> Open calculator</button></div></div><div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="hero-core"><Swords size={82}/></div><div className="floating-tag tag-top"><Zap size={14}/> STRATEGY FIRST</div><div className="floating-tag tag-bottom"><Shield size={14}/> COMPETITIVE READY</div></div></div>
+          <div className="section-heading"><div><span className="eyebrow">YOUR WORKSPACE</span><h2>Command center</h2></div><span className="muted">LOCAL PROFILE</span></div>
+          <div className="dashboard-grid"><button className="dash-card" onClick={() => changePage("team")}><div className="dash-icon purple"><Users/></div><div><small>TEAM BUILDER</small><h3>{teamCount}/6 <span>slots filled</span></h3><p>Build and export your lineup</p></div><ChevronRight className="dash-arrow"/></button><button className="dash-card" onClick={() => changePage("calculator")}><div className="dash-icon blue"><Calculator/></div><div><small>DAMAGE LAB</small><h3>Damage <span>calculator</span></h3><p>Compare percentage damage ranges</p></div><ChevronRight className="dash-arrow"/></button><button className="dash-card" onClick={() => changePage("dex")}><div className="dash-icon green"><BookOpen/></div><div><small>DATABASE</small><h3>{roster.length} <span>records loaded</span></h3><p>Import and browse Eleon data</p></div><ChevronRight className="dash-arrow"/></button><button className="dash-card" onClick={() => changePage("battle")}><div className="dash-icon orange"><Swords/></div><div><small>BATTLE LAB</small><h3>Practice <span>mode</span></h3><p>Test the battle sandbox</p></div><ChevronRight className="dash-arrow"/></button></div>
+          <Notice>Early access foundation. Online matchmaking, official battle rules, and ranked ratings are not live yet.</Notice>
+        </section>}
+
+        {page === "team" && <section className="page">
+          <div className="page-title"><div><span className="eyebrow">PREPARE FOR BATTLE</span><h1>Team Builder</h1><p>Assemble a squad of up to six Eleons. Your team is saved in this browser.</p></div><button className="btn secondary" onClick={exportTeam}><Download size={16}/> Export team</button></div>
+          <div className="team-toolbar"><input value={teamName} onChange={e => setTeamName(e.target.value)} aria-label="Team name"/><span className="counter">{teamCount} / 6 MEMBERS</span></div>
+          <div className="team-grid">{team.map(slot => <div className="team-slot" key={slot.slot}>{slot.eleon ? <><div className="slot-number">SLOT {String(slot.slot).padStart(2,"0")}</div><div className="eleon-placeholder"><Sparkles size={28}/></div><h3>{slot.eleon.name}</h3><div className="type-row">{(slot.eleon.types || []).map(t => <span className="type-chip" key={t}>{t}</span>)}</div><div className="slot-meta">{slot.eleon.rarity || "Rarity unknown"}</div><div className="slot-actions"><button onClick={() => setEditingSlot(slot.slot)}>Change</button><button className="icon-button danger" onClick={() => updateSlot(slot.slot, null)} aria-label="Remove Eleon"><Trash2 size={15}/></button></div></> : <><div className="slot-number">SLOT {String(slot.slot).padStart(2,"0")}</div><div className="add-circle"><Plus size={25}/></div><h3>Empty slot</h3><p>Add an Eleon to your team</p><button className="btn small secondary" onClick={() => setEditingSlot(slot.slot)}>Select Eleon</button></>}</div>)}</div>
+          {editingSlot && <div className="modal-backdrop" onClick={() => setEditingSlot(null)}><div className="modal" onClick={e => e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">TEAM SLOT {editingSlot}</span><h2>Select an Eleon</h2></div><button className="icon-button" onClick={() => setEditingSlot(null)}><X/></button></div><div className="search-box"><Search size={17}/><input placeholder="Search imported Eleons..." value={search} onChange={e => setSearch(e.target.value)}/></div>{filteredRoster.length ? <div className="roster-results">{filteredRoster.map(e => <button key={e.id} className="roster-result" onClick={() => updateSlot(editingSlot, e)}><div className="result-avatar"><Sparkles/></div><div><b>{e.name}</b><small>{(e.types || []).join(" / ") || "Types not supplied"} · {e.rarity}</small></div><ChevronRight size={17}/></button>)}</div> : <EmptyState title="No matching Eleons" body="Import your EleonStrat-compatible JSON roster in the Database section first."/>}</div></div>}
+          <Notice>Move legality, natures, passives, held items, and competitive team validation will activate as verified source records are imported.</Notice>
+        </section>}
+
+        {page === "calculator" && <section className="page">
+          <div className="page-title"><div><span className="eyebrow">THEORYCRAFTING</span><h1>Damage Calculator</h1><p>Estimate damage as a percentage of the defender's maximum HP.</p></div><span className="status-pill warning">FORMULA PREVIEW</span></div>
+          <Notice>This is a configurable preview calculator. Its formula and modifiers are not yet certified against Eleons' live battle engine. Use verified stats and modifiers before relying on results.</Notice>
+          <div className="calc-layout"><div className="panel"><div className="panel-title"><span>ATTACKER</span><Zap size={17}/></div><label>Eleon name<input value={attacker.name} onChange={e => setAttacker({...attacker, name:e.target.value})}/></label><div className="field-grid"><label>Level<input type="number" min="1" max="100" value={attacker.level} onChange={e => setAttacker({...attacker, level:Number(e.target.value)})}/></label><label>Attack<input type="number" min="1" value={attacker.attack} onChange={e => setAttacker({...attacker, attack:Number(e.target.value)})}/></label><label>Magic attack<input type="number" min="1" value={attacker.magicAttack} onChange={e => setAttacker({...attacker, magicAttack:Number(e.target.value)})}/></label></div><div className="panel-title sub"><span>MOVE</span></div><label>Move name<input value={move.name} onChange={e => setMove({...move, name:e.target.value})}/></label><div className="field-grid"><label>Power<input type="number" min="0" value={move.power} onChange={e => setMove({...move, power:Number(e.target.value)})}/></label><label>Category<select value={move.category} onChange={e => setMove({...move, category:e.target.value})}><option value="physical">Physical</option><option value="magic">Magic</option></select></label><label>Move type<input value={move.type} onChange={e => setMove({...move, type:e.target.value})}/></label></div></div>
+          <div className="panel"><div className="panel-title"><span>DEFENDER</span><Shield size={17}/></div><label>Eleon name<input value={defender.name} onChange={e => setDefender({...defender, name:e.target.value})}/></label><div className="field-grid"><label>Max HP<input type="number" min="1" value={defender.hp} onChange={e => setDefender({...defender, hp:Number(e.target.value)})}/></label><label>Defense<input type="number" min="1" value={defender.defense} onChange={e => setDefender({...defender, defense:Number(e.target.value)})}/></label><label>Magic defense<input type="number" min="1" value={defender.magicDefense} onChange={e => setDefender({...defender, magicDefense:Number(e.target.value)})}/></label></div><div className="panel-title sub"><span>MODIFIERS</span></div><div className="field-grid four"><label>STAB<input type="number" step=".1" value={mods.stab} onChange={e => setMods({...mods, stab:Number(e.target.value)})}/></label><label>Effectiveness<input type="number" step=".25" value={mods.effectiveness} onChange={e => setMods({...mods, effectiveness:Number(e.target.value)})}/></label><label>Critical<input type="number" step=".1" value={mods.critical} onChange={e => setMods({...mods, critical:Number(e.target.value)})}/></label><label>Other<input type="number" step=".1" value={mods.other} onChange={e => setMods({...mods, other:Number(e.target.value)})}/></label></div></div></div>
+          <div className="result-panel"><div><span className="eyebrow">ESTIMATED DAMAGE</span><h2>{result.minPct.toFixed(1)}% – {result.maxPct.toFixed(1)}%</h2><p>{move.name} against {defender.name}</p></div><div className="result-stats"><div><small>MINIMUM</small><b>{result.min} HP</b></div><div><small>MAXIMUM</small><b>{result.max} HP</b></div><div><small>HITS TO KO</small><b>{result.hits === Infinity ? "—" : result.hits + "HKO"}</b></div></div><div className="damage-track"><span style={{width:`${Math.min(100, Math.max(0, result.maxPct))}%`}}/></div><small className="muted">Percentage of defender max HP · generic 85–100% roll preview</small></div>
+        </section>}
+
+        {page === "battle" && <section className="page">
+          <div className="page-title"><div><span className="eyebrow">TEST YOUR STRATEGY</span><h1>Battle Lab</h1><p>A local practice sandbox while verified battle rules are being implemented.</p></div><button className="btn secondary" onClick={resetBattle}>Reset battle</button></div>
+          <Notice>Sandbox only: this is not online PvP and does not use the verified Eleons turn resolver, status effects, abilities, or official damage rules.</Notice>
+          <div className="battle-arena"><div className="combatant"><div className="combatant-art"><Sparkles size={42}/></div><div className="combatant-name">{battle.left.name}</div><div className="hp-label"><span>HP</span><b>{battle.left.hp}/{battle.left.maxHp}</b></div><div className="hp-bar"><i style={{width:`${battle.left.hp / battle.left.maxHp * 100}%`}}/></div></div><div className="versus">VS</div><div className="combatant enemy"><div className="combatant-art"><Shield size={42}/></div><div className="combatant-name">{battle.right.name}</div><div className="hp-label"><span>HP</span><b>{battle.right.hp}/{battle.right.maxHp}</b></div><div className="hp-bar"><i style={{width:`${battle.right.hp / battle.right.maxHp * 100}%`}}/></div></div></div>
+          <div className="battle-controls"><div><span className="eyebrow">TURN {battle.turn}</span><h3>{battle.finished ? "Battle complete" : "Choose your action"}</h3><p>Use a basic demo action to advance the sandbox battle.</p></div><button className="btn primary" disabled={battle.finished} onClick={runBattleTurn}><Swords size={17}/> {battle.finished ? "Battle finished" : "Use move"}</button></div>
+          <div className="panel battle-log"><div className="panel-title"><span>BATTLE LOG</span><Clock3 size={16}/></div>{battle.log.slice().reverse().map((line,i) => <p key={i}>{line}</p>)}</div>
+        </section>}
+
+        {page === "dex" && <section className="page">
+          <div className="page-title"><div><span className="eyebrow">KNOW YOUR ROSTER</span><h1>Eleon Database</h1><p>Import structured data and browse your local reference collection.</p></div><label className="btn primary upload-btn"><Upload size={16}/> Import JSON<input type="file" accept=".json,application/json" onChange={importRoster}/></label></div>
+          <Notice>Only imported records appear here. This project does not silently invent missing Eleon stats, move data, or type matchups. Include source attribution and verification status in imported records.</Notice>
+          {importMessage && <div className="success-message">{importMessage}</div>}
+          <div className="database-toolbar"><div className="search-box"><Search size={17}/><input placeholder="Search your imported roster..." value={search} onChange={e => setSearch(e.target.value)}/></div><span className="counter">{roster.length} RECORDS</span></div>
+          {filteredRoster.length ? <div className="database-grid">{filteredRoster.map(e => <article className="database-card" key={e.id}><div className="database-art"><Sparkles size={28}/><span>#{String(e.number).padStart(3,"0")}</span></div><div className="database-info"><h3>{e.name}</h3><div className="type-row">{(e.types || []).map(t => <span className="type-chip" key={t}>{t}</span>)}</div><p>{e.rarity || "Rarity not supplied"}</p><small>{e.verified ? "Source verified" : "Unverified import"} · {e.source}</small>{e.baseStats && <div className="mini-stats">HP {e.baseStats.hp ?? "—"} · ATK {e.baseStats.attack ?? "—"} · DEF {e.baseStats.defense ?? "—"}</div>}</div><button className="icon-button danger" onClick={() => setRoster(old => old.filter(x => x.id !== e.id))}><Trash2 size={15}/></button></article>)}</div> : <EmptyState title="Your Eleon database is waiting" body="Import a JSON file containing Eleon records to populate the encyclopedia and use those records in your team builder."/>}
+          <div className="panel import-help"><h3>Expected JSON format</h3><pre>{JSON.stringify([{id:"vinuki",number:1,name:"Vinuki",types:["Flora"],rarity:"Rare",baseStats:{hp:55,attack:20,defense:40,magicAttack:80,magicDefense:50,speed:65},passive:"",hiddenPassive:"",learnset:[],source:"EleonStrat URL",verified:false}],null,2)}</pre><button className="text-button" onClick={() => { const sample = [{id:"example-eleon",number:0,name:"Example Eleon (replace with verified data)",types:[],rarity:"Unverified",baseStats:null,learnset:[],source:"Demo placeholder",verified:false}]; const blob=new Blob([JSON.stringify(sample,null,2)],{type:"application/json"}); const u=URL.createObjectURL(blob); const a=document.createElement("a");a.href=u;a.download="eleons-import-template.json";a.click();URL.revokeObjectURL(u); }}>Download import template <Download size={14}/></button></div>
+        </section>}
+
+        {page === "ranked" && <section className="page"><div className="page-title"><div><span className="eyebrow">THE LADDER AWAITS</span><h1>Competitive</h1><p>Ranked Singles and Doubles are part of the planned competitive release.</p></div><span className="status-pill warning">NOT LIVE</span></div><div className="ranked-hero"><Trophy size={42}/><h2>Your climb starts soon.</h2><p>Separate Singles and Doubles ratings, timed turns, matchmaking, seasonal leaderboards, and player profiles are planned for the online release.</p></div><div className="dashboard-grid"><div className="dash-card static"><div className="dash-icon purple"><Swords/></div><div><small>RANKED QUEUE</small><h3>Singles <span>1v1</span></h3><p>Separate rating and leaderboard</p></div></div><div className="dash-card static"><div className="dash-icon blue"><Users/></div><div><small>RANKED QUEUE</small><h3>Doubles <span>2v2</span></h3><p>Separate rating and leaderboard</p></div></div></div><Notice>Real-time matchmaking requires a deployed backend, account system, database, and authoritative WebSocket battle server. This local client does not claim to provide those services yet.</Notice></section>}
+      </div>
+      <footer className="footer"><span>ELEONS SHOWDOWN <b>v0.1.0</b></span><span>COMMUNITY REFERENCE DATA · VERIFY BEFORE COMPETITIVE USE</span></footer>
+    </main>
+  </div>;
+}
+
+createRoot(document.getElementById("root")).render(<App/>);

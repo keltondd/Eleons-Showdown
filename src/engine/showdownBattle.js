@@ -249,13 +249,22 @@ function applyRecordedEffect(state, actor, target, move) {
     }
   }
   const extraEffectText = multiStat ? effect.slice(effect.indexOf(multiStat[0]) + multiStat[0].length) : statChange ? effect.slice(effect.indexOf(statChange[0]) + statChange[0].length) : effect;
-  const secondaryChange = extraEffectText.match(/(?:but|,|and)?\s*(raises?|boosts?|lowers?|reduces?)\s+(?:(?:its|the user's|their|the target's)\s+)?(Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy)\s+by\s+(\d+)/i);
-  if (secondaryChange) {
-    const recipient = /target's|opponent/i.test(secondaryChange[0]) ? target : actor;
-    const delta = /lower|reduce/i.test(secondaryChange[1]) ? -Number(secondaryChange[3]) : Number(secondaryChange[3]);
-    if (secondaryChange[2] === "Accuracy") recipient.stages.accuracy = Math.max(-6, Math.min(6, (recipient.stages.accuracy ?? 0) + delta));
-    else applyStatChange(state, recipient, secondaryChange[2], delta, move.name);
+  const secondaryMulti = extraEffectText.match(/(?:but|,|and)?\s*(raises?|boosts?|lowers?|reduces?)\s+(?:(?:its|the user's|their|the target's)\s+)?(Attack|Defense|Magic Attack|Magic Defense|Speed)\s+and\s+(Attack|Defense|Magic Attack|Magic Defense|Speed)\s+by\s+(\d+)/i);
+  if (secondaryMulti) {
+    const recipient = /target's|opponent/i.test(secondaryMulti[0]) ? target : actor;
+    const delta = /lower|reduce/i.test(secondaryMulti[1]) ? -Number(secondaryMulti[4]) : Number(secondaryMulti[4]);
+    applyStatChange(state, recipient, secondaryMulti[2], delta, move.name);
+    applyStatChange(state, recipient, secondaryMulti[3], delta, move.name);
     matched = true;
+  } else {
+    const secondaryChange = extraEffectText.match(/(?:but|,|and)?\s*(raises?|boosts?|lowers?|reduces?)\s+(?:(?:its|the user's|their|the target's)\s+)?(Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy)\s+by\s+(\d+)/i);
+    if (secondaryChange) {
+      const recipient = /target's|opponent/i.test(secondaryChange[0]) ? target : actor;
+      const delta = /lower|reduce/i.test(secondaryChange[1]) ? -Number(secondaryChange[3]) : Number(secondaryChange[3]);
+      if (secondaryChange[2] === "Accuracy") recipient.stages.accuracy = Math.max(-6, Math.min(6, (recipient.stages.accuracy ?? 0) + delta));
+      else applyStatChange(state, recipient, secondaryChange[2], delta, move.name);
+      matched = true;
+    }
   }
   if (/reflects? incoming Special skills/i.test(effect)) {
     actor.magicMirrorTurns = 1;
@@ -558,6 +567,12 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const honorGuard = state[targetSide].team.some(member => member.hp > 0 && member.passive === "Honor Guard");
   if (honorGuard) finalDamage = Math.floor(finalDamage * 0.9);
   if (result.effectiveness > 1 && targetPassive === "Cheerful") finalDamage = Math.floor(finalDamage * 0.75);
+  if (special && target.magicMirrorTurns > 0) {
+    target.magicMirrorTurns = 0;
+    actor.hp = Math.max(0, actor.hp - finalDamage);
+    state.log.push(target.name + "'s Magic Mirror reflected " + finalDamage + " damage back to " + actor.name + "!");
+    return;
+  }
   if (targetPassive === "Last Stand" && target.hp === target.maxHp && finalDamage >= target.hp) {
     target.hp = 1;
     state.log.push(target.name + "'s Last Stand kept it standing at 1 HP!");

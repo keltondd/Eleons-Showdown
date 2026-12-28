@@ -367,6 +367,66 @@
       "name": "Weasel Out",
       "effect": "Switches out at end of turn when below half HP.",
       "implementation": "implemented"
+    },
+    {
+      "name": "Firepower",
+      "effect": "Turns Basic skills into Fire skills and boosts their damage by 30%.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Extremophile",
+      "effect": "Takes no damage from battlefield conditions.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Solid",
+      "effect": "Super-effective skills deal 25% less damage to this Eleon.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Arcane Veil",
+      "effect": "Protects this Eleon from residual and indirect damage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Slugger",
+      "effect": "Punching skills deal 30% more damage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Agile",
+      "effect": "Prevents Paralysis and opposing Speed drops.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Tenacity",
+      "effect": "Attack is 50% higher while this Eleon has a status ailment.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Ricochet",
+      "effect": "Opponents that hit this Eleon with a blasting skill lose 1/8 of their maximum Health.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Ill Revital",
+      "effect": "While Poisoned, recovers 1/8 of maximum Health instead of losing Health.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Shadow Step",
+      "effect": "The first damaging skill that would hit this Eleon strikes its shadow instead.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Hydro Absorber",
+      "effect": "Absorbs Water-type skills aimed at this Eleon and heals 1/4 of maximum Health.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Brutality",
+      "effect": "Attacks always land a critical hit on a Poisoned target.",
+      "implementation": "implemented"
     }
   ]
 }

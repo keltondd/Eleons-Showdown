@@ -125,3 +125,14 @@
 .move-effect-preview{display:block;margin-top:6px;color:#aeb8d2;font-size:10px;line-height:1.35;font-style:normal;font-weight:500;text-align:left}
 .showdown-move{min-height:104px;align-content:start}
 .showdown-move:disabled .move-effect-preview{opacity:.45}
+
+.battle-menu-tabs{display:flex;gap:6px;border-bottom:1px solid #30394b;margin:0 0 12px;padding:0 0 9px}
+.battle-menu-tabs button{min-width:112px;padding:9px 16px;border:1px solid #394457;border-radius:5px;background:#141b28;color:#9ba8bd;font:800 10px 'Barlow Condensed';letter-spacing:1.1px;cursor:pointer}
+.battle-menu-tabs button.selected{background:linear-gradient(135deg,#3d3159,#27213b);border-color:#a48bdc;color:#fff;box-shadow:inset 0 -2px #bca4f0}
+.pokemon-switch-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pokemon-switch-panel>b{grid-column:1/-1}
+.pokemon-switch-panel button{min-height:52px;padding:12px 14px;background:linear-gradient(135deg,#172334,#111a27)}
+.pokemon-switch-panel button:not(:disabled):hover{background:#253449;border-color:#9cafd0}
+.showdown-moves{grid-template-columns:repeat(2,minmax(0,1fr))}
+.showdown-move{min-height:96px;align-content:start}
+@media(max-width:640px){.battle-menu-tabs button{flex:1}.pokemon-switch-panel{grid-template-columns:1fr}.showdown-moves{grid-template-columns:1fr 1fr}.showdown-move{min-height:88px;padding:9px}}

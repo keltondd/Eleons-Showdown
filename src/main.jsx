@@ -7,7 +7,7 @@ import eleonIndex from "./data/eleonIndex.json";
 import starterMoves from "./data/moves.json";
 import { TYPES, TYPE_CHART, typeEffectiveness } from "./data/typeChart.js";
 import { resolveSimpleTurn } from "./engine/eleonDamage.js";
-import { createPracticeBattle, resolvePracticeTurn } from "./engine/practiceBattle.js";
+import { createShowdownBattle, resolveShowdownTurn, getActiveMember } from "./engine/showdownBattle.js";
 
 const NAV = [
   { id: "home", label: "Overview", icon: Activity },
@@ -66,11 +66,10 @@ function App() {
   const [defender, setDefender] = useState({ name: "Opponent", hp: 180, defense: 70, magicDefense: 70 });
   const [move, setMove] = useState({ ...DEFAULT_MOVE });
   const [mods, setMods] = useState({ stab: 1.5, effectiveness: 1, other: 1, critical: 1 });
-  const [battle, setBattle] = useState(() => createPracticeBattle());
+  const [battle, setBattle] = useState(() => createShowdownBattle([starterData.eleons[0]], [starterData.eleons[2]]));
   const [battleAnimation, setBattleAnimation] = useState(false);
   const [battlePlayerId, setBattlePlayerId] = useState(starterData.eleons[0].id);
   const [battleEnemyId, setBattleEnemyId] = useState(starterData.eleons[2].id);
-  const [selectedBattleMove, setSelectedBattleMove] = useState(() => starterData.eleons[0].learnset.find(m => Number(m.power) > 0)?.name ?? "");
 
   React.useEffect(() => save("es-roster", roster), [roster]);
   React.useEffect(() => save("es-team", team), [team]);
@@ -147,12 +146,24 @@ function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a"); a.href = url; a.download = "eleons-showdown-team.json"; a.click(); URL.revokeObjectURL(url);
   }
-  function runBattleTurn() { setBattleAnimation(true); setBattle(current => resolvePracticeTurn(current, selectedBattleMove)); window.setTimeout(() => setBattleAnimation(false), 650); }
-  function resetBattle() {
-    const player = roster.find(x => x.id === battlePlayerId) ?? starterData.eleons[0];
-    const enemy = roster.find(x => x.id === battleEnemyId) ?? starterData.eleons[2];
-    setBattle(createPracticeBattle(player, enemy));
-    setSelectedBattleMove(player.learnset?.find(m => Number(m.power) > 0)?.name ?? "");
+  function buildBattleTeams(playerId = battlePlayerId, enemyId = battleEnemyId) {
+    const complete = roster.filter(e => e.baseStats && Array.isArray(e.learnset));
+    const picked = team.filter(slot => slot.eleon?.baseStats && Array.isArray(slot.eleon.learnset)).map(slot => ({ ...slot.eleon, moves: slot.moves ?? [] }));
+    const lead = complete.find(e => e.id === playerId) ?? starterData.eleons[0];
+    const playerTeam = picked.length ? picked : [lead];
+    const playerIds = new Set(playerTeam.map(e => e.id));
+    const enemyLead = complete.find(e => e.id === enemyId && !playerIds.has(e.id)) ?? complete.find(e => !playerIds.has(e.id)) ?? starterData.eleons[2];
+    const enemyTeam = [enemyLead, ...complete.filter(e => e.id !== enemyLead.id && !playerIds.has(e.id))].slice(0, 6);
+    return { playerTeam, enemyTeam: enemyTeam.length ? enemyTeam : [starterData.eleons[2]] };
+  }
+  function runBattleAction(action) {
+    setBattleAnimation(true);
+    setBattle(current => resolveShowdownTurn(current, action));
+    window.setTimeout(() => setBattleAnimation(false), 650);
+  }
+  function resetBattle(playerId = battlePlayerId, enemyId = battleEnemyId) {
+    const teams = buildBattleTeams(playerId, enemyId);
+    setBattle(createShowdownBattle(teams.playerTeam, teams.enemyTeam));
   }
 
   const title = NAV.find(n => n.id === page)?.label ?? "Overview";
@@ -198,12 +209,31 @@ function App() {
           <div className="result-panel"><div><span className="eyebrow">ESTIMATED DAMAGE</span><h2>{result.minPct.toFixed(1)}% – {result.maxPct.toFixed(1)}%</h2><p>{move.name} against {defender.name}</p></div><div className="result-stats"><div><small>MINIMUM</small><b>{result.min} HP</b></div><div><small>MAXIMUM</small><b>{result.max} HP</b></div><div><small>HITS TO KO</small><b>{result.hits === Infinity ? "—" : result.hits + "HKO"}</b></div></div><div className="damage-track"><span style={{width:`${Math.min(100, Math.max(0, result.maxPct))}%`}}/></div><small className="muted">Percentage of defender max HP · generic 85–100% roll preview</small></div>
         </section>}
 
-        {page === "battle" && <section className="page">
-          <div className="page-title"><div><span className="eyebrow">TEST YOUR STRATEGY</span><h1>Battle Lab</h1><p>A local practice sandbox while verified battle rules are being implemented.</p></div><button className="btn secondary" onClick={resetBattle}>Reset battle</button></div>
-          <Notice>Local practice only. Basic damaging moves use a community-documented damage formula and reference type chart. Status moves, passives, items, stat stages, and server-authoritative PvP are not implemented.</Notice>\n          <div className="panel battle-setup"><div className="panel-title"><span>CHOOSE YOUR MATCHUP</span><Users size={16}/></div><div className="field-grid"><label>Your Eleon<select value={battlePlayerId} onChange={e => { setBattlePlayerId(e.target.value); const player=roster.find(x=>x.id===e.target.value) ?? starterData.eleons[0]; setBattle(createPracticeBattle(player, roster.find(x=>x.id===battleEnemyId) ?? starterData.eleons[2])); setSelectedBattleMove(player.learnset?.find(m=>Number(m.power)>0)?.name ?? ""); }}>{roster.filter(e=>e.baseStats && Array.isArray(e.learnset)).map(e => <option key={e.id} value={e.id}>{e.name}</option>)}</select></label><label>CPU opponent<select value={battleEnemyId} onChange={e => { setBattleEnemyId(e.target.value); setBattle(createPracticeBattle(roster.find(x=>x.id===battlePlayerId) ?? starterData.eleons[0], roster.find(x=>x.id===e.target.value) ?? starterData.eleons[2])); }}>{roster.filter(e=>e.baseStats && Array.isArray(e.learnset)).map(e => <option key={e.id} value={e.id}>{e.name}</option>)}</select></label></div><p className="muted">Add verified Eleon records in the Database to expand your available matchups.</p></div>
-          <div className={`battle-arena ${battleAnimation ? "battle-impact-active" : ""}`}><div className="combatant"><div className={`combatant-art ${battleAnimation ? "battle-attack" : ""}`}>{battle.left.eleon.sprite ? <img src={battle.left.eleon.sprite} alt={battle.left.name}/> : <Sparkles size={42}/>}</div><div className="combatant-name">{battle.left.name}</div><div className="hp-label"><span>HP</span><b>{battle.left.hp}/{battle.left.maxHp}</b></div><div className="hp-bar"><i style={{width:`${battle.left.hp / battle.left.maxHp * 100}%`}}/></div></div><div className="versus">VS</div><div className="combatant enemy"><div className={`combatant-art ${battleAnimation ? "battle-hit" : ""}`}>{battle.right.eleon.sprite ? <img src={battle.right.eleon.sprite} alt={battle.right.name}/> : <Shield size={42}/>}</div><div className="combatant-name">{battle.right.name}</div><div className="hp-label"><span>HP</span><b>{battle.right.hp}/{battle.right.maxHp}</b></div><div className="hp-bar"><i style={{width:`${battle.right.hp / battle.right.maxHp * 100}%`}}/></div></div></div>
-          <div className="battle-controls"><div><span className="eyebrow">TURN {battle.turn}</span><h3>{battle.finished ? "Battle complete" : "Choose your move"}</h3><p>Pick an attack. The CPU chooses its strongest available damaging move; Speed sets turn order.</p></div><button className="btn primary" disabled={battle.finished || !selectedBattleMove} onClick={runBattleTurn}><Swords size={17}/> {battle.finished ? "Battle finished" : "Attack"}</button></div><div className="panel"><div className="panel-title"><span>YOUR MOVESET</span><Zap size={16}/></div><div className="move-choice-grid">{battle.left.eleon.learnset.filter(m => Number(m.power)>0).map(m => <button key={m.name} className={selectedBattleMove===m.name ? "move-choice selected" : "move-choice"} onClick={() => setSelectedBattleMove(m.name)} disabled={battle.finished}><b>{m.name}</b><small>{m.type} · {m.category} · {m.power} power</small></button>)}</div></div>
-          <div className="panel battle-log"><div className="panel-title"><span>BATTLE LOG</span><Clock3 size={16}/></div>{battle.log.slice().reverse().map((line,i) => <p key={i}>{line}</p>)}</div>
+        {page === "battle" && <section className="page showdown-page">
+          <div className="page-title"><div><span className="eyebrow">LOCAL BATTLE SIMULATOR</span><h1>Battle Lab</h1><p>Turn-based team battles with move selection, switching, knockouts, and battle logs.</p></div><button className="btn secondary" onClick={() => resetBattle()}><Activity size={16}/> New battle</button></div>
+          <Notice>This is a local CPU battle prototype, not online PvP. Only imported damaging moves currently execute; status moves, passive abilities, held items, stat stages, and official rule validation are not active yet. Build a team with imported stats and learnsets to bring multiple Eleons into battle.</Notice>
+          <div className="panel battle-setup"><div className="panel-title"><span>BATTLE SETTINGS</span><Users size={16}/></div><div className="field-grid"><label>Player lead<select value={battlePlayerId} onChange={e => { setBattlePlayerId(e.target.value); resetBattle(e.target.value, battleEnemyId); }}>{roster.filter(e=>e.baseStats && Array.isArray(e.learnset)).map(e => <option key={e.id} value={e.id}>{e.name}</option>)}</select></label><label>CPU lead<select value={battleEnemyId} onChange={e => { setBattleEnemyId(e.target.value); resetBattle(battlePlayerId, e.target.value); }}>{roster.filter(e=>e.baseStats && Array.isArray(e.learnset)).map(e => <option key={e.id} value={e.id}>{e.name}</option>)}</select></label></div><p className="muted">Your completed Team Builder lineup is used automatically. The CPU fills its side from other records with full stats and learnsets.</p></div>
+          {(() => {
+            const player = getActiveMember(battle.left);
+            const enemy = getActiveMember(battle.right);
+            const hpPercent = member => Math.max(0, member.hp / member.maxHp * 100);
+            const playerBench = battle.left.team.map((member, index) => ({...member,index})).filter(item => item.index !== battle.left.activeIndex);
+            const enemyBench = battle.right.team.map((member, index) => ({...member,index}));
+            return <>
+              <div className={`showdown-field ${battleAnimation ? "battle-impact-active" : ""}">
+                <div className="showdown-side enemy-side"><div className="showdown-active-card"><div className="showdown-card-top"><b>{enemy.name}</b><span>Lv. 50</span></div><div className="showdown-hp-track"><i className={hpPercent(enemy) <= 20 ? "low" : ""} style={{width:`${hpPercent(enemy)}%`}}/></div><div className="showdown-hp-text">{enemy.hp} / {enemy.maxHp} HP</div><div className="showdown-types">{(enemy.eleon.types || []).map(type=><span key={type}>{type}</span>)}</div></div><div className={`showdown-sprite enemy-sprite ${battleAnimation ? "battle-hit" : ""}`}>{enemy.eleon.sprite ? <img src={enemy.eleon.sprite} alt={enemy.name}/> : <Shield size={58}/>}</div></div>
+                <div className="showdown-vs">VS</div>
+                <div className="showdown-side player-side"><div className={`showdown-sprite player-sprite ${battleAnimation ? "battle-attack" : ""}`}>{player.eleon.sprite ? <img src={player.eleon.sprite} alt={player.name}/> : <Sparkles size={58}/>}</div><div className="showdown-active-card"><div className="showdown-card-top"><b>{player.name}</b><span>Lv. 50</span></div><div className="showdown-hp-track"><i className={hpPercent(player) <= 20 ? "low" : ""} style={{width:`${hpPercent(player)}%`}}/></div><div className="showdown-hp-text">{player.hp} / {player.maxHp} HP</div><div className="showdown-types">{(player.eleon.types || []).map(type=><span key={type}>{type}</span>)}</div></div></div>
+              </div>
+              <div className="showdown-team-strip"><div><small>YOUR TEAM</small>{battle.left.team.map((member,index)=><div className={`team-chip ${member.hp<=0?"fainted":index===battle.left.activeIndex?"active":""}`} key={member.eleon.id}><span>{member.eleon.name}</span><i><b style={{width:`${hpPercent(member)}%`}}/></i></div>)}</div><div><small>OPPONENT TEAM</small>{enemyBench.map(({eleon,hp,maxHp},index)=><div className={`team-chip ${hp<=0?"fainted":index===battle.right.activeIndex?"active":""}`} key={eleon.id}><span>{eleon.name}</span><i><b style={{width:`${Math.max(0,hp/maxHp*100)}%`}}/></i></div>)}</div></div>
+              <div className="showdown-command panel"><div className="showdown-command-head"><div><span className="eyebrow">TURN {battle.turn}</span><h3>{battle.finished ? "Battle over" : battle.needsSwitch ? "Choose a replacement!" : `What will ${player.name} do?`}</h3></div><span className="command-hint">{battle.finished ? "Match complete" : battle.needsSwitch ? "Your active Eleon fainted" : "Select a move or switch"}</span></div>
+                {!battle.finished && !battle.needsSwitch && <div className="showdown-actions"><div className="showdown-moves">{player.moves.map(move=><button key={move.name} className="showdown-move" onClick={()=>runBattleAction({type:"move",move:move.name})} disabled={Number(move.power)<=0}><b>{move.name}</b><span>{move.type} · {move.category}</span><small>POWER {move.power ?? "—"} · ACC {move.accuracy ?? "—"}</small></button>)}</div><div className="showdown-switches"><b>SWITCH</b>{playerBench.map(member=><button key={member.index} disabled={member.hp<=0 || battle.finished} onClick={()=>runBattleAction({type:"switch",index:member.index})}><span>{member.name}</span><small>{member.hp<=0?"FAINTED":`${member.hp}/${member.maxHp} HP`}</small></button>)}</div></div>}
+                {battle.needsSwitch && !battle.finished && <div className="forced-switch-list">{playerBench.filter(member=>member.hp>0).map(member=><button key={member.index} className="btn secondary" onClick={()=>runBattleAction({type:"switch",index:member.index})}>Send out {member.name}</button>)}</div>}
+                {battle.finished && <button className="btn primary" onClick={()=>resetBattle()}>Rematch</button>}
+              </div>
+              <div className="panel battle-log"><div className="panel-title"><span>BATTLE LOG</span><Clock3 size={16}/></div><div className="battle-log-scroll">{battle.log.slice(-12).reverse().map((line,i)=><p key={i}>{line}</p>)}</div></div>
+            </>;
+          })()}
         </section>}
 
         {page === "dex" && <section className="page">

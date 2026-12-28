@@ -761,7 +761,7 @@ test("Destruction Beam costs half the user's maximum HP after it hits", () => {
   const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999, hp: 200 } };
   const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, magicDefense: 9999, speed: 1 } };
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Destruction Beam"] }], [{ eleon: target, moves: ["Bulk"] }]);
-  const next = resolveShowdownTurn(battle, { type: "move", move: "Destruction Beam" }, 50, 1, () => 0.99);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Destruction Beam" }, 50, 1, () => 0);
   assert.equal(next.left.team[0].hp, 100);
   assert.ok(next.log.some(line => line.includes("lost 100 HP from Destruction Beam")));
 });

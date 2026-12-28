@@ -268,6 +268,10 @@ function applyEndTurnEffects(state) {
   }
 }
 
+function movePriorityValue(move, user) {
+  return (/usually goes first|usually moves first|before it can react|explosive speed|always goes first/i.test(move?.effect ?? "") || (user?.passive === "Quick Wit" && move?.category === "status")) ? 1 : 0;
+}
+
 function useMove(state, actorSide, move, level, roll, rng) {
   const targetSide = actorSide === "left" ? "right" : "left";
   const actor = state[actorSide].team[state[actorSide].activeIndex];
@@ -332,7 +336,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const readjusted = actor.passive === "Readjust" && actor.lastMove === move.name && actor.lastMoveMissed;
   const pointBlank = actor.passive === "Point Blank" && move.category === "special";
   const galeAccuracy = actor.passive === "Gale Storm" && move.type === "Air";
-  const protectedByGale = state.field?.terrain === "Gale Storm" && state.field.sourceSide === targetSide && movePriorityValue(move) > 0;
+  const protectedByGale = state.field?.terrain === "Gale Storm" && state.field.sourceSide === targetSide && movePriorityValue(move, actor) > 0;
   if (protectedByGale) {
     state.log.push(target.name + " was protected from the priority skill by Gale Storm!");
     return;
@@ -452,6 +456,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   if (target.hp === 0) {
     state.log.push(`${target.name} was knocked out!`);
+    if (state.field?.terrain === "Gale Storm" && state.field.sourceSide === targetSide) state.field = { terrain: null, turns: 0 };
     if (actor.passive === "Victory Lap") applyStatChange(state, actor, "Speed", 1, actor.passive);
     if (targetSide === "right") {
       const replacement = nextAlive(state.right.team, state.right.activeIndex);

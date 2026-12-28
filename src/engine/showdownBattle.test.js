@@ -219,7 +219,7 @@ test("Bellow lowers the opponent's Attack", () => {
 });
 
 test("Revitalize restores half of the user's maximum Health", () => {
-  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Revitalize"] }], [cascub]);
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Revitalize"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
   battle.left.team[0].hp = 10;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Revitalize" });
   assert.equal(next.left.team[0].hp, 37);

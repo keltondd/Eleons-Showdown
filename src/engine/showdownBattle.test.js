@@ -4,6 +4,8 @@ import { createShowdownBattle, resolveShowdownTurn, getActiveMember } from "./sh
 import starterData from "../data/eleons.json" with { type: "json" };
 import moveCatalog from "../data/moves.json" with { type: "json" };
 import passiveData from "../data/passives.json" with { type: "json" };
+import eleonIndex from "../data/eleonIndex.json" with { type: "json" };
+import { parseShowdownTeamText } from "./teamFormat.js";
 
 // Mechanics tests use a broad synthetic learnset so each move effect can be
 // tested in isolation. The production engine still enforces each Eleon's
@@ -967,4 +969,27 @@ test("equal-Speed Eleons use a randomized turn-order tie break", () => {
   const rightFirst = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0.99);
   assert.ok(leftFirst.log.findIndex(line => line.includes("Vinuki used Bulk")) < leftFirst.log.findIndex(line => line.includes("Cascub used Bulk")));
   assert.ok(rightFirst.log.findIndex(line => line.includes("Cascub used Bulk")) < rightFirst.log.findIndex(line => line.includes("Vinuki used Bulk")));
+});
+
+test("every indexed Eleon has a derived six-stat base stat total", () => {
+  const statKeys = ["hp", "attack", "defense", "magicAttack", "magicDefense", "speed"];
+  const starterById = new Map(starterData.eleons.map(eleon => [eleon.id, eleon]));
+  assert.equal(eleonIndex.eleons.length, 139);
+  for (const indexed of eleonIndex.eleons) {
+    const eleon = { ...indexed, ...(starterById.get(indexed.id) ?? {}) };
+    assert.ok(statKeys.every(key => Number.isFinite(Number(eleon.baseStats?.[key]))), eleon.name + " has an incomplete stat spread");
+    const total = statKeys.reduce((sum, key) => sum + Number(eleon.baseStats[key]), 0);
+    assert.equal(Number(eleon.baseStatTotal), total, eleon.name + " has an incorrect BST");
+  }
+});
+
+test("Showdown-style team text parser reads Eleons, abilities, held items, and moves", () => {
+  const parsed = parseShowdownTeamText("Vinuki @ Floral Prism Talisman\\nAbility: Quick Wit\\n- Surprise Attack\\n- Bulk\\n\\nTynooki\\n- Guard");
+  assert.equal(parsed.length, 2);
+  assert.equal(parsed[0].name, "Vinuki");
+  assert.equal(parsed[0].item, "Floral Prism Talisman");
+  assert.equal(parsed[0].ability, "Quick Wit");
+  assert.deepEqual(parsed[0].moves, ["Surprise Attack", "Bulk"]);
+  assert.equal(parsed[1].name, "Tynooki");
+  assert.deepEqual(parsed[1].moves, ["Guard"]);
 });

@@ -395,7 +395,7 @@ function App() {
     const rolls=Array.from({length:16},(_,i)=>Math.floor(base*stab*eff*terrain*abilityMultiplier*(calcCrit?1.5:1)*(.85+i*.01)));
     const min=Math.min(...rolls),max=Math.max(...rolls),hp=Math.max(1,Number(calcAttacker?.baseStats?.hp)||1);
     return {m,min,max,minPct:min/hp*100,maxPct:max/hp*100,hits:max?Math.ceil(hp*calcAttackerHp/100/max):Infinity,stab,eff,rolls,abilityMultiplier,defenderAbilityMultiplier:1/defenseAbilityMultiplier,abilityReasons,terrainMultiplier:terrain,effectiveType};
-  }).filter(Boolean),[calcDefenderMoveNames,calcDefender,calcAttacker,calcLevel,calcDefenderHp,calcDefStage,calcAtkStage,calcTerrain,calcCrit,calcAttackerNature,calcDefenderNature,calcAttackerAbility,calcDefenderAbility,calcHp,calcDefenderStatus]);
+  }).filter(Boolean),[calcDefenderMoveNames,calcDefender,calcAttacker,calcLevel,calcHp,calcAttackerHp,calcDefStage,calcAtkStage,calcTerrain,calcCrit,calcDefenderNature,calcAttackerNature,calcDefenderAbility,calcAttackerAbility,calcDefenderStatus]);
 
   const incomingDamageRows = useMemo(() => {
     const target = getActiveMember(battle.left);

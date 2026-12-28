@@ -22,6 +22,7 @@ function makeMember(entry) {
     itemConsumed: false,
     sureHit: false,
     shadowStepAvailable: true,
+    moveUseCounts: {},
     statusProtectedTurns: 0,
     shieldTurns: 0,
     magicShieldTurns: 0,
@@ -126,6 +127,10 @@ function activateEntryPassive(state, member) {
   if (itemActive(member, "Reflect Gelatin") && opponent) {
     for (const key of Object.keys(member.stages)) member.stages[key] = Math.max(member.stages[key], opponent.stages[key] ?? 0);
     consumeHeldItem(state, member, "copied the opponent's positive stat stages");
+  }
+  if (passive === "Flowerfall") {
+    state.field = { terrain: "Overgrown", turns: 5 };
+    state.log.push(member.name + "'s Flowerfall made the battlefield Overgrown!");
   }
   if (passive === "Starfall") {
     state.field = { terrain: "Enchanted", turns: 5 };
@@ -289,6 +294,17 @@ function applyRecordedEffect(state, actor, target, move) {
   if (/protects? the user and its allies from status ailments|status protection for 5 turns/i.test(effect) || move.name === "Ward") {
     actor.statusProtectedTurns = 5;
     state.log.push(actor.name + " is protected from status conditions for 5 turns!");
+    matched = true;
+  }
+  if (move.name === "Flutter Dance") {
+    applyStatChange(state, actor, "Magic Attack", 1, move.name);
+    applyStatChange(state, actor, "Magic Defense", 1, move.name);
+    applyStatChange(state, actor, "Speed", 1, move.name);
+    matched = true;
+  }
+  if (move.name === "Now or Never") {
+    for (const stat of ["Attack","Defense","Magic Attack","Magic Defense","Speed","Accuracy"]) applyStatChange(state, actor, stat, 1, move.name);
+    actor.cannotSwitch = true;
     matched = true;
   }
   if (/reflects? incoming Special skills/i.test(effect)) {
@@ -497,6 +513,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   actor.lastMove = move.name;
   actor.lastMoveMissed = false;
+  actor.moveUseCounts ??= {};
+  actor.moveUseCounts[move.name] = (actor.moveUseCounts[move.name] ?? 0) + 1;
   if (cofoSureHit) { actor.sureHit = false; if (itemActive(actor, "Cofo Bean")) consumeHeldItem(state, actor, "guaranteed hit"); }
   if (move.category === "status" || move.power == null) {
     state.log.push(`${actor.name} used ${move.name}!`);
@@ -558,7 +576,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (actor.passive === "Tenacity" && actor.status) attack *= 1.5;
   if (actor.passive === "Firepower" && move.type === "Basic" && move.category !== "status") attack *= 1.3;
   const criticalChance = /high critical-hit chance/i.test(move.effect ?? "") ? 0.25 : 1 / 24;
-  const critical = actor.passive === "Brutality" && ["Poison","Envenomate"].includes(target.status) || rng() < criticalChance;
+  const critical = actor.passive === "Brutality" && ["Poison","Envenomate"].includes(target.status) || rng() < (move.name === "Swipe" ? 0.5 : criticalChance);
   const ignoresBoosts = /ignores the target's (?:Defense|Magic Defense) boosts/i.test(move.effect ?? "");
   const baseDefense = Number(target.eleon.baseStats[usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]);
   const effectiveDefense = ignoresBoosts ? baseDefense : defense;

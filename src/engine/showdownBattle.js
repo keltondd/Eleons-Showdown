@@ -1269,7 +1269,7 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
     next.finished = true;
     next.needsSwitch = false;
     next.needsSwitchRight = false;
-    next.log.push(alive(next.left.team) ? "You won the battle!" : "You lost the battle!");
+    next.log.push(alive(next.left.team) ? "Player 1 won the battle!" : "Player 2 won the battle!");
   } else if (!next.needsSwitch && !next.needsSwitchRight) {
     next.turn += 1;
   }

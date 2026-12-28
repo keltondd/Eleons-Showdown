@@ -353,7 +353,7 @@ test("Magic Mirror reflects an incoming Special skill", () => {
 });
 
 test("Resentment gains two Attack stages once when an opponent lowers multiple stats", () => {
-  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, hp: 9999, defense: 9999, speed: 999 } };
   const target = { ...cascub, passive: "Resentment" };
   const battle = createShowdownBattle([{ eleon: fast, moves: ["Bully"] }], [target]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Bully" }, 50, 1, () => 0.99);

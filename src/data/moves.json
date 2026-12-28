@@ -83,7 +83,7 @@
     "power": null,
     "accuracy": null,
     "uses": null,
-    "effect": "Raises the user's Attack and Magic Attack by 1 tier, but lowers the user's Defense and Magic Defense by 1 tier.",
+    "effect": "Raises the user's Attack and Magic Attack by 2 tiers, but lowers the user's Defense and Magic Defense by 1 tier.",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },

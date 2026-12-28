@@ -488,3 +488,17 @@ test("Incompatible reverses both positive and negative stat-stage changes", () =
   assert.ok(next.left.team[0].stages.defense < 0);
   assert.ok(next.log.some(line => line.includes("Defense fell")));
 });
+
+test("CPU selects a super-effective move instead of blindly choosing the highest power", () => {
+  const enemy = {
+    ...scoraptor,
+    baseStats: { ...scoraptor.baseStats, speed: 1 },
+    learnset: [
+      { name: "Water Ball", type: "Water", category: "special", power: 100, accuracy: 100, uses: 10, effect: "" },
+      { name: "Fireball", type: "Fire", category: "special", power: 60, accuracy: 100, uses: 10, effect: "" }
+    ]
+  };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Bulk"] }], [enemy]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0.99);
+  assert.ok(next.log.some(line => line.includes("used Fireball!")), next.log.join("\\n"));
+});

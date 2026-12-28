@@ -553,3 +553,14 @@ test("Taunt allows Struggle when the user has no usable attacking move", () => {
   assert.ok(next.log.some(line => line.includes("used Struggle")));
 });
 
+
+test("taunted CPU uses Struggle when its only recorded move is a status move", () => {
+  const statusOnly = { ...cascub, learnset: [{ ...moveCatalog.find(move => move.name === "Bulk") }] };
+  const battle = createShowdownBattle([vinuki], [{ eleon: statusOnly, moves: ["Bulk"] }]);
+  battle.right.team[0].tauntTurns = 2;
+  const before = battle.left.team[0].hp;
+  const attack = battle.left.team[0].moves.find(move => Number(move.power) > 0);
+  const next = resolveShowdownTurn(battle, { type: "move", move: attack.name }, 50, 1, () => 0.99);
+  assert.ok(next.log.some(line => line.includes("Cascub used Struggle!")));
+  assert.ok(next.left.team[0].hp < before);
+});

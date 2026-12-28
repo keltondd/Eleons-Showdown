@@ -167,7 +167,6 @@ function applyStatChange(state, member, statLabel, amount, source) {
     state.log.push(member.name + "'s Agile prevented its Speed from falling!");
     return true;
   }
-  if (member.passive === "Incompatible") amount *= -1;
   const key = STAT_KEYS[String(statLabel).toLowerCase()];
   if (!key) return false;
   const before = member.stages[key] ?? 0;

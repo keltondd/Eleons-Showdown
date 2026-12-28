@@ -1311,3 +1311,13 @@
 .held-item-select .searchable-select-option b{font-size:11px;color:#eee8fa}
 .held-item-select .searchable-select-option small{display:block;white-space:normal;line-height:1.45;color:#aeb8cb;font-size:9px}
 .held-item-select .searchable-select-menu{max-height:320px}
+
+
+/* Battle Lab team selection and generated-match controls. */
+.battle-selected-team{display:grid;align-content:center;gap:6px;min-width:0;padding:10px 12px;border:1px solid #39324e;border-radius:9px;background:#171421}
+.battle-selected-team small{font-size:9px;font-weight:800;letter-spacing:.1em;color:#a99fbd}
+.battle-selected-team b{font-size:13px;color:#eee8fa}
+.battle-selected-team span{font-size:10px;line-height:1.5;color:#b7b0c7;overflow-wrap:anywhere}
+.battle-setup-action{display:flex;align-items:center}
+.battle-setup-warning{margin-top:10px;border-color:#80633b;color:#f0d5a6}
+.battle-setup-warning .text-button{margin-left:8px}

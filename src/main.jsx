@@ -2,6 +2,8 @@ import React, { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Swords, Users, Calculator, BookOpen, Trophy, Settings, Search, Plus, Trash2, Upload, ChevronRight, Zap, Shield, Heart, Activity, Clock3, Sparkles, Menu, X, Download, Info } from "lucide-react";
 import "./styles.css";
+import starterData from "./data/eleons.json";
+import { TYPES, TYPE_CHART, typeEffectiveness } from "./data/typeChart.js";
 
 const NAV = [
   { id: "home", label: "Overview", icon: Activity },
@@ -9,6 +11,7 @@ const NAV = [
   { id: "calculator", label: "Damage Calculator", icon: Calculator },
   { id: "battle", label: "Battle Lab", icon: Swords },
   { id: "dex", label: "Eleon Database", icon: BookOpen },
+  { id: "types", label: "Type Chart", icon: Shield },
   { id: "ranked", label: "Competitive", icon: Trophy }
 ];
 
@@ -35,10 +38,12 @@ function EmptyState({ title, body }) {
 function App() {
   const [page, setPage] = useState("home");
   const [mobileNav, setMobileNav] = useState(false);
-  const [roster, setRoster] = useState(() => readSaved("es-roster", []));
+  const [roster, setRoster] = useState(() => { const saved = readSaved("es-roster", []); return saved.length ? saved : starterData.eleons; });
   const [team, setTeam] = useState(() => readSaved("es-team", EMPTY_TEAM));
   const [teamName, setTeamName] = useState(() => readSaved("es-team-name", "My Showdown Team"));
   const [search, setSearch] = useState("");
+  const [chartAttack, setChartAttack] = useState("Fire");
+  const [chartDefend, setChartDefend] = useState("Flora");
   const [editingSlot, setEditingSlot] = useState(null);
   const [importMessage, setImportMessage] = useState("");
   const [attacker, setAttacker] = useState({ name: "Your attacker", level: 45, attack: 80, magicAttack: 80 });
@@ -188,7 +193,7 @@ function App() {
           <div className="panel import-help"><h3>Expected JSON format</h3><pre>{JSON.stringify([{id:"vinuki",number:1,name:"Vinuki",types:["Flora"],rarity:"Rare",baseStats:{hp:55,attack:20,defense:40,magicAttack:80,magicDefense:50,speed:65},passive:"",hiddenPassive:"",learnset:[],source:"EleonStrat URL",verified:false}],null,2)}</pre><button className="text-button" onClick={() => { const sample = [{id:"example-eleon",number:0,name:"Example Eleon (replace with verified data)",types:[],rarity:"Unverified",baseStats:null,learnset:[],source:"Demo placeholder",verified:false}]; const blob=new Blob([JSON.stringify(sample,null,2)],{type:"application/json"}); const u=URL.createObjectURL(blob); const a=document.createElement("a");a.href=u;a.download="eleons-import-template.json";a.click();URL.revokeObjectURL(u); }}>Download import template <Download size={14}/></button></div>
         </section>}
 
-        {page === "ranked" && <section className="page"><div className="page-title"><div><span className="eyebrow">THE LADDER AWAITS</span><h1>Competitive</h1><p>Ranked Singles and Doubles are part of the planned competitive release.</p></div><span className="status-pill warning">NOT LIVE</span></div><div className="ranked-hero"><Trophy size={42}/><h2>Your climb starts soon.</h2><p>Separate Singles and Doubles ratings, timed turns, matchmaking, seasonal leaderboards, and player profiles are planned for the online release.</p></div><div className="dashboard-grid"><div className="dash-card static"><div className="dash-icon purple"><Swords/></div><div><small>RANKED QUEUE</small><h3>Singles <span>1v1</span></h3><p>Separate rating and leaderboard</p></div></div><div className="dash-card static"><div className="dash-icon blue"><Users/></div><div><small>RANKED QUEUE</small><h3>Doubles <span>2v2</span></h3><p>Separate rating and leaderboard</p></div></div></div><Notice>Real-time matchmaking requires a deployed backend, account system, database, and authoritative WebSocket battle server. This local client does not claim to provide those services yet.</Notice></section>}
+        {page === "types" && <section className="page">\n          <div className="page-title"><div><span className="eyebrow">MATCHUP REFERENCE</span><h1>Type Chart</h1><p>Explore the 17-type community reference chart and dual-type multipliers.</p></div></div>\n          <Notice>This chart is transcribed from Eleons Atlas, an unofficial community reference. Some matchups may be unconfirmed. Verify uncertain matchups in-game before ranked use.</Notice>\n          <div className="panel"><div className="field-grid"><label>Move type<select value={chartAttack} onChange={e=>setChartAttack(e.target.value)}>{TYPES.map(t=><option key={t}>{t}</option>)}</select></label><label>Defending type<select value={chartDefend} onChange={e=>setChartDefend(e.target.value)}>{TYPES.map(t=><option key={t}>{t}</option>)}</select></label><div className="result-panel"><span className="eyebrow">MATCHUP</span><h2>{typeEffectiveness(chartAttack,[chartDefend]).toFixed(2)}×</h2><p>{chartAttack} into {chartDefend}</p></div></div></div>\n          <div className="panel" style={{overflowX:"auto"}}><table className="type-table"><thead><tr><th>MOVE ↓ / TARGET →</th>{TYPES.map(t=><th key={t}>{t}</th>)}</tr></thead><tbody>{TYPES.map(a=><tr key={a}><th>{a}</th>{TYPES.map(d=><td key={d} className={TYPE_CHART[a][d]===2?"super":TYPE_CHART[a][d]===0.5?"resist":TYPE_CHART[a][d]===0?"immune":""}>{TYPE_CHART[a][d]===1?"—":TYPE_CHART[a][d]===0.5?"½×":TYPE_CHART[a][d]===0?"0×":TYPE_CHART[a][d]+"×"}</td>)}</tr>)}</tbody></table></div>\n          <p className="muted">Source: <a href="https://eleonsatlas.com/types/" target="_blank" rel="noreferrer">Eleons Atlas Type Chart</a>. Against dual types, multiply both matchup values.</p>\n        </section>}\n\n        {page === "ranked" && <section className="page"><div className="page-title"><div><span className="eyebrow">THE LADDER AWAITS</span><h1>Competitive</h1><p>Ranked Singles and Doubles are part of the planned competitive release.</p></div><span className="status-pill warning">NOT LIVE</span></div><div className="ranked-hero"><Trophy size={42}/><h2>Your climb starts soon.</h2><p>Separate Singles and Doubles ratings, timed turns, matchmaking, seasonal leaderboards, and player profiles are planned for the online release.</p></div><div className="dashboard-grid"><div className="dash-card static"><div className="dash-icon purple"><Swords/></div><div><small>RANKED QUEUE</small><h3>Singles <span>1v1</span></h3><p>Separate rating and leaderboard</p></div></div><div className="dash-card static"><div className="dash-icon blue"><Users/></div><div><small>RANKED QUEUE</small><h3>Doubles <span>2v2</span></h3><p>Separate rating and leaderboard</p></div></div></div><Notice>Real-time matchmaking requires a deployed backend, account system, database, and authoritative WebSocket battle server. This local client does not claim to provide those services yet.</Notice></section>}
       </div>
       <footer className="footer"><span>ELEONS SHOWDOWN <b>v0.1.0</b></span><span>COMMUNITY REFERENCE DATA · VERIFY BEFORE COMPETITIVE USE</span></footer>
     </main>

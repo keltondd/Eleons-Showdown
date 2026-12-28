@@ -1,6 +1,6 @@
 # ELEONS SHOWDOWN
 
-A community-built Eleons battle companion and competitive simulator foundation.
+A community-built Eleons team builder and turn-based battle simulator.
 
 ## Run locally
 
@@ -9,88 +9,60 @@ npm install
 npm run dev
 ```
 
-Create a production build with:
+Create a production build and run the test suite:
 
 ```bash
 npm run build
-npm run preview
-```
-
-Run the engine utility test suite:
-
-```bash
 npm test
 ```
 
-## Current features
+## Current playable features
 
-- Responsive application shell and navigation.
-- Local six-slot team builder with browser persistence.
-- Team export as JSON.
-- JSON roster import and searchable local encyclopedia.
-- Configurable percentage damage preview calculator.
-- Local practice battle with source-linked starter Eleon sprites, animated attack movement, hit reactions, and an impact burst.
-- Source-attributed starter artwork rendered in the team builder, database, matchup selector, and battle arena.
-- Competitive mode preview for planned Singles and Doubles ladders.
-- Tested battle/competitive primitives: HP and damage percentages, damage ranges, team validation, separate Singles/Doubles ratings, provisional Elo, rank tiers, widening matchmaking search windows, and soft seasonal resets.
-- GitHub Actions CI runs the tests and production build on pushes and pull requests.
+- Six-slot team builder with local browser saving, team export, and legal learnset-only move selection.
+- Full current community roster snapshot: 139 Eleons with six base stats, types, passive names, and recorded learnsets.
+- Searchable Eleon database with sprites, stats, types, and learnset previews.
+- Searchable Ability Database with 85 passive descriptions and implementation status.
+- Local six-versus-six AI battles using the saved player team.
+- Three CPU difficulty settings: Easy, Standard, and Expert.
+- A changing six-Eleon CPU roster, with four-move sets selected only from each CPU Eleon's own recorded learnset.
+- Turn-based battle engine with PP, accuracy, priority, speed order, stat stages, critical hits, status effects, switching, knockouts, field conditions, and implemented move/passive/item effects.
+- Randomized battle arenas and battle logs.
+- 320 of 332 community-recorded skills currently transcribed in the move reference.
+- Percentage-based damage preview calculator and type chart.
+- GitHub Actions tests and production build on pushes and pull requests; deployment to GitHub Pages.
 
-## Important accuracy and status notes
+## Accuracy and implementation notes
 
-This is an early client foundation, not a completed online game.
+This is a community-built beta simulator, not an official Eleons product or a claim of perfect reproduction of every in-game rule.
 
-- The calculator is a configurable preview and is not certified against the live Eleons battle engine.
-- Battle Lab now runs a local starter-vs-starter practice battle using the documented base damage equation and reference type chart; it is not a full implementation of status effects, passives, held items, stat stages, or multiplayer battle rules.
-- The Battle Lab uses generic demonstration damage and is not an authoritative Eleons battle implementation.
-- Imported records are marked unverified unless the importer receives `verified: true`.
-- Do not use unverified records or preview damage for ranked competitive play.
-- The engine utilities are generic building blocks; they do not claim to reproduce official Eleons mechanics.
-- Ranked matchmaking, accounts, profiles, ELO persistence, seasonal systems, server-authoritative battles, and WebSocket reconnect handling require a backend and are not implemented in this client.
+- Eleon stats, learnsets, moves, and ability descriptions are community-recorded reference data and may change. Preserve source links and verify uncertain data in-game.
+- Every selectable team move and every AI move is restricted to that Eleon's recorded learnset. The AI does not invent moves for an Eleon.
+- Ability entries marked “catalogued only” have a description but are not yet fully implemented in battle resolution.
+- The move reference currently contains 320 of 332 community-recorded skills; 12 still need source transcription.
+- The configurable damage calculator is a preview and is not certified against every live-game damage modifier.
+- Online PvP, accounts, persistent ELO, profiles, leaderboards, seasons, and server-authoritative matchmaking require a backend and are not live in this static client.
 
 ## Import data
 
-The Database page accepts a JSON array of Eleon objects, or an object with an `eleons` array. A record can contain:
+The Database page accepts a JSON array of Eleon objects, or an object with an `eleons` array. Records can include:
 
 - `id`, `number`, `name`
 - `types`, `rarity`
-- `baseStats`
+- `baseStats` with `hp`, `attack`, `defense`, `magicAttack`, `magicDefense`, and `speed`
 - `passive`, `hiddenPassive`
 - `learnset`
 - `source`, `verified`
 
-Example:
-
-```json
-[
-  {
-    "id": "example",
-    "number": 1,
-    "name": "Example",
-    "types": ["Flora"],
-    "rarity": "Unverified",
-    "baseStats": null,
-    "learnset": [],
-    "source": "Add source URL",
-    "verified": false
-  }
-]
-```
+Imported data is not automatically official or verified.
 
 ## Hosting
 
-A GitHub Actions workflow builds, tests, and deploys the static client to GitHub Pages. Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** in the repository if Pages is not already enabled. The expected project URL is `https://keltondd.github.io/Eleons-Showdown/` after the deployment workflow succeeds.
+The GitHub Actions workflow builds, tests, and deploys the static client to GitHub Pages. The project site is:
 
-## Roadmap
+https://keltondd.github.io/Eleons-Showdown/
 
-1. Import and validate source-backed Eleon, move, ability, and type chart datasets.
-2. Replace preview calculator with a tested rules engine.
-3. Implement authoritative Singles and Doubles turn resolution.
-4. Add account, team, match, and rating persistence.
-5. Add matchmaking queues, WebSocket battles, reconnects, and anti-cheat.
-6. Add separate Singles/Doubles ELO, profiles, leaderboards, and seasons.
+If Pages is not enabled, choose **Settings → Pages → Build and deployment → Source: GitHub Actions** in the repository.
 
 ## Data attribution
 
-The 131-entry in-game index (`src/data/eleonIndex.json`) uses community-recorded names, types, rarities, passives, and base-stat totals from Eleon Wiki's December 25–27, 2026 beta snapshot. Eleon artwork is hotlinked from Eleon Wiki's image CDN; that site credits the artwork as Eleons game assets via Eleonadventure.com. The original creatures and artwork belong to Eleon Co. The first three starter six-stat spreads and learnsets remain sourced from Eleons Atlas and are retained in `src/data/eleons.json`.
-
-The 131 in-game species index is now present with sprite references. Most species still need their individual six-stat spreads and learnsets transcribed from detail pages; a base-stat total is not a substitute for the six individual stats. Community-recorded stats and move data are not official developer-published values. The complete move catalogue remains outstanding. Before redistributing artwork or importing larger datasets, verify the relevant source's reuse terms and preserve source URLs and verification metadata.
+The current 139-entry Eleon snapshot is community-recorded beta data from Eleon Wiki and related Eleons community references. The ability descriptions are transcribed from Eleons Atlas. Skill records retain their source URLs in the data files. Eleon creatures and artwork belong to Eleon Co.; sprites are hotlinked from community reference image sources. This project is unaffiliated with the game developers.

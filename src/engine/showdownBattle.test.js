@@ -48,3 +48,26 @@ test("misses when the accuracy check fails", () => {
   const next = resolveShowdownTurn(battle, { type: "move", move: attacker.learnset[0].name }, 50, 0.92, () => 0.99);
   assert.ok(next.log.some(line => line.includes("but it missed")));
 });
+
+test("status moves apply recorded stat boosts", () => {
+  const user = { ...vinuki, learnset: [...vinuki.learnset, { name: "Bulk", type: "Martial", category: "status", power: null, accuracy: null, uses: 10, effect: "Raises the user's Defense by 1." }] };
+  const battle = createShowdownBattle([{ eleon: user, moves: ["Bulk"] }], [cascub]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bulk" });
+  assert.equal(next.left.team[0].stages.defense, 1);
+  assert.ok(next.log.some(line => line.includes("Defense rose")));
+});
+
+test("status moves can lower opponent stats", () => {
+  const user = { ...vinuki, learnset: [...vinuki.learnset, { name: "Bellow", type: "Basic", category: "status", power: null, accuracy: null, uses: 10, effect: "Lowers Attack by 1 on every opponent." }] };
+  const battle = createShowdownBattle([{ eleon: user, moves: ["Bellow"] }], [cascub]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bellow" });
+  assert.equal(next.right.team[0].stages.attack, -1);
+});
+
+test("multi-stat status effects change each listed stat once", () => {
+  const user = { ...vinuki, learnset: [...vinuki.learnset, { name: "Bully", type: "Dark", category: "status", power: null, accuracy: null, uses: 10, effect: "Lowers Defense and Magic Defense by 1." }] };
+  const battle = createShowdownBattle([{ eleon: user, moves: ["Bully"] }], [cascub]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bully" });
+  assert.equal(next.right.team[0].stages.defense, -1);
+  assert.equal(next.right.team[0].stages.magicDefense, -1);
+});

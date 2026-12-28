@@ -208,6 +208,7 @@ function App() {
   const [calcAttackerHp, setCalcAttackerHp] = useState(100);
   const [calcAttackerStatus, setCalcAttackerStatus] = useState(false);
   const [calcCrit, setCalcCrit] = useState(false);
+  const [calcReturnPage, setCalcReturnPage] = useState("battle");
   const [battle, setBattle] = useState(() => createShowdownBattle([starterData.eleons.find(e => e.name === "Vinuki")], [starterData.eleons.find(e => e.name === "Scoraptor")]));
   const [battleAnimation, setBattleAnimation] = useState("");
   const [battleMoveCallout, setBattleMoveCallout] = useState(null);
@@ -710,6 +711,31 @@ function App() {
     changePage("calculator");
   }
 
+  function openOnlineBattleDamageCalculator(sharedBattle, side) {
+    const player = getActiveMember(sharedBattle?.[side]);
+    const opponent = getActiveMember(sharedBattle?.[side === "left" ? "right" : "left"]);
+    if (!player?.eleon?.id || !opponent?.eleon?.id) return;
+    setCalcAttackerId(player.eleon.id);
+    setCalcDefenderId(opponent.eleon.id);
+    const availableDamageMoves = (player.moves ?? []).filter(move => Number(move.power) > 0).slice(0, 4).map(move => move.name);
+    setCalcMoveNames([...availableDamageMoves, "", "", "", ""].slice(0, 4));
+    setCalcMoveDetail("");
+    setCalcLevel(50);
+    setCalcHp(opponent.maxHp > 0 ? Math.max(1, Math.min(100, Math.round(opponent.hp / opponent.maxHp * 100))) : 100);
+    setCalcAtkStage(player.stages?.attack ?? 0);
+    setCalcDefStage(opponent.stages?.defense ?? 0);
+    setCalcTerrain(sharedBattle.field?.terrain && sharedBattle.field.terrain !== "Neutral" ? sharedBattle.field.terrain : "None");
+    setCalcCrit(false);
+    setCalcAttackerNature(player.eleon.nature || "Hardy");
+    setCalcDefenderNature(opponent.eleon.nature || "Hardy");
+    setCalcAttackerAbility(player.passive || player.eleon.passive || "");
+    setCalcDefenderAbility(opponent.passive || opponent.eleon.passive || "");
+    setCalcAttackerHp(player.maxHp > 0 ? Math.max(1, Math.min(100, Math.round(player.hp / player.maxHp * 100))) : 100);
+    setCalcAttackerStatus(Boolean(player.status));
+    setCalcReturnPage("ranked");
+    changePage("calculator");
+  }
+
   function resetBattle(difficulty = aiDifficulty) {
     const teams = buildBattleTeams();
     if (!teams.playerTeam.length) {
@@ -800,7 +826,7 @@ function App() {
         </section>}
 
         {page === "calculator" && <section className="page damage-calculator-page">
-          <div className="page-title"><div><span className="eyebrow">COMPETITIVE THEORYCRAFTING</span><h1>Damage Calculator</h1><p>Build both sides of a matchup and compare up to four attacks.</p></div><div className="calc-page-actions">{page === "calculator" && !battle.finished && <button className="btn secondary" onClick={()=>changePage("battle")}><ChevronLeft size={16}/> Return to battle</button>}<span className="status-pill warning">ESTIMATES · NOT OFFICIAL</span></div></div>
+          <div className="page-title"><div><span className="eyebrow">COMPETITIVE THEORYCRAFTING</span><h1>Damage Calculator</h1><p>Build both sides of a matchup and compare up to four attacks.</p></div><div className="calc-page-actions">{page === "calculator" && !battle.finished && <button className="btn secondary" onClick={()=>changePage(calcReturnPage)}><ChevronLeft size={16}/> Return to battle</button>}<span className="status-pill warning">ESTIMATES · NOT OFFICIAL</span></div></div>
           <div className="calc-toolbar panel"><div><b>MATCHUP SETUP</b><small>Species stats and learnsets load from the Eleon database.</small></div><label>Level<input type="number" min="1" max="100" value={calcLevel} onChange={e=>setCalcLevel(Math.max(1,Math.min(100,Number(e.target.value)||1)))}/></label><button className="btn secondary" onClick={()=>{setCalcMoveNames(["","","",""]);setCalcMoveDetail("");setCalcAttackerNature("Hardy");setCalcDefenderNature("Hardy");setCalcAtkStage(0);setCalcDefStage(0);setCalcHp(100);setCalcAttackerHp(100);setCalcAttackerStatus(false);setCalcAttackerAbility("");setCalcDefenderAbility("");setCalcCrit(false);setCalcTerrain("None");}}>Reset</button></div>
           <div className="calc-matchup-grid">
             <div className="panel calc-side"><div className="panel-title"><span>01 · ATTACKER</span><Zap size={17}/></div><label>ATTACKING ELEON<SearchableSelect value={calcAttackerId} placeholder="Type an Eleon name…" options={roster.filter(e=>e.baseStats).map(e=>({value:e.id,label:e.name,detail:(e.types||[]).join(" / ")+" · BST "+(getBaseStatTotal(e)??"—"),image:e.sprite}))} onChange={id=>{setCalcAttackerId(id);setCalcMoveNames(["","","",""]);}}/></label><div className="calc-eleon-identity"><div className="calc-eleon-art">{calcAttacker?.sprite?<img src={calcAttacker.sprite} alt=""/>:<Sparkles/>}</div><div><h3>{calcAttacker?.name}</h3><div className="type-row">{(calcAttacker?.types??[]).map(t=><span className={`type-chip type-${t.toLowerCase()}`} key={t}>{t}</span>)}</div><small>BST {getBaseStatTotal(calcAttacker)??"—"}</small></div></div><div className="calc-stat-table">{[["Attack","attack"],["Magic Attack","magicAttack"],["Speed","speed"]].map(([n,k])=><div key={k}><span>{n}</span><b>{calcAttacker?.baseStats?.[k]??"—"}</b></div>)}</div><label>ATTACKER ABILITY<select value={calcAttackerAbility} onChange={e=>setCalcAttackerAbility(e.target.value)}><option value="">Use species ability ({calcAttacker?.passive||"none"})</option>{passiveData.passives.map(p=><option key={p.name} value={p.name}>{p.name}</option>)}</select></label><label>Attacker HP · {calcAttackerHp}%<input type="range" min="1" max="100" value={calcAttackerHp} onChange={e=>setCalcAttackerHp(Number(e.target.value))}/></label><label className="calc-check"><input type="checkbox" checked={calcAttackerStatus} onChange={e=>setCalcAttackerStatus(e.target.checked)}/> Attacker has a status ailment</label><label>ATTACKER NATURE<select value={calcAttackerNature} onChange={e=>setCalcAttackerNature(e.target.value)}>{NATURES.map(n=><option key={n.name} value={n.name}>{n.name} · {getNatureDescription(n.name)}</option>)}</select><small className="nature-description">{getNatureDescription(calcAttackerNature)}</small></label><label>Attack stage<select value={calcAtkStage} onChange={e=>setCalcAtkStage(Number(e.target.value))}>{Array.from({length:13},(_,i)=>i-6).map(v=><option key={v} value={v}>{v>0?"+":""}{v}</option>)}</select></label><div className="calc-moves-heading"><b>MOVE SET</b><small>Recorded learnset · 4 slots</small></div>{[0,1,2,3].map(i=><div className="calc-move-slot" key={i}><span>{i+1}</span><SearchableSelect value={calcMoveNames[i]} placeholder="Type or choose a move…" options={(calcAttacker?.learnset??[]).filter(m=>Number(m.power)>0&&!calcMoveNames.some((name,j)=>j!==i&&name===m.name)).map(m=>({value:m.name,label:m.name,detail:m.type+" · "+m.category+" · "+m.power+" power"}))} onChange={value=>{setCalcMoveNames(old=>old.map((v,j)=>j===i?value:v));setCalcMoveDetail(value);}}/></div>)}</div>
@@ -880,7 +906,7 @@ function App() {
           <p className="muted">Source: <a href="https://eleonsatlas.com/types/" target="_blank" rel="noreferrer">Eleons Atlas Type Chart</a>. Against dual types, multiply both matchup values.</p>
         </section>}
 
-        {page === "ranked" && <OnlinePlay team={team} teamName={teamName}/>}
+        {page === "ranked" && <OnlinePlay team={team} teamName={teamName} onOpenDamageCalculator={openOnlineBattleDamageCalculator}/>}
       </div>
       <footer className="footer"><span>ELEON SHOWDOWN <b>v0.2.0</b></span><span>COMMUNITY REFERENCE DATA · VERIFY BEFORE COMPETITIVE USE</span></footer>
     </main>

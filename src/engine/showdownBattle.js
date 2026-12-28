@@ -85,10 +85,10 @@ function forceSwitchSide(state, side, source) {
     state.needsSwitch = true;
     state.log.push(active.name + " was forced to switch by " + source + "!");
   } else {
-    state.right.activeIndex = replacement;
-    state.log.push(active.name + " was forced out by " + source + "! " + state.right.team[replacement].name + " entered.");
-    applyEntryHazards(state, "right", state.right.team[replacement]);
-    activateEntryPassive(state, state.right.team[replacement]);
+    state[side].activeIndex = replacement;
+    state.log.push(active.name + " was forced out by " + source + "! " + state[side].team[replacement].name + " entered.");
+    applyEntryHazards(state, side, state[side].team[replacement]);
+    activateEntryPassive(state, state[side].team[replacement]);
   }
   return true;
 }
@@ -950,14 +950,14 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(`${target.name} was knocked out!`);
     if (state.field?.terrain === "Gale Storm" && state.field.sourceSide === targetSide) state.field = { terrain: null, turns: 0 };
     if (actor.passive === "Victory Lap") applyStatChange(state, actor, "Speed", 1, actor.passive);
-    if (targetSide === "right") {
-      const replacement = nextAlive(state.right.team, state.right.activeIndex);
+    if (targetSide === "right" || state.isPvP) {
+      const replacement = nextAlive(state[targetSide].team, state[targetSide].activeIndex);
       if (replacement >= 0) {
-        if (targetPassive === "Soft Served") restoreMemberPp(state.right.team[replacement]);
-        state.right.activeIndex = replacement;
-        state.log.push(`The opposing trainer sent out ${state.right.team[replacement].name}!`);
-        applyEntryHazards(state, "right", state.right.team[replacement]);
-        activateEntryPassive(state, state.right.team[replacement]);
+        if (targetPassive === "Soft Served") restoreMemberPp(state[targetSide].team[replacement]);
+        state[targetSide].activeIndex = replacement;
+        state.log.push((targetSide === "left" ? "You sent out " : "The opposing trainer sent out ") + state[targetSide].team[replacement].name + "!");
+        applyEntryHazards(state, targetSide, state[targetSide].team[replacement]);
+        activateEntryPassive(state, state[targetSide].team[replacement]);
       }
     } else {
       state.needsSwitch = alive(state.left.team);

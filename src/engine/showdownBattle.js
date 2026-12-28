@@ -955,6 +955,11 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     if (player.sleepyTurns > 0) { player.sleepyTurns = 0; player.sleepySetTurn = null; }
     const boundOpponent = next.right.team[next.right.activeIndex];
     if (boundOpponent?.soulBoundBy === "left") boundOpponent.soulBoundBy = null;
+    if (boundOpponent?.bindSource === "left") {
+      boundOpponent.bindTurns = 0;
+      boundOpponent.bindSource = null;
+      next.log.push(boundOpponent.name + " was released from Vine Bind.");
+    }
     applyEntryHazards(next, "left", next.left.team[next.left.activeIndex]);
     activateEntryPassive(next, next.left.team[next.left.activeIndex]);
     if (player.passive === "Recompose") {

@@ -224,3 +224,27 @@ test("Revitalize restores half of the user's maximum Health", () => {
   const next = resolveShowdownTurn(battle, { type: "move", move: "Revitalize" });
   assert.equal(next.left.team[0].hp, 37);
 });
+
+test("Unnerving lowers the opposing Magic Attack on entry", () => {
+  const unnerving = { ...vinuki, passive: "Unnerving" };
+  const battle = createShowdownBattle([unnerving], [cascub]);
+  assert.equal(battle.right.team[0].stages.magicAttack, -1);
+});
+
+test("Snowfall and Snowmend establish Icy terrain and heal at turn end", () => {
+  const snowmend = { ...vinuki, name: "Brawlcicle", passive: "Snowmend", baseStats: { ...vinuki.baseStats, hp: 90 } };
+  const snowfall = { ...cascub, name: "Accoldt", passive: "Snowfall" };
+  const battle = createShowdownBattle([{ eleon: snowmend, moves: ["Bulk"] }], [{ eleon: snowfall, moves: ["Glacial Shift"] }]);
+  battle.left.team[0].hp = 20;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0.99);
+  assert.equal(next.field.terrain, "Icy");
+  assert.ok(next.left.team[0].hp > 20);
+});
+
+test("Victory Lap raises Speed after a knockout", () => {
+  const mareoucel = { ...vinuki, name: "Mareoucel", passive: "Victory Lap", baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: mareoucel, moves: ["Swipe"] }], [cascub]);
+  battle.right.team[0].hp = 1;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
+  assert.equal(next.left.team[0].stages.speed, 1);
+});

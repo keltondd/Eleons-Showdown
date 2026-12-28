@@ -26,7 +26,7 @@
     {
       "name": "Ashfall",
       "effect": "Sets the battlefield Burning for 5 turns on entry.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Blistering",
@@ -41,7 +41,7 @@
     {
       "name": "Celestial Veil",
       "effect": "At full HP, damage from skills is halved.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Cheerful",
@@ -51,12 +51,12 @@
     {
       "name": "Chunky",
       "effect": "Fire and Frost moves deal half damage.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Crystal Clear",
       "effect": "Cannot receive status ailments from other Eleons.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Detox",
@@ -86,17 +86,17 @@
     {
       "name": "Flame Absorber",
       "effect": "Absorbs Fire moves and restores 25% maximum HP.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Floromancy",
       "effect": "Magic moves deal 30% more damage on Overgrown terrain.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Flowerfall",
       "effect": "Sets Overgrown terrain for 5 turns on entry.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Gale Glider",
@@ -121,7 +121,7 @@
     {
       "name": "Growth Absorber",
       "effect": "Absorbs Flora moves and restores 25% maximum HP.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Honor Guard",
@@ -131,12 +131,12 @@
     {
       "name": "Hydrate",
       "effect": "Immune to Water moves and restores 25% maximum HP when hit.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Hydrodynamic",
       "effect": "Speed doubles on Flooded terrain.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Ill Fortune",
@@ -151,12 +151,12 @@
     {
       "name": "Incompatible",
       "effect": "Stat-stage boosts and drops are reversed.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Last Stand",
       "effect": "A hit that would KO it from full HP leaves it at 1 HP.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Life Drainer",
@@ -166,7 +166,7 @@
     {
       "name": "Magic Rebound",
       "effect": "Reflects reflectable Status moves back at their user.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Magnified",
@@ -176,7 +176,7 @@
     {
       "name": "Mastery",
       "effect": "Matching-type moves deal double damage but lose additional effects.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Menacing",
@@ -221,12 +221,12 @@
     {
       "name": "Rainfall",
       "effect": "Sets Flooded terrain for 5 turns on entry.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Raw Power",
       "effect": "Moves deal 30% more damage, but secondary effects are negated.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Readjust",
@@ -236,7 +236,7 @@
     {
       "name": "Recompose",
       "effect": "Heals 1/3 maximum HP when switching out.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Rehydrate",
@@ -266,12 +266,12 @@
     {
       "name": "Sharp Teeth",
       "effect": "Biting moves deal 30% more damage.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Shed Away",
       "effect": "Clears its status condition when switching out.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Shock",
@@ -321,12 +321,12 @@
     {
       "name": "Thermal Power",
       "effect": "Physical moves deal 30% more damage on Burning terrain.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Tough Shell",
       "effect": "Defense is increased by 30%.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Toxic Skin",
@@ -346,7 +346,7 @@
     {
       "name": "Unflappable",
       "effect": "Cannot have its stat stages lowered.",
-      "implementation": "catalogued-not-implemented"
+      "implementation": "implemented"
     },
     {
       "name": "Unnerving",

@@ -4022,3 +4022,22 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
   .page:has(>.showdown-field) .showdown-moves,.online-battle.showdown-online-battle .showdown-moves {grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .page:has(>.showdown-field) .showdown-team-strip>div,.online-battle.showdown-online-battle .showdown-team-strip>div {grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+
+
+/* Final move-selector cleanup shared by Battle Lab, AI, Ranked and Friendly.
+   Keep the four move buttons in their grid without a nested scrollbar. */
+.showdown-command .showdown-moves {
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  scrollbar-width:none!important;
+}
+.showdown-command .showdown-moves::-webkit-scrollbar,
+.showdown-command::-webkit-scrollbar {
+  display:none!important;
+  width:0!important;
+  height:0!important;
+}
+.showdown-command {
+  scrollbar-width:none!important;
+}

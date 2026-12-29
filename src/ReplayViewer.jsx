@@ -9,7 +9,7 @@ function memberName(member) {
   return member?.eleon?.name || member?.name || "Unknown Eleon";
 }
 export default function ReplayViewer({ replay: initialReplay, onClose }) {
-  const [replay, setReplay] = useState(initialReplay || null);
+  const [replay, setReplay] = useState(initialReplay?.loadOnly ? null : (initialReplay || null));
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState("");

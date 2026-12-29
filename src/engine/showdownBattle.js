@@ -281,7 +281,7 @@ function applyRecordedEffect(state, actor, target, move) {
     applyStatChange(state, actor, "Defense", 1, move.name);
     return;
   }
-  let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|drains? 1\/16 of (?:the opposing|opposing) Eleons'? maximum Health each turn|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paraly|poison|freeze|sleep|panic/i.test(effect) || ["Allure","Assistance","Blink","Drain Seed","Envenomate","Forcefield","Hope","Mystic Shield","Purge","Recall","Sleight of Hand","Static Shock","Thermal Shield","Ward"].includes(move.name);
+  let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|drains? 1\/16 of (?:the opposing|opposing) Eleons'? maximum Health each turn|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paraly|poison|freeze|sleep|panic/i.test(effect) || ["Allure","Assistance","Blink","Drain Seed","Envenomate","Forcefield","Guard Up","Hard Shell","Hope","Mystic Shield","Purge","Recall","Sleight of Hand","Static Shock","Stone Wall","Thermal Shield","Ward","Wind Barrier"].includes(move.name);
   if (move.name === "Halve Life" && target.hp > 1) {
     const lost = Math.floor(target.hp / 2);
     target.hp = Math.max(1, target.hp - lost);
@@ -311,6 +311,26 @@ function applyRecordedEffect(state, actor, target, move) {
   if (move.name === "Ward") {
     for (const ally of state[actorSide].team) if (ally.hp > 0) ally.statusProtectedTurns = 6;
     state.log.push(actor.name + " raised Ward, protecting its side from status ailments and Stun for 5 turns!");
+    matched = true;
+  }
+  if (move.name === "Guard Up") {
+    actor.guardUpTurns = 1;
+    state.log.push(actor.name + " guarded against all incoming skills this turn!");
+    matched = true;
+  }
+  if (move.name === "Hard Shell") {
+    actor.hardShellTurns = 1;
+    state.log.push(actor.name + " braced with Hard Shell and will survive any hit this turn!");
+    matched = true;
+  }
+  if (move.name === "Stone Wall") {
+    state[actorSide].stoneWallTurns = 1;
+    state.log.push(actor.name + " raised Stone Wall to block multi-target skills this turn!");
+    matched = true;
+  }
+  if (move.name === "Wind Barrier") {
+    state.hazards[actorSide].windBarrier = true;
+    state.log.push(actor.name + " raised Wind Barrier against opposing priority skills!");
     matched = true;
   }
   if (move.name === "Blink" || move.name === "Recall") {
@@ -516,7 +536,7 @@ function applyRecordedEffect(state, actor, target, move) {
       matched = true;
     }
   }
-  if (/protects? the user and its allies from status ailments|status protection for 5 turns/i.test(effect) || move.name === "Ward") {
+  if (/protects? the user and its allies from status ailments|status protection for 5 turns/i.test(effect) && move.name !== "Ward") {
     actor.statusProtectedTurns = 5;
     state.log.push(actor.name + " is protected from status conditions for 5 turns!");
     matched = true;
@@ -739,6 +759,8 @@ function applyEndTurnEffects(state, rng = Math.random) {
     if (member.thermalShieldTurns > 0) member.thermalShieldTurns -= 1;
     if (member.magicMirrorTurns > 0) member.magicMirrorTurns -= 1;
     if (member.statusProtectedTurns > 0) member.statusProtectedTurns -= 1;
+    if (member.guardUpTurns > 0) member.guardUpTurns -= 1;
+    if (member.hardShellTurns > 0) member.hardShellTurns -= 1;
     if (member.tauntTurns > 0) {
       member.tauntTurns -= 1;
       if (member.tauntTurns === 0) state.log.push(member.name + " is no longer taunted.");
@@ -751,8 +773,12 @@ function applyEndTurnEffects(state, rng = Math.random) {
       if (member.magicShieldTurns > 0) member.magicShieldTurns -= 1;
       if (member.thermalShieldTurns > 0) member.thermalShieldTurns -= 1;
       if (member.statusProtectedTurns > 0) member.statusProtectedTurns -= 1;
+      if (member.guardUpTurns > 0) member.guardUpTurns -= 1;
+      if (member.hardShellTurns > 0) member.hardShellTurns -= 1;
       if (member.magicMirrorTurns > 0) member.magicMirrorTurns -= 1;
     }
+    if (state[side].stoneWallTurns > 0) state[side].stoneWallTurns -= 1;
+    state.hazards[side].windBarrier = false;
     const pendingHeal = Number(state[side].hopePending ?? 0);
     if (pendingHeal > 0) {
       const ally = state[side].team[state[side].activeIndex];
@@ -788,9 +814,36 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const actor = state[actorSide].team[state[actorSide].activeIndex];
   const target = state[targetSide].team[state[targetSide].activeIndex];
   if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || (move.pp <= 0 && actor.chargingMove !== move.name)) return;
+  if (target.guardUpTurns > 0) {
+    state.log.push(target.name + "'s Guard Up blocked " + move.name + "!");
+    return;
+  }
+  if (state.hazards[targetSide].windBarrier && movePriorityValue(move, actor) > 0 && !(actor.eleon.types ?? []).includes("Air")) {
+    state.log.push(target.name + "'s Wind Barrier blocked the priority skill " + move.name + "!");
+    return;
+  }
+  if (state[targetSide].stoneWallTurns > 0 && /all opponents|every foe|all grounded|all Eleons|everyone|all other Eleons|whole field/i.test(move.effect ?? "")) {
+    state.log.push(target.name + "'s Stone Wall blocked the multi-target skill " + move.name + "!");
+    return;
+  }
   if (move.name === "Feint" && actor.feintAvailableTurn !== state.turn) {
     state.log.push(actor.name + " can only use Feint on the turn immediately after entering battle!");
     return;
+  }
+  const protectMoves = ["Guard Up", "Hard Shell", "Stone Wall"];
+  if (protectMoves.includes(move.name)) {
+    const streak = actor.lastProtectMove === move.name ? Number(actor.protectMoveStreak ?? 0) : 0;
+    if (streak >= 2 || (streak === 1 && rng() < 0.5)) {
+      actor.lastProtectMove = move.name;
+      actor.protectMoveStreak = streak + 1;
+      state.log.push(actor.name + "'s " + move.name + " failed after being used repeatedly!");
+      return;
+    }
+    actor.lastProtectMove = move.name;
+    actor.protectMoveStreak = streak + 1;
+  } else {
+    actor.lastProtectMove = null;
+    actor.protectMoveStreak = 0;
   }
   if (/cannot be used twice in a row/i.test(move.effect ?? "") && actor.lastMove === move.name) {
     state.log.push(actor.name + " cannot use " + move.name + " twice in a row!");
@@ -1148,6 +1201,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
       target.hp = 1;
       state.log.push(target.name + "'s Last Stand kept it standing at 1 HP!");
     } else target.hp = Math.max(0, target.hp - hitDamage);
+    if (target.hardShellTurns > 0 && target.hp - hitDamage <= 0) {
+      hitDamage = Math.max(0, target.hp - 1);
+      state.log.push(target.name + "'s Hard Shell kept it standing!");
+    }
     finalDamage += hitDamage;
     target.lastDamagedTurn = state.turn;
     if (multiHit) state.log.push("Hit " + hit + " dealt " + hitDamage + " damage!");

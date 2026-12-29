@@ -150,8 +150,8 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
     hazards: { left: { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: false }, right: { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: false } },
     log: [`Battle started! ${left.length} vs ${right.length}. ${left[0].name} entered the battle!`, `The opposing ${right[0].name} appeared!`, ...moveWarnings]
   };
-  activateEntryPassive(battle, left[0]);
-  activateEntryPassive(battle, right[0]);
+  activateEntryPassive(battle, left[0], true);
+  activateEntryPassive(battle, right[0], true);
   return battle;
 }
 
@@ -159,6 +159,7 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
 function activateEntryPassive(state, member) {
   const passive = member?.passive;
   const terrain = passive === "Flowerfall" ? "Overgrown" : passive === "Rainfall" ? "Flooded" : passive === "Ashfall" ? "Burning" : passive === "Snowfall" ? "Icy" : null;
+  if (member) member.feintAvailableTurn = state.turn + (arguments[2] === true ? 0 : 1);
   const side = state.left.team.includes(member) ? "left" : "right";
   const opponent = state[side === "left" ? "right" : "left"].team[state[side === "left" ? "right" : "left"].activeIndex];
   if (state[side].finalHopePending) {
@@ -280,7 +281,7 @@ function applyRecordedEffect(state, actor, target, move) {
     applyStatChange(state, actor, "Defense", 1, move.name);
     return;
   }
-  let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|drains? 1\/16 of (?:the opposing|opposing) Eleons'? maximum Health each turn|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paraly|poison|freeze|sleep|panic/i.test(effect) || ["Assistance","Blink","Drain Seed","Envenomate","Forcefield","Hope","Mystic Shield","Purge","Recall","Sleight of Hand","Static Shock","Thermal Shield"].includes(move.name);
+  let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|drains? 1\/16 of (?:the opposing|opposing) Eleons'? maximum Health each turn|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paraly|poison|freeze|sleep|panic/i.test(effect) || ["Allure","Assistance","Blink","Drain Seed","Envenomate","Forcefield","Hope","Mystic Shield","Purge","Recall","Sleight of Hand","Static Shock","Thermal Shield","Ward"].includes(move.name);
   if (move.name === "Halve Life" && target.hp > 1) {
     const lost = Math.floor(target.hp / 2);
     target.hp = Math.max(1, target.hp - lost);
@@ -301,6 +302,15 @@ function applyRecordedEffect(state, actor, target, move) {
       ally.assistanceBoost = 1.5;
       state.log.push(actor.name + " prepared " + ally.name + "'s next skill to deal 50% more damage!");
     } else state.log.push(actor.name + " called for an ally, but no teammate is available to assist.");
+    matched = true;
+  }
+  if (move.name === "Allure") {
+    state.log.push(actor.name + "'s Allure needs an active ally to redirect attacks; none is on the field in this battle format.");
+    matched = true;
+  }
+  if (move.name === "Ward") {
+    for (const ally of state[actorSide].team) if (ally.hp > 0) ally.statusProtectedTurns = 6;
+    state.log.push(actor.name + " raised Ward, protecting its side from status ailments and Stun for 5 turns!");
     matched = true;
   }
   if (move.name === "Blink" || move.name === "Recall") {
@@ -584,6 +594,7 @@ function applyDescriptionAilment(state, actor, target, move, rng) {
   if (!target || target.hp <= 0) return false;
   const effect = String(move.effect ?? "");
   const applyNamed = name => applyAilment(state, target, name === "Paralyze" ? "Stun" : name, move.name);
+  if (move.name === "Feint" && actor.feintAvailableTurn === state.turn) return applyAilment(state, target, "Stun", move.name);
   if (move.name === "Envenomate") return applyAilment(state, target, "Envenomate", move.name);
   const eitherChance = effect.match(/(\d+)% chance to either (Paralyze|Burn|Poison|Stun|Freeze|Sleep|Panic) or (Paralyze|Burn|Poison|Stun|Freeze|Sleep|Panic)/i);
   if (eitherChance) {
@@ -753,13 +764,14 @@ function applyEndTurnEffects(state, rng = Math.random) {
 
 function movePriorityValue(move, user) {
   const effect = String(move?.effect ?? "").toLowerCase();
-  // "Usually goes first" is a standard priority bracket; "always" is a
-  // higher bracket so it still outruns ordinary priority attacks.
-  const movePriority = move?.name === "Surprise Attack" || /usually goes first|usually moves first/.test(effect)
-    ? 1
-    : /always goes first|before it can react|explosive speed/.test(effect) ? 2 : 0;
-  const passivePriority = user?.passive === "Quick Wit" && move?.category === "status" ? 1 : 0;
-  const berryPriority = itemActive(user, "Dragon Berry") && user.hp <= user.maxHp * 0.25 ? 2 : 0;
+  const declared = effect.match(/priority\s*([+-]\d+)/i);
+  // Honor explicit priority brackets, including negative-priority moves.
+  const movePriority = declared ? Number(declared[1])
+    : move?.name === "Surprise Attack" || /usually goes first|usually moves first/.test(effect)
+      ? 1
+      : /always goes first|before it can react|explosive speed/.test(effect) ? 2 : 0;
+  const passivePriority = user?.passive === "Quick Wit" && move?.category === "status" ? 1 : Number.NEGATIVE_INFINITY;
+  const berryPriority = itemActive(user, "Dragon Berry") && user.hp <= user.maxHp * 0.25 ? 2 : Number.NEGATIVE_INFINITY;
   return Math.max(movePriority, passivePriority, berryPriority);
 }
 
@@ -768,6 +780,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const actor = state[actorSide].team[state[actorSide].activeIndex];
   const target = state[targetSide].team[state[targetSide].activeIndex];
   if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || (move.pp <= 0 && actor.chargingMove !== move.name)) return;
+  if (move.name === "Feint" && actor.feintAvailableTurn !== state.turn) {
+    state.log.push(actor.name + " can only use Feint on the turn immediately after entering battle!");
+    return;
+  }
   if (/cannot be used twice in a row/i.test(move.effect ?? "") && actor.lastMove === move.name) {
     state.log.push(actor.name + " cannot use " + move.name + " twice in a row!");
     return;
@@ -1022,6 +1038,14 @@ function useMove(state, actorSide, move, level, roll, rng) {
     defender: { ...target.eleon, types: effectiveDefenderTypes, baseStats: { ...target.eleon.baseStats, [usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },
     move: effectiveMove, level, roll: roll ?? (0.85 + rng() * 0.15)
   });
+  if (move.name === "Dustdevil" && (target.eleon.types ?? []).includes("Earth") && result.effectiveness > 0 && result.effectiveness < 2) {
+    result.damage = Math.floor(result.damage * (2 / result.effectiveness));
+    result.effectiveness = 2;
+  }
+  if (move.name === "Sublimate" && (target.eleon.types ?? []).includes("Water") && result.effectiveness > 0 && result.effectiveness < 2) {
+    result.damage = Math.floor(result.damage * (2 / result.effectiveness));
+    result.effectiveness = 2;
+  }
   if (critical) result.damage = Math.floor(result.damage * 1.5);
   if (assistanceBoost > 1) {
     result.damage = Math.floor(result.damage * assistanceBoost);
@@ -1188,6 +1212,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     }
   }
   if (target.hp > 0) applyDescriptionAilment(state, actor, target, move, rng);
+  if (move.name === "Mystic Force" && target.hp > 0) forceSwitchSide(state, targetSide, move.name);
   if (target.hp > 0 && targetPassive === "Blistering" && move.category === "physical" && rng() < 0.3) {
     applyAilment(state, actor, "Burn", target.name + "'s Blistering");
   }

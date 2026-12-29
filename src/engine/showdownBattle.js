@@ -328,11 +328,6 @@ function applyRecordedEffect(state, actor, target, move) {
     state.log.push(actor.name + " raised Stone Wall to block multi-target skills this turn!");
     matched = true;
   }
-  if (move.name === "Wind Barrier") {
-    state.hazards[actorSide].windBarrier = true;
-    state.log.push(actor.name + " raised Wind Barrier against opposing priority skills!");
-    matched = true;
-  }
   if (move.name === "Blink" || move.name === "Recall") {
     forceSwitchSide(state, actorSide, move.name);
     matched = true;

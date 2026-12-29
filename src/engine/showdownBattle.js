@@ -697,6 +697,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
       return;
     }
     applyRecordedEffect(state, actor, target, move);
+    applyDescriptionAilment(state, actor, target, move, rng);
     if (move.name === "Drowsy Spell" && target.hp > 0) {
       target.sleepyTurns = 1;
       target.sleepySetTurn = state.turn;

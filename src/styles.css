@@ -3345,3 +3345,27 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .team-defense-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
 .team-defense-legend .resist-dot{background:#67c7a2}.team-defense-legend .weak-dot{background:#e17b85}.team-defense-legend .neutral-dot{background:#8996aa}
 @media(max-width:560px){.team-defense-heading{align-items:flex-start}.team-defense-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.team-defense-type{padding:7px}.team-defense-type>small{font-size:8px}}
+
+
+/* Ranked Eleon usage leaderboard on the Overview */
+.ranked-usage-panel{display:grid;gap:13px;margin-top:15px;padding:18px 20px;border:1px solid #39314f;background:linear-gradient(145deg,#171827,#101722 72%);border-radius:18px}
+.ranked-usage-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.ranked-usage-heading h3{margin:4px 0 3px;font:800 21px var(--display-font);color:#f4f1ff}
+.ranked-usage-heading p{margin:0;color:#969db0;font-size:11px}
+.ranked-usage-heading .eyebrow{color:#b59aff}
+.ranked-usage-sample{flex-shrink:0;padding:7px 9px;border:1px solid #443965;border-radius:8px;background:#241e35;color:#d7c7ff;font-size:9px;font-weight:900;letter-spacing:1px}
+.ranked-usage-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
+.ranked-usage-row{display:grid;grid-template-columns:25px 38px minmax(85px,1fr) minmax(55px,.8fr) 48px;align-items:center;gap:9px;min-width:0;padding:8px 9px;border:1px solid #ffffff0d;border-radius:11px;background:#ffffff05}
+.ranked-usage-rank{color:#9ca4b7;font:800 11px var(--display-font);text-align:center}
+.ranked-usage-art{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#ffffff09}
+.ranked-usage-art img{width:34px;height:34px;object-fit:contain}
+.ranked-usage-name{min-width:0;overflow:hidden;color:#f0edfa;font-size:11px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.ranked-usage-name small{display:block;margin-top:3px;color:#8e96a9;font-size:9px;font-weight:600}
+.ranked-usage-meter{height:6px;overflow:hidden;border-radius:99px;background:#ffffff12}
+.ranked-usage-meter i{display:block;width:100%;height:100%}
+.ranked-usage-meter em{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7b64ce,#65b7e6)}
+.ranked-usage-percent{color:#d9ccff;font:800 12px var(--display-font);text-align:right;font-variant-numeric:tabular-nums}
+.ranked-usage-empty{padding:20px 12px;border:1px dashed #3b3c50;border-radius:11px;color:#9da5b8;font-size:12px;text-align:center}
+.ranked-usage-footnote{color:#7f899e;font-size:9px}
+@media(max-width:760px){.ranked-usage-list{grid-template-columns:1fr}.ranked-usage-heading{align-items:flex-start}.ranked-usage-row{grid-template-columns:22px 36px minmax(75px,1fr) minmax(45px,.7fr) 44px;gap:7px}}
+@media(max-width:420px){.ranked-usage-panel{padding:14px 12px}.ranked-usage-heading h3{font-size:18px}.ranked-usage-heading p{max-width:245px}.ranked-usage-row{grid-template-columns:19px 32px minmax(70px,1fr) 40px;gap:6px}.ranked-usage-art,.ranked-usage-art img{width:30px;height:30px}.ranked-usage-meter{display:none}.ranked-usage-percent{font-size:11px}}

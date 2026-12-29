@@ -3251,7 +3251,7 @@
     "power": null,
     "accuracy": null,
     "uses": 10,
-    "effect": "Protects the user from Fire skills.",
+    "effect": "Fire and Frost moves deal half damage for 5 turns.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

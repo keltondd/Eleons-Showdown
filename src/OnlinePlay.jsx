@@ -587,12 +587,15 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
     const turn=Number(room.current_turn||battle.turn||1);
     if(resolveFailures.current.turn!==turn)resolveFailures.current={turn,count:0};
     if(resolvingTurn.current===turn)return;
-    resolvingTurn.current=turn;
     const left=room.pending_actions?.[players[0].user_id], right=room.pending_actions?.[players[1].user_id];
-    if(!left||!right){resolvingTurn.current=null;return;}
-    // The server owns turn resolution; clients only submit legal actions.
+    if(!left||!right)return;
+    // The server owns turn resolution. Retry transient failures with bounded
+    // backoff so one dropped request cannot strand a match indefinitely.
+    resolvingTurn.current=turn;
     let alive=true;
-    (async()=>{
+    let retryTimer=null;
+    const resolve=async()=>{
+      if(!alive)return;
       try{
         const {data,error}=await supabase.functions.invoke("resolve-pvp-turn",{
           body:{battleId:room.id,mode:isRanked?"ranked":"friendly"}
@@ -606,16 +609,25 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
         }
         await refreshRoom(room.id);
       }catch(error){
-        if(alive)setBattleError(error?.message||"The battle server could not resolve this turn. Refresh to retry.");
-        if(resolveFailures.current.count<2){
-          resolveFailures.current.count+=1;
-          await refreshRoom(room.id);
+        if(!alive)return;
+        const attempt=resolveFailures.current.count+1;
+        resolveFailures.current={turn,count:attempt};
+        setBattleError((error?.message||"The battle server could not resolve this turn.")+" Retrying automatically…");
+        if(attempt<5){
+          retryTimer=window.setTimeout(resolve,Math.min(1000*2**(attempt-1),8000));
+        }else{
+          setBattleError((error?.message||"The battle server could not resolve this turn.")+" Please refresh to retry.");
+          resolvingTurn.current=null;
         }
-      }finally{
-        if(resolvingTurn.current===turn)resolvingTurn.current=null;
       }
-    })();
-    return()=>{alive=false;};
+      if(alive&&resolvingTurn.current===turn&&resolveFailures.current.count===0)resolvingTurn.current=null;
+    };
+    resolve();
+    return()=>{
+      alive=false;
+      if(retryTimer)window.clearTimeout(retryTimer);
+      if(resolvingTurn.current===turn)resolvingTurn.current=null;
+    };
   },[isRanked,room.id,room.status,room.current_turn,room.pending_actions,room.battle_state,submittedCount,players.length,players[0]?.user_id,players[1]?.user_id,refreshRoom]);
   async function submitAction(action){
     if(submitted||actionBusy||room.status!=="active")return;

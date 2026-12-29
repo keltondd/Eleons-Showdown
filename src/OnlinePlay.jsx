@@ -29,6 +29,12 @@ function OnlinePlay({ team, teamName, savedTeams = [], activeTeamId, onOpenDamag
     || { id: activeTeamId, name: teamName, slots: team };
   const selectedOnlineSlots = selectedOnlineTeam.slots || [];
   const selectedOnlineTeamName = selectedOnlineTeam.name || "Untitled Team";
+  useEffect(() => {
+    if (!savedTeams.some(item => item.id === selectedOnlineTeamId)) {
+      const fallbackId = savedTeams.some(item => item.id === activeTeamId) ? activeTeamId : savedTeams[0]?.id;
+      if (fallbackId) setSelectedOnlineTeamId(fallbackId);
+    }
+  }, [savedTeams, activeTeamId, selectedOnlineTeamId]);
   const spectatorParams = new URLSearchParams(window.location.search);
   const spectatorBattleId = spectatorParams.get("spectate") || "";
   const spectatorMode = spectatorParams.get("mode") || "";

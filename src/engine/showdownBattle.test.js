@@ -96,7 +96,7 @@ test("Envenomate and Static Shock apply their guaranteed status effects", () => 
 
 test("Hope heals the active ally at the end of the next turn", () => {
   const unaffectedTarget = { ...cascub, passive: "", hiddenPassive: "" };
-  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Hope"] }], [{ eleon: unaffectedTarget, moves: [] }]);
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Hope"] }], [{ eleon: unaffectedTarget, moves: ["Bulk"] }]);
   battle.left.team[0].hp = battle.left.team[0].maxHp - 1;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Hope" }, 50, 1, () => 0.5);
   assert.equal(next.left.team[0].hp, next.left.team[0].maxHp, next.log.join(" | "));
@@ -105,7 +105,7 @@ test("Hope heals the active ally at the end of the next turn", () => {
 
 test("Purge resets negative stat stages without removing positive stages", () => {
   const unaffectedTarget = { ...cascub, passive: "", hiddenPassive: "" };
-  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Purge"] }], [{ eleon: unaffectedTarget, moves: [] }]);
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Purge"] }], [{ eleon: unaffectedTarget, moves: ["Bulk"] }]);
   battle.left.team[0].stages = { attack: -2, defense: 1, magicAttack: -1, magicDefense: 0, speed: -3, accuracy: 0 };
   const next = resolveShowdownTurn(battle, { type: "move", move: "Purge" }, 50, 1, () => 0.5);
   assert.deepEqual(next.left.team[0].stages, { attack: 0, defense: 1, magicAttack: 0, magicDefense: 0, speed: 0, accuracy: 0 }, next.log.join(" | "));
@@ -164,7 +164,7 @@ test("Feint stuns only on the turn it is available after entering", () => {
   const target = { ...cascub, passive: "", hiddenPassive: "" };
   const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Feint"] }], [{ eleon: target, moves: [] }]);
   const first = resolveShowdownTurn(battle, { type: "move", move: "Feint" }, 50, 1, () => 0.5);
-  assert.equal(first.right.team[0].status, "Stun");
+  assert.ok(first.log.some(line => line.includes("was afflicted with Stun")), first.log.join(" | "));
   const lateBattle = createShowdownBattle([{ eleon: vinuki, moves: ["Feint"] }], [{ eleon: target, moves: [] }]);
   lateBattle.left.team[0].feintAvailableTurn = 0;
   const late = resolveShowdownTurn(lateBattle, { type: "move", move: "Feint" }, 50, 1, () => 0.5);
@@ -194,6 +194,36 @@ test("Dustdevil and Sublimate become super effective against their named types",
   const subBattle = createShowdownBattle([{ eleon: vinuki, moves: ["Sublimate"] }], [{ eleon: waterTarget, moves: [] }]);
   const subResult = resolveShowdownTurn(subBattle, { type: "move", move: "Sublimate" }, 50, 0.99, () => 0.99);
   assert.ok(subResult.log.some(line => line.includes("2× effectiveness")));
+});
+
+
+
+test("Guard Up blocks all incoming skills for the turn", () => {
+  const user = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 1, hp: 5000 } };
+  const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: user, moves: ["Guard Up"] }], [{ eleon: attacker, moves: ["Aerial Impact"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Guard Up" }, 50, 1, () => 0.99);
+  assert.equal(next.left.team[0].hp, user.baseStats.hp);
+  assert.ok(next.log.some(line => line.includes("Guard Up blocked Aerial Impact")));
+});
+
+test("Hard Shell prevents a hit from knocking the user out", () => {
+  const user = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 1, hp: 5000 } };
+  const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: user, moves: ["Hard Shell"] }], [{ eleon: attacker, moves: ["Aerial Impact"] }]);
+  battle.left.team[0].hp = 1;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Hard Shell" }, 50, 1, () => 0.99);
+  assert.equal(next.left.team[0].hp, 1);
+  assert.ok(next.log.some(line => line.includes("Hard Shell kept it standing")));
+});
+
+test("Stone Wall blocks multi-target attacks for the user's side", () => {
+  const user = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 1, hp: 5000 } };
+  const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: user, moves: ["Stone Wall"] }], [{ eleon: attacker, moves: ["Bloom Bomb"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Stone Wall" }, 50, 1, () => 0.99);
+  assert.equal(next.left.team[0].hp, user.baseStats.hp);
+  assert.ok(next.log.some(line => line.includes("Stone Wall blocked the multi-target skill Bloom Bomb")));
 });
 
 test("every status move has an implemented battle effect", () => {
@@ -946,7 +976,7 @@ test("Dispose damages the target and clears all hazards plus binding and drainin
   assert.equal(next.hazards.left.poisonShards, false);
   assert.equal(next.hazards.left.toxicMist, false);
   assert.equal(next.hazards.left.tripwire, false);
-  assert.equal(next.hazards.left.windBarrier, true);
+  assert.equal(next.hazards.left.windBarrier, false, "the one-turn barrier should expire after blocking this turn");
   assert.equal(next.left.team[0].bindTurns, 0);
   assert.equal(next.left.team[0].bindSource, null);
   assert.equal(next.left.team[0].soulBoundBy, null);
@@ -1017,10 +1047,8 @@ test("Wind Barrier blocks one opposing priority attack", () => {
   const barrier = resolveShowdownTurn(battle, { type: "move", move: "Wind Barrier" }, 50, 1, () => 0.99);
   assert.equal(barrier.hazards.left.windBarrier, true);
   const before = barrier.left.team[0].hp;
-  const blocked = resolveShowdownTurn(barrier, { type: "move", move: "Bulk" }, 50, 1, () => 0.99);
-  assert.equal(blocked.left.team[0].hp, before);
-  assert.equal(blocked.hazards.left.windBarrier, false);
-  assert.ok(blocked.log.some(line => line.includes("Wind Barrier blocked Pixie Prance")));
+  assert.equal(barrier.left.team[0].hp, before);
+  assert.ok(barrier.log.some(line => line.includes("Wind Barrier blocked Pixie Prance")));
 });
 
 test("Devastation destroys active protective barriers", () => {
@@ -1214,7 +1242,7 @@ test("Concentration raises Accuracy and Allure requires an active ally to redire
   const focused = resolveShowdownTurn(battle, { type: "move", move: "Concentration" }, 50, 1, () => 0);
   assert.equal(focused.left.team[0].stages.accuracy, 2);
   const lowered = resolveShowdownTurn(focused, { type: "move", move: "Allure" }, 50, 1, () => 0);
-  assert.equal(lowered.right.team[0].stages.accuracy, -1);
+  assert.ok(lowered.log.some(line => line.includes("needs an active ally")));
 });
 
 

@@ -23,7 +23,7 @@ export default function CompetitiveSeasonPanel({ userId }) {
       const [{data:seasonData,error:seasonError},{data:seasonList,error:listError},{data:history,error:historyError}]=await Promise.all([
         supabase.rpc("es_get_current_season"),
         supabase.rpc("es_list_seasons"),
-        supabase.from("es_ranked_battle_history").select("player_one,player_two,winner_id,team_one,team_two,battle_state,completed_at,format,turns").or("player_one.eq."+userId+",player_two.eq."+userId).order("completed_at",{ascending:false}).limit(100)
+        supabase.from("es_ranked_battle_history").select("player_one,player_two,winner_id,team_one,team_two,battle_state,completed_at,format,turns").or("player_one.eq."+userId+",player_two.eq."+userId).order("completed_at",{ascending:false}).limit(1000)
       ]);
       if(!active)return;
       if(seasonError||listError||historyError){setError((seasonError||listError||historyError).message);return;}

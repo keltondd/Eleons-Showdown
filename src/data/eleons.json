@@ -47548,6 +47548,19 @@
           "dataStatus": "community-recorded-egg-move",
           "level": null,
           "eggMove": true
+        },
+        {
+          "name": "Lightning Kick",
+          "type": "Electric",
+          "category": "physical",
+          "power": 80,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/marollimo/",

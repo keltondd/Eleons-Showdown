@@ -1191,7 +1191,7 @@ test("Lethal Dosage doubles its power against Poisoned and Envenomated targets",
     battle.right.team[0].status = status;
     const next = resolveShowdownTurn(battle, { type: "move", move: "Lethal Dosage" }, 50, 1, () => 0.5);
     const line = next.log.find(entry => entry.includes("used Lethal Dosage!"));
-    return Number(line.match(/(\\d+) damage/)?.[1]);
+    return Number(line.match(/(\d+) damage/)?.[1]);
   };
   const normal = damageFor(null);
   const poisoned = damageFor("Poison");

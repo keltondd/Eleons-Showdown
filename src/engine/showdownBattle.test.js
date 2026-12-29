@@ -94,13 +94,20 @@ test("Envenomate and Static Shock apply their guaranteed status effects", () => 
   assert.ok(shockResult.log.some(line => line.includes("was afflicted with Stun")), shockResult.log.join(" | "));
 });
 
-test("Hope heals the active ally at the end of the next turn", () => {
+test("Hope heals the active ally at the end of the following turn", () => {
   const unaffectedTarget = { ...cascub, passive: "", hiddenPassive: "" };
-  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Hope"] }], [{ eleon: unaffectedTarget, moves: ["Bulk"] }]);
-  battle.left.team[0].hp = battle.left.team[0].maxHp - 1;
-  const next = resolveShowdownTurn(battle, { type: "move", move: "Hope" }, 50, 1, () => 0.5);
-  assert.equal(next.left.team[0].hp, next.left.team[0].maxHp, next.log.join(" | "));
-  assert.equal(next.left.hopePending, undefined);
+  const battle = createShowdownBattle(
+    [{ eleon: vinuki, moves: ["Hope", "Bulk"] }, { eleon: scoraptor, moves: ["Cantrip"] }],
+    [{ eleon: unaffectedTarget, moves: ["Bulk"] }]
+  );
+  battle.left.team[1].hp = Math.floor(battle.left.team[1].maxHp / 2);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Hope" }, 50, 1, () => 0.5);
+  assert.ok(first.left.hopePending?.amount > 0);
+  assert.equal(first.left.team[1].hp, Math.floor(battle.left.team[1].maxHp / 2));
+  first.left.activeIndex = 1;
+  const second = resolveShowdownTurn(first, { type: "move", move: "Cantrip" }, 50, 1, () => 0.5);
+  assert.ok(second.left.team[1].hp > Math.floor(battle.left.team[1].maxHp / 2), second.log.join(" | "));
+  assert.equal(second.left.hopePending, undefined);
 });
 
 test("Purge resets negative stat stages without removing positive stages", () => {

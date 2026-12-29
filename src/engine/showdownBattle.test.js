@@ -401,7 +401,7 @@ test("Nature Beam is cancelled by a super-effective hit while charging", () => {
     [{ eleon: attacker, moves: ["Mini Fireball"] }]
   );
   const next = resolveShowdownPvPTurn(battle, { type: "move", move: "Nature Beam" }, { type: "move", move: "Mini Fireball" }, 50, 1, () => 0.5);
-  assert.equal(next.left.team[0].chargingMove, null);
+  assert.equal(next.left.team[0].chargingMove, null, next.log.join(" | "));
   assert.equal(next.left.team[0].status, "Stun");
   assert.equal(next.left.team[1].stages.magicDefense, 2);
 });

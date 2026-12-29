@@ -1108,3 +1108,12 @@ test("All Out raises the user's offenses and lowers the user's defenses", () => 
   assert.equal(next.left.team[0].stages.magicDefense, -1);
   assert.equal(next.right.team[0].stages.defense, 0);
 });
+
+
+test("Floral Hex can apply its documented Leech Seed effect", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Floral Hex"] }], [{ eleon: defender, moves: ["Bulk"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Floral Hex" }, 50, 1, () => 0.99);
+  assert.equal(next.right.team[0].leechSeededBy, "left");
+});

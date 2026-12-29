@@ -655,7 +655,7 @@
     "power": null,
     "accuracy": null,
     "uses": null,
-    "effect": "",
+    "effect": "For 5 turns no Eleon can leave the field and no stat tier can go up or down.",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },

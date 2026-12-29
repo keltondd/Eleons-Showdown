@@ -113,43 +113,76 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     return () => { supabase.removeChannel(channel); };
   }, [session?.user?.id, refreshSocial]);
 
+  const roomRefreshSequence = useRef({});
   const refreshRoom = useCallback(async (roomId) => {
-    const [{ data: roomData }, { data: players }] = await Promise.all([
+    if (!roomId) return;
+    const requestId = (roomRefreshSequence.current[roomId] || 0) + 1;
+    roomRefreshSequence.current[roomId] = requestId;
+    const [{ data: roomData, error: roomError }, { data: players, error: playersError }] = await Promise.all([
       supabase.from("es_battle_rooms").select("*").eq("id", roomId).maybeSingle(),
       supabase.from("es_room_players").select("room_id,user_id,seat,team,ready,joined_at").eq("room_id", roomId).order("seat")
     ]);
-    if (!roomData || ["closed","cancelled"].includes(roomData.status)) { setRoom(null); setRoomPlayers([]); setRoomCode(""); return; }
-    setRoom(roomData);
+    if (roomRefreshSequence.current[roomId] !== requestId || roomError || playersError) return;
+    if (!roomData || ["closed","cancelled"].includes(roomData.status)) {
+      setRoom(current => current?.id === roomId ? null : current);
+      setRoomPlayers(current => roomRefreshSequence.current[roomId] === requestId ? [] : current);
+      setRoomCode(current => current && roomRefreshSequence.current[roomId] === requestId ? "" : current);
+      return;
+    }
     const rows = players || [];
+    let profiles = [];
     if (rows.length) {
       const ids = rows.map(row => row.user_id);
-      const { data: profiles } = await supabase.from("es_profiles").select("id,username").in("id", ids);
-      setRoomPlayers(rows.map(row => ({ ...row, profile: (profiles || []).find(item => item.id === row.user_id) })));
-    } else setRoomPlayers([]);
+      const { data, error } = await supabase.from("es_profiles").select("id,username").in("id", ids);
+      if (error || roomRefreshSequence.current[roomId] !== requestId) return;
+      profiles = data || [];
+    }
+    if (roomRefreshSequence.current[roomId] !== requestId) return;
+    setRoom(current => !current || current.id === roomId ? roomData : current);
+    setRoomPlayers(rows.map(row => ({ ...row, profile: profiles.find(item => item.id === row.user_id) })));
   }, []);
 
   useEffect(() => {
     if (!room?.id) return undefined;
-    refreshRoom(room.id);
-    const channel = supabase.channel("eleon-room-" + room.id)
-      .on("postgres_changes", { event: "*", schema: "public", table: "es_battle_rooms", filter: "id=eq." + room.id }, () => refreshRoom(room.id))
-      .on("postgres_changes", { event: "*", schema: "public", table: "es_room_players", filter: "room_id=eq." + room.id }, () => refreshRoom(room.id))
-      .subscribe();
-    return () => { supabase.removeChannel(channel); };
+    const roomId = room.id;
+    const sync = () => { if (document.visibilityState !== "hidden") refreshRoom(roomId); };
+    sync();
+    const channel = supabase.channel("eleon-room-" + roomId)
+      .on("postgres_changes", { event: "*", schema: "public", table: "es_battle_rooms", filter: "id=eq." + roomId }, sync)
+      .on("postgres_changes", { event: "*", schema: "public", table: "es_room_players", filter: "room_id=eq." + roomId }, sync)
+      .subscribe(status => { if (status === "SUBSCRIBED") sync(); });
+    // Realtime is the fast path; this low-frequency poll is the recovery path
+    // for dropped events, temporary socket disconnects, and background tabs.
+    const poll = window.setInterval(sync, 5000);
+    const onVisible = () => { if (document.visibilityState === "visible") sync(); };
+    window.addEventListener("online", sync);
+    window.addEventListener("focus", sync);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.clearInterval(poll);
+      window.removeEventListener("online", sync);
+      window.removeEventListener("focus", sync);
+      document.removeEventListener("visibilitychange", onVisible);
+      supabase.removeChannel(channel);
+    };
   }, [room?.id, refreshRoom]);
 
+  const rankedRefreshSequence = useRef({});
   const refreshRankedMatch = useCallback(async (matchId) => {
     if (!matchId) return;
+    const requestId = (rankedRefreshSequence.current[matchId] || 0) + 1;
+    rankedRefreshSequence.current[matchId] = requestId;
     const { data, error: lookupError } = await supabase.from("es_ranked_matches").select("*").eq("id", matchId).maybeSingle();
-    if (lookupError || !data) return;
+    if (lookupError || !data || rankedRefreshSequence.current[matchId] !== requestId) return;
     const ids = [data.player_one, data.player_two].filter(Boolean);
-    const { data: profiles } = await supabase.from("es_profiles").select("id,username").in("id", ids);
+    const { data: profiles, error: profileError } = await supabase.from("es_profiles").select("id,username").in("id", ids);
+    if (profileError || rankedRefreshSequence.current[matchId] !== requestId) return;
     const players = profiles || [];
-    setRankedMatch({
+    setRankedMatch(current => !current || current.id === matchId ? {
       ...data,
       playerOneProfile: players.find(player => player.id === data.player_one),
       playerTwoProfile: players.find(player => player.id === data.player_two)
-    });
+    } : current);
     setQueueState("matched");
   }, []);
 
@@ -172,11 +205,24 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
 
   useEffect(() => {
     if (!rankedMatch?.id) return undefined;
-    const channel = supabase.channel("eleon-ranked-match-" + rankedMatch.id)
-      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "es_ranked_matches", filter: "id=eq." + rankedMatch.id }, () => refreshRankedMatch(rankedMatch.id))
-      .subscribe();
-    refreshRankedMatch(rankedMatch.id);
-    return () => { supabase.removeChannel(channel); };
+    const matchId = rankedMatch.id;
+    const sync = () => { if (document.visibilityState !== "hidden") refreshRankedMatch(matchId); };
+    const channel = supabase.channel("eleon-ranked-match-" + matchId)
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "es_ranked_matches", filter: "id=eq." + matchId }, sync)
+      .subscribe(status => { if (status === "SUBSCRIBED") sync(); });
+    sync();
+    const poll = window.setInterval(sync, 5000);
+    const onVisible = () => { if (document.visibilityState === "visible") sync(); };
+    window.addEventListener("online", sync);
+    window.addEventListener("focus", sync);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.clearInterval(poll);
+      window.removeEventListener("online", sync);
+      window.removeEventListener("focus", sync);
+      document.removeEventListener("visibilitychange", onVisible);
+      supabase.removeChannel(channel);
+    };
   }, [rankedMatch?.id, refreshRankedMatch]);
 
   useEffect(() => {

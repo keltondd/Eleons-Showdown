@@ -1120,3 +1120,14 @@ test("Floral Hex can apply its documented Leech Seed effect", () => {
   const next = resolveShowdownTurn(battle, { type: "move", move: "Floral Hex" }, 50, 1, () => 0.99);
   assert.equal(next.right.team[0].leechSeededBy, "left");
 });
+
+
+test("Scarlet Vow also defeats the attacker if its user is knocked out before its next skill", () => {
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const powerful = { ...cascub, baseStats: { ...cascub.baseStats, attack: 9999, speed: 1, hp: 5000 } };
+  const battle = createShowdownBattle([{ eleon: fast, moves: ["Scarlet Vow"] }], [{ eleon: powerful, moves: [] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Scarlet Vow" }, 50, 1, () => 0.5);
+  assert.equal(next.left.team[0].hp, 0);
+  assert.equal(next.right.team[0].hp, 0);
+  assert.ok(next.log.some(line => line.includes("Scarlet Vow")));
+});

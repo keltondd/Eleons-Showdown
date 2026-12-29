@@ -155,7 +155,7 @@ test("Ward protects the user's entire team from status ailments for five turns",
     [{ eleon: vinuki, moves: ["Ward"] }, { eleon: scoraptor, moves: ["Cantrip"] }],
     [{ eleon: { ...cascub, passive: "" }, moves: ["Bulk"] }]
   );
-  const next = resolveShowdownTurn(battle, { type: "move", move: "Ward", 50, 1, () => 0.5);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Ward" }, 50, 1, () => 0.5);
   assert.equal(next.left.team[0].statusProtectedTurns, 5);
   assert.equal(next.left.team[1].statusProtectedTurns, 5);
 });

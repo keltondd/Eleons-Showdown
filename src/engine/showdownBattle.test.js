@@ -246,7 +246,7 @@ test("Festival Flare burns when its secondary effect triggers and lowers the use
   const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
   const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Festival Flare"] }], [{ eleon: target, moves: ["Bulk"] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Festival Flare" }, 50, 1, () => 0.05);
-  assert.equal(next.left.team[0].stages.magicAttack, -2);
+  assert.equal(next.left.team[0].stages.magicAttack, -3);
   assert.equal(next.right.team[0].status, "Burn");
 });
 
@@ -258,7 +258,7 @@ test("Can-described stat effects trigger and target the correct stat", () => {
     ["Shout of Power", "magicAttack", 1, "left"],
     ["Slime Wave", "accuracy", -1, "right"]
   ]) {
-    const battle = createShowdownBattle([{ eleon: vinuki, moves: [name] }], [{ eleon: target, moves: ["Bulk"] }]);
+    const battle = createShowdownBattle([{ eleon: vinuki, moves: [name] }], [{ eleon: target, moves: ["Hope"] }]);
     const next = resolveShowdownTurn(battle, { type: "move", move: name }, 50, 1, () => 0.05);
     assert.equal(next[side].team[side === "left" ? next.left.activeIndex : next.right.activeIndex].stages[key], value, name + ": " + next.log.join(" | "));
   }

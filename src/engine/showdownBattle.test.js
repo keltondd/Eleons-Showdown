@@ -95,7 +95,8 @@ test("Envenomate and Static Shock apply their guaranteed status effects", () => 
 });
 
 test("Hope heals the active ally at the end of the next turn", () => {
-  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Hope"] }], [{ eleon: cascub, moves: [] }]);
+  const unaffectedTarget = { ...cascub, passive: "", hiddenPassive: "" };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Hope"] }], [{ eleon: unaffectedTarget, moves: [] }]);
   battle.left.team[0].hp = Math.floor(battle.left.team[0].maxHp / 2);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Hope" }, 50, 1, () => 0.5);
   assert.ok(next.left.team[0].hp > Math.floor(battle.left.team[0].maxHp / 2));

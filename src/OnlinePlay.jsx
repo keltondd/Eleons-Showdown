@@ -67,11 +67,16 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
       const { data } = await supabase.from("es_profiles").select("id,username,rating_singles,rating_doubles,wins,losses").in("id", friendIds).order("username");
       setFriends(data || []);
     } else setFriends([]);
-    const { data: memberships } = await supabase.from("es_room_players").select("room_id,joined_at").eq("user_id", userId).order("joined_at", { ascending: false }).limit(1);
-    if (memberships?.[0]?.room_id) {
-      const { data: currentRoom } = await supabase.from("es_battle_rooms").select("*").eq("id", memberships[0].room_id).in("status", ["waiting","active","completed"]).maybeSingle();
-      if (currentRoom) setRoom(currentRoom);
+    const { data: memberships } = await supabase.from("es_room_players").select("room_id,joined_at").eq("user_id", userId).order("joined_at", { ascending: false }).limit(20);
+    const membershipRoomIds = [...new Set((memberships || []).map(row => row.room_id).filter(Boolean))];
+    let currentRoom = null;
+    if (membershipRoomIds.length) {
+      const { data: currentRooms } = await supabase.from("es_battle_rooms").select("*").in("id", membershipRoomIds).in("status", ["waiting","active","completed"]);
+      currentRoom = membershipRoomIds.map(id => (currentRooms || []).find(item => item.id === id)).find(Boolean) || null;
     }
+    setRoom(currentRoom);
+    setRoomCode(currentRoom?.room_code || "");
+    if (!currentRoom) setRoomPlayers([]);
     const senderIds = [...new Set([...(requestRows || []).map(row => row.sender_id), ...(inviteRows || []).map(row => row.sender_id)])];
     let senders = [];
     if (senderIds.length) {
@@ -112,8 +117,8 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
       supabase.from("es_battle_rooms").select("*").eq("id", roomId).maybeSingle(),
       supabase.from("es_room_players").select("room_id,user_id,seat,team,ready,joined_at").eq("room_id", roomId).order("seat")
     ]);
-    if (roomData?.status === "closed") { setRoom(null); setRoomPlayers([]); return; }
-    if (roomData) setRoom(roomData);
+    if (!roomData || ["closed","cancelled"].includes(roomData.status)) { setRoom(null); setRoomPlayers([]); setRoomCode(""); return; }
+    setRoom(roomData);
     const rows = players || [];
     if (rows.length) {
       const ids = rows.map(row => row.user_id);
@@ -278,21 +283,22 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
       let createdId = null;
       for (let attempt = 0; attempt < 4 && !createdId; attempt++) {
         const code = makeRoomCode();
-        const { data, error: createError } = await supabase.rpc("es_create_room", {
-          p_room_code: code, p_format: format, p_team: payload
-        });
+        const { data, error: createError } = challengedFriend
+          ? await supabase.rpc("es_create_friend_challenge", {
+              p_room_code: code, p_format: format, p_team: payload, p_recipient_id: challengedFriend.id
+            })
+          : await supabase.rpc("es_create_room", {
+              p_room_code: code, p_format: format, p_team: payload
+            });
         if (!createError) createdId = data;
         else if (createError.code !== "23505") throw createError;
       }
       if (!createdId) throw new Error("Could not reserve a room code. Try again.");
       const { data: created, error: roomError } = await supabase.from("es_battle_rooms").select("*").eq("id", createdId).single();
       if (roomError) throw roomError;
-      if (challengedFriend) {
-        const { error: inviteError } = await supabase.from("es_room_invites").insert({ room_id: created.id, sender_id: session.user.id, recipient_id: challengedFriend.id });
-        if (inviteError) throw inviteError;
-      }
       setRoom(created); setRoomCode(created.room_code); await refreshRoom(created.id);
-      setMessage(challengedFriend ? "Friendly battle invitation sent to " + challengedFriend.username + "." : "Friendly room created. Share the code with your friend.");
+      if (session?.user?.id) await refreshSocial(session.user.id);
+      setMessage(challengedFriend ? "Challenge sent to " + challengedFriend.username + ". They can accept it from Battle invitations." : "Friendly room created. Share the code with your friend.");
     } catch (e) { setError(e.message || "Could not create room."); }
     finally { setBusy(false); }
   }
@@ -320,28 +326,35 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     if (!payload.length) { setError("Add at least one Eleon to your team before accepting an invite."); return; }
     setBusy(true); setError(""); setMessage("");
     try {
-      const { data: invitedRoom, error: lookupError } = await supabase.from("es_battle_rooms").select("id,room_code,status").eq("id", invite.room_id).maybeSingle();
-      if (lookupError) throw lookupError;
-      if (!invitedRoom || invitedRoom.status !== "waiting") throw new Error("This invitation has expired or the room is no longer waiting.");
-      const { data: joinedId, error: joinError } = await supabase.rpc("es_join_room", { p_room_code: invitedRoom.room_code, p_team: payload });
-      if (joinError) throw joinError;
-      const { error: responseError } = await supabase.from("es_room_invites").update({ status: "accepted", updated_at: new Date().toISOString() }).eq("id", invite.id);
+      const { data: joinedId, error: responseError } = await supabase.rpc("es_respond_friend_challenge", {
+        p_invite_id: invite.id, p_accept: true, p_team: payload
+      });
       if (responseError) throw responseError;
+      if (!joinedId) throw new Error("The challenge could not be accepted. Ask your friend to send a new one.");
       const { data: joinedRoom, error: roomError } = await supabase.from("es_battle_rooms").select("*").eq("id", joinedId).single();
       if (roomError) throw roomError;
       setRoom(joinedRoom); setRoomCode(joinedRoom.room_code); await refreshRoom(joinedRoom.id);
-      setInvites(current => current.filter(item => item.id !== invite.id));
-      setMessage("Joined " + (invite.sender?.username || "your friend's") + " friendly battle room.");
+      await refreshSocial(session.user.id);
+      setMessage("Challenge accepted. You are now in " + (invite.sender?.username || "your friend's") + " room.");
     } catch (e) { setError(e.message || "Could not accept the room invitation."); }
     finally { setBusy(false); }
   }
 
   async function declineRoomInvite(invite) {
-    setBusy(true); setError("");
-    const { error: responseError } = await supabase.from("es_room_invites").update({ status: "declined", updated_at: new Date().toISOString() }).eq("id", invite.id);
-    if (responseError) setError(responseError.message);
-    else setInvites(current => current.filter(item => item.id !== invite.id));
-    setBusy(false);
+    setBusy(true); setError(""); setMessage("");
+    try {
+      const { error: responseError } = await supabase.rpc("es_respond_friend_challenge", {
+        p_invite_id: invite.id, p_accept: false, p_team: []
+      });
+      if (responseError) throw responseError;
+      setInvites(current => current.filter(item => item.id !== invite.id));
+      setMessage("Challenge declined.");
+    } catch (e) {
+      setError(e.message || "Could not decline the challenge.");
+      if (session?.user?.id) await refreshSocial(session.user.id);
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function setReady(ready) {
@@ -382,10 +395,19 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   async function leaveRoom() {
     if (!room || !session?.user?.id) return;
     if (room.status === "active") { setError("Finish the active Friendly battle before leaving the room."); return; }
-    setBusy(true);
-    await supabase.from("es_room_players").delete().eq("room_id", room.id).eq("user_id", session.user.id);
-    if (room.host_id === session.user.id) await supabase.from("es_battle_rooms").update({ status: "cancelled" }).eq("id", room.id);
-    setRoom(null); setRoomPlayers([]); setBusy(false);
+    setBusy(true); setError(""); setMessage("");
+    try {
+      const { error: leaveError } = await supabase.rpc("es_leave_friendly_room", { p_room_id: room.id });
+      if (leaveError) throw leaveError;
+      setRoom(null); setRoomPlayers([]); setRoomCode("");
+      await refreshSocial(session.user.id);
+      setMessage(room.host_id === session.user.id ? "Friendly room closed." : "You left the Friendly room.");
+    } catch (e) {
+      setError(e.message || "Could not leave the Friendly room.");
+      await refreshRoom(room.id);
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function joinQueue() {

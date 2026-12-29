@@ -1190,6 +1190,14 @@
 .type-border-metal{--move-type-color:#aab8c9;--move-type-bg:#414f61}
 .type-border-ice{--move-type-color:#8bd8e4;--move-type-bg:#285a66}
 .type-border-basic{--move-type-color:#aeb5c0;--move-type-bg:#414956}
+.type-border-frost{--move-type-color:#83d8e8;--move-type-bg:#245565}
+.type-border-martial{--move-type-color:#e49b68;--move-type-bg:#633b2c}
+.type-border-psychic{--move-type-color:#d58fbd;--move-type-bg:#5a3654}
+.type-border-bug{--move-type-color:#b7ca65;--move-type-bg:#4c5927}
+.type-border-fairy{--move-type-color:#edacd0;--move-type-bg:#633c56}
+.type-border-mystic{--move-type-color:#a89bfa;--move-type-bg:#443b78}
+.moveset-preview>span{background:var(--move-type-bg,#414956);border-color:var(--move-type-color,#78869a);color:#fff}
+
 @media(max-width:650px){.moveset-picker-modal{max-height:92vh}.moveset-slot-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.moveset-picker-body{grid-template-columns:1fr;overflow-y:auto}.moveset-library-list{max-height:30vh}.moveset-move-detail{min-height:130px}.moveset-footer{flex-direction:row;align-items:center}}
 
 /* Online accounts, social lobby, and matchmaking */

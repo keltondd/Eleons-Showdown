@@ -3606,5 +3606,16 @@
     "effect": "20% chance to Paralyze the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
+  },
+  {
+    "name": "Head Rush",
+    "type": "Psychic",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "The user takes 33% of the damage dealt as recoil.",
+    "source": "https://eleonstrat.com/eleons/vinuki/",
+    "dataStatus": "community-recorded-egg-move"
   }
 ]

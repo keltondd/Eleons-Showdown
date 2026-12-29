@@ -127,7 +127,7 @@ function AbilitySelect({ value, options, onChange }) {
 }
 
 function App() {
-  const [page, setPage] = useState("home");
+  const [page, setPage] = useState(() => new URLSearchParams(window.location.search).has("spectate") ? "ranked" : "home");
   const [replayViewer, setReplayViewer] = useState(null);
   const [rankedUsage, setRankedUsage] = useState([]);
   const [rankedUsageError, setRankedUsageError] = useState("");

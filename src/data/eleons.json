@@ -38183,7 +38183,7 @@
           "power": 120,
           "accuracy": 100,
           "uses": 5,
-          "effect": "Charges for one turn, then strikes on the second turn. Has a 15% chance to cause Panic.",
+          "effect": "Charges for one turn, then strikes on the second turn. Has a 15% chance to Panic the target.",
           "source": "https://eleonadventure.com/skills",
           "dataStatus": "community-recorded",
           "level": null
@@ -41534,7 +41534,7 @@
           "power": 120,
           "accuracy": 100,
           "uses": 5,
-          "effect": "Charges for one turn, then strikes on the second turn. Has a 15% chance to cause Panic.",
+          "effect": "Charges for one turn, then strikes on the second turn. Has a 15% chance to Panic the target.",
           "source": "https://eleonadventure.com/skills",
           "dataStatus": "community-recorded",
           "level": null

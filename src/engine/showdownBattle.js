@@ -942,6 +942,22 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(target.name + "'s Shadow Step evaded the attack!");
     return;
   }
+  const bypassesForcefield = move.name === "Abyssal Edge";
+  if (!bypassesForcefield && target.shieldTurns > 0) {
+    target.shieldTurns = 0;
+    state.log.push(target.name + "'s Forcefield blocked " + move.name + "!");
+    return;
+  }
+  if (special && target.magicShieldTurns > 0) {
+    target.magicShieldTurns = 0;
+    state.log.push(target.name + "'s Mystic Shield blocked " + move.name + "!");
+    return;
+  }
+  if (effectiveType === "Fire" && target.thermalShieldTurns > 0) {
+    target.thermalShieldTurns = 0;
+    state.log.push(target.name + "'s Thermal Shield blocked " + move.name + "!");
+    return;
+  }
   const result = resolveSimpleTurn({
     attacker: { ...effectiveAttacker, baseStats: { ...actor.eleon.baseStats, [special ? "magicAttack" : "attack"]: attack } },
     defender: { ...target.eleon, types: effectiveDefenderTypes, baseStats: { ...target.eleon.baseStats, [usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },
@@ -993,22 +1009,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
     }
     state.hazards[targetSide].windBarrier = false;
     state.log.push("Devastation destroyed the opposing protective barriers!");
-  }
-  const bypassesForcefield = move.name === "Abyssal Edge";
-  if (!bypassesForcefield && target.shieldTurns > 0) {
-    target.shieldTurns = 0;
-    state.log.push(target.name + "'s Forcefield blocked " + move.name + "!");
-    return;
-  }
-  if (special && target.magicShieldTurns > 0) {
-    target.magicShieldTurns = 0;
-    state.log.push(target.name + "'s Mystic Shield blocked " + move.name + "!");
-    return;
-  }
-  if (effectiveType === "Fire" && target.thermalShieldTurns > 0) {
-    target.thermalShieldTurns = 0;
-    state.log.push(target.name + "'s Thermal Shield blocked " + move.name + "!");
-    return;
   }
   const multiHit = /hits multiple times|hits 2 to 5 times|hits twice/i.test(move.effect ?? "");
   const hitCount = multiHit ? (itemActive(actor, "Fourfold Shard") ? 4 + Math.floor(rng() * 2) : /hits twice/i.test(move.effect ?? "") ? 2 : 2 + Math.floor(rng() * 4)) : 1;

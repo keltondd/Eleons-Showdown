@@ -12,7 +12,8 @@ export default function CompetitiveSeasonPanel({ userId }) {
   const [selectedSeasonId,setSelectedSeasonId]=useState("");
   const [standings,setStandings]=useState([]);
   const [rewards,setRewards]=useState([]);
-  const [stats,setStats]=useState({games:0,wins:0,losses:0,winRate:0,favoriteEleon:"—",favoriteMove:"—"});
+  const [seasonStats,setSeasonStats]=useState(null);
+  const [stats,setStats]=useState({games:0,wins:0,losses:0,winRate:0,currentStreak:"—",longestWinStreak:0,favoriteEleon:"—",favoriteMove:"—"});
   const [error,setError]=useState("");
 
   useEffect(()=>{
@@ -33,16 +34,25 @@ export default function CompetitiveSeasonPanel({ userId }) {
       const chosenId=selectedSeasonId||activeId;
       if(!selectedSeasonId&&activeId)setSelectedSeasonId(activeId);
       if(chosenId){
-        const {data:leaders,error:leaderError}=await supabase.rpc("es_get_season_leaderboard",{p_season_id:chosenId,p_limit:10});
+        const [{data:leaders,error:leaderError},{data:mySeasonStats,error:seasonStatsError}]=await Promise.all([
+          supabase.rpc("es_get_season_leaderboard",{p_season_id:chosenId,p_limit:10}),
+          supabase.from("es_season_player_stats").select("games,wins,losses,rating_current,rating_peak").eq("season_id",chosenId).eq("user_id",userId).maybeSingle()
+        ]);
         if(!active)return;
-        if(leaderError)setError(leaderError.message);else setStandings(Array.isArray(leaders)?leaders:[]);
-      }else setStandings([]);
+        if(leaderError||seasonStatsError)setError((leaderError||seasonStatsError).message);
+        else {setStandings(Array.isArray(leaders)?leaders:[]);setSeasonStats(mySeasonStats||null);}
+      }else {setStandings([]);setSeasonStats(null);}
       const {data:rewardRows,error:rewardError}=await supabase.from("es_season_rewards").select("season_id,final_rank,reward_title,awarded_at").eq("user_id",userId).order("awarded_at",{ascending:false});
       if(!active)return;
       if(rewardError)setError(rewardError.message);else setRewards(rewardRows||[]);
       const rows=history||[];
-      const wins=rows.filter(row=>row.winner_id===userId).length;
+      const outcomes=rows.map(row=>row.winner_id===userId?"W":"L");
+      const wins=outcomes.filter(result=>result==="W").length;
       const losses=rows.length-wins;
+      let currentStreakCount=0;
+      if(outcomes.length){const first=outcomes[0];for(const result of outcomes){if(result!==first)break;currentStreakCount++;}}
+      let longestWinStreak=0,run=0;
+      outcomes.slice().reverse().forEach(result=>{if(result==="W"){run++;longestWinStreak=Math.max(longestWinStreak,run);}else run=0;});
       const eleons={},moves={};
       rows.forEach(row=>{
         const ownTeam=row.player_one===userId?row.team_one:row.team_two;
@@ -56,7 +66,7 @@ export default function CompetitiveSeasonPanel({ userId }) {
           if(match){const name=match[1].trim();moves[name]=(moves[name]||0)+1;}
         });
       });
-      setStats({games:rows.length,wins,losses,winRate:rows.length?Math.round(wins/rows.length*100):0,favoriteEleon:countTop(eleons),favoriteMove:countTop(moves)});
+      setStats({games:rows.length,wins,losses,winRate:rows.length?Math.round(wins/rows.length*100):0,currentStreak:currentStreakCount?(outcomes[0]==="W"?currentStreakCount+"W":currentStreakCount+"L"):"—",longestWinStreak,favoriteEleon:countTop(eleons),favoriteMove:countTop(moves)});
       setError("");
     };
     load();
@@ -74,9 +84,9 @@ export default function CompetitiveSeasonPanel({ userId }) {
       <div><small>RANKED MATCHES</small><b>{stats.games}</b><span>{stats.wins} W · {stats.losses} L</span></div>
       <div><small>WIN RATE</small><b>{stats.winRate}%</b><span>Completed Ranked battles</span></div>
       <div><small>SEASON RANK</small><b>{myRank?("#"+myRank):"—"}</b><span>{myRank?"Current top 10 position":"Not in top 10 yet"}</span></div>
-      <div><small>PLACEMENT</small><b>{Math.min(stats.games,10)}/10</b><span>{stats.games<10?"Provisional rating · placement matches":"Placement complete"}</span></div>
+      <div><small>SEASON PLACEMENT</small><b>{Math.min(seasonStats?.games||0,10)}/10</b><span>{(seasonStats?.games||0)<10?"Season placement matches":"Placement complete"}</span></div>
       <div><small>FAVORITE ELEON</small><b>{stats.favoriteEleon}</b><span>Most selected across saved Ranked teams</span></div>
-      <div><small>MOST USED MOVE</small><b>{stats.favoriteMove}</b><span>Counted from completed battle logs</span></div>
+      <div><small>MOST USED MOVE</small><b>{stats.favoriteMove}</b><span>Counted from completed battle logs</span></div><div><small>CURRENT STREAK</small><b>{stats.currentStreak}</b><span>Consecutive recent results</span></div><div><small>LONGEST WIN STREAK</small><b>{stats.longestWinStreak}</b><span>Career best consecutive wins</span></div><div><small>SEASON RECORD</small><b>{seasonStats?.wins||0}W · {seasonStats?.losses||0}L</b><span>{seasonStats?.games?Math.round(seasonStats.wins/seasonStats.games*100):0}% season win rate</span></div><div><small>SEASON RATING</small><b>{seasonStats?.rating_current??"—"}</b><span>Peak {seasonStats?.rating_peak??"—"}</span></div>
     </div>
     <div className="season-standings"><div className="season-standings-title"><div><span className="eyebrow">SEASON LADDER</span><h4>Top players</h4></div><small>Ranked by current seasonal rating</small></div>
       {error?<div className="online-empty">{error}</div>:standings.length?<div className="season-standings-list">{standings.map((player,index)=><div className={"season-standing-row"+(player.user_id===userId?" mine":"")} key={player.user_id}><span className="season-standing-rank">{index===0?<Crown size={15}/>:index===1?<Medal size={15}/>:index+1}</span><b>{player.username}</b><span>{player.wins}W · {player.losses}L</span><strong>{player.rating}</strong></div>)}</div>:<div className="online-empty">No completed Ranked results in this season yet. Your standings will populate after your first verified match.</div>}

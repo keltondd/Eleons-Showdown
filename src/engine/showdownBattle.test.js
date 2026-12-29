@@ -774,17 +774,28 @@ test("Blow Away clears hazards and binding effects", () => {
   assert.equal(next.left.team[0].bindTurns, 0);
 });
 
-test("Thermal Shield blocks the next Fire attack", () => {
+test("Thermal Shield halves Fire and Frost damage for five turns", () => {
   const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000, magicDefense: 9999 } };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Fireball"] }], [{ eleon: defender, moves: ["Thermal Shield", "Bulk"] }]);
-  const shielded = resolveShowdownTurn(battle, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
-  assert.equal(shielded.right.team[0].thermalShieldTurns, 1);
-  const before = shielded.right.team[0].hp;
-  shielded.right.team[0].moves[0].pp = 0;
-  const blocked = resolveShowdownTurn(shielded, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
-  assert.equal(blocked.right.team[0].hp, before);
-  assert.equal(blocked.right.team[0].thermalShieldTurns, 0);
+  const runAttack = (attackMove, useShield) => {
+    const defenderMoves = useShield ? ["Thermal Shield", "Bulk"] : ["Bulk"];
+    const battle = createShowdownBattle([{ eleon: attacker, moves: [attackMove] }], [{ eleon: defender, moves: defenderMoves }]);
+    let state = battle;
+    if (useShield) state = resolveShowdownTurn(state, { type: "move", move: "Thermal Shield" }, 50, 1, () => 0.99);
+    const before = state.right.team[0].hp;
+    if (useShield) state.right.team[0].moves[0].pp = 0;
+    state = resolveShowdownTurn(state, { type: "move", move: attackMove }, 50, 1, () => 0.99);
+    return { damage: before - state.right.team[0].hp, turns: state.right.team[0].thermalShieldTurns };
+  };
+  for (const move of ["Fireball", "Freeze Beam"]) {
+    const normal = runAttack(move, false).damage;
+    const protectedHit = runAttack(move, true);
+    assert.ok(normal > 0, move + " should deal baseline damage");
+    assert.ok(protectedHit.damage > 0, move + " should still deal damage through Thermal Shield");
+    assert.ok(protectedHit.damage <= Math.ceil(normal * 0.55), move + " should deal about half damage");
+    assert.ok(protectedHit.damage >= Math.floor(normal * 0.4), move + " should not be fully blocked");
+    assert.equal(protectedHit.turns, 5, "Thermal Shield should have five turns remaining after activation");
+  }
 });
 
 test("Wind Barrier blocks one opposing priority attack", () => {

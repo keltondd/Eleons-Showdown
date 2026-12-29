@@ -4041,3 +4041,98 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .showdown-command {
   scrollbar-width:none!important;
 }
+
+
+/* Compact, scroll-free move selection shared by every battle mode. */
+.showdown-command {
+  min-width:0!important;
+  padding:10px!important;
+  overflow:hidden!important;
+}
+.showdown-command-head {
+  gap:8px!important;
+  margin:0 0 7px!important;
+  align-items:center!important;
+}
+.showdown-command-head h3 {
+  margin:2px 0 0!important;
+  font-size:clamp(15px,1.5vw,19px)!important;
+}
+.showdown-command .turn-clock-track {
+  margin:0 0 8px!important;
+}
+.showdown-command .showdown-moves {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:6px!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:hidden!important;
+}
+.showdown-command .showdown-move {
+  min-width:0!important;
+  min-height:0!important;
+  padding:8px 9px!important;
+  gap:3px!important;
+  border-radius:7px!important;
+  overflow:hidden!important;
+}
+.showdown-command .showdown-move b {
+  font-size:11px!important;
+  line-height:1.2!important;
+}
+.showdown-command .showdown-move span,
+.showdown-command .showdown-move small {
+  font-size:8px!important;
+  line-height:1.2!important;
+}
+.showdown-command .move-effect-preview {
+  display:none!important;
+}
+.showdown-command .showdown-team-strip {
+  margin-top:8px!important;
+}
+.showdown-command,
+.showdown-command * {
+  scrollbar-width:none!important;
+}
+.showdown-command::-webkit-scrollbar,
+.showdown-command *::-webkit-scrollbar {
+  display:none!important;
+  width:0!important;
+  height:0!important;
+}
+.battle-log-scroll {
+  max-height:none!important;
+  overflow:hidden!important;
+  scrollbar-width:none!important;
+}
+.battle-log-scroll::-webkit-scrollbar {display:none!important}
+@media (min-width:901px) {
+  .page:has(>.showdown-field)>.showdown-command,
+  .online-battle.showdown-online-battle>.showdown-command {
+    overflow:hidden!important;
+  }
+  .page:has(>.showdown-field)>.battle-log,
+  .online-battle.showdown-online-battle>.battle-log {
+    overflow:hidden!important;
+  }
+}
+@media (max-width:900px) {
+  .page:has(>.showdown-field),
+  .online-battle.showdown-online-battle {
+    overflow:hidden!important;
+  }
+  .page:has(>.showdown-field)>.showdown-command,
+  .online-battle.showdown-online-battle>.showdown-command {
+    overflow:hidden!important;
+    position:static!important;
+  }
+  .showdown-command .showdown-move {padding:7px!important}
+}
+@media (max-width:520px) {
+  .showdown-command {padding:8px!important}
+  .showdown-command-head {margin-bottom:5px!important}
+  .showdown-command .showdown-moves {gap:5px!important}
+  .showdown-command .showdown-move {padding:6px!important}
+}

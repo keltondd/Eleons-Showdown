@@ -147,6 +147,54 @@ test("Blink and Recall request an ally switch instead of doing nothing", () => {
   }
 });
 
+
+
+test("Ward protects the user's entire team from status ailments for five turns", () => {
+  const battle = createShowdownBattle(
+    [{ eleon: vinuki, moves: ["Ward"] }, { eleon: scoraptor, moves: ["Cantrip"] }],
+    [{ eleon: { ...cascub, passive: "" }, moves: [] }]
+  );
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Ward" }, 50, 1, () => 0.5);
+  assert.equal(next.left.team[0].statusProtectedTurns, 5);
+  assert.equal(next.left.team[1].statusProtectedTurns, 5);
+});
+
+test("Feint stuns only on the turn it is available after entering", () => {
+  const target = { ...cascub, passive: "", hiddenPassive: "" };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Feint"] }], [{ eleon: target, moves: [] }]);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Feint" }, 50, 1, () => 0.5);
+  assert.equal(first.right.team[0].status, "Stun");
+  const lateBattle = createShowdownBattle([{ eleon: vinuki, moves: ["Feint"] }], [{ eleon: target, moves: [] }]);
+  lateBattle.left.team[0].feintAvailableTurn = 0;
+  const late = resolveShowdownTurn(lateBattle, { type: "move", move: "Feint" }, 50, 1, () => 0.5);
+  assert.equal(late.right.team[0].status, null);
+  assert.ok(late.log.some(line => line.includes("only use Feint")));
+});
+
+test("Mystic Force forces a surviving opponent to switch out", () => {
+  const battle = createShowdownBattle(
+    [{ eleon: vinuki, moves: ["Mystic Force"] }],
+    [{ eleon: { ...cascub, passive: "" }, moves: ["Cantrip"] }, { eleon: scoraptor, moves: ["Cantrip"] }]
+  );
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Mystic Force" }, 50, 1, () => 0.99);
+  assert.equal(next.right.activeIndex, 1);
+});
+
+test("Dustdevil and Sublimate become super effective against their named types", () => {
+  const earthTarget = { ...cascub, types: ["Earth"], passive: "" };
+  const neutralTarget = { ...cascub, types: ["Basic"], passive: "" };
+  const dustBattle = createShowdownBattle([{ eleon: vinuki, moves: ["Dustdevil"] }], [{ eleon: neutralTarget, moves: [] }]);
+  const dustNormal = resolveShowdownTurn(dustBattle, { type: "move", move: "Dustdevil" }, 50, 0.99, () => 0.99);
+  const dustSpecialBattle = createShowdownBattle([{ eleon: vinuki, moves: ["Dustdevil"] }], [{ eleon: earthTarget, moves: [] }]);
+  const dustSpecial = resolveShowdownTurn(dustSpecialBattle, { type: "move", move: "Dustdevil" }, 50, 0.99, () => 0.99);
+  assert.ok(dustSpecial.log.some(line => line.includes("2× effectiveness")));
+  const waterTarget = { ...cascub, types: ["Water"], passive: "" };
+  const frostTarget = { ...cascub, types: ["Basic"], passive: "" };
+  const subBattle = createShowdownBattle([{ eleon: vinuki, moves: ["Sublimate"] }], [{ eleon: waterTarget, moves: [] }]);
+  const subResult = resolveShowdownTurn(subBattle, { type: "move", move: "Sublimate" }, 50, 0.99, () => 0.99);
+  assert.ok(subResult.log.some(line => line.includes("2× effectiveness")));
+});
+
 test("every status move has an implemented battle effect", () => {
   const unimplemented = [];
   for (const move of moveCatalog.filter(entry => entry.category === "status")) {

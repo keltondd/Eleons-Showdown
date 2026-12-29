@@ -247,16 +247,25 @@ function OnlinePlay({ team, teamName, savedTeams = [], activeTeamId, onOpenDamag
   useEffect(() => {
     if (!session?.user?.id || queueState !== "queued") return undefined;
     const uid = session.user.id;
-    const queuedAfter = queueStartedAt.current;
-    if (!queuedAfter) return undefined;
+    if (!queueStartedAt.current) return undefined;
     const onMatch = payload => { setQueueState("matched"); refreshRankedMatch(payload.new.id); };
     const channel = supabase.channel("eleon-ranked-" + uid)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "es_ranked_matches", filter: "player_one=eq." + uid }, onMatch)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "es_ranked_matches", filter: "player_two=eq." + uid }, onMatch)
       .subscribe();
+    // Ask the same server-owned presence check on each recovery poll. This also
+    // catches queue expiry/removal and avoids relying on client clock timestamps.
     const poll = window.setInterval(async () => {
-      const { data } = await supabase.from("es_ranked_matches").select("id").or("player_one.eq." + uid + ",player_two.eq." + uid).gt("created_at", new Date(queuedAfter).toISOString()).in("status", ["ready","active"]).order("created_at", { ascending: false }).limit(1).maybeSingle();
-      if (data) { setQueueState("matched"); refreshRankedMatch(data.id); }
+      const { data, error: presenceError } = await supabase.rpc("es_get_ranked_presence");
+      if (presenceError) return;
+      if (data?.state === "matched" && data.match_id) {
+        setQueueState("matched");
+        refreshRankedMatch(data.match_id);
+      } else if (data?.state === "expired" || data?.state === "idle") {
+        queueStartedAt.current = null;
+        setQueueState("idle");
+        setMessage("Your Ranked search expired. Start a new search when ready.");
+      }
     }, 4000);
     return () => { window.clearInterval(poll); supabase.removeChannel(channel); };
   }, [session?.user?.id, queueState, refreshRankedMatch]);
@@ -346,7 +355,7 @@ function OnlinePlay({ team, teamName, savedTeams = [], activeTeamId, onOpenDamag
   }
 
   async function signOut() {
-    if (queueState === "queued") await supabase.rpc("es_cancel_ranked_queue");
+    await supabase.rpc("es_cancel_ranked_queue");
     await supabase.auth.signOut();
     queueStartedAt.current = null;
     setRoom(null); setRankedMatch(null); setQueueState("idle");

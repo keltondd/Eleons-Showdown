@@ -879,12 +879,12 @@ function useMove(state, actorSide, move, level, roll, rng) {
       }
     }
     if (move.name === "Forcefield") {
-    for (const ally of state[actorSide].team) if (ally.hp > 0) ally.shieldTurns = 2;
-    state.log.push(actor.name + " raised Forcefield, protecting its side from the next damaging skill!");
+    for (const ally of state[actorSide].team) if (ally.hp > 0) ally.shieldTurns = 6;
+    state.log.push(actor.name + " raised Forcefield, halving incoming physical damage for 5 turns!");
   }
   if (move.name === "Mystic Shield") {
-    for (const ally of state[actorSide].team) if (ally.hp > 0) ally.magicShieldTurns = 2;
-    state.log.push(actor.name + " raised Mystic Shield, protecting its side from the next Special skill!");
+    for (const ally of state[actorSide].team) if (ally.hp > 0) ally.magicShieldTurns = 6;
+    state.log.push(actor.name + " raised Mystic Shield, halving incoming magical damage for 5 turns!");
   }
   if (move.name === "Thermal Shield") {
     actor.thermalShieldTurns = 6;
@@ -940,17 +940,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (targetPassive === "Shadow Step" && target.shadowStepAvailable && move.category !== "status") {
     target.shadowStepAvailable = false;
     state.log.push(target.name + "'s Shadow Step evaded the attack!");
-    return;
-  }
-  const bypassesForcefield = move.name === "Abyssal Edge";
-  if (!bypassesForcefield && target.shieldTurns > 0) {
-    target.shieldTurns = 0;
-    state.log.push(target.name + "'s Forcefield blocked " + move.name + "!");
-    return;
-  }
-  if (special && target.magicShieldTurns > 0) {
-    target.magicShieldTurns = 0;
-    state.log.push(target.name + "'s Mystic Shield blocked " + move.name + "!");
     return;
   }
   const result = resolveSimpleTurn({
@@ -1014,6 +1003,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   for (let hit = 1; hit <= hitCount && target.hp > 0; hit += 1) {
     let hitDamage = result.damage;
     if (targetPassive === "Celestial Veil" && target.hp === target.maxHp) hitDamage = Math.floor(hitDamage * 0.5);
+    if (target.shieldTurns > 0 && !special) hitDamage = Math.floor(hitDamage * 0.5);
+    if (target.magicShieldTurns > 0 && special) hitDamage = Math.floor(hitDamage * 0.5);
     if (target.thermalShieldTurns > 0 && ["Fire", "Frost"].includes(effectiveType)) hitDamage = Math.floor(hitDamage * 0.5);
     if (targetPassive === "Chunky" && ["Fire", "Frost"].includes(effectiveType)) hitDamage = Math.floor(hitDamage * 0.5);
     if (result.effectiveness > 1 && targetPassive === "Solid") hitDamage = Math.floor(hitDamage * 0.75);

@@ -301,7 +301,6 @@ function applyRecordedEffect(state, actor, target, move) {
     matched = true;
   }
   if (move.name === "Splash About") {
-    applyStatChange(state, actor, "Magic Defense", 1, move.name);
     actor.nextWaterPowerBoost = 2;
     matched = true;
   }

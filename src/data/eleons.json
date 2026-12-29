@@ -17994,6 +17994,19 @@
           "dataStatus": "community-recorded-egg-move",
           "level": null,
           "eggMove": true
+        },
+        {
+          "name": "Stridulation",
+          "type": "Bug",
+          "category": "special",
+          "power": 80,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/moldarv",
@@ -18461,6 +18474,19 @@
           "dataStatus": "community-recorded-egg-move",
           "level": null,
           "eggMove": true
+        },
+        {
+          "name": "Stridulation",
+          "type": "Bug",
+          "category": "special",
+          "power": 80,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/slimpture",
@@ -18888,6 +18914,19 @@
           "accuracy": 70,
           "uses": 15,
           "effect": "Poisons grounded Eleons that enter the opposing side.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Stridulation",
+          "type": "Bug",
+          "category": "special",
+          "power": 80,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "",
           "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded-egg-move",
           "level": null,
@@ -19367,6 +19406,19 @@
           "accuracy": 70,
           "uses": 15,
           "effect": "Poisons grounded Eleons that enter the opposing side.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Stridulation",
+          "type": "Bug",
+          "category": "special",
+          "power": 80,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "",
           "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded-egg-move",
           "level": null,
@@ -25734,9 +25786,10 @@
           "accuracy": 90,
           "uses": 20,
           "effect": "Inflicts Paralysis.",
-          "source": "https://eleonadventure.com/skill-books",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded-skill-book",
-          "skillBook": true
+          "skillBook": true,
+          "eggMove": true
         },
         {
           "name": "Stone Wall",
@@ -26192,9 +26245,10 @@
           "accuracy": 90,
           "uses": 20,
           "effect": "Inflicts Paralysis.",
-          "source": "https://eleonadventure.com/skill-books",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded-skill-book",
-          "skillBook": true
+          "skillBook": true,
+          "eggMove": true
         },
         {
           "name": "Stone Wall",
@@ -30194,8 +30248,7 @@
           "effect": "Restores 25% of the user's maximum Health.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null,
-          "eggMove": true
+          "level": null
         },
         {
           "name": "Mudball",
@@ -47480,6 +47533,19 @@
           "accuracy": 100,
           "uses": 15,
           "effect": "10% chance to Freeze the target.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Stomp",
+          "type": "Basic",
+          "category": "physical",
+          "power": 60,
+          "accuracy": 100,
+          "uses": 20,
+          "effect": "",
           "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded-egg-move",
           "level": null,

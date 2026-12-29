@@ -19,7 +19,16 @@ function teamPayload(slots) {
     nature: slot.eleon.nature || "Hardy"
   }));
 }
-function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
+function OnlinePlay({ team, teamName, savedTeams = [], activeTeamId, onOpenDamageCalculator }) {
+  const [selectedOnlineTeamId, setSelectedOnlineTeamId] = useState(activeTeamId);
+  const onlineTeamChoices = savedTeams.map(item => item.id === activeTeamId
+    ? { ...item, name: teamName, slots: team }
+    : item);
+  const selectedOnlineTeam = onlineTeamChoices.find(item => item.id === selectedOnlineTeamId)
+    || onlineTeamChoices.find(item => item.id === activeTeamId)
+    || { id: activeTeamId, name: teamName, slots: team };
+  const selectedOnlineSlots = selectedOnlineTeam.slots || [];
+  const selectedOnlineTeamName = selectedOnlineTeam.name || "Untitled Team";
   const spectatorParams = new URLSearchParams(window.location.search);
   const spectatorBattleId = spectatorParams.get("spectate") || "";
   const spectatorMode = spectatorParams.get("mode") || "";
@@ -325,7 +334,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
 
   async function createRoom(challengedFriend = null) {
     if (!session?.user?.id) return;
-    const payload = teamPayload(team);
+    const payload = teamPayload(selectedOnlineSlots);
     if (!payload.length) { setError("Add at least one Eleon to your team before creating a friendly room."); return; }
     setBusy(true); setError(""); setMessage("");
     try {
@@ -354,7 +363,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
 
   async function joinRoom(event) {
     event.preventDefault(); if (!roomCode.trim()) return;
-    const payload = teamPayload(team);
+    const payload = teamPayload(selectedOnlineSlots);
     if (!payload.length) { setError("Add at least one Eleon to your team before joining."); return; }
     setBusy(true); setError(""); setMessage("");
     try {
@@ -371,7 +380,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   }
 
   async function acceptRoomInvite(invite) {
-    const payload = teamPayload(team);
+    const payload = teamPayload(selectedOnlineSlots);
     if (!payload.length) { setError("Add at least one Eleon to your team before accepting an invite."); return; }
     setBusy(true); setError(""); setMessage("");
     try {
@@ -461,7 +470,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
 
   async function joinQueue() {
     if (!session?.user?.id) return;
-    const payload = teamPayload(team);
+    const payload = teamPayload(selectedOnlineSlots);
     if (payload.length !== 6) { setError("Ranked requires a complete six-Eleon team. Finish your Team Builder lineup first."); return; }
     if (new Set(payload.map(item => item.eleon.id)).size !== 6) { setError("Your ranked team cannot contain duplicate Eleons."); return; }
     setBusy(true); setError(""); setMessage(""); setRankedMatch(null);
@@ -511,7 +520,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     }
   }
 
-  const teamCount = teamPayload(team).length;
+  const teamCount = teamPayload(selectedOnlineSlots).length;
   const roomIsHost = room?.host_id === session?.user?.id;
   const mySeat = roomPlayers.find(player => player.user_id === session?.user?.id);
   const roomReady = roomPlayers.length === 2 && roomPlayers.every(player => player.ready);
@@ -544,6 +553,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   </section>;
 
   return <section className="page online-page">
+    <div className="panel online-team-picker"><label><span className="eyebrow">BATTLE TEAM</span><select value={selectedOnlineTeamId || activeTeamId || ""} onChange={event => setSelectedOnlineTeamId(event.target.value)} aria-label="Choose team for online battles">{onlineTeamChoices.map(item => <option key={item.id} value={item.id}>{item.name || "Untitled Team"} · {item.slots.filter(slot => slot.eleon).length}/6</option>)}</select></label><small>This selection is used for new Friendly rooms, challenges, invites, and Ranked matchmaking.</small></div>
     <div className="page-title"><div><span className="eyebrow">YOUR COMPETITIVE PROFILE</span><h1>Online Play</h1><p>Signed in as <b>{profile?.username || session.user.email}</b>. Your local team is ready to take online.</p></div><button className="btn secondary" onClick={signOut}><LogOut size={15}/> Sign out</button></div>
     <div className="online-profile-strip panel"><div className="online-player-avatar">{(profile?.username || "P").slice(0,1).toUpperCase()}</div><div className="online-profile-main"><small>PLAYER PROFILE</small><b>{profile?.username || "Loading profile…"}</b><span>{profile?.wins || 0} W · {profile?.losses || 0} L</span></div><div className="online-rating"><small>SINGLES RATING</small><b>{profile?.rating_singles ?? 1000}</b></div><div className="online-rating"><small>DOUBLES RATING</small><b>{profile?.rating_doubles ?? 1000}</b></div><div className="online-profile-edit"><input value={profileName} onChange={e=>setProfileName(e.target.value)} maxLength={20} aria-label="Player username"/><button className="btn secondary small" onClick={saveProfile} disabled={busy}>Save name</button></div></div>
     <div className="online-tabs"><button className={tab==="friendly"?"active":""} onClick={()=>setTab("friendly")}><Users size={16}/> Friends & Friendly</button><button className={tab==="ranked"?"active":""} onClick={()=>setTab("ranked")}><Trophy size={16}/> Ranked Matchmaking</button><button className={tab==="spectate"?"active":""} onClick={()=>setTab("spectate")}><Eye size={16}/> Spectate</button></div>
@@ -556,7 +566,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
       </div>
       <div className="panel online-panel"><div className="online-panel-head"><div><span className="eyebrow">PRIVATE MATCH</span><h2>Friendly battle room</h2></div><DoorOpen/></div>
         <label className="online-select-label">FORMAT<select value={format} onChange={e=>setFormat(e.target.value)}><option value="singles">Singles · 1v1</option><option value="doubles" disabled>Doubles · coming soon</option></select></label>
-        <div className="online-team-ready"><span>Current team</span><b>{teamName} · {teamCount}/6 Eleons</b></div>
+        <div className="online-team-ready"><span>Current team</span><b>{selectedOnlineTeamName} · {teamCount}/6 Eleons</b></div>
         <button className="btn primary online-wide" onClick={createRoom} disabled={busy || !!room}><Swords size={16}/> Create private room</button>
         <div className="online-or"><span>OR JOIN A FRIEND</span></div>
         <form className="online-inline-form room-join-form" onSubmit={joinRoom}><input value={roomCode} onChange={e=>setRoomCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6))} placeholder="6-character room code" maxLength={6}/><button className="btn secondary small" disabled={busy || roomCode.length!==6 || !!room}>Join</button></form>
@@ -565,7 +575,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     </div>}
     {room?.battle_state && <OnlineBattle room={room} roomPlayers={roomPlayers} userId={session.user.id} refreshRoom={refreshRoom} onOpenDamageCalculator={onOpenDamageCalculator}/>}
     {tab==="spectate" && <SpectatorHub initialBattleId={spectatorBattleId} initialMode={spectatorMode}/>}
-    {tab==="ranked" && <div className="panel online-ranked-panel"><div className="online-ranked-copy"><div className="online-icon"><Trophy/></div><div><span className="eyebrow">COMPETITIVE LADDER</span><h2>Find your next opponent.</h2><p>Ranked matchmaking pairs players in the same format, prioritizing close ratings. Your team and rating are saved with the match.</p></div></div><div className="online-ranked-controls"><label>QUEUE FORMAT<select value={format} onChange={e=>setFormat(e.target.value)}><option value="singles">Ranked Singles</option><option value="doubles" disabled>Ranked Doubles · coming soon</option></select></label><div className="online-team-ready"><span>Eligible team</span><b>{teamName} · {teamCount}/6 Eleons</b></div>{queueState==="idle" && <button className="btn primary" onClick={joinQueue} disabled={busy}><Swords size={16}/> Find match</button>}{queueState==="queued" && <button className="btn secondary" onClick={cancelQueue} disabled={busy}><RefreshCw size={16}/> Searching · Cancel</button>}{rankedMatch && <div className="online-match-found"><CheckCircle2/><div><b>{rankedMatch.status === "completed" ? "Match complete" : rankedMatch.battle_state ? "Opponent found" : "Opponent found · preparing arena"}</b><span>Match {String(rankedMatch.id).slice(0,8).toUpperCase()} · {String(rankedMatch.format || format).toUpperCase()}</span></div><span className={"status-pill " + (rankedMatch.status === "completed" ? "success" : "warning")}>{rankedMatch.status?.toUpperCase()}</span></div>}</div>{tab==="ranked" && rankedMatch?.status==="ready" && !rankedMatch?.battle_state && <div className="panel ranked-lead-panel"><div><span className="eyebrow">TEAM PREVIEW</span><h3>Choose your lead Eleon</h3><p>Both players must lock in a lead before the Ranked battle begins.</p></div><div className="ranked-lead-columns">{[{id:rankedMatch.player_one,name:rankedMatch.playerOneProfile?.username||"Player 1",team:rankedMatch.team_one||[],lead:rankedMatch.lead_one},{id:rankedMatch.player_two,name:rankedMatch.playerTwoProfile?.username||"Player 2",team:rankedMatch.team_two||[],lead:rankedMatch.lead_two}].map((side,sideIndex)=>{const mine=side.id===session.user.id;return <div className="online-lead-team" key={side.id}><div className="online-lead-team-title"><b>{side.name}</b><span>{mine?"YOUR TEAM":"OPPONENT"}</span></div>{side.team.map((slot,index)=>{const eleon=slot.eleon||slot;const isLead=side.lead===index||(mine&&side.lead==null&&selectedLeadIndex===index);return <button type="button" key={(eleon.id||eleon.name||"eleon")+index} className={"online-lead-member"+(isLead?" selected":"")} disabled={!mine||side.lead!=null||busy} onClick={()=>setSelectedLeadIndex(index)}>{eleon.sprite&&<img src={eleon.sprite} alt=""/>}<span><b>{eleon.name||"Unknown Eleon"}</b><small>{(eleon.types||[]).join(" / ")}</small></span>{isLead&&<em>{side.lead!=null?"LOCKED":"LEAD"}</em>}</button>})}</div>})}</div>{(()=>{const myLead=rankedMatch.player_one===session.user.id?rankedMatch.lead_one:rankedMatch.lead_two;return <div className="ranked-lead-actions">{myLead==null?<button className="btn primary" onClick={saveRankedLead} disabled={busy}>Lock in lead</button>:<span className="status-pill success">YOUR LEAD LOCKED</span>}<small>{rankedMatch.lead_one!=null&&rankedMatch.lead_two!=null?"Both leads selected · preparing battle":"Waiting for both players to lock in their leads."}</small></div>})()}</div>}<div className="online-ranked-note"><ShieldCheck size={16}/> Ranked validates submitted moves and switches, prevents duplicate turn submissions, and records ELO when a battle reaches a valid terminal state.</div><CompetitiveSeasonPanel userId={session.user.id}/></div>}
+    {tab==="ranked" && <div className="panel online-ranked-panel"><div className="online-ranked-copy"><div className="online-icon"><Trophy/></div><div><span className="eyebrow">COMPETITIVE LADDER</span><h2>Find your next opponent.</h2><p>Ranked matchmaking pairs players in the same format, prioritizing close ratings. Your team and rating are saved with the match.</p></div></div><div className="online-ranked-controls"><label>QUEUE FORMAT<select value={format} onChange={e=>setFormat(e.target.value)}><option value="singles">Ranked Singles</option><option value="doubles" disabled>Ranked Doubles · coming soon</option></select></label><div className="online-team-ready"><span>Eligible team</span><b>{selectedOnlineTeamName} · {teamCount}/6 Eleons</b></div>{queueState==="idle" && <button className="btn primary" onClick={joinQueue} disabled={busy}><Swords size={16}/> Find match</button>}{queueState==="queued" && <button className="btn secondary" onClick={cancelQueue} disabled={busy}><RefreshCw size={16}/> Searching · Cancel</button>}{rankedMatch && <div className="online-match-found"><CheckCircle2/><div><b>{rankedMatch.status === "completed" ? "Match complete" : rankedMatch.battle_state ? "Opponent found" : "Opponent found · preparing arena"}</b><span>Match {String(rankedMatch.id).slice(0,8).toUpperCase()} · {String(rankedMatch.format || format).toUpperCase()}</span></div><span className={"status-pill " + (rankedMatch.status === "completed" ? "success" : "warning")}>{rankedMatch.status?.toUpperCase()}</span></div>}</div>{tab==="ranked" && rankedMatch?.status==="ready" && !rankedMatch?.battle_state && <div className="panel ranked-lead-panel"><div><span className="eyebrow">TEAM PREVIEW</span><h3>Choose your lead Eleon</h3><p>Both players must lock in a lead before the Ranked battle begins.</p></div><div className="ranked-lead-columns">{[{id:rankedMatch.player_one,name:rankedMatch.playerOneProfile?.username||"Player 1",team:rankedMatch.team_one||[],lead:rankedMatch.lead_one},{id:rankedMatch.player_two,name:rankedMatch.playerTwoProfile?.username||"Player 2",team:rankedMatch.team_two||[],lead:rankedMatch.lead_two}].map((side,sideIndex)=>{const mine=side.id===session.user.id;return <div className="online-lead-team" key={side.id}><div className="online-lead-team-title"><b>{side.name}</b><span>{mine?"YOUR TEAM":"OPPONENT"}</span></div>{side.team.map((slot,index)=>{const eleon=slot.eleon||slot;const isLead=side.lead===index||(mine&&side.lead==null&&selectedLeadIndex===index);return <button type="button" key={(eleon.id||eleon.name||"eleon")+index} className={"online-lead-member"+(isLead?" selected":"")} disabled={!mine||side.lead!=null||busy} onClick={()=>setSelectedLeadIndex(index)}>{eleon.sprite&&<img src={eleon.sprite} alt=""/>}<span><b>{eleon.name||"Unknown Eleon"}</b><small>{(eleon.types||[]).join(" / ")}</small></span>{isLead&&<em>{side.lead!=null?"LOCKED":"LEAD"}</em>}</button>})}</div>})}</div>{(()=>{const myLead=rankedMatch.player_one===session.user.id?rankedMatch.lead_one:rankedMatch.lead_two;return <div className="ranked-lead-actions">{myLead==null?<button className="btn primary" onClick={saveRankedLead} disabled={busy}>Lock in lead</button>:<span className="status-pill success">YOUR LEAD LOCKED</span>}<small>{rankedMatch.lead_one!=null&&rankedMatch.lead_two!=null?"Both leads selected · preparing battle":"Waiting for both players to lock in their leads."}</small></div>})()}</div>}<div className="online-ranked-note"><ShieldCheck size={16}/> Ranked validates submitted moves and switches, prevents duplicate turn submissions, and records ELO when a battle reaches a valid terminal state.</div><CompetitiveSeasonPanel userId={session.user.id}/></div>}
     {tab === "ranked" && rankedRoom?.battle_state && <OnlineBattle room={rankedRoom} roomPlayers={rankedPlayers} userId={session.user.id} refreshRoom={refreshRankedMatch} onOpenDamageCalculator={onOpenDamageCalculator} mode="ranked" />}
     {(error || message) && <div className={error?"online-feedback error":"online-feedback"}>{error || message}</div>}
   </section>;

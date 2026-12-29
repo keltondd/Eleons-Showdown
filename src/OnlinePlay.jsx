@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./lib/supabase.js";
 import { Users, Trophy, Swords, LogIn, LogOut, UserPlus, Copy, RefreshCw, ShieldCheck, Wifi, DoorOpen, CheckCircle2, Clock3, ArrowLeftRight, Calculator, Download, Play, Upload, Share2, Eye } from "lucide-react";
-import { createShowdownBattle, resolveShowdownPvPTurn, getActiveMember } from "./engine/showdownBattle.js";
+import { createShowdownBattle, getActiveMember } from "./engine/showdownBattle.js";
 import ReplayViewer from "./ReplayViewer.jsx";
 import SpectatorHub from "./SpectatorHub.jsx";
 import CompetitiveSeasonPanel from "./CompetitiveSeasonPanel.jsx";
@@ -536,14 +536,21 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
     const turn=Number(room.current_turn||battle.turn||1); if(resolvingTurn.current===turn)return; resolvingTurn.current=turn;
     const left=room.pending_actions?.[players[0].user_id], right=room.pending_actions?.[players[1].user_id];
     if(!left||!right){resolvingTurn.current=null;return;}
-    // Both clients derive the same turn result from the same room/match and turn seed.
-    // This keeps simultaneous resolution deterministic while allowing either player to coordinate.
-    const next=resolveShowdownPvPTurn(battle,left,right,50,null,createTurnRandom(room.id+":"+turn)); let alive=true;
-    (async()=>{const {error}=await supabase.rpc(isRanked ? "es_advance_ranked_match" : "es_advance_room_battle", isRanked
-      ? {p_match_id:room.id,p_turn:turn,p_battle_state:next,p_finished:Boolean(next.finished)}
-      : {p_room_id:room.id,p_turn:turn,p_battle_state:next,p_finished:Boolean(next.finished)});
-      if(!alive)return; if(error){if(!String(error.message||"").toLowerCase().includes("already been resolved"))setBattleError(error.message);}
-      else{setBattleError("");setMenuTab("fight");await refreshRoom(room.id);} resolvingTurn.current=null;})();
+    // The server owns turn resolution; clients only submit legal actions.
+    let alive=true;
+    (async()=>{
+      const {data,error}=await supabase.functions.invoke("resolve-pvp-turn",{
+        body:{battleId:room.id,mode:isRanked?"ranked":"friendly"}
+      });
+      if(!alive)return;
+      if(error){setBattleError(error.message||"The battle server could not resolve this turn.");}
+      else if(data?.status==="resolved"||data?.status==="already_resolved"){
+        setBattleError("");setMenuTab("fight");await refreshRoom(room.id);
+      } else if(data?.status==="waiting"){
+        await refreshRoom(room.id);
+      }
+      resolvingTurn.current=null;
+    })();
     return()=>{alive=false;};
   },[isRanked,room.id,room.status,room.current_turn,room.pending_actions,room.battle_state,submittedCount,players.length,players[0]?.user_id,players[1]?.user_id,refreshRoom]);
   async function submitAction(action){

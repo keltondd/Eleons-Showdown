@@ -244,6 +244,11 @@ function applyRecordedEffect(state, actor, target, move) {
   const effect = String(move.effect ?? "");
   if (!effect) return;
   let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paralyz|poison|freeze|sleep|panic/i.test(effect);
+  if (move.name === "Scarlet Vow") {
+    actor.scarletVowArmed = true;
+    state.log.push(actor.name + " swore a Scarlet Vow: the next attacker to defeat it will also faint!");
+    matched = true;
+  }
   const sourceFor = recipient => recipient === target && recipient !== actor ? move.name + " from opponent" : move.name;
   if (move.name === "Clear Mist" || move.name === "Blight") {
     const affected = ["left", "right"]

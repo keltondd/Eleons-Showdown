@@ -3534,3 +3534,12 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .season-head-actions select{max-width:145px;padding:7px 9px;border:1px solid #3a3b53;border-radius:7px;background:#171d2a;color:#e4e7f0;font-size:9px}
 .competitive-stat-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:760px){.competitive-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.competitive-stat-grid>div:last-child{grid-column:span 2}.season-head-actions{align-items:flex-start;flex-direction:column}}
+
+
+.season-awards{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-top:11px;border-top:1px solid #ffffff12}
+.season-awards>div{display:grid;gap:3px;margin-right:4px}
+.season-awards>div>b{font-size:10px;color:#e7e5f0}
+.season-awards>small{color:#8793a8;font-size:8px}
+.season-award-chip{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #5b4b82;border-radius:7px;background:#27213b;color:#d6c8ff}
+.season-award-chip>b{font-size:8px}
+.season-award-chip>small{color:#a99cc8;font-size:7px}

@@ -772,6 +772,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(actor.name + " cannot use " + move.name + " twice in a row!");
     return;
   }
+  if (move.name === "Blink" && actor.lastMove === "Blink" && rng() < 0.5) {
+    state.log.push(actor.name + "'s Blink failed after being used in succession!");
+    return;
+  }
   const ignoreTargetItem = actor.passive === "Unfiltered" || itemActive(actor, "Safety Gear");
   const targetPassive = itemActive(actor, "Safety Gear") ? "" : String(target.passive ?? "");
   const releasingCharge = actor.chargingMove === move.name;
@@ -967,8 +971,12 @@ function useMove(state, actorSide, move, level, roll, rng) {
       return;
     }
     if (/drains? 1\/16 of (?:the opposing|opposing) Eleons'? maximum Health each turn/i.test(move.effect ?? "")) {
-      target.leechSeededBy = actorSide;
-      state.log.push(target.name + " was seeded and will lose HP each turn!");
+      if ((target.eleon.types ?? []).includes("Flora")) {
+        state.log.push(target.name + " is a Flora type and is immune to Drain Seed!");
+      } else {
+        target.leechSeededBy = actorSide;
+        state.log.push(target.name + " was seeded and will lose HP each turn!");
+      }
     }
     const taunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\d+) turns|(?:Aggravated for) (\d+) turns/i);
     if (taunt) { target.tauntTurns = Number(taunt[1] ?? taunt[2]) + 1; state.log.push(target.name + " was taunted!"); }

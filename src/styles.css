@@ -30,7 +30,7 @@
 .result-avatar{overflow:hidden;padding:2px}
 .database-art{position:relative;display:grid;place-items:center;min-height:128px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#35284f,#171b29 68%);color:#bda7ff}
 .database-art img{width:100%;height:120px;object-fit:contain;filter:drop-shadow(0 8px 14px #0008);transition:transform .25s}
-.database-card:hover .database-art img{transform:translateY(-4px) scale(1.06)}
+.database-card:hover .database-art img{transform:none}
 .combatant-art{width:148px;height:148px;display:grid;place-items:center;overflow:visible;background:radial-gradient(ellipse,#3b315d 0%,#1a1d2b 64%,transparent 70%);border-radius:50%;color:#bda8ff;transition:transform .16s,filter .16s}
 .combatant-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px #0009)}
 .combatant-art.battle-attack{animation:eleonAttack .62s ease-in-out}

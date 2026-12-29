@@ -221,6 +221,14 @@ function OnlinePlay({ team, teamName, savedTeams = [], activeTeamId, onOpenDamag
         await refreshRankedMatch(data.match_id);
         return;
       }
+      if (data?.state === "expired") {
+        await supabase.rpc("es_cancel_ranked_queue");
+        if (!alive) return;
+        queueStartedAt.current = null;
+        setQueueState("idle");
+        setMessage("Your previous Ranked search expired. Start a new search when ready.");
+        return;
+      }
       if (data?.state === "queued") {
         const createdAt = Date.parse(data.created_at);
         queueStartedAt.current = Number.isFinite(createdAt) ? createdAt : Date.now();

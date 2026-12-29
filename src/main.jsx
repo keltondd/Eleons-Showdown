@@ -739,12 +739,16 @@ function App() {
           const faintSide = opponentWasKnockedOut ? "right" : "left";
           const faintName = current[faintSide].team[current[faintSide].activeIndex]?.name;
           const faintedView = {...resolved,[faintSide]:{...resolved[faintSide],activeIndex:current[faintSide].activeIndex}};
-          const moveLine = attackLines[0];
+          // In a knockout turn, show the last move that actually executed.
+          // The other side may have selected a move but never got its turn after fainting.
+          const moveLine = attackLines.at(-1);
           if (moveLine) {
+            const moveActorName = moveLine.split(" used ")[0];
+            const moveActorSide = current.left.team.some(member => member.name === moveActorName) ? "player" : "opponent";
             const moveName = moveLine.slice(moveLine.indexOf(" used ") + 6).split(/[!,]/)[0].trim();
             setBattleActionLabel("");
-            setBattleMoveCallout({ side: actorSide, text: moveName });
-            setBattleAnimation(actorSide === "player" ? "player-attack" : "opponent-attack");
+            setBattleMoveCallout({ side: moveActorSide, text: moveName });
+            setBattleAnimation(moveActorSide === "player" ? "player-attack" : "opponent-attack");
             await wait(950);
           }
           setBattle(faintedView);

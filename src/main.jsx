@@ -3,7 +3,7 @@ import { supabase } from "./lib/supabase.js";
 import OnlinePlay from "./OnlinePlay.jsx";
 import ReplayViewer from "./ReplayViewer.jsx";
 import { createRoot } from "react-dom/client";
-import { Swords, Users, Calculator, BookOpen, Trophy, Settings, Search, Plus, Trash2, Upload, ChevronRight, ChevronLeft, Zap, Shield, Heart, Activity, Clock3, Sparkles, Menu, X, Download, Info } from "lucide-react";
+import { Swords, Users, Calculator, BookOpen, Trophy, Settings, Search, Plus, Trash2, Upload, ChevronRight, ChevronLeft, Zap, Shield, Heart, Activity, Clock3, Sparkles, Menu, X, Download, Info, Play } from "lucide-react";
 import "./styles.css";
 import starterData from "./data/eleons.json";
 import eleonIndex from "./data/eleonIndex.json";

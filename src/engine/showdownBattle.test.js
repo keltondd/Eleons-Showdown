@@ -1173,8 +1173,8 @@ test("Mind Meld reveals the opposing Eleon's active passive", () => {
 
 test("Envenomate damage starts at 1/16 max HP and increases by 1/16 each turn", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
-  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: [] };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Envenomate", "Bulk"] }], [{ eleon: defender, moves: [] }]);
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Envenomate", "Bulk"] }], [{ eleon: defender, moves: ["Bulk"] }]);
   const first = resolveShowdownTurn(battle, { type: "move", move: "Envenomate" }, 50, 1, () => 0.5);
   assert.equal(first.right.team[0].status, "Envenomate");
   const firstDamage = 5000 - first.right.team[0].hp;

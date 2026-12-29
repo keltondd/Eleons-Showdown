@@ -160,6 +160,7 @@ function App() {
     readSaved("es-team", EMPTY_TEAM),
     readSaved("es-team-name", "My Showdown Team")
   ));
+  const [battleLabTeamId, setBattleLabTeamId] = useState(() => readSaved("es-active-team-id", null));
   const [activeTeamId, setActiveTeamId] = useState(() => {
     const savedId = readSaved("es-active-team-id", null);
     return savedTeams.some(item => item.id === savedId) ? savedId : savedTeams[0].id;
@@ -679,8 +680,10 @@ function App() {
     event.target.value = "";
   }
   function buildBattleTeams() {
+    const selected = savedTeams.find(item => item.id === battleLabTeamId) || savedTeams.find(item => item.id === activeTeamId);
+    const selectedSlots = selected?.id === activeTeamId ? team : (selected?.slots || []);
     const complete = roster.filter(e => e.baseStats && Array.isArray(e.learnset) && e.learnset.length > 0);
-    const playerTeam = team.filter(slot => slot.eleon?.baseStats && Array.isArray(slot.eleon.learnset))
+    const playerTeam = selectedSlots.filter(slot => slot.eleon?.baseStats && Array.isArray(slot.eleon.learnset))
       .map(slot => ({ ...slot.eleon, moves: slot.moves ?? [], heldItem: slot.eleon.heldItem ?? "" }));
     if (!playerTeam.length) return { playerTeam: [], enemyTeam: [] };
     const playerIds = new Set(playerTeam.map(e => e.id));
@@ -1048,8 +1051,8 @@ function App() {
 
         {page === "battle" && <section className="page showdown-page">
           <div className="page-title"><div><span className="eyebrow">LOCAL BATTLE SIMULATOR</span><h1>Battle Lab</h1><p>Turn-based team battles with move selection, switching, knockouts, and battle logs.</p></div><div className="battle-page-actions"><button className="btn secondary" onClick={openBattleDamageCalculator}><Calculator size={16}/> Damage Calc</button><button className="btn secondary" onClick={() => resetBattle()}><Activity size={16}/> New battle</button></div></div>
-          <Notice>Battle Lab automatically loads your active Team Builder team, including its selected moves, abilities, and held items. The CPU generates a fresh six-Eleon PvP-style team with randomized legal moves, abilities, and held items for every battle.</Notice>
-          <div className="panel battle-setup"><div className="panel-title"><span>BATTLE SETTINGS</span><Users size={16}/></div><div className="field-grid three"><div className="battle-selected-team"><small>YOUR SELECTED TEAM</small><b>{teamName}</b><span>{team.filter(slot => slot.eleon).map(slot => slot.eleon.name).join(" · ") || "No Eleons selected yet"}</span></div><label>AI difficulty<select value={aiDifficulty} onChange={e => setAiDifficulty(e.target.value)}><option value="easy">Easy</option><option value="standard">Standard</option><option value="expert">Expert</option></select></label><div className="battle-setup-action"><button className="btn primary" onClick={() => resetBattle()}><Activity size={16}/> Generate new battle</button></div></div>{battleSetupError && <div className="notice battle-setup-warning">{battleSetupError} <button className="text-button" onClick={() => changePage("team")}>Open Team Builder</button></div>}<p className="muted">Your active saved team is used exactly as configured. The CPU chooses six different eligible Eleons from the remaining roster and assigns each a randomized held item and a legal four-move set.</p></div>
+          <Notice>Choose any saved team for Battle Lab. Its selected moves, abilities, natures, and held items are used in the battle. The CPU generates a fresh six-Eleon team.</Notice>
+          <div className="panel battle-setup"><div className="panel-title"><span>BATTLE SETTINGS</span><Users size={16}/></div><div className="field-grid three"><label className="battle-selected-team"><small>YOUR SELECTED TEAM</small><select value={battleLabTeamId || activeTeamId} onChange={e => { setBattleLabTeamId(e.target.value); setBattleSetupError(""); }} aria-label="Choose Battle Lab team">{savedTeams.map(item => <option key={item.id} value={item.id}>{item.name} · {((item.id === activeTeamId ? team : item.slots) || []).filter(slot => slot.eleon).length}/6</option>)}</select><span>{((savedTeams.find(item => item.id === battleLabTeamId)?.id === activeTeamId ? team : savedTeams.find(item => item.id === battleLabTeamId)?.slots) || []).filter(slot => slot.eleon).map(slot => slot.eleon.name).join(" · ") || "No Eleons selected yet"}</span></label><label>AI difficulty<select value={aiDifficulty} onChange={e => setAiDifficulty(e.target.value)}><option value="easy">Easy</option><option value="standard">Standard</option><option value="expert">Expert</option></select></label><div className="battle-setup-action"><button className="btn primary" onClick={() => resetBattle()}><Activity size={16}/> Generate new battle</button></div></div>{battleSetupError && <div className="notice battle-setup-warning">{battleSetupError} <button className="text-button" onClick={() => changePage("team")}>Open Team Builder</button></div>}<p className="muted">Your selected saved team is used exactly as configured. The CPU chooses six different eligible Eleons from the remaining roster and assigns each a randomized held item and a legal four-move set.</p></div>
           {!battleSetupError && (() => {
             const player = getActiveMember(battle.left);
             const enemy = getActiveMember(battle.right);
@@ -1103,7 +1106,7 @@ function App() {
           <p className="muted">Source: <a href="https://eleonsatlas.com/types/" target="_blank" rel="noreferrer">Eleons Atlas Type Chart</a>. Against dual types, multiply both matchup values.</p>
         </section>}
 
-        {page === "ranked" && <OnlinePlay team={team} teamName={teamName} onOpenDamageCalculator={openOnlineBattleDamageCalculator}/>}
+        {page === "ranked" && <OnlinePlay team={team} teamName={teamName} savedTeams={savedTeams} activeTeamId={activeTeamId} onOpenDamageCalculator={openOnlineBattleDamageCalculator}/>}
       </div>
       {replayViewer && <ReplayViewer replay={replayViewer} onClose={()=>setReplayViewer(null)}/>}
       <footer className="footer"><span>ELEON SHOWDOWN <b>v0.2.0</b></span><span>COMMUNITY REFERENCE DATA · VERIFY BEFORE COMPETITIVE USE</span></footer>

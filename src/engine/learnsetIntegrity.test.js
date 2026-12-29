@@ -165,3 +165,11 @@ test("late-index egg move rows are tagged and level-up Mend is not mislabeled", 
   for (const species of ["Moldarv","Slimpture","Dandeboon","Wuchimian"]) assert.equal(get(species,"Stridulation")?.eggMove,true,species+" Stridulation");
   assert.notEqual(get("Morfloat","Mend")?.eggMove,true);
 });
+
+
+test("non-egg level-up records are not mislabeled as egg moves", () => {
+  const get = (species, move) => eleonData.eleons.find(e => e.name === species)?.learnset.find(m => m.name === move);
+  assert.notEqual(get("Pestipith","Allure")?.eggMove,true);
+  assert.notEqual(get("Squachess","Goading")?.eggMove,true);
+  assert.notEqual(get("Morfloat","Mend")?.eggMove,true);
+});

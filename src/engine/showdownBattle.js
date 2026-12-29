@@ -109,6 +109,7 @@ function forceSwitchSide(state, side, source) {
   const active = state[side].team[state[side].activeIndex];
   const replacement = nextAlive(state[side].team, state[side].activeIndex);
   if (replacement < 0) return false;
+  if (state.deadlockTurns > 0 && active?.hp > 0) { state.log.push("Deadlock prevents switching!"); return false; }
   if (active?.cannotSwitch || active?.bindTurns > 0 || active?.soulBoundBy) { state.log.push(active.name + " cannot switch out!"); return false; }
   if (active) { active.chargingMove = null; active.chargeTurnsRemaining = 0; active.maintenanceActive = false; }
   if (side === "left" && !state.isPvP) {
@@ -210,7 +211,23 @@ function stageStat(member, key, field = null) {
   return Number(member.eleon.baseStats[key]) * getNatureMultiplier(member.eleon.nature || "Hardy", key) * stageMultiplier(member.stages[key] ?? 0) * shell * terrain * geo * overgrown;
 }
 
+function applyAccuracyChange(state, member, amount, source) {
+  if (state.deadlockTurns > 0) {
+    state.log.push("Deadlock prevented " + member.name + "'s Accuracy from changing!");
+    return false;
+  }
+  const before = member.stages.accuracy ?? 0;
+  const after = Math.max(-6, Math.min(6, before + amount));
+  member.stages.accuracy = after;
+  if (after !== before) state.log.push(member.name + "'s Accuracy " + (amount > 0 ? "rose" : "fell") + " (" + source + ").");
+  return true;
+}
+
 function applyStatChange(state, member, statLabel, amount, source) {
+  if (state.deadlockTurns > 0) {
+    state.log.push("Deadlock prevented " + member.name + "'s stat tiers from changing!");
+    return false;
+  }
   if (member.passive === "Incompatible") amount *= -1;
   if (member.passive === "Unflappable" && amount < 0) { state.log.push(member.name + "'s Unflappable prevented the stat drop!"); return; }
   if (member.passive === "Agile" && String(statLabel).toLowerCase() === "speed" && amount < 0) {
@@ -299,8 +316,16 @@ function applyRecordedEffect(state, actor, target, move) {
     matched = true;
   }
   if (move.name === "Telepathy") {
-    actor.stages = { ...target.stages };
-    state.log.push(actor.name + " copied " + target.name + "'s stat changes!");
+    if (state.deadlockTurns > 0) state.log.push("Deadlock prevented Telepathy from copying stat changes!");
+    else {
+      actor.stages = { ...target.stages };
+      state.log.push(actor.name + " copied " + target.name + "'s stat changes!");
+    }
+    matched = true;
+  }
+  if (move.name === "Deadlock") {
+    state.deadlockTurns = 5;
+    state.log.push("Deadlock prevents switching and all stat-tier changes for 5 turns!");
     matched = true;
   }
   if (move.name === "Level Terrain") {
@@ -338,9 +363,7 @@ function applyRecordedEffect(state, actor, target, move) {
     matched = true;
   }
   if (move.name === "Fairy Ring") {
-    const before = target.stages.accuracy ?? 0;
-    target.stages.accuracy = Math.max(-6, before - 1);
-    state.log.push(target.name + "'s Accuracy fell (Fairy Ring).");
+    applyAccuracyChange(state, target, -1, move.name);
     matched = true;
   }
   if (move.name === "Scarlet Vow") {
@@ -349,15 +372,17 @@ function applyRecordedEffect(state, actor, target, move) {
     matched = true;
   }
   if (move.name === "Clear Mist" || move.name === "Blight") {
-    const affected = ["left", "right"]
-      .map(side => state[side].team[state[side].activeIndex])
-      .filter(member => member && (move.name === "Clear Mist" || member !== actor));
-    for (const member of affected) {
-      for (const key of Object.keys(member.stages)) member.stages[key] = 0;
+    if (state.deadlockTurns > 0) {
+      state.log.push("Deadlock prevented " + move.name + " from changing stat tiers!");
+    } else {
+      const affected = ["left", "right"]
+        .map(side => state[side].team[state[side].activeIndex])
+        .filter(member => member && (move.name === "Clear Mist" || member !== actor));
+      for (const member of affected) for (const key of Object.keys(member.stages)) member.stages[key] = 0;
+      state.log.push(move.name === "Clear Mist"
+        ? "Clear Mist reset every active Eleon's stat changes!"
+        : "Blight cleared the stat changes of every other active Eleon!");
     }
-    state.log.push(move.name === "Clear Mist"
-      ? "Clear Mist reset every active Eleon's stat changes!"
-      : "Blight cleared the stat changes of every other active Eleon!");
     matched = true;
   }
   if (/lowers the Attack of all opposing Eleons by 1 tier/i.test(effect)) {
@@ -381,9 +406,7 @@ function applyRecordedEffect(state, actor, target, move) {
     const recipient = /user's|its|their/i.test(effect) || /^Raises/i.test(effect) ? actor : target;
     const stat = statChange[2].toLowerCase();
     if (stat === "accuracy") {
-      const before = recipient.stages.accuracy ?? 0;
-      recipient.stages.accuracy = Math.max(-6, Math.min(6, before + (statChange[1].toLowerCase() === "raises" ? 1 : -1) * Number(statChange[3])));
-      state.log.push(`${recipient.name}'s Accuracy changed!`);
+      applyAccuracyChange(state, recipient, (statChange[1].toLowerCase() === "raises" ? 1 : -1) * Number(statChange[3]), move.name);
       matched = true;
     } else {
       matched = applyStatChange(state, recipient, statChange[2], (statChange[1].toLowerCase() === "raises" ? 1 : -1) * Number(statChange[3]), sourceFor(recipient)) || matched;
@@ -431,8 +454,7 @@ function applyRecordedEffect(state, actor, target, move) {
       const amount = Number(change[3] ?? (/sharply/i.test(effect) ? 2 : /harshly/i.test(effect) ? 3 : 1));
       const delta = /lower|reduce/i.test(verb) ? -amount : amount;
       if (change[2].toLowerCase() === "accuracy") {
-        recipient.stages.accuracy = Math.max(-6, Math.min(6, (recipient.stages.accuracy ?? 0) + delta));
-        state.log.push(recipient.name + "'s Accuracy changed!");
+        applyAccuracyChange(state, recipient, delta, move.name);
       } else applyStatChange(state, recipient, change[2], delta, move.name);
       matched = true;
     }
@@ -483,7 +505,8 @@ function applyRecordedEffect(state, actor, target, move) {
     matched = true;
   }
   if (/restores? (?:their|the user's) lowered stats|clears? negative volatile conditions|removes? (?:the user's )?status ailments and negative stat stages/i.test(effect)) {
-    for (const key of Object.keys(actor.stages)) if (actor.stages[key] < 0) actor.stages[key] = 0;
+    if (state.deadlockTurns <= 0) for (const key of Object.keys(actor.stages)) if (actor.stages[key] < 0) actor.stages[key] = 0;
+    else state.log.push("Deadlock prevented stat tiers from being restored!");
     actor.status = null;
     actor.tauntTurns = 0;
     state.log.push(actor.name + "'s negative conditions were cleared!");
@@ -651,6 +674,10 @@ function applyEndTurnEffects(state, rng = Math.random) {
       member.tauntTurns -= 1;
       if (member.tauntTurns === 0) state.log.push(member.name + " is no longer taunted.");
     }
+  }
+  if (state.deadlockTurns > 0) {
+    state.deadlockTurns -= 1;
+    if (state.deadlockTurns === 0) state.log.push("Deadlock ended; switching and stat changes are possible again.");
   }
 }
 
@@ -1186,6 +1213,10 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
   const player = next.left.team[next.left.activeIndex];
   const requested = action ?? {};
   if (requested.type === "switch") {
+    if (next.deadlockTurns > 0 && player.hp > 0) {
+      next.log.push("Deadlock prevents switching!");
+      return next;
+    }
     if (player.bindTurns > 0 || player.soulBoundBy || player.cannotSwitch) {
       next.log.push(player.name + " is trapped and cannot switch out!");
       return next;
@@ -1316,6 +1347,10 @@ function pvpSwitch(state, side, index) {
   const active = sideState.team[sideState.activeIndex];
   const replacement = sideState.team[Number(index)];
   if (!replacement || replacement.hp <= 0 || Number(index) === sideState.activeIndex) return false;
+  if (state.deadlockTurns > 0 && active?.hp > 0) {
+    state.log.push("Deadlock prevents switching!");
+    return false;
+  }
   if (active?.bindTurns > 0 || active?.soulBoundBy || active?.cannotSwitch) {
     state.log.push(active.name + " is trapped and cannot switch out!");
     return false;

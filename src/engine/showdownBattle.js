@@ -424,6 +424,36 @@ function applyAilment(state, target, ailment, source) {
   return true;
 }
 
+function applyDescriptionAilment(state, actor, target, move, rng) {
+  if (!target || target.hp <= 0) return false;
+  const effect = String(move.effect ?? "");
+  const normalize = value => value === "Paralyze" ? "Stun" : value;
+  const chanceMatch = effect.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze|Freeze|Sleep|Panic)/i);
+  if (chanceMatch) {
+    if (rng() * 100 >= Number(chanceMatch[1])) return false;
+    const ailment = normalize(chanceMatch[2][0].toUpperCase() + chanceMatch[2].slice(1).toLowerCase());
+    return applyAilment(state, target, ailment, move.name);
+  }
+  if (/may (?:burn|poison|freeze|paraly[sz]e|stun|cause panic)/i.test(effect)) {
+    if (rng() >= 0.5) return false;
+    const match = effect.match(/may (burn|poison|freeze|paraly[sz]e|stun|cause panic)/i);
+    if (match) {
+      const word = match[1].toLowerCase();
+      const ailment = word === "cause panic" ? "Panic" : word === "paralyze" || word === "paralyse" ? "Stun" : word[0].toUpperCase() + word.slice(1);
+      return applyAilment(state, target, ailment, move.name);
+    }
+  }
+  if (move.name === "Floral Hex") {
+    const outcomes = ["Poison", "Sleep", "Stun", "Panic"];
+    return applyAilment(state, target, outcomes[Math.floor(rng() * outcomes.length)], move.name);
+  }
+  if (/(?:inflicts?|causes?|burns?|freezes?|paraly[sz]es?|stuns?) (?:the )?(?:target|opponent)|puts? (?:the )?(?:target|opponent) to sleep/i.test(effect)) {
+    const ailment = /poison/i.test(effect) ? "Poison" : /burn/i.test(effect) ? "Burn" : /freez/i.test(effect) ? "Freeze" : /paraly|stun/i.test(effect) ? "Stun" : /sleep/i.test(effect) ? "Sleep" : /panic/i.test(effect) ? "Panic" : null;
+    if (ailment) return applyAilment(state, target, ailment, move.name);
+  }
+  return false;
+}
+
 function triggerThresholdItem(state, member, rng) {
   if (!member || member.hp <= 0) return;
   if (itemActive(member, "Mistral Lotus") && member.hp <= member.maxHp * 0.25) {
@@ -726,9 +756,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     }
     const taunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\d+) turns|(?:Aggravated for) (\d+) turns/i);
     if (taunt) { target.tauntTurns = Number(taunt[1] ?? taunt[2]) + 1; state.log.push(target.name + " was taunted!"); }
-    const effectText = String(move.effect ?? "");
-    const guaranteed = /burn/i.test(effectText) ? "Burn" : /paralys|paralyz/i.test(effectText) ? "Stun" : /poison/i.test(effectText) ? "Poison" : /freeze/i.test(effectText) ? "Freeze" : /sleep/i.test(effectText) ? "Sleep" : /panic/i.test(effectText) ? "Panic" : null;
-    if (guaranteed && targetPassive !== "Crystal Clear") applyAilment(state, target, guaranteed, move.name);
+    applyDescriptionAilment(state, actor, target, move, rng);
     return;
   }
   const special = move.category === "special" || move.category === "magic";
@@ -904,8 +932,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
       state.log.push(actor.name + " took " + recoil + " recoil damage!");
     }
   }
-  const ailment = move.effect?.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze)/i);
-  if (target.hp > 0 && ailment && rng() * 100 < Number(ailment[1])) applyAilment(state, target, ailment[2] === "Paralyze" ? "Stun" : ailment[2], move.name);
+  if (target.hp > 0) applyDescriptionAilment(state, actor, target, move, rng);
   if (target.hp > 0 && targetPassive === "Blistering" && move.category === "physical" && rng() < 0.3) {
     applyAilment(state, actor, "Burn", target.name + "'s Blistering");
   }

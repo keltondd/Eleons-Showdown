@@ -602,7 +602,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
             setBattleAnimation(actorSide === "player" ? "player-attack" : "opponent-attack");
             await wait(760);
             if (cancelled) return;
-            setBattleMoveCallout({ side: actorSide, text: damage > 0 ? moveName + " · " + damagePercent.toFixed(1) + "% damage" : moveName + " · It had no effect" });
+            const effectivenessMatch = line.match(/([0-9.]+)× effectiveness/i); const effectiveness = effectivenessMatch ? Number(effectivenessMatch[1]) : null; const moveCues = [line.includes("A critical hit!") ? "CRITICAL HIT" : "", effectiveness > 1 ? "SUPER EFFECTIVE" : effectiveness > 0 && effectiveness < 1 ? "NOT VERY EFFECTIVE" : effectiveness === 0 ? "NO EFFECT" : ""].filter(Boolean); setBattleMoveCallout({ side: actorSide, text: damage > 0 ? moveName + " · " + damagePercent.toFixed(1) + "% damage" + (moveCues.length ? " · " + moveCues.join(" · ") : "") : moveName + " · It had no effect" });
             await wait(560);
           }
         } else if (line.includes("was knocked out") || line.includes("fainted")) {

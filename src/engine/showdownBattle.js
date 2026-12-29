@@ -450,9 +450,12 @@ function applyDescriptionAilment(state, actor, target, move, rng) {
     const word = mayMatch[1].toLowerCase();
     return applyNamed(word === "cause panic" ? "Panic" : word === "paralyze" || word === "paralyse" ? "Stun" : word[0].toUpperCase() + word.slice(1));
   }
-  const guaranteed = effect.match(/(?:inflicts?|causes?|burns?|freezes?|paraly[sz]es?|stuns?) (?:the )?(?:target|opponent)|puts? (?:the )?(?:target|opponent) to sleep/i);
+  const directInfliction = effect.match(/\\b(?:inflicts?|causes?)\\s+(?:the )?(Poison|Paralysis|Stun|Burn|Freeze|Sleep|Panic)\\b/i);
+  const directVerb = effect.match(/\\b(Poisons?|Burns?|Freezes?|Paralyzes?|Paralyses?|Stuns?)\\s+(?:the )?(?:target|opponent)\\b/i);
+  const guaranteed = directInfliction || directVerb || effect.match(/puts? (?:the )?(?:target|opponent) to sleep/i);
   if (guaranteed) {
-    const ailment = /poison/i.test(effect) ? "Poison" : /burn/i.test(effect) ? "Burn" : /freez/i.test(effect) ? "Freeze" : /paraly|stun/i.test(effect) ? "Stun" : /sleep/i.test(effect) ? "Sleep" : /panic/i.test(effect) ? "Panic" : null;
+    const wording = guaranteed[1] ?? guaranteed[0];
+    const ailment = /poison/i.test(wording) ? "Poison" : /burn/i.test(wording) ? "Burn" : /freez/i.test(wording) ? "Freeze" : /paraly|stun/i.test(wording) ? "Stun" : /sleep/i.test(wording) ? "Sleep" : /panic/i.test(wording) ? "Panic" : null;
     if (ailment) return applyAilment(state, target, ailment, move.name);
   }
   return false;

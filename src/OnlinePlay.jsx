@@ -516,14 +516,18 @@ function OnlinePlay({ team, teamName, savedTeams = [], activeTeamId, onOpenDamag
   // Only the host invokes the server function, with a per-room guard against
   // duplicate calls from realtime updates or repeated renders.
   useEffect(() => {
-    if (!room || room.status !== "waiting" || room.host_id !== session?.user?.id ||
-        roomPlayers.length !== 2 || !roomPlayers.every(player => player.ready) ||
-        busy || startingFriendlyRoom.current === room.id) return;
+    if (!room || room.status !== "waiting") {
+      startingFriendlyRoom.current = null;
+      return;
+    }
+    const bothReady = roomPlayers.length === 2 && roomPlayers.every(player => player.ready);
+    if (!bothReady) {
+      startingFriendlyRoom.current = null;
+      return;
+    }
+    if (room.host_id !== session?.user?.id || busy || startingFriendlyRoom.current === room.id) return;
     startingFriendlyRoom.current = room.id;
-    startFriendly().then(() => {
-      // A failed start can be retried if the room remains ready and waiting.
-      // startFriendly reports errors in the existing feedback area.
-    });
+    startFriendly();
   }, [room?.id, room?.status, room?.host_id, roomPlayers, session?.user?.id, busy]);
 
   async function leaveRoom() {

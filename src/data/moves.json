@@ -1865,7 +1865,7 @@
     "power": null,
     "accuracy": null,
     "uses": 10,
-    "effect": "Reveals the target's passive ability.",
+    "effect": "The user and the target share their thoughts and powers, swapping their Passives with each other. Form-changing Passives cannot be swapped and will cause the skill to fail.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

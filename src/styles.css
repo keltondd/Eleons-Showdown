@@ -3443,3 +3443,60 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
   .replay-viewer-head h2{font-size:25px}
 }
 @media(prefers-reduced-motion:reduce){.replay-viewer *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Competitive additions: spectator arena, ranked lead selection, and offensive team coverage. */
+.spectator-hub{display:grid;gap:16px;margin-top:18px}
+.spectator-heading,.spectator-view-head,.spectator-list-heading,.team-offense-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.spectator-heading h2{margin:4px 0;font:800 25px var(--display-font);color:#f2efff}
+.spectator-heading p,.team-offense-heading p{margin:0;color:#929bb0;font-size:11px}
+.spectator-layout{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.8fr);gap:14px;min-width:0}
+.spectator-match-list,.spectator-view{min-width:0;border:1px solid #30384b;border-radius:13px;background:#101723;padding:13px}
+.spectator-list-heading{justify-content:flex-start;color:#a998e8;font-size:9px;font-weight:900;letter-spacing:1px;margin-bottom:10px}
+.spectator-list-heading span{margin-left:auto;color:#aeb7c8}
+.spectator-match-card{display:grid;gap:7px;width:100%;padding:11px;margin:7px 0;text-align:left;border:1px solid #30394d;border-radius:9px;background:#151e2d;color:#e9edf6;cursor:pointer;transition:border-color .15s,background .15s}
+.spectator-match-card:hover,.spectator-match-card.selected{border-color:#9c85e7;background:#211e34}
+.spectator-match-meta,.spectator-match-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.spectator-match-meta b{font-size:8px;color:#b8a7f1;letter-spacing:1px}
+.spectator-match-meta small,.spectator-match-footer{font-size:8px;color:#929db1}
+.spectator-match-card>strong{font-size:11px;overflow-wrap:anywhere}
+.live-dot,.complete-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#53d7a0;box-shadow:0 0 9px #53d7a077}
+.complete-dot{background:#8994a8;box-shadow:none}
+.spectator-view{display:grid;gap:12px;align-content:start}
+.spectator-view-head{align-items:flex-start}
+.spectator-view-head h3{margin:4px 0;font:800 19px var(--display-font);color:#f2efff}
+.spectator-view-head small{font-size:8px;color:#94a0b5;letter-spacing:.7px}
+.spectator-sides{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spectator-side{min-width:0;border:1px solid #30394b;border-radius:10px;padding:10px;background:#0c1420}
+.spectator-side-title{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}
+.spectator-side-title b{font-size:11px}.spectator-side-title small{font-size:8px;color:#97a2b5}
+.spectator-active{display:flex;align-items:center;gap:10px;padding:9px;border-radius:8px;background:#192437}
+.spectator-active-art{width:65px;height:65px;flex:none;display:grid;place-items:center}
+.spectator-active-art img{width:100%;height:100%;object-fit:contain}
+.spectator-active-info{display:grid;gap:4px;min-width:0;flex:1}
+.spectator-active-info>b{font-size:12px}.spectator-active-info>small{font-size:8px;color:#9da8ba}
+.spectator-hp{height:6px;border-radius:20px;background:#303b50;overflow:hidden}.spectator-hp i{display:block;height:100%;background:linear-gradient(90deg,#4cbd91,#a0df8d);border-radius:20px}
+.spectator-roster{display:grid;gap:5px;margin-top:8px}
+.spectator-roster>span{display:grid;grid-template-columns:24px minmax(0,1fr) 35px;align-items:center;gap:6px;font-size:9px;color:#c4ccda}
+.spectator-roster>span img{width:23px;height:23px;object-fit:contain}
+.spectator-roster>span small{text-align:right;color:#8f9bb0}
+.spectator-roster>span.fainted{opacity:.4;text-decoration:line-through}
+.spectator-field{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid #41375f;border-radius:8px;background:#1c1a2d}
+.spectator-field>span{font-size:8px;color:#b5a4ed;font-weight:900;letter-spacing:1px}.spectator-field>b{font-size:11px;color:#f0eaff}.spectator-field>small{margin-left:auto;color:#a9b1c3;font-size:9px}
+.spectator-log{max-height:220px;overflow:auto;border:1px solid #2d3648;border-radius:8px;padding:10px}
+.spectator-log p{margin:0;padding:6px 0;border-bottom:1px solid #ffffff0c;color:#b7c1d1;font-size:9px;line-height:1.5}
+.spectator-log p:last-child{border:0}
+.spectator-empty{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;color:#9ca7ba}
+.spectator-empty b{color:#e8e4f4;font-size:13px}.spectator-empty span{max-width:300px;font-size:10px;line-height:1.6}
+.ranked-lead-panel{display:grid;gap:14px;margin-top:14px;padding:17px}
+.ranked-lead-panel h3{margin:4px 0;color:#f0edfa;font:800 20px var(--display-font)}
+.ranked-lead-panel>div:first-child>p{margin:0;color:#949fb3;font-size:10px}
+.ranked-lead-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ranked-lead-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ranked-lead-actions small{color:#929db0;font-size:9px}
+.team-offense-section{margin-top:18px;padding-top:17px;border-top:1px solid #303b4e}
+.team-offense-heading{margin-bottom:12px}
+.team-offense-heading h4{margin:4px 0;color:#f0f3fa;font-size:15px}
+.team-offense-heading .team-defense-summary{flex:none}
+@media(max-width:760px){.spectator-layout{grid-template-columns:1fr}.spectator-match-list{max-height:270px;overflow:auto}.ranked-lead-columns{grid-template-columns:1fr}}
+@media(max-width:520px){.spectator-sides{grid-template-columns:1fr}.spectator-heading{align-items:flex-start}.spectator-active-art{width:52px;height:52px}.spectator-view-head h3{font-size:16px}}

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { supabase } from "./lib/supabase.js";
 import OnlinePlay from "./OnlinePlay.jsx";
+import ReplayViewer from "./ReplayViewer.jsx";
 import { createRoot } from "react-dom/client";
 import { Swords, Users, Calculator, BookOpen, Trophy, Settings, Search, Plus, Trash2, Upload, ChevronRight, ChevronLeft, Zap, Shield, Heart, Activity, Clock3, Sparkles, Menu, X, Download, Info } from "lucide-react";
 import "./styles.css";
@@ -127,6 +128,7 @@ function AbilitySelect({ value, options, onChange }) {
 
 function App() {
   const [page, setPage] = useState("home");
+  const [replayViewer, setReplayViewer] = useState(null);
   const [rankedUsage, setRankedUsage] = useState([]);
   const [rankedUsageError, setRankedUsageError] = useState("");
   const [mobileNav, setMobileNav] = useState(false);
@@ -1026,7 +1028,7 @@ function App() {
                 {battle.needsSwitch && !battle.finished && <div className="forced-switch-list">{playerBench.filter(member=>member.hp>0).map(member=><button key={member.index} className="btn secondary forced-switch-card" onClick={()=>runBattleAction({type:"switch",index:member.index})} disabled={battleBusy}><span className="forced-switch-art">{member.eleon.sprite ? <img src={member.eleon.sprite} alt=""/> : <Sparkles size={20}/>}</span><span className="forced-switch-info"><b>Send out {member.name}</b><small>{member.hp} / {member.maxHp} HP</small><i><em style={{width:`${hpPercent(member)}%`}}/></i><small>{(member.eleon.types || []).join(" / ")}</small></span><ChevronRight size={17}/></button>)}</div>}
                 {battle.finished && <button className="btn primary" onClick={()=>resetBattle()} disabled={battleBusy}>Rematch</button>}
               </div>
-              <div className="panel battle-log"><div className="panel-title battle-log-heading"><span>BATTLE LOG</span><div className="battle-log-actions"><button type="button" className="btn secondary" onClick={downloadBattleReplay} disabled={battleBusy || !battleReplayRef.current?.turns?.length} title="Save the complete battle as a shareable replay file"><Download size={14}/> Save Replay</button><button type="button" className="btn secondary battle-log-new-battle" onClick={() => resetBattle()} disabled={battleBusy} title="Generate a fresh opponent team and restart the battle"><Activity size={14}/> New Battle</button><Clock3 size={16}/></div></div><div className="battle-log-scroll" ref={battleLogRef}>{battle.log.slice(-12).map((line,i)=><p key={battle.log.length-12+i} className={i===Math.min(11,battle.log.length-1)?"latest":""}>{line}</p>)}</div></div>
+              <div className="panel battle-log"><div className="panel-title battle-log-heading"><span>BATTLE LOG</span><div className="battle-log-actions"><button type="button" className="btn secondary" onClick={downloadBattleReplay} disabled={battleBusy || !battleReplayRef.current?.turns?.length} title="Save the complete battle as a shareable replay file"><Download size={14}/> Save Replay</button><button type="button" className="btn secondary" onClick={()=>setReplayViewer({format:"eleons-showdown-replay",version:1,mode:"battle-lab",completed:Boolean(battle.finished),winner:battle.winner??null,initialState:battleReplayRef.current.initialState,turns:battleReplayRef.current.turns})} disabled={!battleReplayRef.current?.turns?.length} title="Watch this battle turn by turn"><Play size={14}/> View Replay</button><button type="button" className="btn secondary battle-log-new-battle" onClick={() => resetBattle()} disabled={battleBusy} title="Generate a fresh opponent team and restart the battle"><Activity size={14}/> New Battle</button><Clock3 size={16}/></div></div><div className="battle-log-scroll" ref={battleLogRef}>{battle.log.slice(-12).map((line,i)=><p key={battle.log.length-12+i} className={i===Math.min(11,battle.log.length-1)?"latest":""}>{line}</p>)}</div></div>
             </>;
           })()}
         </section>}
@@ -1065,6 +1067,7 @@ function App() {
 
         {page === "ranked" && <OnlinePlay team={team} teamName={teamName} onOpenDamageCalculator={openOnlineBattleDamageCalculator}/>}
       </div>
+      {replayViewer && <ReplayViewer replay={replayViewer} onClose={()=>setReplayViewer(null)}/>}
       <footer className="footer"><span>ELEON SHOWDOWN <b>v0.2.0</b></span><span>COMMUNITY REFERENCE DATA · VERIFY BEFORE COMPETITIVE USE</span></footer>
     </main>
   </div>;

@@ -1327,3 +1327,19 @@ test("Lay Waste creates Rocky terrain and Level Terrain clears field conditions 
   assert.equal(next.hazards.right.poisonShards, false);
   assert.equal(next.hazards.right.poisonShardsLayers, undefined);
 });
+
+
+test("Deadlock blocks switching and stat changes until Level Terrain clears it", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const reserve = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000 }, learnset: mechanicsLearnset };
+  const defender = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Deadlock", "Level Terrain"] }, { eleon: reserve, moves: ["Bulk"] }], [{ eleon: defender, moves: ["Bulk"] }]);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Deadlock" }, 50, 1, () => 0.5);
+  assert.equal(first.deadlockTurns, 4);
+  assert.equal(first.right.team[0].stages.defense, 0);
+  const blocked = resolveShowdownTurn(first, { type: "switch", index: 1 }, 50, 1, () => 0.5);
+  assert.equal(blocked.left.activeIndex, 0);
+  assert.ok(blocked.log.some(line => line.includes("Deadlock prevents switching")));
+  const cleared = resolveShowdownTurn(first, { type: "move", move: "Level Terrain" }, 50, 1, () => 0.5);
+  assert.equal(cleared.deadlockTurns, 0);
+});

@@ -879,16 +879,16 @@ function useMove(state, actorSide, move, level, roll, rng) {
       }
     }
     if (move.name === "Forcefield") {
-    actor.shieldTurns = 5;
-    state.log.push(actor.name + " raised Forcefield, halving incoming Physical damage for 5 turns!");
+    for (const ally of state[actorSide].team) if (ally.hp > 0) ally.shieldTurns = 2;
+    state.log.push(actor.name + " raised Forcefield, protecting its side from the next damaging skill!");
   }
   if (move.name === "Mystic Shield") {
-    actor.magicShieldTurns = 5;
-    state.log.push(actor.name + " raised Mystic Shield, halving incoming Special damage for 5 turns!");
+    for (const ally of state[actorSide].team) if (ally.hp > 0) ally.magicShieldTurns = 2;
+    state.log.push(actor.name + " raised Mystic Shield, protecting its side from the next Special skill!");
   }
   if (move.name === "Thermal Shield") {
-    actor.thermalShieldTurns = 5;
-    state.log.push(actor.name + " raised Thermal Shield, halving incoming Fire and Frost damage for 5 turns!");
+    actor.thermalShieldTurns = 2;
+    state.log.push(actor.name + " raised Thermal Shield, protecting itself from the next Fire skill!");
   }
   if (move.name === "Wind Barrier") {
     state.hazards[actorSide].windBarrier = true;
@@ -986,11 +986,29 @@ function useMove(state, actorSide, move, level, roll, rng) {
     return;
   }
   if (move.name === "Devastation") {
-    target.shieldTurns = 0;
-    target.magicShieldTurns = 0;
-    target.thermalShieldTurns = 0;
+    for (const member of state[targetSide].team) {
+      member.shieldTurns = 0;
+      member.magicShieldTurns = 0;
+      member.thermalShieldTurns = 0;
+    }
     state.hazards[targetSide].windBarrier = false;
     state.log.push("Devastation destroyed the opposing protective barriers!");
+  }
+  const bypassesForcefield = move.name === "Abyssal Edge";
+  if (!bypassesForcefield && target.shieldTurns > 0) {
+    target.shieldTurns = 0;
+    state.log.push(target.name + "'s Forcefield blocked " + move.name + "!");
+    return;
+  }
+  if (special && target.magicShieldTurns > 0) {
+    target.magicShieldTurns = 0;
+    state.log.push(target.name + "'s Mystic Shield blocked " + move.name + "!");
+    return;
+  }
+  if (effectiveType === "Fire" && target.thermalShieldTurns > 0) {
+    target.thermalShieldTurns = 0;
+    state.log.push(target.name + "'s Thermal Shield blocked " + move.name + "!");
+    return;
   }
   const multiHit = /hits multiple times|hits 2 to 5 times|hits twice/i.test(move.effect ?? "");
   const hitCount = multiHit ? (itemActive(actor, "Fourfold Shard") ? 4 + Math.floor(rng() * 2) : /hits twice/i.test(move.effect ?? "") ? 2 : 2 + Math.floor(rng() * 4)) : 1;

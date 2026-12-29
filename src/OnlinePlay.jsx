@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./lib/supabase.js";
-import { Users, Trophy, Swords, LogIn, LogOut, UserPlus, Copy, RefreshCw, ShieldCheck, Wifi, DoorOpen, CheckCircle2, Clock3, ArrowLeftRight, Calculator } from "lucide-react";
+import { Users, Trophy, Swords, LogIn, LogOut, UserPlus, Copy, RefreshCw, ShieldCheck, Wifi, DoorOpen, CheckCircle2, Clock3, ArrowLeftRight, Calculator, Download } from "lucide-react";
 import { createShowdownBattle, resolveShowdownPvPTurn, getActiveMember } from "./engine/showdownBattle.js";
 
 const ROOM_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -462,9 +462,35 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   const [actionBusy,setActionBusy]=useState(false), [battleError,setBattleError]=useState(""), [menuTab,setMenuTab]=useState("fight");
   const isRanked = mode === "ranked";
   const resolvingTurn=useRef(null), closingRoom=useRef(false), previousBattle=useRef(null), [closeSeconds,setCloseSeconds]=useState(20), [battleAnimation,setBattleAnimation]=useState(""), [battleActionLabel,setBattleActionLabel]=useState(""), [battleMoveCallout,setBattleMoveCallout]=useState(null), [fieldCueKey,setFieldCueKey]=useState(0), battle=room.battle_state, players=[...roomPlayers].sort((a,b)=>a.seat-b.seat);
+  const replayRef=useRef({roomId:null,initialState:null,turns:[],lastLogLength:0,lastTurn:null});
   const me=players.find(p=>p.user_id===userId), mySide=me?.seat===1?"left":"right", enemySide=mySide==="left"?"right":"left";
   const own=battle?.[mySide], enemy=battle?.[enemySide], active=own?getActiveMember(own):null, opposing=enemy?getActiveMember(enemy):null;
   const submitted=Boolean(room.pending_actions?.[userId]), submittedCount=Object.keys(room.pending_actions||{}).length;
+  useEffect(()=>{
+    if(!battle)return;
+    const replay=replayRef.current;
+    if(replay.roomId!==room.id){
+      replayRef.current={roomId:room.id,initialState:JSON.parse(JSON.stringify(battle)),turns:[],lastLogLength:(battle.log||[]).length,lastTurn:battle.turn};
+      return;
+    }
+    const log=battle.log||[];
+    const newLines=log.slice(replay.lastLogLength);
+    const turnChanged=battle.turn!==replay.lastTurn;
+    if(newLines.length||turnChanged){
+      replay.turns.push({turn:battle.turn,log:newLines,state:JSON.parse(JSON.stringify(battle))});
+      replay.lastLogLength=log.length;
+      replay.lastTurn=battle.turn;
+    }
+  },[room.id,battle?.turn,battle?.log?.length]);
+  function downloadOnlineReplay(){
+    const replay=replayRef.current;
+    if(replay.roomId!==room.id||!replay.initialState||!replay.turns.length)return;
+    const payload={format:"eleons-showdown-replay",version:1,mode:isRanked?"ranked":"friendly",roomId:room.id,players:players.map(player=>({username:player.profile?.username||"Player",seat:player.seat,team:player.team||[]})),startedAt:replay.initialState.startedAt||null,completed:Boolean(battle.finished),winner:battle.winner??null,initialState:replay.initialState,turns:replay.turns};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=url;link.download="eleons-showdown-"+(isRanked?"ranked":"friendly")+"-replay-"+String(room.id).slice(0,8)+".json";
+    document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+  }
   useEffect(()=>{
     if(isRanked || room.status!=="completed") { closingRoom.current=false; setCloseSeconds(20); return undefined; }
     const completedAt=Date.parse(room.updated_at || new Date().toISOString());
@@ -604,7 +630,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
       {battle.finished&&<div className="online-battle-result"><b>{own.team.some(m=>m.hp>0)?"Victory!":"Defeat"}</b><span>{isRanked ? "Ranked match complete" : "Room closes in "+closeSeconds+"s"}</span></div>}
       {submitted&&!battle.finished&&<div className="notice">Your action is locked in. The turn resolves when your opponent submits.</div>}{battleError&&<div className="online-feedback error">{battleError}</div>}
     </div>
-    <div className="panel battle-log"><div className="panel-title battle-log-heading"><span>BATTLE LOG</span><span className="battle-log-actions"><small>LIVE · TURN {battle.turn}</small></span></div><div className="battle-log-scroll">{(battle.log||[]).slice(-12).map((line,i)=><p key={i} className={i===Math.min(11,(battle.log||[]).length-1)?"latest":""}>{line}</p>)}</div></div>
+    <div className="panel battle-log"><div className="panel-title battle-log-heading"><span>BATTLE LOG</span><span className="battle-log-actions"><button type="button" className="btn secondary small" onClick={downloadOnlineReplay} disabled={!replayRef.current.initialState||!replayRef.current.turns.length} title="Download this ranked or friendly battle replay"><Download size={14}/> Save Replay</button><small>LIVE · TURN {battle.turn}</small></span></div><div className="battle-log-scroll">{(battle.log||[]).slice(-12).map((line,i)=><p key={i} className={i===Math.min(11,(battle.log||[]).length-1)?"latest":""}>{line}</p>)}</div></div>
   </div>;
 }
 export default OnlinePlay;

@@ -493,7 +493,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
     if(error)setBattleError(error.message);else await refreshRoom(room.id);setActionBusy(false);
   }
   useEffect(() => {
-    if (!battle) return undefined;
+    if (!battle || !own || !enemy) return undefined;
     const previous = previousBattle.current;
     if (!previous || previous.roomId !== room.id) {
       previousBattle.current = { roomId: room.id, state: battle };

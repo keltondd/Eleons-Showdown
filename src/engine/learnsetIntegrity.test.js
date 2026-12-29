@@ -156,3 +156,12 @@ test("final verified egg rows include all additional source-only pairs", () => {
     for (const name of moves) assert.equal(eleon.learnset.find(move => move.name === name)?.eggMove, true, speciesName + " missing egg move " + name);
   }
 });
+
+
+test("late-index egg move rows are tagged and level-up Mend is not mislabeled", () => {
+  const get = (species, move) => eleonData.eleons.find(e => e.name === species)?.learnset.find(m => m.name === move);
+  for (const species of ["Finghoul","Dullahand"]) assert.equal(get(species,"Static Shock")?.eggMove,true,species+" Static Shock");
+  assert.equal(get("Marollimo","Stomp")?.eggMove,true);
+  for (const species of ["Moldarv","Slimpture","Dandeboon","Wuchimian"]) assert.equal(get(species,"Stridulation")?.eggMove,true,species+" Stridulation");
+  assert.notEqual(get("Morfloat","Mend")?.eggMove,true);
+});

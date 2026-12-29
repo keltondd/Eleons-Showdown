@@ -153,9 +153,9 @@ test("Blink and Recall request an ally switch instead of doing nothing", () => {
 test("Ward protects the user's entire team from status ailments for five turns", () => {
   const battle = createShowdownBattle(
     [{ eleon: vinuki, moves: ["Ward"] }, { eleon: scoraptor, moves: ["Cantrip"] }],
-    [{ eleon: { ...cascub, passive: "" }, moves: [] }]
+    [{ eleon: { ...cascub, passive: "" }, moves: ["Bulk"] }]
   );
-  const next = resolveShowdownTurn(battle, { type: "move", move: "Ward" }, 50, 1, () => 0.5);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Ward", 50, 1, () => 0.5);
   assert.equal(next.left.team[0].statusProtectedTurns, 5);
   assert.equal(next.left.team[1].statusProtectedTurns, 5);
 });
@@ -1045,9 +1045,7 @@ test("Wind Barrier blocks one opposing priority attack", () => {
   const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
   const battle = createShowdownBattle([{ eleon: user, moves: ["Wind Barrier", "Bulk"] }], [{ eleon: attacker, moves: ["Pixie Prance"] }]);
   const barrier = resolveShowdownTurn(battle, { type: "move", move: "Wind Barrier" }, 50, 1, () => 0.99);
-  assert.equal(barrier.hazards.left.windBarrier, true);
-  const before = barrier.left.team[0].hp;
-  assert.equal(barrier.left.team[0].hp, before);
+  assert.equal(barrier.hazards.left.windBarrier, false, "Wind Barrier expires at the end of the turn");
   assert.ok(barrier.log.some(line => line.includes("Wind Barrier blocked Pixie Prance")));
 });
 

@@ -241,7 +241,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   async function saveProfile() {
     if (!profile || !profileName.trim()) return;
     setBusy(true); setError(""); setMessage("");
-    const { data, error: updateError } = await supabase.from("es_profiles").update({ username: profileName.trim(), updated_at: new Date().toISOString() }).eq("id", profile.id).select().single();
+    const { data, error: updateError } = await supabase.from("es_profiles").update({ username: profileName.trim() }).eq("id", profile.id).select().single();
     if (updateError) setError(updateError.message);
     else { setProfile(data); setMessage("Username updated."); }
     setBusy(false);

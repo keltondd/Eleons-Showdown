@@ -737,7 +737,10 @@ function applyEndTurnEffects(state, rng = Math.random) {
       const damage = Math.max(1, Math.floor(member.maxHp / 8));
       member.hp = Math.max(0, member.hp - damage);
       state.log.push(member.name + " took " + damage + " " + member.status.toLowerCase() + " damage!");
-      if (member.hp === 0) state.log.push(member.name + " was knocked out by " + member.status.toLowerCase() + "!");
+      if (member.hp === 0) {
+        state[side].allyFaintedTurn = state.turn;
+        state.log.push(member.name + " was knocked out by " + member.status.toLowerCase() + "!");
+      }
     }
     if (state.field?.terrain === "Burning" && !(member.eleon.types ?? []).includes("Fire") && !["Extremophile", "Arcane Veil"].includes(member.passive) && !itemActive(member, "Hiking Rope")) {
       const fieldDamage = Math.max(1, Math.floor(member.maxHp / 16));
@@ -1033,7 +1036,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
       state.log.push("Tripwire was placed on the opposing side!");
     }
     applyHazardRemovalEffects(state, actor, actorSide, move);
-    if (move.name === "Chow Down" || move.name === "Sap Siphon") transferConsumableHeldItem(state, actor, target, move.name, rng);
     if (move.name === "Vine Bind" && target.hp > 0) {
       target.bindTurns = 3;
       target.bindSource = actorSide;
@@ -1299,6 +1301,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   state.log.push(`${actor.name} used ${move.name}!${critical ? " A critical hit!" : ""}${lowHealthBoost ? " " + passive + " boosted the attack!" : ""}${savage ? " Savage boosted contact damage!" : ""}${slugger ? " Slugger boosted punching damage!" : ""} ${finalDamage} damage (${(finalDamage / target.maxHp * 100).toFixed(1)}% HP, ${result.effectiveness}× effectiveness).`);
   applyHazardRemovalEffects(state, actor, actorSide, move);
+  if (move.name === "Chow Down" || move.name === "Sap Siphon") transferConsumableHeldItem(state, actor, target, move.name, rng);
   if (move.name === "Destruction Beam") {
     const cost = Math.max(1, Math.floor(actor.maxHp / 2));
     actor.hp = Math.max(0, actor.hp - cost);

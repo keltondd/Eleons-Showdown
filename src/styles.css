@@ -2087,7 +2087,7 @@
   align-items:flex-start!important;
   gap:8px!important;
   width:auto!important;
-  max-width:48%!important;
+  max-width:47%!important;
   margin:0!important;
   z-index:4!important;
 }
@@ -3607,7 +3607,7 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
   position:absolute!important;
   display:flex!important;
   align-items:center!important;
-  gap:clamp(8px,2vw,22px)!important;
+  gap:clamp(6px,1.4vw,15px)!important;
   width:auto!important;
   max-width:48%!important;
   margin:0!important;
@@ -3615,16 +3615,16 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
   z-index:4!important;
 }
 .battle-arena-shared .enemy-side {
-  top:62px!important;right:clamp(10px,3vw,34px)!important;left:auto!important;bottom:auto!important;
+  top:62px!important;right:clamp(5px,1.5vw,18px)!important;left:auto!important;bottom:auto!important;
   flex-direction:row-reverse!important;justify-content:flex-start!important;
 }
 .battle-arena-shared .player-side {
-  bottom:18px!important;left:clamp(10px,3vw,34px)!important;right:auto!important;top:auto!important;
+  bottom:14px!important;left:clamp(5px,1.5vw,18px)!important;right:auto!important;top:auto!important;
   flex-direction:row!important;justify-content:flex-start!important;
 }
 .battle-arena-shared .showdown-active-card {
   position:relative!important;z-index:5!important;
-  width:clamp(150px,21vw,255px)!important;max-width:255px!important;min-width:0!important;
+  width:clamp(132px,17vw,210px)!important;max-width:210px!important;min-width:0!important;
   padding:10px 12px!important;border:1px solid #718096!important;border-radius:10px!important;
   background:linear-gradient(145deg,#101a2beF,#080e19f2)!important;
   box-shadow:0 10px 26px #0008!important;
@@ -3635,7 +3635,7 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .battle-arena-shared .showdown-hp-text {font-size:9px!important}
 .battle-arena-shared .showdown-sprite {
   position:relative!important;z-index:3!important;flex:none!important;
-  width:clamp(100px,14vw,174px)!important;height:clamp(100px,14vw,174px)!important;
+  width:clamp(82px,11vw,138px)!important;height:clamp(82px,11vw,138px)!important;
   margin:0!important;filter:drop-shadow(0 12px 12px #000b)!important;
 }
 .battle-arena-shared .showdown-sprite img {width:100%!important;height:100%!important;object-fit:contain!important}
@@ -3647,17 +3647,17 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
   .battle-arena-shared .showdown-side {max-width:49%!important;gap:5px!important}
   .battle-arena-shared .enemy-side {top:58px!important;right:7px!important}
   .battle-arena-shared .player-side {bottom:10px!important;left:7px!important}
-  .battle-arena-shared .showdown-active-card {width:clamp(118px,38vw,174px)!important;padding:7px!important}
+   .battle-arena-shared .showdown-active-card {width:clamp(108px,34vw,150px)!important;padding:7px!important}
   .battle-arena-shared .showdown-card-top {font-size:10px!important}
   .battle-arena-shared .showdown-card-top span {display:none!important}
   .battle-arena-shared .showdown-hp-text {font-size:8px!important}
-  .battle-arena-shared .showdown-sprite {width:clamp(66px,19vw,105px)!important;height:clamp(66px,19vw,105px)!important}
+   .battle-arena-shared .showdown-sprite {width:clamp(58px,16vw,88px)!important;height:clamp(58px,16vw,88px)!important}
   .battle-arena-shared .battle-stage-line {gap:3px!important}
   .battle-arena-shared .showdown-types {flex-wrap:wrap!important}
 }
 @media(max-width:420px) {
   .battle-arena-shared {min-height:360px!important;height:360px!important}
   .battle-arena-shared .showdown-side {max-width:50%!important}
-  .battle-arena-shared .showdown-active-card {width:clamp(108px,39vw,145px)!important}
-  .battle-arena-shared .showdown-sprite {width:64px!important;height:64px!important}
+   .battle-arena-shared .showdown-active-card {width:clamp(100px,36vw,132px)!important}
+   .battle-arena-shared .showdown-sprite {width:56px!important;height:56px!important}
 }

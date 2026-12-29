@@ -763,17 +763,21 @@ function App() {
             left: { ...resolved.left, activeIndex: current.left.activeIndex },
             right: { ...resolved.right, activeIndex: current.right.activeIndex }
           };
-          // In a knockout turn, show the last move that actually executed.
-          // The other side may have selected a move but never got its turn after fainting.
-          const moveLine = attackLines.at(-1);
-          if (moveLine) {
+          // Play every move that actually executed, in resolved speed order.
+          // A knockout can happen on the second action, but the first attack must
+          // still get its own callout/animation instead of being silently skipped.
+          for (let index = 0; index < attackLines.length; index++) {
+            const moveLine = attackLines[index];
             const moveActorName = moveLine.split(" used ")[0];
             const moveActorSide = current.left.team.some(member => member.name === moveActorName) ? "player" : "opponent";
             const moveName = moveLine.slice(moveLine.indexOf(" used ") + 6).split(/[!,]/)[0].trim();
             setBattleActionLabel("");
             setBattleMoveCallout({ side: moveActorSide, text: moveName });
             setBattleAnimation(moveActorSide === "player" ? "player-attack" : "opponent-attack");
-            await wait(950);
+            await wait(760);
+            const nextActorName = attackLines[index + 1]?.split(" used ")[0];
+            const nextActorIsOpponent = nextActorName && !current.left.team.some(member => member.name === nextActorName);
+            if (moveActorSide === "player" && nextActorIsOpponent) await wait(1100);
           }
           setBattle(faintedView);
           setBattleActionLabel(actionLines.filter(line => line.includes("was knocked out")).join(" ") || attackLines.at(-1) || "An Eleon was knocked out!");

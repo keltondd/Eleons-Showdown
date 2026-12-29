@@ -1180,8 +1180,8 @@ test("Envenomate damage starts at 1/16 max HP and increases by 1/16 each turn", 
   const firstDamage = 5000 - first.right.team[0].hp;
   const second = resolveShowdownTurn(first, { type: "move", move: "Bulk" }, 50, 1, () => 0.5);
   const secondDamage = first.right.team[0].hp - second.right.team[0].hp;
-  assert.equal(firstDamage, 312);
-  assert.equal(secondDamage, 625);
+  assert.equal(firstDamage, 312, first.log.join(" | "));
+  assert.equal(secondDamage, 625, second.log.join(" | "));
 });
 
 test("Lethal Dosage doubles its power against Poisoned and Envenomated targets", () => {

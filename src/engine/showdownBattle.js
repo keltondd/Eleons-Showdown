@@ -822,7 +822,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(target.name + "'s Wind Barrier blocked the priority skill " + move.name + "!");
     return;
   }
-  if (state[targetSide].stoneWallTurns > 0 && /all opponents|every foe|all grounded|all Eleons|everyone|all other Eleons|whole field/i.test(move.effect ?? "")) {
+  if (state[targetSide].stoneWallTurns > 0 && /all opponents|every opponent|every foe|all foes|all grounded|all Eleons|everyone|all other Eleons|whole field|hits? the opponents/i.test(move.effect ?? "")) {
     state.log.push(target.name + "'s Stone Wall blocked the multi-target skill " + move.name + "!");
     return;
   }

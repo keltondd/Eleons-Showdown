@@ -422,27 +422,31 @@ function applyAilment(state, target, ailment, source) {
 function applyDescriptionAilment(state, actor, target, move, rng) {
   if (!target || target.hp <= 0) return false;
   const effect = String(move.effect ?? "");
-  const normalize = value => value === "Paralyze" ? "Stun" : value;
-  const chanceMatch = effect.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze|Freeze|Sleep|Panic)/i);
+  const applyNamed = name => applyAilment(state, target, name === "Paralyze" ? "Stun" : name, move.name);
+  const chanceMatch = effect.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze|Freeze|Sleep|Panic)(?: the target| the opponent)?/i);
   if (chanceMatch) {
     if (rng() * 100 >= Number(chanceMatch[1])) return false;
-    const ailment = normalize(chanceMatch[2][0].toUpperCase() + chanceMatch[2].slice(1).toLowerCase());
-    return applyAilment(state, target, ailment, move.name);
-  }
-  if (/may (?:burn|poison|freeze|paraly[sz]e|stun|cause panic)/i.test(effect)) {
-    if (rng() >= 0.5) return false;
-    const match = effect.match(/may (burn|poison|freeze|paraly[sz]e|stun|cause panic)/i);
-    if (match) {
-      const word = match[1].toLowerCase();
-      const ailment = word === "cause panic" ? "Panic" : word === "paralyze" || word === "paralyse" ? "Stun" : word[0].toUpperCase() + word.slice(1);
-      return applyAilment(state, target, ailment, move.name);
-    }
+    return applyNamed(chanceMatch[2][0].toUpperCase() + chanceMatch[2].slice(1).toLowerCase());
   }
   if (move.name === "Floral Hex") {
-    const outcomes = ["Poison", "Sleep", "Stun", "Panic"];
-    return applyAilment(state, target, outcomes[Math.floor(rng() * outcomes.length)], move.name);
+    const outcomes = ["Poison", "Sleep", "Stun", "Leech Seed"];
+    const chosen = outcomes[Math.floor(rng() * outcomes.length)];
+    if (chosen === "Leech Seed") {
+      const actorSide = state.left.team.includes(actor) ? "left" : "right";
+      target.leechSeededBy = actorSide;
+      state.log.push(target.name + " was seeded and will lose HP each turn!");
+      return true;
+    }
+    return applyAilment(state, target, chosen, move.name);
   }
-  if (/(?:inflicts?|causes?|burns?|freezes?|paraly[sz]es?|stuns?) (?:the )?(?:target|opponent)|puts? (?:the )?(?:target|opponent) to sleep/i.test(effect)) {
+  const mayMatch = effect.match(/may (burn|poison|freeze|paraly[sz]e|stun|cause panic)/i);
+  if (mayMatch) {
+    if (rng() >= 0.5) return false;
+    const word = mayMatch[1].toLowerCase();
+    return applyNamed(word === "cause panic" ? "Panic" : word === "paralyze" || word === "paralyse" ? "Stun" : word[0].toUpperCase() + word.slice(1));
+  }
+  const guaranteed = effect.match(/(?:inflicts?|causes?|burns?|freezes?|paraly[sz]es?|stuns?) (?:the )?(?:target|opponent)|puts? (?:the )?(?:target|opponent) to sleep/i);
+  if (guaranteed) {
     const ailment = /poison/i.test(effect) ? "Poison" : /burn/i.test(effect) ? "Burn" : /freez/i.test(effect) ? "Freeze" : /paraly|stun/i.test(effect) ? "Stun" : /sleep/i.test(effect) ? "Sleep" : /panic/i.test(effect) ? "Panic" : null;
     if (ailment) return applyAilment(state, target, ailment, move.name);
   }

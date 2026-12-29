@@ -21,7 +21,6 @@ const NAV = [
   { id: "battle", label: "Battle Lab", icon: Swords },
   { id: "dex", label: "Eleon Database", icon: BookOpen },
   { id: "types", label: "Type Chart", icon: Shield },
-  { id: "moves", label: "Move Database", icon: Zap },
   { id: "abilities", label: "Abilities", icon: Sparkles },
   { id: "ranked", label: "Online Play", icon: Trophy }
 ];
@@ -948,14 +947,6 @@ function App() {
           <Notice>Descriptions are transcribed from the community ability reference. “Catalogued only” means the effect is documented here but is not yet fully implemented in the battle engine.</Notice>
           <div className="database-toolbar"><div className="search-box"><Search size={17}/><input placeholder="Search ability names or effects..." value={abilitySearch} onFocus={()=>setAbilitySearch("")} onChange={e=>setAbilitySearch(e.target.value)}/></div><span className="counter">{passiveData.passives.filter(p => (p.name+" "+p.effect).toLowerCase().includes(abilitySearch.toLowerCase())).length} ABILITIES</span></div>
           <div className="database-grid">{passiveData.passives.filter(p => (p.name+" "+p.effect).toLowerCase().includes(abilitySearch.toLowerCase())).map(passive=><article className="database-card ability-card" key={passive.name}><div className="database-art"><Sparkles size={25}/></div><div className="database-info"><h3>{passive.name}</h3><p>{passive.effect}</p><small>{passive.implementation === "implemented" ? "Implemented in battle engine" : "Catalogued · implementation pending"}</small></div></article>)}</div>
-        </section>}
-
-        {page === "moves" && <section className="page">
-          <div className="page-title"><div><span className="eyebrow">SKILL REFERENCE</span><h1>Move Database</h1><p>Browse 320 of 332 community-recorded skills with power, accuracy, uses, and known effects.</p></div></div>
-          <Notice>Partial community snapshot: 320 of 332 recorded skills; 12 skills still need source transcription. Data is unofficial and may change; some stat boosts, stat drops, and healing effects now work in Battle Lab, while other effects remain unimplemented.</Notice>
-          <div className="database-toolbar"><div className="search-box"><Search size={17}/><input placeholder="Search moves or types..." value={moveSearch} onFocus={()=>setMoveSearch("")} onChange={e=>setMoveSearch(e.target.value)}/></div><span className="counter">{filteredMoves.length} MOVES</span></div>
-          <div className="database-grid">{filteredMoves.map(m=><article className="database-card" key={m.name}><div className="database-art"><Zap size={26}/></div><div className="database-info"><h3>{m.name}</h3><div className="type-row"><span className="type-chip">{m.type}</span><span className="type-chip">{m.category}</span></div><div className="mini-stats">Power {m.power ?? "—"} · Accuracy {m.accuracy ?? "—"} · Uses {m.uses ?? "—"}</div>{m.effect && <p className="muted">{m.effect}</p>}<small><a href={m.source} target="_blank" rel="noreferrer">community source</a></small></div></article>)}</div>
-          <p className="muted">Source: <a href="https://eleonadventure.com/skills" target="_blank" rel="noreferrer">Eleons Wiki skills list</a>. Player-recorded snapshot, not official developer data.</p>
         </section>}
 
         {page === "types" && <section className="page">

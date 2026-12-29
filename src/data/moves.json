@@ -468,7 +468,7 @@
     "power": 60,
     "accuracy": 100,
     "uses": 20,
-    "effect": "Consumes the target's edible held item and gains its effect.",
+    "effect": "Eats the target's berry or other single-use item and gains its effect.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -544,7 +544,7 @@
     "category": "special",
     "power": 75,
     "accuracy": 95,
-    "uses": null,
+    "uses": 15,
     "effect": "A harsh chemical is fired at the opponent that works to melt them. This may lower their Magic Defense.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
@@ -1062,7 +1062,7 @@
     "power": 130,
     "accuracy": 90,
     "uses": 5,
-    "effect": "Lowers the user's Magic Attack harshly; may Burn.",
+    "effect": "Lowers the user's Magic Attack by 2 tiers and has a 15% chance to Burn the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2502,7 +2502,7 @@
     "category": "physical",
     "power": 75,
     "accuracy": 100,
-    "uses": 15,
+    "uses": null,
     "effect": "Consumes the target's held item, if it can be consumed, and gives the user its effect.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
@@ -2733,8 +2733,8 @@
     "category": "special",
     "power": 75,
     "accuracy": 100,
-    "uses": null,
-    "effect": "May lower the target's Accuracy.",
+    "uses": 15,
+    "effect": "Has a 30% chance to lower the target's Accuracy by 1 tier.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

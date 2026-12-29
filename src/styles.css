@@ -3392,3 +3392,9 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .battle-animation-player-status .enemy-sprite.battle-status-hit,
 .battle-animation-opponent-status .player-sprite.battle-status-hit{animation:eleon-status-impact .88s ease-out}
 @media(prefers-reduced-motion:reduce){.showdown-sprite.battle-cast,.showdown-sprite.battle-status-hit,.battle-animation-player-status .enemy-sprite.battle-status-hit,.battle-animation-opponent-status .player-sprite.battle-status-hit{animation:none!important}}
+
+
+/* Status and stat changes should read like a distinct effect, not an ordinary hit. */
+.battle-animation-player-status .enemy-side .battle-status,
+.battle-animation-opponent-status .player-side .battle-status{animation:status-badge-appear .5s ease-out both}
+@keyframes status-badge-appear{0%{opacity:0;transform:translateY(5px) scale(.82);filter:brightness(1.8)}65%{opacity:1;transform:translateY(-1px) scale(1.08);filter:brightness(1.35)}100%{opacity:1;transform:translateY(0) scale(1);filter:brightness(1)}}

@@ -1238,7 +1238,7 @@
     "power": null,
     "accuracy": null,
     "uses": 5,
-    "effect": "Protects the user and its allies from the next damaging skill.",
+    "effect": "Physical moves deal half damage for 5 turns.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1931,7 +1931,7 @@
     "power": null,
     "accuracy": null,
     "uses": 5,
-    "effect": "Protects the user and its allies from the next Special skill.",
+    "effect": "Magical moves deal half damage for 5 turns.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

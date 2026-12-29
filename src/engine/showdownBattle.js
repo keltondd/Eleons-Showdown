@@ -61,6 +61,29 @@ function consumeHeldItem(state, member, reason) {
   return item;
 }
 
+function transferConsumableHeldItem(state, actor, target, moveName, rng) {
+  const itemName = target?.heldItem;
+  if (!itemName) {
+    state.log.push(moveName + " found no held item to consume!");
+    return;
+  }
+  const item = heldItemCatalog.items?.find(entry => entry.name === itemName);
+  if (!item || item.category !== "wild") {
+    state.log.push(itemName + " cannot be consumed by " + moveName + "!");
+    return;
+  }
+  target.heldItem = "";
+  target.itemConsumed = false;
+  if (actor.heldItem && !actor.itemConsumed) {
+    state.log.push(target.name + "'s " + itemName + " was destroyed because " + actor.name + " already holds an item.");
+    return;
+  }
+  actor.heldItem = itemName;
+  actor.itemConsumed = false;
+  state.log.push(actor.name + " took " + itemName + " from " + target.name + " and gained its held-item effect!");
+  triggerThresholdItem(state, actor, rng);
+}
+
 function itemActive(member, name) {
   return member?.heldItem === name && !member.itemConsumed;
 }
@@ -293,6 +316,7 @@ function applyRecordedEffect(state, actor, target, move) {
     const finalHopeSide = actorSide;
     state[finalHopeSide].finalHopePending = true;
     actor.hp = 0;
+    state[finalHopeSide].allyFaintedTurn = state.turn;
     state.log.push(actor.name + " fainted to Final Hope; its replacement will be fully restored!");
     matched = true;
   }
@@ -536,7 +560,7 @@ function applyRecordedEffect(state, actor, target, move) {
     state.log.push(actor.name + " is protected from status conditions for 5 turns!");
     matched = true;
   }
-  const terrainMove = { Wildfire: "Burning", Flooding: "Flooded", Cultivate: "Overgrown", "Temporal Warp": "Temporal Warp", "Lay Waste": "Rocky" }[move.name];
+  const terrainMove = { Wildfire: "Burning", Flooding: "Flooded", Cultivate: "Overgrown", "Temporal Warp": "Temporal Warp", "Lay Waste": "Rocky", "Glacial Shift": "Icy" }[move.name];
   if (terrainMove) {
     state.field = { terrain: terrainMove, turns: 5 };
     state.log.push(move.name + " changed the battlefield to " + terrainMove + " for 5 turns!");
@@ -701,7 +725,10 @@ function applyEndTurnEffects(state, rng = Math.random) {
       const damage = Math.max(1, Math.floor(member.maxHp * member.envenomateTurns / 16));
       member.hp = Math.max(0, member.hp - damage);
       state.log.push(member.name + " took " + damage + " escalating Envenomate damage (turn " + member.envenomateTurns + ")!");
-      if (member.hp === 0) state.log.push(member.name + " was knocked out by Envenomate!");
+      if (member.hp === 0) {
+        state[side].allyFaintedTurn = state.turn;
+        state.log.push(member.name + " was knocked out by Envenomate!");
+      }
     } else if (member.status === "Poison" && member.passive === "Ill Revital") {
       const healing = Math.min(member.maxHp - member.hp, Math.max(1, Math.floor(member.maxHp / 8)));
       member.hp += healing;
@@ -811,6 +838,12 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const actor = state[actorSide].team[state[actorSide].activeIndex];
   const target = state[targetSide].team[state[targetSide].activeIndex];
   if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || (move.pp <= 0 && actor.chargingMove !== move.name)) return;
+  if (actor.mustRestTurn === state.turn) {
+    actor.mustRestTurn = null;
+    state.log.push(actor.name + " must rest after using Reclaim!");
+    return;
+  }
+  if (actor.mustRestTurn != null && actor.mustRestTurn < state.turn) actor.mustRestTurn = null;
   if (target.guardUpTurns > 0) {
     state.log.push(target.name + "'s Guard Up blocked " + move.name + "!");
     return;
@@ -972,6 +1005,9 @@ function useMove(state, actorSide, move, level, roll, rng) {
   actor.lastMoveMissed = false;
   const assistanceBoost = Number(actor.assistanceBoost ?? 1);
   actor.assistanceBoost = 1;
+  const incantationBoost = move.name === "Incantation" && state[actorSide].team.some(member => member !== actor && member.incantationUsed);
+  if (move.name === "Incantation") actor.incantationUsed = true;
+  const vengeanceBoost = move.name === "Vengeance" && state[actorSide].allyFaintedTurn != null && state.turn - state[actorSide].allyFaintedTurn <= 1;
   actor.moveUseCounts ??= {};
   actor.moveUseCounts[move.name] = (actor.moveUseCounts[move.name] ?? 0) + 1;
   if (cofoSureHit) { actor.sureHit = false; if (itemActive(actor, "Cofo Bean")) consumeHeldItem(state, actor, "guaranteed hit"); }
@@ -997,6 +1033,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
       state.log.push("Tripwire was placed on the opposing side!");
     }
     applyHazardRemovalEffects(state, actor, actorSide, move);
+    if (move.name === "Chow Down" || move.name === "Sap Siphon") transferConsumableHeldItem(state, actor, target, move.name, rng);
     if (move.name === "Vine Bind" && target.hp > 0) {
       target.bindTurns = 3;
       target.bindSource = actorSide;
@@ -1105,6 +1142,14 @@ function useMove(state, actorSide, move, level, roll, rng) {
     result.effectiveness = 2;
   }
   if (critical) result.damage = Math.floor(result.damage * 1.5);
+  if (incantationBoost) {
+    result.damage *= 2;
+    state.log.push("Incantation doubled in power after an ally used it!");
+  }
+  if (vengeanceBoost) {
+    result.damage *= 2;
+    state.log.push("Vengeance doubled in power because an ally was just defeated!");
+  }
   if (assistanceBoost > 1) {
     result.damage = Math.floor(result.damage * assistanceBoost);
     state.log.push(actor.name + "'s assisted skill dealt 50% more damage!");
@@ -1204,6 +1249,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     } else target.hp = Math.max(0, target.hp - hitDamage);
     finalDamage += hitDamage;
     target.lastDamagedTurn = state.turn;
+    if (move.name === "Spine Shot" && target.hp > 0 && rng() < 0.3) applyAilment(state, target, "Poison", move.name);
     if (multiHit) state.log.push("Hit " + hit + " dealt " + hitDamage + " damage!");
     if (target.hp === 0) break;
   }
@@ -1273,7 +1319,12 @@ function useMove(state, actorSide, move, level, roll, rng) {
       state.log.push(actor.name + " took " + recoil + " recoil damage!");
     }
   }
-  if (target.hp > 0) applyDescriptionAilment(state, actor, target, move, rng);
+  if (target.hp > 0 && move.name !== "Spine Shot") applyDescriptionAilment(state, actor, target, move, rng);
+  if (move.name === "Festival Flare") applyStatChange(state, actor, "Magic Attack", -2, move.name);
+  if (move.name === "Reclaim" && target.hp > 0) {
+    actor.mustRestTurn = state.turn + 1;
+    state.log.push(actor.name + " must rest next turn after Reclaim failed to knock out its target!");
+  }
   if (move.name === "Mystic Force" && target.hp > 0) forceSwitchSide(state, targetSide, move.name);
   if (target.hp > 0 && targetPassive === "Blistering" && move.category === "physical" && rng() < 0.3) {
     applyAilment(state, actor, "Burn", target.name + "'s Blistering");
@@ -1335,6 +1386,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (!rawPower && !mastery) applyRecordedEffect(state, actor, target, move);
   }
   if (target.hp === 0) {
+    state[targetSide].allyFaintedTurn = state.turn;
     state.log.push(`${target.name} was knocked out!`);
     if (state.field?.terrain === "Gale Storm" && state.field.sourceSide === targetSide) state.field = { terrain: null, turns: 0 };
     if (actor.passive === "Victory Lap") applyStatChange(state, actor, "Speed", 1, actor.passive);

@@ -504,8 +504,11 @@ function applyRecordedEffect(state, actor, target, move) {
     matched = true;
   }
   if (/restores? (?:their|the user's) lowered stats|clears? negative volatile conditions|removes? (?:the user's )?status ailments and negative stat stages/i.test(effect)) {
-    if (state.deadlockTurns <= 0) for (const key of Object.keys(actor.stages)) if (actor.stages[key] < 0) actor.stages[key] = 0;
-    else state.log.push("Deadlock prevented stat tiers from being restored!");
+    if (!(state.deadlockTurns > 0)) {
+      for (const key of Object.keys(actor.stages)) if (actor.stages[key] < 0) actor.stages[key] = 0;
+    } else {
+      state.log.push("Deadlock prevented stat tiers from being restored!");
+    }
     actor.status = null;
     actor.tauntTurns = 0;
     state.log.push(actor.name + "'s negative conditions were cleared!");

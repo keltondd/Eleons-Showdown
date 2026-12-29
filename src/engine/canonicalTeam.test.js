@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import starterData from "../data/eleons.json" with { type: "json" };
 import { canonicalizeTeam } from "./canonicalTeam.js";
+import { createShowdownBattle } from "./showdownBattle.js";
 
 const vinuki = starterData.eleons.find(eleon => eleon.id === "vinuki");
 
@@ -32,4 +33,15 @@ test("canonical teams reject unknown Eleon IDs and duplicate moves", () => {
   assert.throws(() => canonicalizeTeam([{ eleon: { id: "fake-eleon" }, moves: [] }]), /Unknown or incomplete Eleon/);
   const move = vinuki.learnset[0].name;
   assert.throws(() => canonicalizeTeam([{ eleon: vinuki, moves: [move, move] }]), /duplicate moveset/);
+});
+
+test("canonical teams create a server-ready PvP battle with trusted stats and moves", () => {
+  const cascub = starterData.eleons.find(eleon => eleon.id === "cascub");
+  const [left] = canonicalizeTeam([{ eleon: vinuki, moves: [vinuki.learnset[0].name] }]);
+  const [right] = canonicalizeTeam([{ eleon: cascub, moves: [cascub.learnset[0].name] }]);
+  const battle = createShowdownBattle([left], [right], { isPvP: true });
+  assert.equal(battle.isPvP, true);
+  assert.equal(battle.left.team[0].maxHp, vinuki.baseStats.hp);
+  assert.equal(battle.right.team[0].maxHp, cascub.baseStats.hp);
+  assert.equal(battle.left.team[0].moves[0].name, vinuki.learnset[0].name);
 });

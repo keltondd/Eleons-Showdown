@@ -702,9 +702,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const targetSide = actorSide === "left" ? "right" : "left";
   const actor = state[actorSide].team[state[actorSide].activeIndex];
   const target = state[targetSide].team[state[targetSide].activeIndex];
-  // Snapshot defensive barriers when this move begins so later effects in the
-  // turn cannot accidentally bypass a shield that was active for the hit.
-  const thermalShieldActive = Number(target?.thermalShieldTurns ?? 0) > 0;
   if (!actor || !target || actor.hp <= 0 || target.hp <= 0 || !move || (move.pp <= 0 && actor.chargingMove !== move.name)) return;
   if (/cannot be used twice in a row/i.test(move.effect ?? "") && actor.lastMove === move.name) {
     state.log.push(actor.name + " cannot use " + move.name + " twice in a row!");
@@ -951,12 +948,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
     move: effectiveMove, level, roll: roll ?? (0.85 + rng() * 0.15)
   });
   if (critical) result.damage = Math.floor(result.damage * 1.5);
-  // Thermal Shield applies to every Fire/Frost move, physical or special.
-  // Apply it to the completed base hit before per-hit modifiers and multi-hit
-  // handling so every qualifying hit receives the same 50% reduction.
-  if (thermalShieldActive && ["Fire", "Frost"].includes(effectiveType)) {
-    result.damage = Math.floor(result.damage * 0.5);
-  }
   const passive = String(actor.passive ?? "");
   const lowHealthBoost = actor.hp <= actor.maxHp * 0.25 && ((passive === "Grow" && effectiveType === "Flora") || (passive === "Drench" && effectiveType === "Water") || (passive === "Scorch" && effectiveType === "Fire"));
   if (lowHealthBoost) result.damage = Math.floor(result.damage * 1.5);
@@ -1014,6 +1005,9 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (targetPassive === "Celestial Veil" && target.hp === target.maxHp) hitDamage = Math.floor(hitDamage * 0.5);
     if (target.shieldTurns > 0 && !special) hitDamage = Math.floor(hitDamage * 0.5);
     if (target.magicShieldTurns > 0 && special) hitDamage = Math.floor(hitDamage * 0.5);
+    // Check the defender's live shield state at the exact point each hit is applied.
+    // This covers all Fire/Frost moves regardless of physical/special category.
+    if (Number(target.thermalShieldTurns ?? 0) > 0 && ["Fire", "Frost"].includes(effectiveType)) hitDamage = Math.floor(hitDamage * 0.5);
     if (targetPassive === "Chunky" && ["Fire", "Frost"].includes(effectiveType)) hitDamage = Math.floor(hitDamage * 0.5);
     if (result.effectiveness > 1 && targetPassive === "Solid") hitDamage = Math.floor(hitDamage * 0.75);
     if (honorGuard) hitDamage = Math.floor(hitDamage * 0.9);

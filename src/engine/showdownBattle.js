@@ -156,10 +156,10 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
 }
 
 
-function activateEntryPassive(state, member) {
+function activateEntryPassive(state, member, initial = false) {
   const passive = member?.passive;
   const terrain = passive === "Flowerfall" ? "Overgrown" : passive === "Rainfall" ? "Flooded" : passive === "Ashfall" ? "Burning" : passive === "Snowfall" ? "Icy" : null;
-  if (member) member.feintAvailableTurn = state.turn + (arguments[2] === true ? 0 : 1);
+  if (member) member.feintAvailableTurn = state.turn + (initial ? 0 : 1);
   const side = state.left.team.includes(member) ? "left" : "right";
   const opponent = state[side === "left" ? "right" : "left"].team[state[side === "left" ? "right" : "left"].activeIndex];
   if (state[side].finalHopePending) {

@@ -243,6 +243,7 @@ function applyStatChange(state, member, statLabel, amount, source) {
 function applyRecordedEffect(state, actor, target, move) {
   const effect = String(move.effect ?? "");
   if (!effect) return;
+  const sourceFor = recipient => recipient === target && recipient !== actor ? move.name + " from opponent" : move.name;
   let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paralyz|poison|freeze|sleep|panic/i.test(effect);
   if (move.name === "Bellow") {
     applyStatChange(state, target, "Attack", -1, sourceFor(target));
@@ -264,7 +265,6 @@ function applyRecordedEffect(state, actor, target, move) {
     state.log.push(actor.name + " swore a Scarlet Vow: the next attacker to defeat it will also faint!");
     matched = true;
   }
-  const sourceFor = recipient => recipient === target && recipient !== actor ? move.name + " from opponent" : move.name;
   if (move.name === "Clear Mist" || move.name === "Blight") {
     const affected = ["left", "right"]
       .map(side => state[side].team[state[side].activeIndex])

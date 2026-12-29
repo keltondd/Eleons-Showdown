@@ -658,6 +658,11 @@ function applyDescriptionAilment(state, actor, target, move, rng) {
     if (rng() * 100 >= Number(splitStatusChance[1])) return false;
     return applyAilment(state, target, rng() < 0.5 ? "Panic" : "Stun", move.name);
   }
+  const canAilmentMatch = effect.match(/\bcan (?:cause )?(Burn|Poison|Stun|Paralyze|Freeze|Sleep|Panic)\b/i);
+  if (canAilmentMatch) {
+    if (rng() >= 0.1) return false;
+    return applyNamed(canAilmentMatch[1][0].toUpperCase() + canAilmentMatch[1].slice(1).toLowerCase());
+  }
   const chanceMatch = effect.match(/(\d+)% chance (?:to|of) (Burn|Poison|Stun|Paralyze|Freeze|Sleep|Panic)(?:ing)?(?: the target| the opponent)?/i);
   if (chanceMatch) {
     if (rng() * 100 >= Number(chanceMatch[1])) return false;
@@ -1323,6 +1328,13 @@ function useMove(state, actorSide, move, level, roll, rng) {
     }
   }
   if (target.hp > 0 && move.name !== "Spine Shot") applyDescriptionAilment(state, actor, target, move, rng);
+  const vagueStatEffect = String(move.effect ?? "").match(/\bcan (lower|raise) (?:(?:the )?(user|target|opponent)'s )?(Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy)\b/i);
+  if (vagueStatEffect && rng() < 0.1) {
+    const recipient = /user/i.test(vagueStatEffect[2] ?? "") ? actor : target;
+    const direction = vagueStatEffect[1].toLowerCase() === "raise" ? 1 : -1;
+    if (vagueStatEffect[3].toLowerCase() === "accuracy") applyAccuracyChange(state, recipient, direction, move.name);
+    else applyStatChange(state, recipient, vagueStatEffect[3], direction, move.name);
+  }
   if (move.name === "Festival Flare") applyStatChange(state, actor, "Magic Attack", -2, move.name);
   if (move.name === "Reclaim" && target.hp > 0) {
     actor.mustRestTurn = state.turn + 1;

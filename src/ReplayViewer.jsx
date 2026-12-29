@@ -22,12 +22,10 @@ export default function ReplayViewer({ replay: initialReplay, onClose }) {
   }, [replay]);
   useEffect(() => {
     if (!playing || frames.length < 2) return undefined;
-    const timer = window.setInterval(() => setIndex(current => {
-      if (current >= frames.length - 1) { setPlaying(false); return current; }
-      return current + 1;
-    }), 1100);
+    if (index >= frames.length - 1) { setPlaying(false); return undefined; }
+    const timer = window.setInterval(() => setIndex(current => Math.min(frames.length - 1, current + 1)), 1100);
     return () => window.clearInterval(timer);
-  }, [playing, frames.length]);
+  }, [playing, frames.length, index]);
   useEffect(() => { setIndex(0); setPlaying(false); }, [replay]);
   function loadFile(event) {
     const file = event.target.files?.[0];

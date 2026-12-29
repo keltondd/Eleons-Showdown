@@ -3500,3 +3500,30 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .team-offense-heading .team-defense-summary{flex:none}
 @media(max-width:760px){.spectator-layout{grid-template-columns:1fr}.spectator-match-list{max-height:270px;overflow:auto}.ranked-lead-columns{grid-template-columns:1fr}}
 @media(max-width:520px){.spectator-sides{grid-template-columns:1fr}.spectator-heading{align-items:flex-start}.spectator-active-art{width:52px;height:52px}.spectator-view-head h3{font-size:16px}}
+
+
+/* Seasonal ladder and personal ranked performance */
+.competitive-season-panel{display:grid;gap:14px;margin-top:16px;padding:17px;border:1px solid #36324c;border-radius:13px;background:linear-gradient(145deg,#171827,#101722 75%)}
+.competitive-season-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.competitive-season-head h3{margin:4px 0;color:#f2efff;font:800 21px var(--display-font)}
+.competitive-season-head p{margin:0;color:#939db1;font-size:10px}
+.season-status{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #38594f;border-radius:8px;background:#172b29;color:#85d7b4;font-size:8px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
+.competitive-stat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.competitive-stat-grid>div{display:grid;gap:5px;min-width:0;padding:10px;border:1px solid #34364a;border-radius:9px;background:#ffffff06}
+.competitive-stat-grid small{font-size:7px;color:#9e8bd4;font-weight:900;letter-spacing:.8px}
+.competitive-stat-grid b{overflow:hidden;color:#f0edfa;font:800 17px var(--display-font);text-overflow:ellipsis;white-space:nowrap}
+.competitive-stat-grid span{overflow:hidden;color:#8f9bb0;font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+.season-standings{display:grid;gap:9px}
+.season-standings-title{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.season-standings-title h4{margin:3px 0;color:#f0edfa;font-size:14px}
+.season-standings-title>small{color:#8793a8;font-size:8px}
+.season-standings-list{display:grid;gap:5px}
+.season-standing-row{display:grid;grid-template-columns:26px minmax(0,1fr) 70px 58px;align-items:center;gap:9px;padding:8px 10px;border:1px solid #ffffff0b;border-radius:8px;background:#ffffff05}
+.season-standing-row.mine{border-color:#7964b8;background:#28223c}
+.season-standing-rank{display:grid;place-items:center;color:#b5a3ef;font-size:10px;font-weight:900}
+.season-standing-row>b{overflow:hidden;color:#e7eaf2;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.season-standing-row>span:nth-last-child(2){color:#9aa5b8;font-size:8px;text-align:right}
+.season-standing-row>strong{color:#d8c9ff;font:800 12px var(--display-font);text-align:right}
+.season-footnote{display:flex;align-items:center;gap:6px;color:#7f8ba1;font-size:8px;line-height:1.5}
+@media(max-width:760px){.competitive-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.competitive-stat-grid>div:last-child{grid-column:span 2}}
+@media(max-width:480px){.competitive-season-head{flex-direction:column}.season-status{align-self:flex-start}.season-standings-title{align-items:flex-start;flex-direction:column}.season-standing-row{grid-template-columns:22px minmax(0,1fr) 60px 50px;gap:6px}}

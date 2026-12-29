@@ -1791,3 +1791,13 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
 export function getActiveMember(side) {
   return side.team[side.activeIndex] ?? null;
 }
+
+/** Returns the sides whose active Eleon went from alive to fainted during a resolved turn. */
+export function getKnockedOutActiveSides(before, after) {
+  return ["left", "right"].filter(side => {
+    const activeIndex = before?.[side]?.activeIndex;
+    const previous = before?.[side]?.team?.[activeIndex];
+    const current = after?.[side]?.team?.[activeIndex];
+    return Boolean(previous && current && previous.hp > 0 && current.hp <= 0);
+  });
+}

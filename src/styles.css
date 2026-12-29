@@ -3661,3 +3661,85 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
    .battle-arena-shared .showdown-active-card {width:clamp(100px,36vw,132px)!important}
    .battle-arena-shared .showdown-sprite {width:56px!important;height:56px!important}
 }
+
+/* Final shared battle composition: keep combatants on opposite outer lanes and
+   make HP readouts compact. This intentionally overrides every older mode rule. */
+.battle-arena-shared .showdown-side {
+  width:48%!important;
+  max-width:none!important;
+  gap:clamp(14px,2.4vw,30px)!important;
+}
+.battle-arena-shared .enemy-side {
+  right:clamp(14px,3vw,38px)!important;
+  justify-content:flex-end!important;
+}
+.battle-arena-shared .player-side {
+  left:clamp(14px,3vw,38px)!important;
+  justify-content:flex-start!important;
+}
+.battle-arena-shared .showdown-active-card {
+  flex:0 1 172px!important;
+  width:172px!important;
+  max-width:172px!important;
+  padding:8px 10px!important;
+  border-radius:8px!important;
+  box-shadow:0 6px 16px #0007!important;
+}
+.battle-arena-shared .showdown-card-top {
+  display:flex!important;
+  align-items:baseline!important;
+  justify-content:space-between!important;
+  gap:5px!important;
+  font-size:11px!important;
+  line-height:1.2!important;
+}
+.battle-arena-shared .showdown-card-top span {
+  font-size:7px!important;
+  letter-spacing:.04em!important;
+}
+.battle-arena-shared .showdown-hp-track {
+  height:4px!important;
+  margin-top:6px!important;
+  border-radius:8px!important;
+}
+.battle-arena-shared .showdown-hp-track i {border-radius:8px!important}
+.battle-arena-shared .showdown-hp-text {
+  margin-top:3px!important;
+  font-size:8px!important;
+  line-height:1.2!important;
+}
+.battle-arena-shared .showdown-sprite {
+  width:clamp(76px,9vw,112px)!important;
+  height:clamp(76px,9vw,112px)!important;
+}
+.battle-arena-shared .battle-card-hazards,
+.battle-arena-shared .battle-stage-line,
+.battle-arena-shared .showdown-types {gap:3px!important}
+.battle-arena-shared .battle-card-hazard,
+.battle-arena-shared .battle-stage-line>span,
+.battle-arena-shared .showdown-types .type-chip {
+  font-size:7px!important;
+  padding:2px 5px!important;
+}
+@media(max-width:700px) {
+  .battle-arena-shared .showdown-side {
+    width:49%!important;
+    gap:6px!important;
+  }
+  .battle-arena-shared .enemy-side {right:8px!important}
+  .battle-arena-shared .player-side {left:8px!important}
+  .battle-arena-shared .showdown-active-card {
+    flex:0 1 132px!important;
+    width:132px!important;
+    max-width:132px!important;
+    padding:6px!important;
+  }
+  .battle-arena-shared .showdown-hp-track {height:3px!important;margin-top:5px!important}
+  .battle-arena-shared .showdown-hp-text {font-size:7px!important}
+  .battle-arena-shared .showdown-sprite {width:clamp(50px,14vw,72px)!important;height:clamp(50px,14vw,72px)!important}
+}
+@media(max-width:420px) {
+  .battle-arena-shared .showdown-side {width:50%!important;gap:4px!important}
+  .battle-arena-shared .showdown-active-card {flex-basis:116px!important;width:116px!important;max-width:116px!important}
+  .battle-arena-shared .showdown-sprite {width:48px!important;height:48px!important}
+}

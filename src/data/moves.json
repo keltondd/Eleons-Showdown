@@ -1942,7 +1942,7 @@
     "power": 120,
     "accuracy": 100,
     "uses": null,
-    "effect": "Charges for 2 turns and fires on the 3rd. A super-effective hit before that Stuns the user and cancels the beam; its allies then gain 2 tiers of Magic Defense.",
+    "effect": "Charges for two turns and fires on the 3rd. A super-effective hit before that Stuns the user and cancels the beam; its allies then gain 2 tiers of Magic Defense.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

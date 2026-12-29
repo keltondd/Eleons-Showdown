@@ -1289,7 +1289,7 @@ test("Splash About raises Magic Defense and doubles the next Water skill", () =>
   assert.equal(first.left.team[0].stages.magicDefense, 1);
   assert.equal(first.left.team[0].nextWaterPowerBoost, 2);
   const next = resolveShowdownTurn(first, { type: "move", move: "Water Ball" }, 50, 1, () => 0.5);
-  assert.equal(next.left.team[0].nextWaterPowerBoost, 1);
+  assert.equal(next.left.team[0].nextWaterPowerBoost, 1, next.log.join(" | "));
 });
 
 test("Starlight heals one quarter of current HP and cures status", () => {

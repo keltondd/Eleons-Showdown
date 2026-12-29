@@ -23271,9 +23271,10 @@
           "accuracy": null,
           "uses": 5,
           "effect": "Creates Overgrown field for 5 turns: Flora +25%, Water −25%, and sturdier Flora/Toxic Eleons.",
-          "source": "https://eleonadventure.com/skill-books",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded-skill-book",
-          "skillBook": true
+          "skillBook": true,
+          "eggMove": true
         },
         {
           "name": "Airburst",
@@ -23739,9 +23740,10 @@
           "accuracy": null,
           "uses": 5,
           "effect": "Creates Overgrown field for 5 turns: Flora +25%, Water −25%, and sturdier Flora/Toxic Eleons.",
-          "source": "https://eleonadventure.com/skill-books",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded-skill-book",
-          "skillBook": true
+          "skillBook": true,
+          "eggMove": true
         },
         {
           "name": "Airburst",
@@ -25744,9 +25746,10 @@
           "accuracy": null,
           "uses": 15,
           "effect": "Raises the user's Defense by 2 tiers.",
-          "source": "https://eleonadventure.com/skill-books",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded-skill-book",
-          "skillBook": true
+          "skillBook": true,
+          "eggMove": true
         },
         {
           "name": "Raise Spirits",
@@ -26201,9 +26204,10 @@
           "accuracy": null,
           "uses": 15,
           "effect": "Raises the user's Defense by 2 tiers.",
-          "source": "https://eleonadventure.com/skill-books",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded-skill-book",
-          "skillBook": true
+          "skillBook": true,
+          "eggMove": true
         },
         {
           "name": "Raise Spirits",
@@ -47467,6 +47471,19 @@
           "dataStatus": "community-recorded-egg-move",
           "level": null,
           "eggMove": true
+        },
+        {
+          "name": "Freeze Punch",
+          "type": "Frost",
+          "category": "physical",
+          "power": 75,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "10% chance to Freeze the target.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/marollimo/",
@@ -50288,6 +50305,19 @@
           "dataStatus": "community-recorded-egg-move",
           "level": null,
           "eggMove": true
+        },
+        {
+          "name": "Prismatic Beam",
+          "type": "Fairy",
+          "category": "special",
+          "power": 90,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/ursinder/",
@@ -50712,6 +50742,19 @@
           "accuracy": 100,
           "uses": 30,
           "effect": "Always goes first.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Prismatic Beam",
+          "type": "Fairy",
+          "category": "special",
+          "power": 90,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "",
           "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded-egg-move",
           "level": null,

@@ -1802,6 +1802,7 @@ test("server-resolved PvP turns are deterministic for the same state, actions, a
     [{ eleon: cascub, moves: ["Mini Fireball"] }],
     { isPvP: true }
   );
+  assert.equal(battle.isPvP, true, "online battle state must preserve PvP mode");
   const seeded = seed => () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 4294967296;

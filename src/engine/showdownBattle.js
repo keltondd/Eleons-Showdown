@@ -584,7 +584,7 @@ function applyDescriptionAilment(state, actor, target, move, rng) {
     if (rng() * 100 >= Number(splitStatusChance[1])) return false;
     return applyAilment(state, target, rng() < 0.5 ? "Panic" : "Stun", move.name);
   }
-  const chanceMatch = effect.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze|Freeze|Sleep|Panic)(?: the target| the opponent)?/i);
+  const chanceMatch = effect.match(/(\d+)% chance (?:to|of) (Burn|Poison|Stun|Paralyze|Freeze|Sleep|Panic)(?:ing)?(?: the target| the opponent)?/i);
   if (chanceMatch) {
     if (rng() * 100 >= Number(chanceMatch[1])) return false;
     return applyNamed(chanceMatch[2][0].toUpperCase() + chanceMatch[2].slice(1).toLowerCase());

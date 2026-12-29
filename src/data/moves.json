@@ -490,7 +490,7 @@
     "power": null,
     "accuracy": null,
     "uses": 15,
-    "effect": "Removes entry hazards from the user's side.",
+    "effect": "The user takes a break from flight, restoring half of its maximum Health but making it susceptible to Earth-type skills for a turn.",
     "source": "https://eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
@@ -815,12 +815,12 @@
   },
   {
     "name": "Down Coat",
-    "type": "Frost",
+    "type": "Air",
     "category": "status",
     "power": null,
     "accuracy": null,
-    "uses": null,
-    "effect": "",
+    "uses": 10,
+    "effect": "The opponent is covered in obstructive fluff that lowers their Speed by 2 tiers.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1084,7 +1084,7 @@
     "power": null,
     "accuracy": null,
     "uses": null,
-    "effect": "",
+    "effect": "The user faints. The ally that takes its place is fully healed and cured of status ailments.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1401,9 +1401,9 @@
     "type": "Metal",
     "category": "status",
     "power": null,
-    "accuracy": null,
+    "accuracy": 90,
     "uses": 15,
-    "effect": "",
+    "effect": "The user cuts the opponent's remaining Health in half.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1644,8 +1644,8 @@
     "category": "status",
     "power": null,
     "accuracy": null,
-    "uses": null,
-    "effect": "",
+    "uses": 10,
+    "effect": "The user scatters debris and stone to make the battlefield Rocky for 5 turns. During this, Earth skills won't miss grounded Eleons and all hazards on the field double in damage.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1689,7 +1689,7 @@
     "power": null,
     "accuracy": null,
     "uses": null,
-    "effect": "Sets Rocky terrain for 5 turns.",
+    "effect": "Removes field conditions and hazards from the battlefield.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1776,8 +1776,8 @@
     "category": "status",
     "power": null,
     "accuracy": null,
-    "uses": null,
-    "effect": "",
+    "uses": 10,
+    "effect": "Heals the user by 1/16 of its maximum Health each turn until it switches out or faints.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1843,7 +1843,7 @@
     "power": null,
     "accuracy": null,
     "uses": 5,
-    "effect": "",
+    "effect": "The user faints, and the target's Attack and Magic Attack drop by 2 tiers.",
     "source": "https://bloxinformer.com/wikis/eleons/skills/",
     "dataStatus": "community-recorded"
   },
@@ -2921,7 +2921,7 @@
     "power": null,
     "accuracy": null,
     "uses": null,
-    "effect": "",
+    "effect": "Raises the user's Magic Defense by 1 tier and doubles the power of its next Water attack.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2986,8 +2986,8 @@
     "category": "status",
     "power": null,
     "accuracy": null,
-    "uses": null,
-    "effect": "",
+    "uses": 5,
+    "effect": "Heals the user by 1/4 of its Health and cures its status ailments.",
     "source": "https://bloxinformer.com/wikis/eleons/skills/",
     "dataStatus": "community-recorded"
   },
@@ -3217,8 +3217,8 @@
     "category": "status",
     "power": null,
     "accuracy": null,
-    "uses": null,
-    "effect": "",
+    "uses": 5,
+    "effect": "Copies the target's stat changes.",
     "source": "https://bloxinformer.com/wikis/eleons/skills/",
     "dataStatus": "community-recorded"
   },

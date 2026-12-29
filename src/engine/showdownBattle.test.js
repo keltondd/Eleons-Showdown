@@ -25,12 +25,12 @@ test("description-driven ailment effects respect their stated chance", () => {
   const attacker = { ...fast, learnset: [chanceMove] };
   const defender = { ...slow, learnset: mechanicsLearnset };
   const failed = resolveShowdownTurn(
-    createShowdownBattle([{ eleon: attacker, moves: ["Zap"] }], [{ eleon: defender, moves: ["Bulk"] }]),
+    createShowdownBattle([{ eleon: attacker, moves: ["Zap"] }], [{ eleon: defender, moves: [] }]),
     { type: "move", move: "Zap" }, 50, 1, () => 0.99
   );
   assert.equal(failed.right.team[0].status, null);
   const triggered = resolveShowdownTurn(
-    createShowdownBattle([{ eleon: attacker, moves: ["Zap"] }], [{ eleon: defender, moves: ["Bulk"] }]),
+    createShowdownBattle([{ eleon: attacker, moves: ["Zap"] }], [{ eleon: defender, moves: [] }]),
     { type: "move", move: "Zap" }, 50, 1, () => 0
   );
   assert.equal(triggered.right.team[0].status, "Stun");
@@ -392,7 +392,7 @@ test("Gale Storm protects its side from priority skills", () => {
 test("Incendiary absorbs Fire and powers up its user's Fire skills", () => {
   const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
   const defender = { ...cascub, passive: "Incendiary" };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Fireball"] }], [{ eleon: defender, moves: ["Bulk"] }]);
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Fireball"] }], [{ eleon: defender, moves: [] }]);
   const before = battle.right.team[0].hp;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
   assert.equal(next.right.team[0].hp, before);
@@ -1089,7 +1089,7 @@ test("PvP switching is synchronized and the opposing move targets the new Eleon"
 test("Bully lowers the opposing Eleon's Defense and Magic Defense, not the user's", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Bully"] }], [{ eleon: defender, moves: ["Bulk"] }]);
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Bully"] }], [{ eleon: defender, moves: [] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Bully" }, 50, 1, () => 0);
   assert.equal(next.left.team[0].stages.defense, 0);
   assert.equal(next.left.team[0].stages.magicDefense, 0);
@@ -1100,7 +1100,7 @@ test("Bully lowers the opposing Eleon's Defense and Magic Defense, not the user'
 test("All Out raises the user's offenses and lowers the user's defenses", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["All Out"] }], [{ eleon: defender, moves: ["Bulk"] }]);
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["All Out"] }], [{ eleon: defender, moves: [] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "All Out" }, 50, 1, () => 0);
   assert.equal(next.left.team[0].stages.attack, 2);
   assert.equal(next.left.team[0].stages.magicAttack, 2);
@@ -1113,7 +1113,7 @@ test("All Out raises the user's offenses and lowers the user's defenses", () => 
 test("Floral Hex can apply its documented Leech Seed effect", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Floral Hex"] }], [{ eleon: defender, moves: ["Bulk"] }]);
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Floral Hex"] }], [{ eleon: defender, moves: [] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Floral Hex" }, 50, 1, () => 0.99);
   assert.equal(next.right.team[0].leechSeededBy, "left");
 });

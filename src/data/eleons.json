@@ -688,7 +688,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -1118,7 +1118,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -2693,7 +2693,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -3209,7 +3209,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -3663,7 +3663,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -4127,7 +4127,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -5084,7 +5084,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -5514,7 +5514,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -6052,7 +6052,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -6455,7 +6455,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -6906,7 +6906,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -7014,7 +7014,7 @@
           "power": 150,
           "accuracy": 90,
           "uses": null,
-          "effect": "Charges for one turn before striking; the hit has a 20% chance to Burn.",
+          "effect": "Charges for one turn before striking. The hit has a 20% chance to Burn; contact with the user while it charges also Burns the attacker.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -7416,7 +7416,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -7772,7 +7772,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -8200,7 +8200,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -8711,7 +8711,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -8969,7 +8969,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -9433,7 +9433,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -11985,7 +11985,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -12424,7 +12424,7 @@
           "power": 150,
           "accuracy": 100,
           "uses": null,
-          "effect": "Charges on the first turn and strikes on the second. Breaks through protective skills.",
+          "effect": "Charges for one turn and strikes on the second turn. Breaks through protective skills.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -12436,7 +12436,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -12911,7 +12911,7 @@
           "power": 150,
           "accuracy": 100,
           "uses": null,
-          "effect": "Charges on the first turn and strikes on the second. Breaks through protective skills.",
+          "effect": "Charges for one turn and strikes on the second turn. Breaks through protective skills.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -12923,7 +12923,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -15031,7 +15031,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -15409,7 +15409,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -15846,7 +15846,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -15894,7 +15894,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -16260,7 +16260,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -16723,7 +16723,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -17076,7 +17076,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -17487,7 +17487,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -17826,7 +17826,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -18306,7 +18306,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -18667,7 +18667,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -18751,7 +18751,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -19111,7 +19111,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -19243,7 +19243,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -20218,7 +20218,7 @@
           "power": 120,
           "accuracy": 100,
           "uses": null,
-          "effect": "Charges for 2 turns and fires on the 3rd. A super effective hit before that Stuns the user and cancels the beam; its allies then gain 2 tiers of Magic Defense.",
+          "effect": "Charges for 2 turns and fires on the 3rd. A super-effective hit before that Stuns the user and cancels the beam; its allies then gain 2 tiers of Magic Defense.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -20643,7 +20643,7 @@
           "power": 120,
           "accuracy": 100,
           "uses": null,
-          "effect": "The user disappears for one turn, then strikes the target six times.",
+          "effect": "Charges for one turn, then strikes on the second turn.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -20739,7 +20739,7 @@
           "power": 150,
           "accuracy": 90,
           "uses": null,
-          "effect": "Charges for one turn before striking; the hit has a 20% chance to Burn.",
+          "effect": "Charges for one turn before striking. The hit has a 20% chance to Burn; contact with the user while it charges also Burns the attacker.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -20775,7 +20775,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -21161,7 +21161,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -21596,7 +21596,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -22091,7 +22091,7 @@
           "power": 120,
           "accuracy": 90,
           "uses": 5,
-          "effect": "If it misses, the user loses half its maximum HP.",
+          "effect": "A miss costs the user half of its maximum Health.",
           "source": "https://eleonadventure.com/skills",
           "dataStatus": "community-recorded",
           "level": null
@@ -22103,7 +22103,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -25732,7 +25732,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true,
@@ -26191,7 +26191,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true,
@@ -26552,7 +26552,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -26944,7 +26944,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -27456,7 +27456,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -31339,7 +31339,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -32159,7 +32159,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -36140,7 +36140,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -38183,7 +38183,7 @@
           "power": 120,
           "accuracy": 100,
           "uses": 5,
-          "effect": "The user vanishes on the first turn and strikes on the second. Has a 15% chance to make the target Panic.",
+          "effect": "Charges for one turn, then strikes on the second turn. Has a 15% chance to cause Panic.",
           "source": "https://eleonadventure.com/skills",
           "dataStatus": "community-recorded",
           "level": null
@@ -38769,7 +38769,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -40377,7 +40377,7 @@
           "power": 120,
           "accuracy": 90,
           "uses": null,
-          "effect": "The user flies up on the first turn and strikes on the second.",
+          "effect": "Charges for one turn, then strikes on the second turn.",
           "source": "https://bloxinformer.com/wikis/eleons/skills/",
           "dataStatus": "community-recorded",
           "level": null
@@ -41534,7 +41534,7 @@
           "power": 120,
           "accuracy": 100,
           "uses": 5,
-          "effect": "The user vanishes on the first turn and strikes on the second. Has a 15% chance to make the target Panic.",
+          "effect": "Charges for one turn, then strikes on the second turn. Has a 15% chance to cause Panic.",
           "source": "https://eleonadventure.com/skills",
           "dataStatus": "community-recorded",
           "level": null
@@ -43415,7 +43415,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -43706,7 +43706,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -44925,7 +44925,7 @@
           "power": 150,
           "accuracy": 90,
           "uses": null,
-          "effect": "Charges for one turn before striking; the hit has a 20% chance to Burn.",
+          "effect": "Charges for one turn before striking. The hit has a 20% chance to Burn; contact with the user while it charges also Burns the attacker.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -46895,7 +46895,7 @@
           "power": 120,
           "accuracy": 90,
           "uses": 5,
-          "effect": "If it misses, the user loses half its maximum HP.",
+          "effect": "A miss costs the user half of its maximum Health.",
           "source": "https://eleonadventure.com/skills",
           "dataStatus": "community-recorded",
           "level": null
@@ -47282,7 +47282,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -48243,7 +48243,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -49432,7 +49432,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -49516,7 +49516,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -49915,7 +49915,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -49975,7 +49975,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -53269,7 +53269,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -53704,7 +53704,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -54019,7 +54019,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -54502,7 +54502,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -55057,7 +55057,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -55347,7 +55347,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -55395,7 +55395,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -55764,7 +55764,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -55812,7 +55812,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -56205,7 +56205,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -56253,7 +56253,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -57960,7 +57960,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -58056,7 +58056,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -58478,7 +58478,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
@@ -58634,7 +58634,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -59104,7 +59104,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -59176,7 +59176,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -59563,7 +59563,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -59635,7 +59635,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -60046,7 +60046,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks, then retreats for an ally to take its place.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -60118,7 +60118,7 @@
           "power": 70,
           "accuracy": 100,
           "uses": 10,
-          "effect": "Attacks then switches the user out.",
+          "effect": "The user switches out after the hit.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
@@ -61004,7 +61004,7 @@
           "power": 65,
           "accuracy": 100,
           "uses": null,
-          "effect": "Power doubles if the user already took damage this turn.",
+          "effect": "Doubles in power if the user was hurt this turn.",
           "source": "https://eleonadventure.com/pedia/dwarvert",
           "dataStatus": "community-recorded-level-up",
           "level": null,
@@ -61467,7 +61467,7 @@
           "power": 150,
           "accuracy": 100,
           "uses": null,
-          "effect": "Charges on the first turn and strikes on the second. Breaks through protective skills.",
+          "effect": "Charges for one turn and strikes on the second turn. Breaks through protective skills.",
           "source": "https://eleonsatlas.com/eleons/durgeode-passion/",
           "dataStatus": "community-recorded-level-up",
           "level": 40
@@ -61979,7 +61979,7 @@
           "power": 65,
           "accuracy": 100,
           "uses": null,
-          "effect": "Power doubles if the user already took damage this turn.",
+          "effect": "Doubles in power if the user was hurt this turn.",
           "source": "https://eleonadventure.com/pedia/dwarvert",
           "dataStatus": "community-recorded-level-up",
           "level": null,
@@ -62591,7 +62591,7 @@
           "power": 65,
           "accuracy": 100,
           "uses": null,
-          "effect": "Power doubles if the user already took damage this turn.",
+          "effect": "Doubles in power if the user was hurt this turn.",
           "source": "https://eleonadventure.com/pedia/dwarvert",
           "dataStatus": "community-recorded-level-up",
           "level": null,
@@ -63216,7 +63216,7 @@
           "power": 65,
           "accuracy": 100,
           "uses": null,
-          "effect": "Power doubles if the user already took damage this turn.",
+          "effect": "Doubles in power if the user was hurt this turn.",
           "source": "https://eleonadventure.com/pedia/dwarvert",
           "dataStatus": "community-recorded-level-up",
           "level": null,
@@ -63815,7 +63815,7 @@
           "power": 65,
           "accuracy": 100,
           "uses": null,
-          "effect": "Power doubles if the user already took damage this turn.",
+          "effect": "Doubles in power if the user was hurt this turn.",
           "source": "https://eleonadventure.com/pedia/dwarvert",
           "dataStatus": "community-recorded-level-up",
           "level": null,

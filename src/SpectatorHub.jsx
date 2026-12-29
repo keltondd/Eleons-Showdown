@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Eye, RefreshCw, Radio, Swords } from "lucide-react";
 import { supabase } from "./lib/supabase.js";
+import BattleArena from "./BattleArena.jsx";
 
 function hpPercent(member) {
   return Math.max(0, Math.min(100, (Number(member?.hp) / Math.max(1, Number(member?.maxHp))) * 100));
@@ -104,20 +105,15 @@ export default function SpectatorHub({ initialBattleId = "", initialMode = "" })
         {!snapshot || !battle ? <div className="spectator-empty"><Eye size={26}/><b>Select a battle to spectate</b><span>Battle state, active Eleons, and the battle log will appear here.</span></div> : <>
           <div className="spectator-view-head"><div><span className="eyebrow">{snapshot.mode.toUpperCase()} · {snapshot.format.toUpperCase()}</span><h3>{players.map(player => player.username).join(" vs ")}</h3><small>{snapshot.status === "active" ? "LIVE · AUTO-REFRESHING" : "BATTLE COMPLETE"} · TURN {battle.turn || snapshot.turn}</small></div>
             <button type="button" className="btn secondary small" onClick={copyShareLink}><Copy size={14}/>{copied ? "Copied" : "Share"}</button></div>
+          <BattleArena battle={battle} playerSide="left" battlefieldId="abyss" battlefieldName="Live Arena" fieldCueKey={battle.turn || 0} opponentLabel={players.find(player => Number(player.seat) === 2)?.username || "OPPONENT"}/>
           <div className="spectator-sides">{["left", "right"].map((side, index) => {
             const state = battle[side];
-            const member = state?.team?.[state.activeIndex];
             const label = players.find(player => Number(player.seat) === index + 1)?.username || "Player " + (index + 1);
             return <div className="spectator-side" key={side}>
               <div className="spectator-side-title"><b>{label}</b><small>{state?.team?.filter(item => item.hp > 0).length || 0} / {state?.team?.length || 0} remaining</small></div>
-              {member ? <div className="spectator-active">
-                <div className="spectator-active-art">{member.eleon?.sprite ? <img src={member.eleon.sprite} alt=""/> : <Swords size={25}/>}</div>
-                <div className="spectator-active-info"><b>{member.name}</b><small>{(member.eleon?.types || []).join(" / ")}</small><div className="spectator-hp"><i style={{ width: hpPercent(member) + "%" }}/></div><small>{member.hp} / {member.maxHp} HP</small></div>
-              </div> : <div className="spectator-empty">No active Eleon</div>}
               <div className="spectator-roster">{(state?.team || []).map((item, i) => <span className={item.hp <= 0 ? "fainted" : ""} key={(item.name || "member") + i}>{item.eleon?.sprite && <img src={item.eleon.sprite} alt=""/>}<b>{item.name}</b><small>{Math.round(hpPercent(item))}%</small></span>)}</div>
             </div>;
           })}</div>
-          <div className="spectator-field"><span>FIELD</span><b>{battle.field?.terrain || "Neutral"}</b>{battle.field?.turns > 0 && <small>{battle.field.turns} turns remaining</small>}</div>
           <div className="spectator-log"><div className="spectator-list-heading">BATTLE LOG</div>{(battle.log || []).slice(-10).map((line, index) => <p key={index}>{line}</p>)}</div>
         </>}
       </div>

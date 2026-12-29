@@ -4259,3 +4259,29 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
  .team-export-actions{display:grid;grid-template-columns:1fr 1fr}
  .team-export-actions .btn:first-child{grid-column:1/-1}
 }
+
+
+/* Recent competitive match history */
+.recent-battle-history{display:grid;gap:14px;margin-top:16px;padding:17px}
+.recent-history-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.recent-history-heading h3{margin:4px 0;font-size:18px;color:#f0edfa}
+.recent-history-heading p{margin:0;color:#929bb0;font-size:11px}
+.recent-history-count{display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #3b3453;border-radius:8px;color:#cbb9ff;font-size:10px;font-weight:800;white-space:nowrap}
+.recent-history-list{display:grid}
+.recent-history-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #ffffff12;min-width:0}
+.recent-history-result{width:31px;height:31px;display:grid;place-items:center;border-radius:8px;font-size:13px;font-weight:900;flex:none}
+.recent-history-result.win{background:#153d31;color:#83e0b0}
+.recent-history-result.loss{background:#40242d;color:#f2a2ad}
+.recent-history-main{display:grid;gap:4px;min-width:0;flex:1}
+.recent-history-main>b{font-size:12px;color:#e9e6f3}
+.recent-history-main>b span{color:#b9c0d0;font-weight:600}
+.recent-history-main>small,.recent-history-team{font-size:9px;color:#8995aa;line-height:1.5}
+.recent-history-team{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent-history-rating{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:5px;min-width:64px;text-align:right;color:#9aa5b8}
+.recent-history-rating small{grid-column:1/-1;font-size:8px;letter-spacing:.08em}
+.recent-history-rating b{font-size:13px;color:#d4d9e5;font-variant-numeric:tabular-nums}
+.recent-history-rating span{grid-column:1/-1;font-size:9px;color:#8793a8}
+.recent-history-rating.up{color:#7ed9a8}.recent-history-rating.down{color:#e99aa8}
+.recent-history-empty{display:grid;justify-items:center;gap:7px;padding:24px 10px;text-align:center;color:#8995aa}
+.recent-history-empty svg{color:#a994e8}.recent-history-empty b{font-size:12px;color:#d8d3e7}.recent-history-empty span{max-width:340px;font-size:10px;line-height:1.5}
+@media(max-width:560px){.recent-battle-history{padding:13px}.recent-history-row{gap:8px}.recent-history-main>b{font-size:11px}.recent-history-main>small{font-size:8px}.recent-history-rating{min-width:50px}.recent-history-heading h3{font-size:16px}}

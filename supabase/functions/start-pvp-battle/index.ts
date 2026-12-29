@@ -1,6 +1,9 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { createShowdownBattle } from "./engine/showdownBattle.js";
+import starterData from "./data/eleons.json" with { type: "json" };
+import heldItemCatalog from "./data/items.json" with { type: "json" };
+import { normalizeNatureName } from "./data/natures.js";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -14,12 +17,35 @@ function json(data: unknown, status = 200) {
 function reorderLead(team: any[], leadIndex: number) {
   return [...team.slice(leadIndex), ...team.slice(0, leadIndex)];
 }
-function validTeam(team: any[], min = 1, max = 6) {
-  return Array.isArray(team) && team.length >= min && team.length <= max &&
-    team.every(slot => {
-      const eleon = slot?.eleon ?? slot;
-      return Boolean(eleon?.id && eleon?.name && eleon?.baseStats && Array.isArray(eleon.learnset));
-    });
+const canonicalEleons = new Map<string, any>(starterData.eleons.map((eleon: any) => [eleon.id, eleon]));
+const validItems = new Set<string>(heldItemCatalog.items.map((item: any) => item.name));
+function canonicalizeTeam(team: any[], min = 1, max = 6) {
+  if (!Array.isArray(team) || team.length < min || team.length > max) throw new Error("The submitted team size is invalid.");
+  return team.map((slot: any, index: number) => {
+    const supplied = slot?.eleon ?? slot;
+    const canonical = canonicalEleons.get(String(supplied?.id ?? ""));
+    if (!canonical || !canonical.baseStats || !Array.isArray(canonical.learnset)) {
+      throw new Error("Unknown or incomplete Eleon in team slot " + (index + 1) + ".");
+    }
+    const moveNames = Array.isArray(slot?.moves) ? slot.moves.map((name: unknown) => String(name)) : [];
+    if (moveNames.length > 4 || new Set(moveNames.map(name => name.toLowerCase())).size !== moveNames.length) {
+      throw new Error(canonical.name + " has an invalid or duplicate moveset.");
+    }
+    const legalMoves = new Set(canonical.learnset.map((move: any) => String(move.name).toLowerCase()));
+    if (moveNames.some(name => !legalMoves.has(name.toLowerCase()))) {
+      throw new Error(canonical.name + " has a move outside its recorded learnset.");
+    }
+    const requestedAbility = String(slot?.ability ?? supplied?.passive ?? canonical.passive ?? "");
+    const legalAbilities = [canonical.passive, canonical.hiddenPassive].filter(Boolean);
+    if (requestedAbility && !legalAbilities.includes(requestedAbility)) {
+      throw new Error(requestedAbility + " is not a recorded ability for " + canonical.name + ".");
+    }
+    const heldItem = String(slot?.heldItem ?? supplied?.heldItem ?? "");
+    if (heldItem && !validItems.has(heldItem)) throw new Error(heldItem + " is not a recorded held item.");
+    const nature = normalizeNatureName(String(slot?.nature ?? supplied?.nature ?? "Steady"));
+    const eleon = { ...canonical, passive: requestedAbility || canonical.passive || "", heldItem, nature };
+    return { eleon, moves: moveNames, heldItem, nature };
+  });
 }
 
 Deno.serve(async (request: Request) => {
@@ -53,16 +79,18 @@ Deno.serve(async (request: Request) => {
       if (match.status === "active" || match.status === "completed") return json({ status: "already_started" });
       if (match.status !== "ready" || match.battle_state) return json({ error: "This Ranked match is not ready to start." }, 409);
       if (match.lead_one == null || match.lead_two == null) return json({ error: "Both players must lock in a lead first." }, 409);
-      if (!validTeam(match.team_one, 6, 6) || !validTeam(match.team_two, 6, 6)) return json({ error: "Ranked requires two valid six-Eleon teams." }, 409);
+      let teamOne: any[], teamTwo: any[];
+      try { teamOne = canonicalizeTeam(match.team_one, 6, 6); teamTwo = canonicalizeTeam(match.team_two, 6, 6); }
+      catch (error) { return json({ error: error instanceof Error ? error.message : "A Ranked team is invalid." }, 409); }
       if (match.lead_one < 0 || match.lead_one >= match.team_one.length || match.lead_two < 0 || match.lead_two >= match.team_two.length) {
         return json({ error: "A selected lead is outside its registered team." }, 409);
       }
-      const idsOne = match.team_one.map((slot: any) => (slot.eleon || slot).id);
-      const idsTwo = match.team_two.map((slot: any) => (slot.eleon || slot).id);
+      const idsOne = teamOne.map((slot: any) => slot.eleon.id);
+      const idsTwo = teamTwo.map((slot: any) => slot.eleon.id);
       if (new Set(idsOne).size !== 6 || new Set(idsTwo).size !== 6) return json({ error: "Ranked teams cannot contain duplicate Eleons." }, 409);
       initialBattle = createShowdownBattle(
-        reorderLead(match.team_one, Number(match.lead_one)),
-        reorderLead(match.team_two, Number(match.lead_two)),
+        reorderLead(teamOne, Number(match.lead_one)),
+        reorderLead(teamTwo, Number(match.lead_two)),
         { isPvP: true }
       );
       if (initialBattle.left.team.length !== 6 || initialBattle.right.team.length !== 6 || !initialBattle.isPvP) {
@@ -81,11 +109,13 @@ Deno.serve(async (request: Request) => {
       if (playersError || !players || players.length !== 2 || !players.every((player: any) => player.ready)) {
         return json({ error: "Both Friendly players must be present and ready." }, 409);
       }
-      if (players[0].seat !== 1 || players[1].seat !== 2 ||
-          !players.every((player: any) => player.user_id && validTeam(player.team))) {
-        return json({ error: "The Friendly room teams or player seats are invalid." }, 409);
+      if (players[0].seat !== 1 || players[1].seat !== 2 || !players.every((player: any) => player.user_id)) {
+        return json({ error: "The Friendly room player seats are invalid." }, 409);
       }
-      initialBattle = createShowdownBattle(players[0].team, players[1].team, { isPvP: true });
+      let teamOne: any[], teamTwo: any[];
+      try { teamOne = canonicalizeTeam(players[0].team); teamTwo = canonicalizeTeam(players[1].team); }
+      catch (error) { return json({ error: error instanceof Error ? error.message : "A Friendly team is invalid." }, 409); }
+      initialBattle = createShowdownBattle(teamOne, teamTwo, { isPvP: true });
       if (!initialBattle.left.team.length || !initialBattle.right.team.length || !initialBattle.isPvP) {
         return json({ error: "The server could not construct a valid Friendly battle." }, 422);
       }

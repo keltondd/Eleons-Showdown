@@ -49,6 +49,51 @@ test("Steam Blast is Water-type and has its 30% burn effect", () => {
   assert.equal(unburned.right.team[0].status, null, unburned.log.join(" | "));
 });
 
+
+
+test("every move has a populated effect description", () => {
+  const missing = moveCatalog.filter(move => !String(move.effect ?? "").trim()).map(move => move.name);
+  assert.deepEqual(missing, []);
+});
+
+test("Toughen Up lowers Speed and raises Attack and Defense", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Toughen Up"] }], [{ eleon: cascub, moves: [] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Toughen Up" }, 50, 1, () => 0.5);
+  assert.equal(next.left.team[0].stages.speed, -1);
+  assert.equal(next.left.team[0].stages.attack, 1);
+  assert.equal(next.left.team[0].stages.defense, 1);
+});
+
+test("Frostlash doubles its damage only when the target was hurt earlier that turn", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Frostlash"] }], [{ eleon: cascub, moves: [] }]);
+  const normal = resolveShowdownTurn(battle, { type: "move", move: "Frostlash" }, 50, 0.99, () => 0.99);
+  const primedBattle = structuredClone(battle);
+  primedBattle.right.team[0].lastDamagedTurn = primedBattle.turn;
+  const boosted = resolveShowdownTurn(primedBattle, { type: "move", move: "Frostlash" }, 50, 0.99, () => 0.99);
+  const normalDamage = battle.right.team[0].hp - normal.right.team[0].hp;
+  const boostedDamage = battle.right.team[0].hp - boosted.right.team[0].hp;
+  assert.ok(normalDamage > 0);
+  assert.equal(boostedDamage, normalDamage * 2);
+});
+
+test("Injection can apply Envenomate at its recorded 10% chance", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Injection"] }], [{ eleon: cascub, moves: [] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Injection" }, 50, 1, () => 0.05);
+  assert.equal(next.right.team[0].status, "Envenomate");
+});
+
+test("every status move has an implemented battle effect", () => {
+  const unimplemented = [];
+  for (const move of moveCatalog.filter(entry => entry.category === "status")) {
+    const battle = createShowdownBattle([{ eleon: vinuki, moves: [move.name] }], [{ eleon: cascub, moves: [] }]);
+    const next = resolveShowdownTurn(battle, { type: "move", move: move.name }, 50, 1, () => 0.5);
+    if (next.log.some(line => line.includes("recorded effect for " + move.name + " is not implemented yet"))) {
+      unimplemented.push(move.name);
+    }
+  }
+  assert.deepEqual(unimplemented, []);
+});
+
 test("description-driven ailment effects respect their stated chance", () => {
   const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 } };
   const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };

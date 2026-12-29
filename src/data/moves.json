@@ -391,7 +391,7 @@
     "power": 120,
     "accuracy": 90,
     "uses": 5,
-    "effect": "A miss costs the user half of its maximum Health.",
+    "effect": "If it misses, the user loses half its maximum HP.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1227,7 +1227,7 @@
     "power": 65,
     "accuracy": 70,
     "uses": 20,
-    "effect": "Raises the user's Attack by 3 tiers if it knocks out the target.",
+    "effect": "If it knocks out the target, raises the user's Attack by 3 tiers.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1700,7 +1700,7 @@
     "power": 120,
     "accuracy": 100,
     "uses": null,
-    "effect": "Costs the user 50% of its maximum Health.",
+    "effect": "The user loses half of its maximum HP after using this skill.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2998,7 +2998,7 @@
     "power": 150,
     "accuracy": 100,
     "uses": null,
-    "effect": "Charges for one turn and strikes on the second turn. Breaks through protective skills.",
+    "effect": "Charges for one turn and strikes on the second turn. Strikes through protection.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3240,7 +3240,7 @@
     "power": 120,
     "accuracy": 100,
     "uses": null,
-    "effect": "The user flies up as high as it can, then crashes down at extreme speeds, hurting itself by 33% of the damage dealt.",
+    "effect": "The user takes 33% of the damage dealt as recoil.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

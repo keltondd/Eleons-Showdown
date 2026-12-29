@@ -1158,3 +1158,13 @@ test("Bellow, Raise Spirits, and Fairy Ring apply their documented stat changes"
     verify(next);
   }
 });
+
+
+test("Mind Meld reveals the opposing Eleon's active passive", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 } };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Mind Meld"] }], [{ eleon: defender, moves: [] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Mind Meld" }, 50, 1, () => 0.5);
+  assert.equal(next.right.team[0].passiveRevealed, true);
+  assert.ok(next.log.some(line => line.includes("Drench")));
+});

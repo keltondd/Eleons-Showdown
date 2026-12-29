@@ -983,9 +983,9 @@
     "type": "Toxic",
     "category": "status",
     "power": null,
-    "accuracy": 100,
+    "accuracy": 90,
     "uses": 10,
-    "effect": "Poisons the target; poison worsens each turn.",
+    "effect": "Injects the target with venom that starts off weak but does more damage each turn.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2151,7 +2151,7 @@
     "power": null,
     "accuracy": null,
     "uses": 10,
-    "effect": "Scatters shards on the opposing side. Grounded Eleons that enter are Poisoned.",
+    "effect": "Scatters shards on the opposing side. Grounded Eleons that enter are Poisoned; it can stack twice, and the second layer Envenomates entrants.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

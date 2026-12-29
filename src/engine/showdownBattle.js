@@ -1343,6 +1343,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (target.hp > 0 && itemActive(target, "Flight Pepper")) { consumeHeldItem(state, target, "retreated from the attack"); forceSwitchSide(state, targetSide, "Flight Pepper"); }
   triggerThresholdItem(state, actor, rng);
   triggerThresholdItem(state, target, rng);
+  if (actor.hp === 0) state[actorSide].allyFaintedTurn = state.turn;
   if (target.hp > 0 && actor.passive === "Snatcher" && move.category === "physical" && target.heldItem && !actor.heldItem) {
     if (targetPassive === "Emergency Rations" && !target.emergencyRationsUsed) {
       target.emergencyRationsUsed = true;

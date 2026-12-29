@@ -244,6 +244,21 @@ function applyRecordedEffect(state, actor, target, move) {
   const effect = String(move.effect ?? "");
   if (!effect) return;
   let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paralyz|poison|freeze|sleep|panic/i.test(effect);
+  if (move.name === "Bellow") {
+    applyStatChange(state, target, "Attack", -1, sourceFor(target));
+    matched = true;
+  }
+  if (move.name === "Raise Spirits") {
+    applyStatChange(state, actor, "Attack", 1, move.name);
+    applyStatChange(state, actor, "Magic Attack", 1, move.name);
+    matched = true;
+  }
+  if (move.name === "Fairy Ring") {
+    const before = target.stages.accuracy ?? 0;
+    target.stages.accuracy = Math.max(-6, before - 1);
+    state.log.push(target.name + "'s Accuracy fell (Fairy Ring).");
+    matched = true;
+  }
   if (move.name === "Scarlet Vow") {
     actor.scarletVowArmed = true;
     state.log.push(actor.name + " swore a Scarlet Vow: the next attacker to defeat it will also faint!");

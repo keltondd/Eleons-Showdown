@@ -214,6 +214,7 @@ function App() {
   const [calcCrit, setCalcCrit] = useState(false);
   const [calcReturnPage, setCalcReturnPage] = useState("battle");
   const [battle, setBattle] = useState(() => createShowdownBattle([starterData.eleons.find(e => e.name === "Vinuki")], [starterData.eleons.find(e => e.name === "Scoraptor")]));
+  const battleReplayRef = React.useRef({ version: 1, startedAt: new Date().toISOString(), initialState: structuredClone(battle), turns: [] });
   const [battleAnimation, setBattleAnimation] = useState("");
   const [battleMoveCallout, setBattleMoveCallout] = useState(null);
   const [fieldCueKey, setFieldCueKey] = useState("initial");
@@ -687,6 +688,7 @@ function App() {
       }
       const resolved = resolveShowdownTurn(current, action);
       const actionLines = resolved.log.slice(current.log.length);
+      battleReplayRef.current.turns.push({ turn: resolved.turn, action: structuredClone(action), log: actionLines, state: structuredClone(resolved) });
       if ((resolved.field?.terrain ?? null) !== (current.field?.terrain ?? null) || (resolved.field?.terrain && resolved.field.turns > (current.field?.turns ?? 0))) {
         setFieldCueKey(`${resolved.field?.terrain ?? "cleared"}-${resolved.turn}-${Date.now()}`);
       }
@@ -855,11 +857,36 @@ function App() {
       return;
     }
     setBattleSetupError("");
-    setBattle(createShowdownBattle(teams.playerTeam, teams.enemyTeam, { aiDifficulty: difficulty }));
+    const freshBattle = createShowdownBattle(teams.playerTeam, teams.enemyTeam, { aiDifficulty: difficulty });
+    setBattle(freshBattle);
+    battleReplayRef.current = { version: 1, startedAt: new Date().toISOString(), initialState: structuredClone(freshBattle), turns: [] };
     setBattlefield(current => nextBattlefield(current?.id));
     setBattleMenuTab("fight");
     setTurnSeconds(60);
   }
+  function downloadBattleReplay() {
+    const replay = battleReplayRef.current;
+    if (!replay?.turns?.length) return;
+    const payload = {
+      format: "eleons-showdown-replay",
+      version: replay.version,
+      startedAt: replay.startedAt,
+      completed: Boolean(battle.finished),
+      winner: battle.winner ?? null,
+      initialState: replay.initialState,
+      turns: replay.turns
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `eleons-showdown-replay-${new Date(replay.startedAt).toISOString().replace(/[:.]/g, "-")}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
+
   const battleInitialized = React.useRef(false);
   React.useEffect(() => {
     if (page !== "battle") return;
@@ -999,7 +1026,7 @@ function App() {
                 {battle.needsSwitch && !battle.finished && <div className="forced-switch-list">{playerBench.filter(member=>member.hp>0).map(member=><button key={member.index} className="btn secondary forced-switch-card" onClick={()=>runBattleAction({type:"switch",index:member.index})} disabled={battleBusy}><span className="forced-switch-art">{member.eleon.sprite ? <img src={member.eleon.sprite} alt=""/> : <Sparkles size={20}/>}</span><span className="forced-switch-info"><b>Send out {member.name}</b><small>{member.hp} / {member.maxHp} HP</small><i><em style={{width:`${hpPercent(member)}%`}}/></i><small>{(member.eleon.types || []).join(" / ")}</small></span><ChevronRight size={17}/></button>)}</div>}
                 {battle.finished && <button className="btn primary" onClick={()=>resetBattle()} disabled={battleBusy}>Rematch</button>}
               </div>
-              <div className="panel battle-log"><div className="panel-title battle-log-heading"><span>BATTLE LOG</span><div className="battle-log-actions"><button type="button" className="btn secondary battle-log-new-battle" onClick={() => resetBattle()} disabled={battleBusy} title="Generate a fresh opponent team and restart the battle"><Activity size={14}/> New Battle</button><Clock3 size={16}/></div></div><div className="battle-log-scroll" ref={battleLogRef}>{battle.log.slice(-12).map((line,i)=><p key={battle.log.length-12+i} className={i===Math.min(11,battle.log.length-1)?"latest":""}>{line}</p>)}</div></div>
+              <div className="panel battle-log"><div className="panel-title battle-log-heading"><span>BATTLE LOG</span><div className="battle-log-actions"><button type="button" className="btn secondary" onClick={downloadBattleReplay} disabled={battleBusy || !battleReplayRef.current?.turns?.length} title="Save the complete battle as a shareable replay file"><Download size={14}/> Save Replay</button><button type="button" className="btn secondary battle-log-new-battle" onClick={() => resetBattle()} disabled={battleBusy} title="Generate a fresh opponent team and restart the battle"><Activity size={14}/> New Battle</button><Clock3 size={16}/></div></div><div className="battle-log-scroll" ref={battleLogRef}>{battle.log.slice(-12).map((line,i)=><p key={battle.log.length-12+i} className={i===Math.min(11,battle.log.length-1)?"latest":""}>{line}</p>)}</div></div>
             </>;
           })()}
         </section>}

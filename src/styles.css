@@ -3373,8 +3373,8 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 
 /* Active field effects stay visible in the battlefield's upper-right corner. */
 .showdown-field{position:relative}
-.battlefield-field-effect{position:absolute;z-index:5;top:12px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:3px;max-width:min(42%,220px);padding:8px 11px;border:1px solid #8b79c866;border-radius:9px;background:linear-gradient(145deg,#211c38eF,#111827ed);box-shadow:0 6px 20px #0006;text-align:right;pointer-events:none}
+.battlefield-field-effect{position:absolute;z-index:5;top:12px;left:14px;display:flex;flex-direction:column;align-items:flex-end;gap:3px;max-width:min(42%,220px);padding:8px 11px;border:1px solid #8b79c866;border-radius:9px;background:linear-gradient(145deg,#211c38eF,#111827ed);box-shadow:0 6px 20px #0006;text-align:right;pointer-events:none}
 .battlefield-field-effect>span{color:#b9a7ef;font-size:8px;font-weight:900;letter-spacing:1.1px}
 .battlefield-field-effect>b{color:#f4efff;font-size:12px;font-weight:900;line-height:1.2}
 .battlefield-field-effect>small{color:#a9b2c5;font-size:8px;font-weight:800;letter-spacing:.5px}
-@media(max-width:560px){.battlefield-field-effect{top:9px;right:9px;padding:6px 8px;max-width:45%}.battlefield-field-effect>b{font-size:10px}}
+@media(max-width:560px){.battlefield-field-effect{top:9px;left:9px;padding:6px 8px;max-width:45%}.battlefield-field-effect>b{font-size:10px}}

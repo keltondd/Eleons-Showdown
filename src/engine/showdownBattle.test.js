@@ -814,7 +814,7 @@ test("Thermal Shield halves Fire and Frost damage for five turns", () => {
     const protectedHit = runAttack(move, true);
     assert.ok(normal > 0, move + " should deal baseline damage");
     assert.ok(protectedHit.damage > 0, move + " should still deal damage through Thermal Shield");
-    assert.ok(protectedHit.damage <= Math.ceil(normal * 0.55), move + " should deal about half damage (normal: " + normal + ", shielded: " + protectedHit.damage + ")");
+    assert.ok(protectedHit.damage <= Math.ceil(normal * 0.55), move + " should deal about half damage (normal: " + normal + ", shielded: " + protectedHit.damage + "; battle log: " + JSON.stringify(protectedHit.log) + ")");
     assert.ok(protectedHit.damage >= Math.floor(normal * 0.4), move + " should not be fully blocked");
     assert.equal(protectedHit.turns, 4, "one of the five protected turns should elapse after this attack");
   }

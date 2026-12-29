@@ -4,11 +4,11 @@ declare
   battle_definition text;
 begin
   select pg_get_functiondef('public.es_list_spectatable_battles()'::regprocedure) into list_definition;
-  list_definition := replace(list_definition, "r.status in ('active', 'completed')", "r.status in ('active', 'completed', 'closed')");
+  list_definition := replace(list_definition, 'r.status in (''active'', ''completed'')', 'r.status in (''active'', ''completed'', ''closed'')');
   execute list_definition;
 
   select pg_get_functiondef('public.es_get_spectator_battle(uuid,text)'::regprocedure) into battle_definition;
-  battle_definition := replace(battle_definition, "r.status in ('active', 'completed')", "r.status in ('active', 'completed', 'closed')");
+  battle_definition := replace(battle_definition, 'r.status in (''active'', ''completed'')', 'r.status in (''active'', ''completed'', ''closed'')');
   execute battle_definition;
 end $$;
 

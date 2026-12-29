@@ -3617,5 +3617,16 @@
     "effect": "The user takes 33% of the damage dealt as recoil.",
     "source": "https://eleonstrat.com/eleons/vinuki/",
     "dataStatus": "community-recorded-egg-move"
+  },
+  {
+    "name": "Toxic Slash",
+    "type": "Toxic",
+    "category": "physical",
+    "power": 70,
+    "accuracy": 100,
+    "uses": null,
+    "effect": "Deals physical Toxic damage.",
+    "source": "https://eleondb.com/moves",
+    "dataStatus": "community-recorded-egg-move"
   }
 ]

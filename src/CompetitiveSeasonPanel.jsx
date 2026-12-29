@@ -8,6 +8,8 @@ function countTop(counts) {
 
 export default function CompetitiveSeasonPanel({ userId }) {
   const [season,setSeason]=useState(null);
+  const [seasons,setSeasons]=useState([]);
+  const [selectedSeasonId,setSelectedSeasonId]=useState("");
   const [standings,setStandings]=useState([]);
   const [stats,setStats]=useState({games:0,wins:0,losses:0,winRate:0,favoriteEleon:"—",favoriteMove:"—"});
   const [error,setError]=useState("");
@@ -16,15 +18,21 @@ export default function CompetitiveSeasonPanel({ userId }) {
     if(!userId)return undefined;
     let active=true;
     const load=async()=>{
-      const [{data:seasonData,error:seasonError},{data:history,error:historyError}]=await Promise.all([
+      const [{data:seasonData,error:seasonError},{data:seasonList,error:listError},{data:history,error:historyError}]=await Promise.all([
         supabase.rpc("es_get_current_season"),
+        supabase.rpc("es_list_seasons"),
         supabase.from("es_ranked_battle_history").select("player_one,player_two,winner_id,team_one,team_two,battle_state,completed_at,format,turns").or("player_one.eq."+userId+",player_two.eq."+userId).order("completed_at",{ascending:false}).limit(100)
       ]);
       if(!active)return;
-      if(seasonError||historyError){setError((seasonError||historyError).message);return;}
+      if(seasonError||listError||historyError){setError((seasonError||listError||historyError).message);return;}
       setSeason(seasonData&&seasonData.id?seasonData:null);
-      if(seasonData?.id){
-        const {data:leaders,error:leaderError}=await supabase.rpc("es_get_season_leaderboard",{p_season_id:seasonData.id,p_limit:10});
+      const seasonRows=Array.isArray(seasonList)?seasonList:[];
+      setSeasons(seasonRows);
+      const activeId=seasonData?.id||"";
+      const chosenId=selectedSeasonId||activeId;
+      if(!selectedSeasonId&&activeId)setSelectedSeasonId(activeId);
+      if(chosenId){
+        const {data:leaders,error:leaderError}=await supabase.rpc("es_get_season_leaderboard",{p_season_id:chosenId,p_limit:10});
         if(!active)return;
         if(leaderError)setError(leaderError.message);else setStandings(Array.isArray(leaders)?leaders:[]);
       }else setStandings([]);
@@ -50,17 +58,19 @@ export default function CompetitiveSeasonPanel({ userId }) {
     load();
     const timer=window.setInterval(load,30000);
     return()=>{active=false;window.clearInterval(timer);};
-  },[userId]);
+  },[userId,selectedSeasonId]);
 
-  const endDate=season?.ends_at?new Date(season.ends_at):null;
+  const chosenSeason=seasons.find(item=>item.id===(selectedSeasonId||season?.id))||season;
+  const endDate=chosenSeason?.status==="active"&&chosenSeason?.ends_at?new Date(chosenSeason.ends_at):null;
   const daysLeft=endDate?Math.max(0,Math.ceil((endDate.getTime()-Date.now())/86400000)):null;
   const myRank=standings.find(item=>item.user_id===userId)?.rank;
   return <section className="competitive-season-panel">
-    <div className="competitive-season-head"><div><span className="eyebrow">COMPETITIVE PROGRESSION</span><h3>{season?.name||"Season standings"}</h3><p>{season?daysLeft+" days remaining · Separate seasonal records":"Season data will appear when a season is active."}</p></div><span className="season-status"><Trophy size={14}/> {season?"ACTIVE SEASON":"NO ACTIVE SEASON"}</span></div>
+    <div className="competitive-season-head"><div><span className="eyebrow">COMPETITIVE PROGRESSION</span><h3>{chosenSeason?.name||"Season standings"}</h3><p>{chosenSeason?.status==="active"?daysLeft+" days remaining · Separate seasonal records":chosenSeason?"Archived season · Final standings":"Season data will appear when a season is active."}</p></div><div className="season-head-actions"><label>SEASON ARCHIVE<select value={selectedSeasonId||season?.id||""} onChange={event=>setSelectedSeasonId(event.target.value)}>{seasons.map(item=><option key={item.id} value={item.id}>{item.name}{item.status==="active"?" · ACTIVE":""}</option>)}</select></label><span className="season-status"><Trophy size={14}/> {chosenSeason?.status==="active"?"ACTIVE SEASON":"ARCHIVED"}</span></div></div>
     <div className="competitive-stat-grid">
       <div><small>RANKED MATCHES</small><b>{stats.games}</b><span>{stats.wins} W · {stats.losses} L</span></div>
       <div><small>WIN RATE</small><b>{stats.winRate}%</b><span>Completed Ranked battles</span></div>
       <div><small>SEASON RANK</small><b>{myRank?("#"+myRank):"—"}</b><span>{myRank?"Current top 10 position":"Not in top 10 yet"}</span></div>
+      <div><small>PLACEMENT</small><b>{Math.min(stats.games,10)}/10</b><span>{stats.games<10?"Provisional rating · placement matches":"Placement complete"}</span></div>
       <div><small>FAVORITE ELEON</small><b>{stats.favoriteEleon}</b><span>Most selected across saved Ranked teams</span></div>
       <div><small>MOST USED MOVE</small><b>{stats.favoriteMove}</b><span>Counted from completed battle logs</span></div>
     </div>

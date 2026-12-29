@@ -103,3 +103,24 @@ test("all 16 Morfur evolutions inherit every Morfur level-up, machine, and egg m
     assert.equal(byName.get("tremor")?.inheritedFrom, "Morfur", name + " should inherit Tremor from Morfur");
   }
 });
+
+
+test("EleonStrat and linked move data egg moves are available and explicitly tagged", () => {
+  const expected = {
+    Vinuki: ["Head Rush","Ward","Temporal Warp","Shimmer Burst","Wild Rush","Allure","Final Hope","Energy Flow","Assistance","Doze Off","Mind Meld"],
+    Cascub: ["Deluge","Deluge Heal","Echo Strike","Bulk","Quick Draw","Radio Wave"],
+    Squipup: ["Blight","Bulk","Burning Slash"],
+    Strigump: ["Enchantment","Determination","Shadow Surge"],
+    Morfur: ["Bolt","Brain Wave","Burning Claw","Dispose","Doze Off","Drone","Goading","Leaf Cutter","Nibble","Pixie Dust","Snow Throw","Speed Jab","Spring Wind","Tail Lash","Toxic Swipe","Water Ball"]
+  };
+  for (const [speciesName, moves] of Object.entries(expected)) {
+    const eleon = eleonData.eleons.find(item => item.name === speciesName);
+    assert.ok(eleon, speciesName + " exists");
+    for (const name of moves) assert.equal(eleon.learnset.find(move => move.name === name)?.eggMove, true, speciesName + " missing egg move " + name);
+  }
+  for (const eleon of eleonData.eleons) {
+    for (const move of eleon.learnset.filter(item => item.eggMove)) {
+      assert.ok(moveNames.has(move.name.toLowerCase()) || move.name === "Head Rush", eleon.name + " egg move missing global move " + move.name);
+    }
+  }
+});

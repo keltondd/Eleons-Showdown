@@ -1084,3 +1084,27 @@ test("PvP switching is synchronized and the opposing move targets the new Eleon"
   assert.ok(next.left.team[1].hp < next.left.team[1].maxHp);
   assert.equal(next.turn, 2);
 });
+
+
+test("Bully lowers the opposing Eleon's Defense and Magic Defense, not the user's", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Bully"] }], [{ eleon: defender, moves: ["Bulk"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bully" }, 50, 1, () => 0);
+  assert.equal(next.left.team[0].stages.defense, 0);
+  assert.equal(next.left.team[0].stages.magicDefense, 0);
+  assert.equal(next.right.team[0].stages.defense, -1);
+  assert.equal(next.right.team[0].stages.magicDefense, -1);
+});
+
+test("All Out raises the user's offenses and lowers the user's defenses", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["All Out"] }], [{ eleon: defender, moves: ["Bulk"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "All Out" }, 50, 1, () => 0);
+  assert.equal(next.left.team[0].stages.attack, 2);
+  assert.equal(next.left.team[0].stages.magicAttack, 2);
+  assert.equal(next.left.team[0].stages.defense, -1);
+  assert.equal(next.left.team[0].stages.magicDefense, -1);
+  assert.equal(next.right.team[0].stages.defense, 0);
+});

@@ -7,7 +7,7 @@
     "accuracy": null,
     "uses": 10,
     "effect": "Never misses and cuts through barriers.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -18,7 +18,7 @@
     "accuracy": 100,
     "uses": 5,
     "effect": "10% chance to lower Defense by 1. The user takes half the damage dealt.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -28,8 +28,8 @@
     "power": 95,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "The user careens into the target from up above.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -39,8 +39,8 @@
     "power": 80,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "Has a 10% chance to lower the target's Defense by 1 tier.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -51,7 +51,7 @@
     "accuracy": null,
     "uses": 15,
     "effect": "Taunts the target for 3 turns; it can only use attacking skills.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -62,7 +62,7 @@
     "accuracy": null,
     "uses": null,
     "effect": "Restores 50% of an ally's maximum HP.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -73,7 +73,7 @@
     "accuracy": 100,
     "uses": 15,
     "effect": "High critical-hit chance.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -84,7 +84,7 @@
     "accuracy": null,
     "uses": null,
     "effect": "Raises the user's Attack and Magic Attack by 2 tiers, but lowers the user's Defense and Magic Defense by 1 tier.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -95,7 +95,7 @@
     "accuracy": null,
     "uses": 10,
     "effect": "Lowers the target's Accuracy by 1 tier.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -106,7 +106,7 @@
     "accuracy": 85,
     "uses": 5,
     "effect": "Hits every opponent.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -117,7 +117,7 @@
     "accuracy": null,
     "uses": 10,
     "effect": "An ally's next skill deals 50% more damage.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -128,7 +128,7 @@
     "accuracy": 100,
     "uses": 25,
     "effect": "15% chance to lower Magic Defense by 1.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -138,8 +138,8 @@
     "power": 95,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "The user whips the opponent with a wickedly pointed barb.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -150,7 +150,7 @@
     "accuracy": 100,
     "uses": 10,
     "effect": "10% chance to Stun.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -161,7 +161,7 @@
     "accuracy": null,
     "uses": 10,
     "effect": "Lowers Attack by 1 on every opponent.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -172,7 +172,7 @@
     "accuracy": 100,
     "uses": null,
     "effect": "Hits both opponents.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -183,7 +183,7 @@
     "accuracy": 100,
     "uses": null,
     "effect": "15% chance to Burn.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -194,7 +194,7 @@
     "accuracy": null,
     "uses": 10,
     "effect": "Clears stat changes of every other Eleon on the field.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -204,8 +204,8 @@
     "power": null,
     "accuracy": null,
     "uses": null,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "Swaps places with the user's ally. Can fail when used in a row.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -216,7 +216,7 @@
     "accuracy": 100,
     "uses": 10,
     "effect": "Heals the user by half the damage dealt.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -227,7 +227,7 @@
     "accuracy": 95,
     "uses": 25,
     "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -238,7 +238,7 @@
     "accuracy": 100,
     "uses": 15,
     "effect": "Frees the user from binding effects and clears entry hazards.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -248,8 +248,8 @@
     "power": 45,
     "accuracy": 100,
     "uses": 30,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "The user charges forward and slams into the opponent.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -260,7 +260,7 @@
     "accuracy": 100,
     "uses": 20,
     "effect": "Raises the user's Speed by 1.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -271,7 +271,7 @@
     "accuracy": 90,
     "uses": 10,
     "effect": "10% chance to Stun.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -282,7 +282,7 @@
     "accuracy": 100,
     "uses": 10,
     "effect": "15% chance to raise the user's Magic Attack by 1.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -293,18 +293,18 @@
     "accuracy": 100,
     "uses": 25,
     "effect": "Hits every opponent.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
     "name": "Breach",
-    "type": "Basic",
+    "type": "Water",
     "category": "physical",
     "power": 40,
     "accuracy": 100,
     "uses": 30,
     "effect": "15% chance to cause Panic.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -315,7 +315,7 @@
     "accuracy": 90,
     "uses": null,
     "effect": "Lowers the target's Defense by 1.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -326,7 +326,7 @@
     "accuracy": 100,
     "uses": 15,
     "effect": "15% chance to lower Defense by 1.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -337,7 +337,7 @@
     "accuracy": null,
     "uses": 40,
     "effect": "Raises the user's Defense by 1.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -348,7 +348,7 @@
     "accuracy": null,
     "uses": 30,
     "effect": "Lowers Defense and Magic Defense by 1.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -359,7 +359,7 @@
     "accuracy": 100,
     "uses": 15,
     "effect": "Ignores the target's Defense boosts.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -369,8 +369,8 @@
     "power": 80,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "Has a 15% chance to Burn the target.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -381,7 +381,7 @@
     "accuracy": 100,
     "uses": null,
     "effect": "High critical-hit chance.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -392,7 +392,7 @@
     "accuracy": 90,
     "uses": 5,
     "effect": "If it misses, the user loses half its maximum HP.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -403,7 +403,7 @@
     "accuracy": null,
     "uses": 20,
     "effect": "Scatters spikes on the opposing side; grounded Eleons take damage when switching in.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -413,8 +413,8 @@
     "power": 60,
     "accuracy": 100,
     "uses": 20,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "A simple form of magic is shot at the opponent.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -425,7 +425,7 @@
     "accuracy": 100,
     "uses": 20,
     "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -435,8 +435,8 @@
     "power": 90,
     "accuracy": null,
     "uses": null,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "Never misses.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -446,8 +446,8 @@
     "power": 65,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "Deals damage and has no other effect.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -458,7 +458,7 @@
     "accuracy": 100,
     "uses": 30,
     "effect": "10% chance to Stun.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -469,7 +469,7 @@
     "accuracy": 100,
     "uses": 20,
     "effect": "Consumes the target's edible held item and gains its effect.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -480,7 +480,7 @@
     "accuracy": 100,
     "uses": 10,
     "effect": "The user switches out after the hit.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -491,7 +491,7 @@
     "accuracy": null,
     "uses": 15,
     "effect": "The user takes a break from flight, restoring half of its maximum Health but making it susceptible to Earth-type skills for a turn.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -502,7 +502,7 @@
     "accuracy": 100,
     "uses": 15,
     "effect": "Resets every Eleon's stat changes.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -513,7 +513,7 @@
     "accuracy": 100,
     "uses": null,
     "effect": "Usually goes first.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -524,7 +524,7 @@
     "accuracy": null,
     "uses": null,
     "effect": "Raises the user's Accuracy by 2.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -535,7 +535,7 @@
     "accuracy": null,
     "uses": 20,
     "effect": "Heals one third of the user's maximum HP.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -545,8 +545,8 @@
     "power": 75,
     "accuracy": 95,
     "uses": null,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "A harsh chemical is fired at the opponent that works to melt them. This may lower their Magic Defense.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -557,7 +557,7 @@
     "accuracy": 100,
     "uses": 15,
     "effect": "10% chance to Stun or lower Attack by 1.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -568,7 +568,7 @@
     "accuracy": 100,
     "uses": 15,
     "effect": "Lowers the target's Defense by 1.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -578,19 +578,19 @@
     "power": 95,
     "accuracy": 95,
     "uses": 10,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "The user cloaks itself in freezing air and charges into the opponent.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
     "name": "Crystallize",
-    "type": "Metal",
+    "type": "Earth",
     "category": "status",
     "power": null,
     "accuracy": null,
     "uses": 10,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "Raises the user's Magic Defense by 2 tiers.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -601,7 +601,7 @@
     "accuracy": 100,
     "uses": 20,
     "effect": "Lowers an opponent's Defense by 1, or heals an ally by 25% of max HP.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -612,7 +612,7 @@
     "accuracy": null,
     "uses": 5,
     "effect": "Creates Overgrown field for 5 turns: Flora +25%, Water −25%, and sturdier Flora/Toxic Eleons.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -622,8 +622,8 @@
     "power": 90,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "Deals damage and has no other effect.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -633,8 +633,8 @@
     "power": 120,
     "accuracy": 100,
     "uses": 5,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "The user vanishes on the first turn and strikes on the second. Has a 15% chance to make the target Panic.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -644,8 +644,8 @@
     "power": 80,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "Has a 10% chance to Stun the target.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -656,7 +656,7 @@
     "accuracy": null,
     "uses": null,
     "effect": "For 5 turns no Eleon can leave the field and no stat tier can go up or down.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -667,7 +667,7 @@
     "accuracy": 90,
     "uses": 5,
     "effect": "The user rests for a turn unless the move knocks out the target.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -677,8 +677,8 @@
     "power": 110,
     "accuracy": 85,
     "uses": null,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "The opponent is bombarded with a gargantuan volume of water.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -689,7 +689,7 @@
     "accuracy": null,
     "uses": null,
     "effect": "Heals 25% of max HP, or 50% on a Flooded battlefield.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -700,7 +700,7 @@
     "accuracy": 90,
     "uses": 5,
     "effect": "The user loses half of its maximum Health.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -711,7 +711,7 @@
     "accuracy": null,
     "uses": 25,
     "effect": "Raises the user's Attack and Defense by 1.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -722,7 +722,7 @@
     "accuracy": 100,
     "uses": 1,
     "effect": "Hits the whole field and knocks out the user.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -733,7 +733,7 @@
     "accuracy": 100,
     "uses": null,
     "effect": "Destroys field effects that protect opponents.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -743,8 +743,8 @@
     "power": 100,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "Envenomates the target. The user loses its Toxic type; fails if it isn't a Toxic type.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -755,7 +755,7 @@
     "accuracy": 100,
     "uses": 25,
     "effect": "Heals the user by half the damage dealt.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -765,8 +765,8 @@
     "power": 70,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "Flakes of sparkling stone batter opponents with a 10% chance to lower their Magic Defense.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -777,7 +777,7 @@
     "accuracy": 100,
     "uses": 10,
     "effect": "Removes the target's held item; deals 50% more damage if an item is removed.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -788,7 +788,7 @@
     "accuracy": 100,
     "uses": 20,
     "effect": "Clears hazards from the user's side and frees allies from binding and draining.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -799,7 +799,7 @@
     "accuracy": 100,
     "uses": 15,
     "effect": "10% chance to lower Speed by 1 or Stun.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -810,7 +810,7 @@
     "accuracy": 100,
     "uses": 25,
     "effect": "Hits twice; 10% chance to Poison.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -837,12 +837,12 @@
   },
   {
     "name": "Draconic Flurry",
-    "type": "Basic",
-    "category": "physical",
+    "type": "Mystic",
+    "category": "special",
     "power": 20,
     "accuracy": 100,
-    "uses": null,
-    "effect": "Hits multiple times.",
+    "uses": 15,
+    "effect": "Hits 2 to 5 times.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -865,7 +865,7 @@
     "accuracy": 100,
     "uses": null,
     "effect": "Deals damage and has no other effect.",
-    "source": "https://eleonsatlas.com/moves/drone/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -886,7 +886,7 @@
     "power": 70,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
+    "effect": "Works on Earth types as if they were weak to it.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -897,8 +897,8 @@
     "power": 60,
     "accuracy": 100,
     "uses": 20,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "The user charges an oppressive force down on the opponent, with a 15% chance to lower their Attack by 1 tier.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -908,8 +908,8 @@
     "power": 75,
     "accuracy": null,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Never misses.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -931,7 +931,7 @@
     "accuracy": 100,
     "uses": 15,
     "effect": "No type can resist this skill.",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -941,8 +941,8 @@
     "power": 75,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Stops the target from using sound-based skills for 3 turns.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -1007,7 +1007,7 @@
     "power": 90,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "The user channels a sinister incantation to ensure a hit before unleashing on the opponent. This skill cannot miss.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1040,8 +1040,8 @@
     "power": 40,
     "accuracy": 100,
     "uses": 30,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "The user blitzes the foe when they least expect it to Stun them. This only works if used immediately after entering battle.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -1073,7 +1073,7 @@
     "power": 90,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "Deals damage and has no other effect.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1128,7 +1128,7 @@
     "power": 40,
     "accuracy": 100,
     "uses": 20,
-    "effect": "",
+    "effect": "The user ignites the air around the target. This skill usually moves first.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1162,7 +1162,7 @@
     "accuracy": 90,
     "uses": 10,
     "effect": "May poison, put to sleep, paralyze, or seed the target.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -1172,7 +1172,7 @@
     "power": 80,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "May lower the target's Defense.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1200,12 +1200,12 @@
   },
   {
     "name": "Flutter Wings",
-    "type": "Bug",
+    "type": "Air",
     "category": "special",
     "power": 75,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
+    "effect": "Hits the opponents, with a 15% chance to lower their Magic Defense by 1 tier.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1216,8 +1216,8 @@
     "power": 45,
     "accuracy": 100,
     "uses": 20,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "The user sends a stream of bubbles at all foes to inflict damage.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -1238,7 +1238,7 @@
     "power": null,
     "accuracy": null,
     "uses": 5,
-    "effect": "Physical moves deal half damage for 5 turns.",
+    "effect": "A barrier of energy halves the damage the user and its allies take from Physical skills for 5 turns.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1249,7 +1249,7 @@
     "power": 95,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Deals damage and has no other effect.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1282,7 +1282,7 @@
     "power": 80,
     "accuracy": 100,
     "uses": 10,
-    "effect": "15% chance to Freeze the target.",
+    "effect": "Has a 15% chance to Freeze the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1293,8 +1293,8 @@
     "power": 75,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Doubles in power if the target was already hurt this turn.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -1305,17 +1305,17 @@
     "accuracy": 90,
     "uses": 15,
     "effect": "Hits multiple times.",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
     "name": "Furious Roar",
-    "type": "Fire",
+    "type": "Mystic",
     "category": "special",
     "power": 65,
     "accuracy": 100,
     "uses": 15,
-    "effect": "15% chance to cause Panic.",
+    "effect": "Hits the opponents, with a 15% chance to make them Panic.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1359,7 +1359,7 @@
     "power": 120,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Lowers the user's Attack and Defense by 1 tier.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1370,13 +1370,13 @@
     "power": 15,
     "accuracy": 90,
     "uses": 20,
-    "effect": "",
+    "effect": "Hits 2 to 5 times.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
     "name": "Great Vibration",
-    "type": "Basic",
+    "type": "Earth",
     "category": "special",
     "power": 90,
     "accuracy": 100,
@@ -1425,7 +1425,7 @@
     "power": 110,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "The user throws a wild, strong, but inaccurate punch at the opponent.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1464,12 +1464,12 @@
   },
   {
     "name": "Hiss",
-    "type": "Toxic",
+    "type": "Dark",
     "category": "status",
     "power": null,
     "accuracy": 100,
     "uses": 25,
-    "effect": "Lowers the target's Accuracy by 1 tier.",
+    "effect": "Lowers the target's Attack by 1 tier.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1524,7 +1524,7 @@
     "power": 95,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "Deals damage and has no other effect.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1574,12 +1574,12 @@
   },
   {
     "name": "Injection",
-    "type": "Toxic",
+    "type": "Bug",
     "category": "physical",
     "power": 85,
     "accuracy": 100,
-    "uses": 10,
-    "effect": "",
+    "uses": 15,
+    "effect": "Has a 10% chance to Envenomate the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1634,7 +1634,7 @@
     "power": 35,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
+    "effect": "Hits twice.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1656,8 +1656,8 @@
     "power": 50,
     "accuracy": 100,
     "uses": 25,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "The user slashes with razor-sharp leaves. This has a high chance of landing a critical hit.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -1667,7 +1667,7 @@
     "power": 90,
     "accuracy": 100,
     "uses": 10,
-    "effect": "Heals the user by half the damage dealt.",
+    "effect": "Heals the user by half of the damage dealt.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1679,7 +1679,7 @@
     "accuracy": 100,
     "uses": 10,
     "effect": "Doubles in power if the target is Poisoned or Envenomated.",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -1700,8 +1700,8 @@
     "power": 120,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Costs the user 50% of its maximum Health.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -1744,7 +1744,7 @@
     "power": 120,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "The user disappears for one turn, then strikes the target six times.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1766,7 +1766,7 @@
     "power": 90,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "The foe is hit with an electromagnetically-guided attack that cannot miss its target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1788,7 +1788,7 @@
     "power": 90,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "Deals damage and has no other effect.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1799,7 +1799,7 @@
     "power": 50,
     "accuracy": 90,
     "uses": 20,
-    "effect": "",
+    "effect": "Lowers the target's Defense by 1 tier.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1821,7 +1821,7 @@
     "power": 120,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Lowers the user's Magic Attack and Magic Defense.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1832,7 +1832,7 @@
     "power": 110,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "A loud melody that hits all Eleons on the field.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1844,7 +1844,7 @@
     "accuracy": null,
     "uses": 5,
     "effect": "The user faints, and the target's Attack and Magic Attack drop by 2 tiers.",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -1877,7 +1877,7 @@
     "accuracy": 100,
     "uses": 30,
     "effect": "20% chance to Burn the target.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -1887,8 +1887,8 @@
     "power": 90,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Deals damage and has no other effect.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -1898,7 +1898,7 @@
     "power": 35,
     "accuracy": 100,
     "uses": 25,
-    "effect": "",
+    "effect": "The user lobs a compact ball of mud at the opponent. This lowers their Accuracy by 1 tier.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1909,7 +1909,7 @@
     "power": 80,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Has a 5% chance to give the target a random status ailment.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1920,7 +1920,7 @@
     "power": 60,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "Forces the target to switch out.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1931,7 +1931,7 @@
     "power": null,
     "accuracy": null,
     "uses": 5,
-    "effect": "Magical moves deal half damage for 5 turns.",
+    "effect": "A barrier of energy halves the damage the user and its allies take from Special skills for 5 turns.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1942,7 +1942,7 @@
     "power": 120,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Charges for 2 turns and fires on the 3rd. A super effective hit before that Stuns the user and cancels the beam; its allies then gain 2 tiers of Magic Defense.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1964,7 +1964,7 @@
     "power": 90,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "Deals damage and has no other effect.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1975,13 +1975,13 @@
     "power": 30,
     "accuracy": 100,
     "uses": 30,
-    "effect": "",
+    "effect": "The user nibbles on the target and deals damage.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
     "name": "Now or Never",
-    "type": "Fire",
+    "type": "Martial",
     "category": "status",
     "power": null,
     "accuracy": null,
@@ -1997,8 +1997,8 @@
     "power": 65,
     "accuracy": 95,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Has a 50% chance to Poison the target.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2014,12 +2014,12 @@
   },
   {
     "name": "Onslaught",
-    "type": "Basic",
+    "type": "Martial",
     "category": "physical",
     "power": 120,
     "accuracy": 100,
     "uses": 5,
-    "effect": "",
+    "effect": "Lowers the user's Defense and Magic Defense by 1 tier.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2030,7 +2030,7 @@
     "power": 90,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "The user drenches opponents in a torrent of noxious fluid with a 20% chance to Poison them.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2063,7 +2063,7 @@
     "power": 95,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "Lowers the target's Magic Defense slightly and its Speed greatly. Breaks through skills that guard or block.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2074,7 +2074,7 @@
     "power": 30,
     "accuracy": 100,
     "uses": 30,
-    "effect": "",
+    "effect": "The user pricks the opponent with a beak, horn, or spine.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2107,7 +2107,7 @@
     "power": 95,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
+    "effect": "Deals damage and has no other effect.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2140,7 +2140,7 @@
     "power": 75,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
+    "effect": "Has a 10% chance to Poison the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2173,7 +2173,7 @@
     "power": 100,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "Deals damage and has no other effect.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2195,7 +2195,7 @@
     "power": 65,
     "accuracy": null,
     "uses": null,
-    "effect": "",
+    "effect": "The user fires an enchanted projectile that will normally never miss its target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2212,12 +2212,12 @@
   },
   {
     "name": "Primal Breath",
-    "type": "Fire",
+    "type": "Mystic",
     "category": "special",
     "power": 90,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "Deals damage and has no other effect.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2228,7 +2228,7 @@
     "power": 90,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "Deals damage and has no other effect.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2239,7 +2239,7 @@
     "power": 80,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "The user's Psychic energy overwhelms the opponent's mind, ignoring all of their defensive boosts.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2250,7 +2250,7 @@
     "power": 70,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Never misses.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2283,7 +2283,7 @@
     "power": 90,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "The user employs its telekinetic power to raise the foe into the air and slam them into the ground.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2294,8 +2294,8 @@
     "power": null,
     "accuracy": null,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Resets the user's lowered stats.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2322,11 +2322,11 @@
   },
   {
     "name": "Quick Draw",
-    "type": "Basic",
-    "category": "physical",
+    "type": "Metal",
+    "category": "special",
     "power": 40,
     "accuracy": 100,
-    "uses": 30,
+    "uses": 20,
     "effect": "Usually goes first.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
@@ -2338,8 +2338,8 @@
     "power": 85,
     "accuracy": 90,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Lowers one random stat of the target by 1 tier.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2350,8 +2350,8 @@
     "accuracy": null,
     "uses": null,
     "effect": "Raises Attack and Magic Attack by 1 for the user's side.",
-    "source": "https://eleonadventure.com/skill-books",
-    "dataStatus": "community-recorded-skill-book"
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
   },
   {
     "name": "Rally",
@@ -2371,7 +2371,7 @@
     "power": 120,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Locks the user into this skill for a turn.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2383,7 +2383,7 @@
     "accuracy": 100,
     "uses": null,
     "effect": "Stronger the less HP the user has.",
-    "source": "https://eleonstrat.com/moves/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2393,7 +2393,7 @@
     "power": null,
     "accuracy": null,
     "uses": null,
-    "effect": "",
+    "effect": "The user goes back into its Hexaplate and an ally takes its place.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2459,7 +2459,7 @@
     "power": 120,
     "accuracy": 100,
     "uses": 5,
-    "effect": "",
+    "effect": "The user rides the peak of a wave and crashes down like a waterfall. This hurts the user by half of the damage dealt.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2481,7 +2481,7 @@
     "power": 75,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
+    "effect": "The user executes a whirling kick.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2492,8 +2492,8 @@
     "power": 85,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "The user fires a high-pressure blast of abrasive dust at the foe. This has a 15% chance to lower their Magic Defense.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2503,8 +2503,8 @@
     "power": 75,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Consumes the target's held item, if it can be consumed, and gives the user its effect.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2547,7 +2547,7 @@
     "power": 110,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Deals damage and has no other effect.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2558,8 +2558,8 @@
     "power": null,
     "accuracy": null,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Raises the user's Magic Defense by 1 tier.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2569,7 +2569,7 @@
     "power": 70,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Never misses and has a higher critical hit chance.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2580,7 +2580,7 @@
     "power": 50,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Keeps the target from switching out for as long as the user stays in battle.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2591,7 +2591,7 @@
     "power": 75,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Hits the opponents, with a 15% chance to make them Panic.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2624,8 +2624,8 @@
     "power": 65,
     "accuracy": 85,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Lowers the target's Magic Defense by 1 tier.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2635,7 +2635,7 @@
     "power": 70,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
+    "effect": "Has a high critical hit chance.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2657,8 +2657,8 @@
     "power": 40,
     "accuracy": 100,
     "uses": 20,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "May raise the user's Magic Attack.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2669,7 +2669,7 @@
     "accuracy": 100,
     "uses": null,
     "effect": "Power doubles if the user already took damage this turn.",
-    "source": "https://eleonstrat.com/moves/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2686,11 +2686,11 @@
   {
     "name": "Sickle Wind",
     "type": "Air",
-    "category": "special",
+    "category": "physical",
     "power": 80,
     "accuracy": 100,
-    "uses": null,
-    "effect": "",
+    "uses": 15,
+    "effect": "The user sends a slicing Whirlwind at opponents that ignores all of their defensive boosts.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2734,8 +2734,8 @@
     "power": 75,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "May lower the target's Accuracy.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2745,8 +2745,8 @@
     "power": 120,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Has a 10% chance to Poison the target. The user takes half of the damage dealt as recoil.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2756,7 +2756,7 @@
     "power": 70,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
+    "effect": "Has a high critical hit chance.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2768,7 +2768,7 @@
     "accuracy": 100,
     "uses": 30,
     "effect": "Usually goes first.",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2778,8 +2778,8 @@
     "power": 40,
     "accuracy": 100,
     "uses": 30,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "The user launches tightly-packed snowballs at opponents with a 15% chance to Freeze those hit.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2823,7 +2823,7 @@
     "accuracy": 100,
     "uses": null,
     "effect": "The target drops 1 Attack.",
-    "source": "https://eleonstrat.com/moves/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2833,8 +2833,8 @@
     "power": 75,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Has a 10% chance to make the target Panic or to Stun it.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2866,8 +2866,8 @@
     "power": 20,
     "accuracy": 90,
     "uses": 25,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Hits 2 to 5 times. Each hit has a 30% chance to Poison the target.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2878,7 +2878,7 @@
     "accuracy": 100,
     "uses": null,
     "effect": "Heals the user by half the damage dealt.",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2888,7 +2888,7 @@
     "power": 90,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "The user looses its brimming spiritual power onto the foe.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2899,8 +2899,8 @@
     "power": 95,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Deals damage and has no other effect.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2932,7 +2932,7 @@
     "power": 55,
     "accuracy": 100,
     "uses": 20,
-    "effect": "",
+    "effect": "Hazardous sludge is sprayed at foes with a 15% chance to Poison them.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2943,8 +2943,8 @@
     "power": 40,
     "accuracy": 100,
     "uses": 25,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "The user blows a draft across the field that buffets opponents.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2955,7 +2955,7 @@
     "accuracy": 100,
     "uses": null,
     "effect": "Targets all foes.",
-    "source": "https://eleonstrat.com/moves/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2965,8 +2965,8 @@
     "power": 40,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Deals damage and has no other effect.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2976,8 +2976,8 @@
     "power": 120,
     "accuracy": 90,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "The user flies up on the first turn and strikes on the second.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2988,7 +2988,7 @@
     "accuracy": null,
     "uses": 5,
     "effect": "Heals the user by 1/4 of its Health and cures its status ailments.",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -2998,7 +2998,7 @@
     "power": 150,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Charges on the first turn and strikes on the second. Breaks through protective skills.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3020,18 +3020,18 @@
     "power": 70,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
+    "effect": "Has a high critical hit chance.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
     "name": "Steam Blast",
-    "type": "Fire",
+    "type": "Water",
     "category": "special",
-    "power": 85,
+    "power": 80,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "The user shoots a jet of boiling water. This has a 30% chance of burning the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3042,7 +3042,7 @@
     "power": 60,
     "accuracy": 100,
     "uses": 20,
-    "effect": "",
+    "effect": "The user stomps on the opponent, having a 10% chance to Stun them.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3053,7 +3053,7 @@
     "power": 85,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "Ignores the target's Defense boosts.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3108,7 +3108,7 @@
     "power": 80,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
+    "effect": "The user emits a resonant, migraine-inducing noise.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3130,7 +3130,7 @@
     "power": 70,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Works on Water types as if they were weak to it.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3141,8 +3141,8 @@
     "power": 95,
     "accuracy": 75,
     "uses": 5,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Deals damage and has no other effect.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -3163,8 +3163,8 @@
     "power": 40,
     "accuracy": 100,
     "uses": 30,
-    "effect": "",
-    "source": "https://eleonadventure.com/skills",
+    "effect": "The user strikes the target before it can react, usually moving first.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -3186,7 +3186,7 @@
     "accuracy": 100,
     "uses": 30,
     "effect": "Has a high chance of a critical hit.",
-    "source": "https://eleonadventure.com/skills",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -3196,7 +3196,7 @@
     "power": 70,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
+    "effect": "Has a high critical hit chance.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3208,7 +3208,7 @@
     "accuracy": 95,
     "uses": null,
     "effect": "Hits twice.",
-    "source": "https://eleonsatlas.com/moves/tail-lash/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -3219,7 +3219,7 @@
     "accuracy": null,
     "uses": 5,
     "effect": "Copies the target's stat changes.",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -3229,7 +3229,7 @@
     "power": null,
     "accuracy": null,
     "uses": 5,
-    "effect": "",
+    "effect": "The user distorts spacetime around it, causing slower Eleons to move before faster ones for 5 turns.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3240,7 +3240,7 @@
     "power": 120,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "The user flies up as high as it can, then crashes down at extreme speeds, hurting itself by 33% of the damage dealt.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3257,12 +3257,12 @@
   },
   {
     "name": "Thousand Cuts",
-    "type": "Basic",
+    "type": "Mystic",
     "category": "physical",
     "power": 30,
     "accuracy": 85,
     "uses": 20,
-    "effect": "Doubles in power each time it is used.",
+    "effect": "A slicing attack that wears away at the foe, doubling in power each time it is used.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3273,7 +3273,7 @@
     "power": 90,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Deals damage and has no other effect.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3284,8 +3284,8 @@
     "power": 120,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "The user takes 33% of the damage dealt as recoil.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -3295,8 +3295,8 @@
     "power": 85,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Hits all other Eleons on the field.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -3306,7 +3306,7 @@
     "power": 70,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
+    "effect": "Deals double damage while the user has a major status ailment.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3317,18 +3317,18 @@
     "power": 110,
     "accuracy": 80,
     "uses": null,
-    "effect": "",
+    "effect": "Has a 15% chance to lower the target's Magic Defense by 1 tier.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
     "name": "Toughen Up",
-    "type": "Basic",
+    "type": "Flora",
     "category": "status",
     "power": null,
     "accuracy": null,
     "uses": 20,
-    "effect": "Raises the user's Defense and Magic Defense by 1 tier.",
+    "effect": "The user lowers its Speed by 1 tier to raise its Attack and Defense by 1 tier each.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3350,7 +3350,7 @@
     "power": 40,
     "accuracy": 100,
     "uses": 20,
-    "effect": "",
+    "effect": "The user swipes at the opponent with toxin-cloaked claws. This has a 15% chance to Poison the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3361,7 +3361,7 @@
     "power": 100,
     "accuracy": 100,
     "uses": 10,
-    "effect": "",
+    "effect": "The user smashes the ground to send fissures in all directions, hitting all grounded Eleons.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3406,7 +3406,7 @@
     "accuracy": 100,
     "uses": 10,
     "effect": "Doubles in power if an ally was just defeated.",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -3416,8 +3416,8 @@
     "power": 80,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Has a 15% chance to lower the target's Defense by 1 tier.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -3449,7 +3449,7 @@
     "power": 130,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
+    "effect": "Lowers the user's Magic Defense by 2 tiers.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3460,7 +3460,7 @@
     "power": null,
     "accuracy": null,
     "uses": 10,
-    "effect": "Protects the user and its allies from status ailments for 5 turns.",
+    "effect": "Prevents status ailments and Stun for 5 turns.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3482,7 +3482,7 @@
     "power": 60,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
+    "effect": "A forceful blast of water washes away the opponent's volatile status effects.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3493,8 +3493,8 @@
     "power": 65,
     "accuracy": 90,
     "uses": 20,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "A sphere of viscous liquid is hurled at the foe, lowering their Magic Defense by 1 tier.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -3515,7 +3515,7 @@
     "power": 70,
     "accuracy": 100,
     "uses": 15,
-    "effect": "",
+    "effect": "Has a high critical hit chance.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3526,8 +3526,8 @@
     "power": null,
     "accuracy": 95,
     "uses": 25,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "Lowers the target's Speed by 2 tiers. Doesn't work on Air types or airborne Eleons.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -3559,8 +3559,8 @@
     "power": 120,
     "accuracy": 100,
     "uses": 5,
-    "effect": "",
-    "source": "https://bloxinformer.com/wikis/eleons/skills/",
+    "effect": "The user takes 33% of the damage dealt as recoil.",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -3592,7 +3592,7 @@
     "power": 65,
     "accuracy": 100,
     "uses": 25,
-    "effect": "",
+    "effect": "The user swats the target with its sturdy wings.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3615,7 +3615,7 @@
     "accuracy": 100,
     "uses": null,
     "effect": "The user takes 33% of the damage dealt as recoil.",
-    "source": "https://eleonstrat.com/eleons/vinuki/",
+    "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
   {
@@ -3625,9 +3625,9 @@
     "power": 70,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://eleondb.com/moves",
-    "dataStatus": "community-recorded-egg-move"
+    "effect": "Has a high critical hit chance and may Poison the target.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
   },
   {
     "name": "Lightning Kick",
@@ -3636,8 +3636,8 @@
     "power": 80,
     "accuracy": 100,
     "uses": null,
-    "effect": "",
-    "source": "https://eleondb.com/moves",
-    "dataStatus": "community-recorded-egg-move"
+    "effect": "Deals damage and has no other effect.",
+    "source": "https://eleonsatlas.com/moves/",
+    "dataStatus": "community-recorded"
   }
 ]

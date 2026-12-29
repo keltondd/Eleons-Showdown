@@ -226,7 +226,7 @@
     "power": 65,
     "accuracy": 95,
     "uses": 25,
-    "effect": "",
+    "effect": "Hits every opponent.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -424,7 +424,7 @@
     "power": 65,
     "accuracy": 100,
     "uses": 20,
-    "effect": "",
+    "effect": "Has a 10% chance to Paralyze the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1294,7 +1294,7 @@
     "accuracy": 100,
     "uses": null,
     "effect": "Doubles in power if the target was already hurt this turn.",
-    "source": "https://eleonsatlas.com/moves/",
+    "source": "https://www.eleonadventure.com/skills",
     "dataStatus": "community-recorded"
   },
   {
@@ -2646,7 +2646,7 @@
     "power": 60,
     "accuracy": 100,
     "uses": 20,
-    "effect": "",
+    "effect": "Hits all other Eleons on the field.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3152,7 +3152,7 @@
     "power": 110,
     "accuracy": 70,
     "uses": null,
-    "effect": "",
+    "effect": "Has a 30% chance to Paralyze the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

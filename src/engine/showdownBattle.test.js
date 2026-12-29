@@ -29,8 +29,9 @@ test("description-driven ailment effects respect their stated chance", () => {
     { type: "move", move: "Zap" }, 50, 1, () => 0.99
   );
   assert.equal(failed.right.team[0].status, null);
+  const fastDefender = { ...defender, baseStats: { ...defender.baseStats, speed: 1000 } };
   const triggered = resolveShowdownTurn(
-    createShowdownBattle([{ eleon: attacker, moves: ["Zap"] }], [{ eleon: defender, moves: [] }]),
+    createShowdownBattle([{ eleon: attacker, moves: ["Zap"] }], [{ eleon: fastDefender, moves: [] }]),
     { type: "move", move: "Zap" }, 50, 1, () => 0
   );
   assert.equal(triggered.right.team[0].status, "Stun", triggered.log.join(" | "));
@@ -38,7 +39,8 @@ test("description-driven ailment effects respect their stated chance", () => {
 
 test("Floral Hex selects one of its four documented ailments", () => {
   const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const battle = createShowdownBattle([{ eleon: fast, moves: ["Floral Hex"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
+  const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
+  const battle = createShowdownBattle([{ eleon: fast, moves: ["Floral Hex"] }], [{ eleon: slow, moves: [] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Floral Hex" }, 50, 1, () => 0);
   assert.equal(next.right.team[0].status, "Poison", next.log.join(" | "));
 });
@@ -46,7 +48,7 @@ test("Floral Hex selects one of its four documented ailments", () => {
 test("guaranteed status descriptions apply their named ailment without inferring extra ailments", () => {
   const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const battle = createShowdownBattle([{ eleon: fast, moves: ["Hoarfrost"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
-  const next = resolveShowdownTurn(battle, { type: "move", move: "Hoarfrost" }, 50, 1, () => 0);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Hoarfrost" }, 50, 1, () => 0.5);
   assert.equal(next.right.team[0].status, "Freeze", next.log.join(" | "));
 });
 
@@ -1113,7 +1115,8 @@ test("All Out raises the user's offenses and lowers the user's defenses", () => 
 test("Floral Hex can apply its documented Leech Seed effect", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Floral Hex"] }], [{ eleon: defender, moves: [] }]);
+  const slowDefender = { ...defender, baseStats: { ...defender.baseStats, speed: 1, hp: 5000 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Floral Hex"] }], [{ eleon: slowDefender, moves: [] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Floral Hex" }, 50, 1, () => 0.99);
   assert.equal(next.right.team[0].leechSeededBy, "left");
 });

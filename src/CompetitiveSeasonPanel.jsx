@@ -1,0 +1,72 @@
+import React, { useEffect, useState } from "react";
+import { Activity, Crown, Medal, Target, Trophy } from "lucide-react";
+import { supabase } from "./lib/supabase.js";
+
+function countTop(counts) {
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1])[0]?.[0] || "—";
+}
+
+export default function CompetitiveSeasonPanel({ userId }) {
+  const [season,setSeason]=useState(null);
+  const [standings,setStandings]=useState([]);
+  const [stats,setStats]=useState({games:0,wins:0,losses:0,winRate:0,favoriteEleon:"—",favoriteMove:"—"});
+  const [error,setError]=useState("");
+
+  useEffect(()=>{
+    if(!userId)return undefined;
+    let active=true;
+    const load=async()=>{
+      const [{data:seasonData,error:seasonError},{data:history,error:historyError}]=await Promise.all([
+        supabase.rpc("es_get_current_season"),
+        supabase.from("es_ranked_battle_history").select("player_one,player_two,winner_id,team_one,team_two,battle_state,completed_at,format,turns").or("player_one.eq."+userId+",player_two.eq."+userId).order("completed_at",{ascending:false}).limit(100)
+      ]);
+      if(!active)return;
+      if(seasonError||historyError){setError((seasonError||historyError).message);return;}
+      setSeason(seasonData&&seasonData.id?seasonData:null);
+      if(seasonData?.id){
+        const {data:leaders,error:leaderError}=await supabase.rpc("es_get_season_leaderboard",{p_season_id:seasonData.id,p_limit:10});
+        if(!active)return;
+        if(leaderError)setError(leaderError.message);else setStandings(Array.isArray(leaders)?leaders:[]);
+      }else setStandings([]);
+      const rows=history||[];
+      const wins=rows.filter(row=>row.winner_id===userId).length;
+      const losses=rows.length-wins;
+      const eleons={},moves={};
+      rows.forEach(row=>{
+        const ownTeam=row.player_one===userId?row.team_one:row.team_two;
+        (ownTeam||[]).forEach(slot=>{
+          const eleon=slot.eleon||slot;
+          const name=eleon.name||"Unknown Eleon";
+          eleons[name]=(eleons[name]||0)+1;
+        });
+        (row.battle_state?.log||[]).forEach(line=>{
+          const match=String(line).match(/\bused\s+(.+?)[!,]/i);
+          if(match){const name=match[1].trim();moves[name]=(moves[name]||0)+1;}
+        });
+      });
+      setStats({games:rows.length,wins,losses,winRate:rows.length?Math.round(wins/rows.length*100):0,favoriteEleon:countTop(eleons),favoriteMove:countTop(moves)});
+      setError("");
+    };
+    load();
+    const timer=window.setInterval(load,30000);
+    return()=>{active=false;window.clearInterval(timer);};
+  },[userId]);
+
+  const endDate=season?.ends_at?new Date(season.ends_at):null;
+  const daysLeft=endDate?Math.max(0,Math.ceil((endDate.getTime()-Date.now())/86400000)):null;
+  const myRank=standings.find(item=>item.user_id===userId)?.rank;
+  return <section className="competitive-season-panel">
+    <div className="competitive-season-head"><div><span className="eyebrow">COMPETITIVE PROGRESSION</span><h3>{season?.name||"Season standings"}</h3><p>{season?daysLeft+" days remaining · Separate seasonal records":"Season data will appear when a season is active."}</p></div><span className="season-status"><Trophy size={14}/> {season?"ACTIVE SEASON":"NO ACTIVE SEASON"}</span></div>
+    <div className="competitive-stat-grid">
+      <div><small>RANKED MATCHES</small><b>{stats.games}</b><span>{stats.wins} W · {stats.losses} L</span></div>
+      <div><small>WIN RATE</small><b>{stats.winRate}%</b><span>Completed Ranked battles</span></div>
+      <div><small>SEASON RANK</small><b>{myRank?("#"+myRank):"—"}</b><span>{myRank?"Current top 10 position":"Not in top 10 yet"}</span></div>
+      <div><small>FAVORITE ELEON</small><b>{stats.favoriteEleon}</b><span>Most selected across saved Ranked teams</span></div>
+      <div><small>MOST USED MOVE</small><b>{stats.favoriteMove}</b><span>Counted from completed battle logs</span></div>
+    </div>
+    <div className="season-standings"><div className="season-standings-title"><div><span className="eyebrow">SEASON LADDER</span><h4>Top players</h4></div><small>Ranked by current seasonal rating</small></div>
+      {error?<div className="online-empty">{error}</div>:standings.length?<div className="season-standings-list">{standings.map((player,index)=><div className={"season-standing-row"+(player.user_id===userId?" mine":"")} key={player.user_id}><span className="season-standing-rank">{index===0?<Crown size={15}/>:index===1?<Medal size={15}/>:index+1}</span><b>{player.username}</b><span>{player.wins}W · {player.losses}L</span><strong>{player.rating}</strong></div>)}</div>:<div className="online-empty">No completed Ranked results in this season yet. Your standings will populate after your first verified match.</div>}
+    </div>
+    <small className="season-footnote"><Activity size={12}/> Match records and ELO are updated when a Ranked result is recorded. Friendly battles do not affect competitive ratings.</small>
+  </section>;
+}

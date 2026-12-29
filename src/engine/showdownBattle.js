@@ -887,8 +887,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(actor.name + " raised Mystic Shield, protecting its side from the next Special skill!");
   }
   if (move.name === "Thermal Shield") {
-    actor.thermalShieldTurns = 2;
-    state.log.push(actor.name + " raised Thermal Shield, protecting itself from the next Fire skill!");
+    actor.thermalShieldTurns = 6;
+    state.log.push(actor.name + " raised Thermal Shield, halving incoming Fire and Frost damage for 5 turns!");
   }
   if (move.name === "Wind Barrier") {
     state.hazards[actorSide].windBarrier = true;
@@ -953,11 +953,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(target.name + "'s Mystic Shield blocked " + move.name + "!");
     return;
   }
-  if (effectiveType === "Fire" && target.thermalShieldTurns > 0) {
-    target.thermalShieldTurns = 0;
-    state.log.push(target.name + "'s Thermal Shield blocked " + move.name + "!");
-    return;
-  }
   const result = resolveSimpleTurn({
     attacker: { ...effectiveAttacker, baseStats: { ...actor.eleon.baseStats, [special ? "magicAttack" : "attack"]: attack } },
     defender: { ...target.eleon, types: effectiveDefenderTypes, baseStats: { ...target.eleon.baseStats, [usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },
@@ -1019,6 +1014,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   for (let hit = 1; hit <= hitCount && target.hp > 0; hit += 1) {
     let hitDamage = result.damage;
     if (targetPassive === "Celestial Veil" && target.hp === target.maxHp) hitDamage = Math.floor(hitDamage * 0.5);
+    if (target.thermalShieldTurns > 0 && ["Fire", "Frost"].includes(effectiveType)) hitDamage = Math.floor(hitDamage * 0.5);
     if (targetPassive === "Chunky" && ["Fire", "Frost"].includes(effectiveType)) hitDamage = Math.floor(hitDamage * 0.5);
     if (result.effectiveness > 1 && targetPassive === "Solid") hitDamage = Math.floor(hitDamage * 0.75);
     if (honorGuard) hitDamage = Math.floor(hitDamage * 0.9);

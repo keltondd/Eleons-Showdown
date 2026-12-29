@@ -755,7 +755,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
           const nextAttackLine = newLines.slice(newLines.indexOf(line) + 1).find(entry => entry.includes(" used "));
           const nextActorName = nextAttackLine?.split(" used ")[0];
           const nextActorSide = nextActorName && own.team.some(member => member.name === nextActorName || member.eleon?.name === nextActorName) ? "player" : "opponent";
-          if (actorSide === "player" && nextAttackLine && nextActorSide === "opponent") await wait(700);
+          if (actorSide === "player" && nextAttackLine && nextActorSide === "opponent") await wait(1100);
         } else if (line.includes("was knocked out") || line.includes("fainted")) {
           const faintName = line.split(" was knocked out")[0].split(" fainted")[0];
           const faintSide = own.team.some(member => member.name === faintName || member.eleon?.name === faintName) ? "player" : "opponent";

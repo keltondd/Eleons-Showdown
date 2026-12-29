@@ -124,3 +124,20 @@ test("EleonStrat and linked move data egg moves are available and explicitly tag
     }
   }
 });
+
+
+test("additional EleonDB egg learner records are tagged as egg moves", () => {
+  const expected = {
+    "Kindernal": ["Cyclone","Detonate","Fireball","Ignite"],
+    "Moldarv": ["Deluge Heal","Flutter Wings","Life Steal","Pick","Piercing Slash","Toxic Mist"],
+    "Zapfee": ["Blow Away","Envenomate","Hard Shell","Pollen Blast","Purge","Swarm","Thermal Shield","Vita Pollen","Warm Aura"],
+    "Marollimo": ["Counter Punch","Dive Punch","Forge Fist","Lightning Kick","Lightning Punch","Mini Fireball","Poison Punch","Reckless Charge","Soul Punch"],
+    "Cutiquill": ["Crystallize","Nature Pulse","Seed Burst","Thunder Rush"],
+    "Lurmaw": ["Beast Chomp","Burning Maw","Chomp","Drain Seed","Explosive Fury","Jumpscare","Mini Fireball","Power Pulse","Resonant Wave","Scuttle"]
+  };
+  for (const [speciesName, moves] of Object.entries(expected)) {
+    const eleon = eleonData.eleons.find(item => item.name === speciesName);
+    assert.ok(eleon, speciesName + " exists");
+    for (const name of moves) assert.equal(eleon.learnset.find(move => move.name === name)?.eggMove, true, speciesName + " missing egg move " + name);
+  }
+});

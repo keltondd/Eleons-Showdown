@@ -3258,3 +3258,50 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
   .damage-calculator-page .calc-eleon-art {width:36px !important;height:36px !important;flex-basis:36px !important}
   .damage-calculator-page .calc-result-card {padding:7px !important}
 }
+
+/* Online PvP now follows the Battle Lab cockpit layout and timing language. */
+@media (min-width:761px) {
+  .online-battle.showdown-online-battle {
+    display:grid!important;
+    grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr)!important;
+    grid-auto-flow:row!important;
+    grid-template-rows:minmax(0,1fr) auto auto auto!important;
+    align-items:stretch!important;
+    gap:10px 14px!important;
+    min-height:calc(100dvh - 150px)!important;
+    height:calc(100dvh - 150px)!important;
+    overflow:visible!important;
+  }
+  .online-battle.showdown-online-battle>.showdown-command {grid-column:1!important;grid-row:1!important;align-self:stretch!important;overflow-y:auto!important}
+  .online-battle.showdown-online-battle>.showdown-field {grid-column:1!important;grid-row:2!important;min-height:245px!important;height:100%!important}
+  .online-battle.showdown-online-battle>.battle-field-status {grid-column:1!important;grid-row:3!important}
+  .online-battle.showdown-online-battle>.showdown-team-strip {grid-column:1!important;grid-row:4!important}
+  .online-battle.showdown-online-battle>.opponent-team-strip {grid-column:2!important;grid-row:1!important;align-self:stretch!important}
+  .online-battle.showdown-online-battle>.battle-log {grid-column:2!important;grid-row:2 / span 3!important;min-height:0!important;height:100%!important;max-height:none!important}
+  .online-battle.showdown-online-battle>.opponent-team-strip .opponent-damage-calc {grid-column:1/-1!important}
+  .online-battle.showdown-online-battle .showdown-command .showdown-moves {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  .online-battle.showdown-online-battle .showdown-command .showdown-move {min-height:72px!important;padding:8px 9px!important}
+  .online-battle.showdown-online-battle .showdown-command .showdown-move b {font-size:12px!important}
+  .online-battle.showdown-online-battle .showdown-command .showdown-move span,
+  .online-battle.showdown-online-battle .showdown-command .showdown-move small {font-size:8px!important}
+  .online-battle.showdown-online-battle .showdown-command .move-effect-preview {font-size:8px!important}
+  .online-battle.showdown-online-battle .showdown-field {padding:12px 14px!important}
+  .online-battle.showdown-online-battle .showdown-field .showdown-active-card {padding:8px 9px!important}
+  .online-battle.showdown-online-battle .showdown-field .showdown-side .showdown-sprite {width:clamp(92px,10vw,132px)!important;height:clamp(92px,10vw,132px)!important;flex-basis:clamp(92px,10vw,132px)!important}
+  .online-battle.showdown-online-battle .showdown-team-strip>div {padding:7px!important;gap:4px!important}
+  .online-battle.showdown-online-battle .showdown-team-strip .team-chip {padding:4px!important}
+  .online-battle.showdown-online-battle .battle-log {display:flex!important;flex-direction:column!important;overflow:hidden!important}
+  .online-battle.showdown-online-battle .battle-log .battle-log-scroll {flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important}
+}
+.online-battle.showdown-online-battle .turn-clock-track.online-turn-status {height:5px!important;margin:4px 0 8px!important;overflow:hidden!important}
+.online-battle.showdown-online-battle .turn-clock-track.online-turn-status i {transition:width .35s ease!important}
+@media (max-width:760px) {
+  .online-battle.showdown-online-battle {display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important;overflow:visible!important;gap:12px!important}
+  .online-battle.showdown-online-battle>.showdown-command {order:1!important}
+  .online-battle.showdown-online-battle>.showdown-field {order:2!important;min-height:340px!important}
+  .online-battle.showdown-online-battle>.battle-field-status {order:3!important}
+  .online-battle.showdown-online-battle>.opponent-team-strip {order:4!important}
+  .online-battle.showdown-online-battle>.showdown-team-strip {order:5!important}
+  .online-battle.showdown-online-battle>.battle-log {order:6!important;min-height:220px!important}
+  .online-battle.showdown-online-battle .showdown-command .showdown-moves {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}

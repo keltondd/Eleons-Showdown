@@ -301,14 +301,17 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     const payload = teamPayload(team);
     if (!payload.length) { setError("Add at least one Eleon to your team before joining."); return; }
     setBusy(true); setError(""); setMessage("");
-    const { data, error: joinError } = await supabase.rpc("es_join_room", { p_room_code: roomCode.trim().toUpperCase(), p_team: payload });
-    if (joinError) setError(joinError.message);
-    else {
+    try {
+      const { data, error: joinError } = await supabase.rpc("es_join_room", { p_room_code: roomCode.trim().toUpperCase(), p_team: payload });
+      if (joinError) throw joinError;
       const { data: joinedRoom, error: roomError } = await supabase.from("es_battle_rooms").select("*").eq("id", data).single();
-      if (roomError) setError(roomError.message);
-      else { setRoom(joinedRoom); await refreshRoom(joinedRoom.id); setMessage("Joined the friendly room."); }
+      if (roomError) throw roomError;
+      setRoom(joinedRoom); await refreshRoom(joinedRoom.id); setMessage("Joined the friendly room.");
+    } catch (error) {
+      setError(error?.message || "Could not join this Friendly room. Check the code and try again.");
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
   }
 
   async function acceptRoomInvite(invite) {
@@ -343,16 +346,22 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   async function setReady(ready) {
     if (!room || !session?.user?.id || !mySeat) return;
     setBusy(true); setError("");
-    const roster = Array.isArray(mySeat.team) ? mySeat.team : [];
-    const leadIndex = Math.max(0, Math.min(selectedLeadIndex, roster.length - 1));
-    const { error: readyError } = await supabase.rpc("es_set_room_lead", {
-      p_room_id: room.id,
-      p_lead_index: leadIndex,
-      p_ready: ready
-    });
-    if (readyError) setError(readyError.message);
-    else { if (ready) setSelectedLeadIndex(0); await refreshRoom(room.id); }
-    setBusy(false);
+    try {
+      const roster = Array.isArray(mySeat.team) ? mySeat.team : [];
+      const leadIndex = Math.max(0, Math.min(selectedLeadIndex, roster.length - 1));
+      const { error: readyError } = await supabase.rpc("es_set_room_lead", {
+        p_room_id: room.id,
+        p_lead_index: leadIndex,
+        p_ready: ready
+      });
+      if (readyError) throw readyError;
+      if (ready) setSelectedLeadIndex(0);
+      await refreshRoom(room.id);
+    } catch (error) {
+      setError(error?.message || "Could not update your Friendly lead selection.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function startFriendly() {
@@ -384,29 +393,47 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     if (payload.length !== 6) { setError("Ranked requires a complete six-Eleon team. Finish your Team Builder lineup first."); return; }
     if (new Set(payload.map(item => item.eleon.id)).size !== 6) { setError("Your ranked team cannot contain duplicate Eleons."); return; }
     setBusy(true); setError(""); setMessage(""); setRankedMatch(null);
-    const selectedRating = format === "singles" ? profile?.rating_singles : profile?.rating_doubles;
-    const { data, error: matchError } = await supabase.rpc("es_find_ranked_match", {
-      p_format: format, p_team: payload, p_rating: selectedRating || 1000
-    });
-    if (matchError) setError(matchError.message);
-    else if (data?.length) { setQueueState("matched"); await refreshRankedMatch(data[0].match_id); }
-    else { setQueueState("queued"); setMessage("Searching for an opponent. Keep this page open."); }
-    setBusy(false);
+    try {
+      const { data, error: matchError } = await supabase.rpc("es_find_ranked_match", {
+        p_format: format, p_team: payload, p_rating: format === "singles" ? profile?.rating_singles || 1000 : profile?.rating_doubles || 1000
+      });
+      if (matchError) throw matchError;
+      if (data?.length) { setQueueState("matched"); await refreshRankedMatch(data[0].match_id); }
+      else { setQueueState("queued"); setMessage("Searching for an opponent. Keep this page open."); }
+    } catch (error) {
+      setError(error?.message || "Could not enter Ranked matchmaking. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function cancelQueue() {
     if (!session?.user?.id) return;
-    await supabase.rpc("es_cancel_ranked_queue");
-    setQueueState("idle"); setRankedMatch(null); setMessage("Queue cancelled.");
+    setBusy(true); setError("");
+    try {
+      const { error } = await supabase.rpc("es_cancel_ranked_queue");
+      if (error) throw error;
+      setQueueState("idle"); setRankedMatch(null); setMessage("Queue cancelled.");
+    } catch (error) {
+      setError(error?.message || "Could not cancel the Ranked search. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function saveRankedLead() {
     if (!rankedMatch?.id || !session?.user?.id) return;
     setBusy(true); setError("");
-    const { error: leadError } = await supabase.rpc("es_set_ranked_lead", { p_match_id: rankedMatch.id, p_lead_index: selectedLeadIndex });
-    if (leadError) setError(leadError.message);
-    else { await refreshRankedMatch(rankedMatch.id); setMessage("Lead locked in. Waiting for the other player."); }
-    setBusy(false);
+    try {
+      const { error: leadError } = await supabase.rpc("es_set_ranked_lead", { p_match_id: rankedMatch.id, p_lead_index: selectedLeadIndex });
+      if (leadError) throw leadError;
+      await refreshRankedMatch(rankedMatch.id);
+      setMessage("Lead locked in. Waiting for the other player.");
+    } catch (error) {
+      setError(error?.message || "Could not lock in your Ranked lead. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   const teamCount = teamPayload(team).length;
@@ -463,7 +490,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     </div>}
     {room?.battle_state && <OnlineBattle room={room} roomPlayers={roomPlayers} userId={session.user.id} refreshRoom={refreshRoom} onOpenDamageCalculator={onOpenDamageCalculator}/>}
     {tab==="spectate" && <SpectatorHub initialBattleId={spectatorBattleId} initialMode={spectatorMode}/>}
-    {tab==="ranked" && <div className="panel online-ranked-panel"><div className="online-ranked-copy"><div className="online-icon"><Trophy/></div><div><span className="eyebrow">COMPETITIVE LADDER</span><h2>Find your next opponent.</h2><p>Ranked matchmaking pairs players in the same format, prioritizing close ratings. Your team and rating are saved with the match.</p></div></div><div className="online-ranked-controls"><label>QUEUE FORMAT<select value={format} onChange={e=>setFormat(e.target.value)}><option value="singles">Ranked Singles</option><option value="doubles" disabled>Ranked Doubles · coming soon</option></select></label><div className="online-team-ready"><span>Eligible team</span><b>{teamName} · {teamCount}/6 Eleons</b></div>{queueState==="idle" && <button className="btn primary" onClick={joinQueue} disabled={busy}><Swords size={16}/> Find match</button>}{queueState==="queued" && <button className="btn secondary" onClick={cancelQueue}><RefreshCw size={16}/> Searching · Cancel</button>}{rankedMatch && <div className="online-match-found"><CheckCircle2/><div><b>{rankedMatch.status === "completed" ? "Match complete" : rankedMatch.battle_state ? "Opponent found" : "Opponent found · preparing arena"}</b><span>Match {String(rankedMatch.id).slice(0,8).toUpperCase()} · {String(rankedMatch.format || format).toUpperCase()}</span></div><span className={"status-pill " + (rankedMatch.status === "completed" ? "success" : "warning")}>{rankedMatch.status?.toUpperCase()}</span></div>}</div>{tab==="ranked" && rankedMatch?.status==="ready" && !rankedMatch?.battle_state && <div className="panel ranked-lead-panel"><div><span className="eyebrow">TEAM PREVIEW</span><h3>Choose your lead Eleon</h3><p>Both players must lock in a lead before the Ranked battle begins.</p></div><div className="ranked-lead-columns">{[{id:rankedMatch.player_one,name:rankedMatch.playerOneProfile?.username||"Player 1",team:rankedMatch.team_one||[],lead:rankedMatch.lead_one},{id:rankedMatch.player_two,name:rankedMatch.playerTwoProfile?.username||"Player 2",team:rankedMatch.team_two||[],lead:rankedMatch.lead_two}].map((side,sideIndex)=>{const mine=side.id===session.user.id;return <div className="online-lead-team" key={side.id}><div className="online-lead-team-title"><b>{side.name}</b><span>{mine?"YOUR TEAM":"OPPONENT"}</span></div>{side.team.map((slot,index)=>{const eleon=slot.eleon||slot;const isLead=side.lead===index||(mine&&side.lead==null&&selectedLeadIndex===index);return <button type="button" key={(eleon.id||eleon.name||"eleon")+index} className={"online-lead-member"+(isLead?" selected":"")} disabled={!mine||side.lead!=null||busy} onClick={()=>setSelectedLeadIndex(index)}>{eleon.sprite&&<img src={eleon.sprite} alt=""/>}<span><b>{eleon.name||"Unknown Eleon"}</b><small>{(eleon.types||[]).join(" / ")}</small></span>{isLead&&<em>{side.lead!=null?"LOCKED":"LEAD"}</em>}</button>})}</div>})}</div>{(()=>{const myLead=rankedMatch.player_one===session.user.id?rankedMatch.lead_one:rankedMatch.lead_two;return <div className="ranked-lead-actions">{myLead==null?<button className="btn primary" onClick={saveRankedLead} disabled={busy}>Lock in lead</button>:<span className="status-pill success">YOUR LEAD LOCKED</span>}<small>{rankedMatch.lead_one!=null&&rankedMatch.lead_two!=null?"Both leads selected · preparing battle":"Waiting for both players to lock in their leads."}</small></div>})()}</div>}<div className="online-ranked-note"><ShieldCheck size={16}/> Ranked validates submitted moves and switches, prevents duplicate turn submissions, and records ELO when a battle reaches a valid terminal state.</div><CompetitiveSeasonPanel userId={session.user.id}/></div>}
+    {tab==="ranked" && <div className="panel online-ranked-panel"><div className="online-ranked-copy"><div className="online-icon"><Trophy/></div><div><span className="eyebrow">COMPETITIVE LADDER</span><h2>Find your next opponent.</h2><p>Ranked matchmaking pairs players in the same format, prioritizing close ratings. Your team and rating are saved with the match.</p></div></div><div className="online-ranked-controls"><label>QUEUE FORMAT<select value={format} onChange={e=>setFormat(e.target.value)}><option value="singles">Ranked Singles</option><option value="doubles" disabled>Ranked Doubles · coming soon</option></select></label><div className="online-team-ready"><span>Eligible team</span><b>{teamName} · {teamCount}/6 Eleons</b></div>{queueState==="idle" && <button className="btn primary" onClick={joinQueue} disabled={busy}><Swords size={16}/> Find match</button>}{queueState==="queued" && <button className="btn secondary" onClick={cancelQueue} disabled={busy}><RefreshCw size={16}/> Searching · Cancel</button>}{rankedMatch && <div className="online-match-found"><CheckCircle2/><div><b>{rankedMatch.status === "completed" ? "Match complete" : rankedMatch.battle_state ? "Opponent found" : "Opponent found · preparing arena"}</b><span>Match {String(rankedMatch.id).slice(0,8).toUpperCase()} · {String(rankedMatch.format || format).toUpperCase()}</span></div><span className={"status-pill " + (rankedMatch.status === "completed" ? "success" : "warning")}>{rankedMatch.status?.toUpperCase()}</span></div>}</div>{tab==="ranked" && rankedMatch?.status==="ready" && !rankedMatch?.battle_state && <div className="panel ranked-lead-panel"><div><span className="eyebrow">TEAM PREVIEW</span><h3>Choose your lead Eleon</h3><p>Both players must lock in a lead before the Ranked battle begins.</p></div><div className="ranked-lead-columns">{[{id:rankedMatch.player_one,name:rankedMatch.playerOneProfile?.username||"Player 1",team:rankedMatch.team_one||[],lead:rankedMatch.lead_one},{id:rankedMatch.player_two,name:rankedMatch.playerTwoProfile?.username||"Player 2",team:rankedMatch.team_two||[],lead:rankedMatch.lead_two}].map((side,sideIndex)=>{const mine=side.id===session.user.id;return <div className="online-lead-team" key={side.id}><div className="online-lead-team-title"><b>{side.name}</b><span>{mine?"YOUR TEAM":"OPPONENT"}</span></div>{side.team.map((slot,index)=>{const eleon=slot.eleon||slot;const isLead=side.lead===index||(mine&&side.lead==null&&selectedLeadIndex===index);return <button type="button" key={(eleon.id||eleon.name||"eleon")+index} className={"online-lead-member"+(isLead?" selected":"")} disabled={!mine||side.lead!=null||busy} onClick={()=>setSelectedLeadIndex(index)}>{eleon.sprite&&<img src={eleon.sprite} alt=""/>}<span><b>{eleon.name||"Unknown Eleon"}</b><small>{(eleon.types||[]).join(" / ")}</small></span>{isLead&&<em>{side.lead!=null?"LOCKED":"LEAD"}</em>}</button>})}</div>})}</div>{(()=>{const myLead=rankedMatch.player_one===session.user.id?rankedMatch.lead_one:rankedMatch.lead_two;return <div className="ranked-lead-actions">{myLead==null?<button className="btn primary" onClick={saveRankedLead} disabled={busy}>Lock in lead</button>:<span className="status-pill success">YOUR LEAD LOCKED</span>}<small>{rankedMatch.lead_one!=null&&rankedMatch.lead_two!=null?"Both leads selected · preparing battle":"Waiting for both players to lock in their leads."}</small></div>})()}</div>}<div className="online-ranked-note"><ShieldCheck size={16}/> Ranked validates submitted moves and switches, prevents duplicate turn submissions, and records ELO when a battle reaches a valid terminal state.</div><CompetitiveSeasonPanel userId={session.user.id}/></div>}
     {tab === "ranked" && rankedRoom?.battle_state && <OnlineBattle room={rankedRoom} roomPlayers={rankedPlayers} userId={session.user.id} refreshRoom={refreshRankedMatch} onOpenDamageCalculator={onOpenDamageCalculator} mode="ranked" />}
     {(error || message) && <div className={error?"online-feedback error":"online-feedback"}>{error || message}</div>}
   </section>;

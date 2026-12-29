@@ -41,6 +41,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   const [profileName, setProfileName] = useState("");
   const [pendingConfirmation, setPendingConfirmation] = useState(false);
   const [confirmationEmail, setConfirmationEmail] = useState("");
+  const startingRankedMatch = useRef(null);
 
   const refreshSocial = useCallback(async (userId) => {
     const [{ data: profileData }, { data: friendRows }, { data: requestRows }, { data: inviteRows }] = await Promise.all([
@@ -124,19 +125,56 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     return () => { supabase.removeChannel(channel); };
   }, [room?.id, refreshRoom]);
 
+  const refreshRankedMatch = useCallback(async (matchId) => {
+    if (!matchId) return;
+    const { data, error: lookupError } = await supabase.from("es_ranked_matches").select("*").eq("id", matchId).maybeSingle();
+    if (lookupError || !data) return;
+    const ids = [data.player_one, data.player_two].filter(Boolean);
+    const { data: profiles } = await supabase.from("es_profiles").select("id,username").in("id", ids);
+    const players = profiles || [];
+    setRankedMatch({
+      ...data,
+      playerOneProfile: players.find(player => player.id === data.player_one),
+      playerTwoProfile: players.find(player => player.id === data.player_two)
+    });
+    setQueueState("matched");
+  }, []);
+
   useEffect(() => {
     if (!session?.user?.id || queueState !== "queued") return undefined;
     const uid = session.user.id;
+    const onMatch = payload => { setQueueState("matched"); refreshRankedMatch(payload.new.id); };
     const channel = supabase.channel("eleon-ranked-" + uid)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "es_ranked_matches", filter: "player_one=eq." + uid }, payload => { setRankedMatch(payload.new); setQueueState("matched"); })
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "es_ranked_matches", filter: "player_two=eq." + uid }, payload => { setRankedMatch(payload.new); setQueueState("matched"); })
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "es_ranked_matches", filter: "player_one=eq." + uid }, onMatch)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "es_ranked_matches", filter: "player_two=eq." + uid }, onMatch)
       .subscribe();
     const poll = window.setInterval(async () => {
-      const { data } = await supabase.from("es_ranked_matches").select("*").or("player_one.eq." + uid + ",player_two.eq." + uid).in("status", ["ready","active"]).order("created_at", { ascending: false }).limit(1).maybeSingle();
-      if (data) { setRankedMatch(data); setQueueState("matched"); }
+      const { data } = await supabase.from("es_ranked_matches").select("id").or("player_one.eq." + uid + ",player_two.eq." + uid).in("status", ["ready","active","completed"]).order("created_at", { ascending: false }).limit(1).maybeSingle();
+      if (data) { setQueueState("matched"); refreshRankedMatch(data.id); }
     }, 4000);
     return () => { window.clearInterval(poll); supabase.removeChannel(channel); };
-  }, [session?.user?.id, queueState]);
+  }, [session?.user?.id, queueState, refreshRankedMatch]);
+
+  useEffect(() => {
+    if (!rankedMatch?.id) return undefined;
+    const channel = supabase.channel("eleon-ranked-match-" + rankedMatch.id)
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "es_ranked_matches", filter: "id=eq." + rankedMatch.id }, () => refreshRankedMatch(rankedMatch.id))
+      .subscribe();
+    refreshRankedMatch(rankedMatch.id);
+    return () => { supabase.removeChannel(channel); };
+  }, [rankedMatch?.id, refreshRankedMatch]);
+
+  useEffect(() => {
+    if (!rankedMatch?.id || rankedMatch.status !== "ready" || rankedMatch.battle_state || rankedMatch.player_one !== session?.user?.id) return;
+    if (startingRankedMatch.current === rankedMatch.id) return;
+    startingRankedMatch.current = rankedMatch.id;
+    const initialBattle = createShowdownBattle(rankedMatch.team_one, rankedMatch.team_two, { isPvP: true });
+    supabase.rpc("es_start_ranked_match", { p_match_id: rankedMatch.id, p_battle_state: initialBattle })
+      .then(async ({ error: startError }) => {
+        if (startError) { setError(startError.message); startingRankedMatch.current = null; }
+        else await refreshRankedMatch(rankedMatch.id);
+      });
+  }, [rankedMatch?.id, rankedMatch?.status, rankedMatch?.battle_state, rankedMatch?.player_one, rankedMatch?.team_one, rankedMatch?.team_two, session?.user?.id, refreshRankedMatch]);
 
   async function handleAuth(event) {
     event.preventDefault(); setBusy(true); setError(""); setMessage("");
@@ -340,7 +378,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
       p_format: format, p_team: payload, p_rating: selectedRating || 1000
     });
     if (matchError) setError(matchError.message);
-    else if (data?.length) { setRankedMatch({ id: data[0].match_id, player_two: session.user.id, opponent_id: data[0].opponent_id, status: "ready" }); setQueueState("matched"); }
+    else if (data?.length) { setQueueState("matched"); await refreshRankedMatch(data[0].match_id); }
     else { setQueueState("queued"); setMessage("Searching for an opponent. Keep this page open."); }
     setBusy(false);
   }
@@ -355,6 +393,15 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   const roomIsHost = room?.host_id === session?.user?.id;
   const mySeat = roomPlayers.find(player => player.user_id === session?.user?.id);
   const roomReady = roomPlayers.length === 2 && roomPlayers.every(player => player.ready);
+  const rankedRoom = rankedMatch ? {
+    id: rankedMatch.id, host_id: rankedMatch.player_one, status: rankedMatch.status,
+    battle_state: rankedMatch.battle_state, current_turn: rankedMatch.current_turn,
+    pending_actions: rankedMatch.pending_actions || {}, updated_at: rankedMatch.updated_at
+  } : null;
+  const rankedPlayers = rankedMatch ? [
+    { user_id: rankedMatch.player_one, seat: 1, team: rankedMatch.team_one || [], profile: rankedMatch.playerOneProfile },
+    { user_id: rankedMatch.player_two, seat: 2, team: rankedMatch.team_two || [], profile: rankedMatch.playerTwoProfile }
+  ] : [];
 
   if (!session) return <section className="page online-page">
     <div className="page-title"><div><span className="eyebrow">CONNECT TO THE ARENA</span><h1>Online Play</h1><p>Create an account to play ranked matches and challenge friends.</p></div><span className="status-pill warning">ACCOUNT REQUIRED</span></div>
@@ -395,19 +442,21 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
       </div>
     </div>}
     {room?.battle_state && <OnlineBattle room={room} roomPlayers={roomPlayers} userId={session.user.id} refreshRoom={refreshRoom} onOpenDamageCalculator={onOpenDamageCalculator}/>}
-    {tab==="ranked" && <div className="panel online-ranked-panel"><div className="online-ranked-copy"><div className="online-icon"><Trophy/></div><div><span className="eyebrow">COMPETITIVE LADDER</span><h2>Find your next opponent.</h2><p>Ranked matchmaking pairs players in the same format, prioritizing close ratings. Your team and rating are saved with the match.</p></div></div><div className="online-ranked-controls"><label>QUEUE FORMAT<select value={format} onChange={e=>setFormat(e.target.value)}><option value="singles">Ranked Singles</option><option value="doubles" disabled>Ranked Doubles · coming soon</option></select></label><div className="online-team-ready"><span>Eligible team</span><b>{teamName} · {teamCount}/6 Eleons</b></div>{queueState==="idle" && <button className="btn primary" onClick={joinQueue} disabled={busy}><Swords size={16}/> Find match</button>}{queueState==="queued" && <button className="btn secondary" onClick={cancelQueue}><RefreshCw size={16}/> Searching · Cancel</button>}{rankedMatch && <div className="online-match-found"><CheckCircle2/><div><b>Opponent found</b><span>Match {String(rankedMatch.id).slice(0,8).toUpperCase()} · {format.toUpperCase()}</span></div><span className="status-pill warning">READY</span></div>}</div><div className="online-ranked-note"><ShieldCheck size={16}/> Ranked currently pairs accounts and records the match shell. Turn-by-turn server-authoritative battle resolution and rating updates are being integrated separately; no rating is changed until a verified result is recorded.</div></div>}
+    {tab==="ranked" && <div className="panel online-ranked-panel"><div className="online-ranked-copy"><div className="online-icon"><Trophy/></div><div><span className="eyebrow">COMPETITIVE LADDER</span><h2>Find your next opponent.</h2><p>Ranked matchmaking pairs players in the same format, prioritizing close ratings. Your team and rating are saved with the match.</p></div></div><div className="online-ranked-controls"><label>QUEUE FORMAT<select value={format} onChange={e=>setFormat(e.target.value)}><option value="singles">Ranked Singles</option><option value="doubles" disabled>Ranked Doubles · coming soon</option></select></label><div className="online-team-ready"><span>Eligible team</span><b>{teamName} · {teamCount}/6 Eleons</b></div>{queueState==="idle" && <button className="btn primary" onClick={joinQueue} disabled={busy}><Swords size={16}/> Find match</button>}{queueState==="queued" && <button className="btn secondary" onClick={cancelQueue}><RefreshCw size={16}/> Searching · Cancel</button>}{rankedMatch && <div className="online-match-found"><CheckCircle2/><div><b>{rankedMatch.status === "completed" ? "Match complete" : rankedMatch.battle_state ? "Opponent found" : "Opponent found · preparing arena"}</b><span>Match {String(rankedMatch.id).slice(0,8).toUpperCase()} · {String(rankedMatch.format || format).toUpperCase()}</span></div><span className={"status-pill " + (rankedMatch.status === "completed" ? "success" : "warning")}>{rankedMatch.status?.toUpperCase()}</span></div>}</div><div className="online-ranked-note"><ShieldCheck size={16}/> Ranked currently pairs accounts and records the match shell. Turn-by-turn server-authoritative battle resolution and rating updates are being integrated separately; no rating is changed until a verified result is recorded.</div></div>}
+    {tab === "ranked" && rankedRoom?.battle_state && <OnlineBattle room={rankedRoom} roomPlayers={rankedPlayers} userId={session.user.id} refreshRoom={refreshRankedMatch} onOpenDamageCalculator={onOpenDamageCalculator} mode="ranked" />}
     {(error || message) && <div className={error?"online-feedback error":"online-feedback"}>{error || message}</div>}
   </section>;
 }
 
-function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalculator }) {
+function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalculator, mode = "friendly" }) {
   const [actionBusy,setActionBusy]=useState(false), [battleError,setBattleError]=useState(""), [menuTab,setMenuTab]=useState("fight");
-  const resolvingTurn=useRef(null), closingRoom=useRef(false), [closeSeconds,setCloseSeconds]=useState(20), battle=room.battle_state, players=[...roomPlayers].sort((a,b)=>a.seat-b.seat);
+  const isRanked = mode === "ranked";
+  const resolvingTurn=useRef(null), closingRoom=useRef(false), previousBattle=useRef(null), [closeSeconds,setCloseSeconds]=useState(20), [battleAnimation,setBattleAnimation]=useState(""), [battleActionLabel,setBattleActionLabel]=useState(""), [battleMoveCallout,setBattleMoveCallout]=useState(null), [fieldCueKey,setFieldCueKey]=useState(0), battle=room.battle_state, players=[...roomPlayers].sort((a,b)=>a.seat-b.seat);
   const me=players.find(p=>p.user_id===userId), mySide=me?.seat===1?"left":"right", enemySide=mySide==="left"?"right":"left";
   const own=battle?.[mySide], enemy=battle?.[enemySide], active=own?getActiveMember(own):null, opposing=enemy?getActiveMember(enemy):null;
   const submitted=Boolean(room.pending_actions?.[userId]), submittedCount=Object.keys(room.pending_actions||{}).length, isHost=room.host_id===userId;
   useEffect(()=>{
-    if(room.status!=="completed") { closingRoom.current=false; setCloseSeconds(20); return undefined; }
+    if(isRanked || room.status!=="completed") { closingRoom.current=false; setCloseSeconds(20); return undefined; }
     const completedAt=Date.parse(room.updated_at || new Date().toISOString());
     const tick=async()=>{
       const remaining=Math.max(0,20-Math.floor((Date.now()-completedAt)/1000));
@@ -422,44 +471,108 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
     tick();
     const timer=window.setInterval(tick,250);
     return()=>window.clearInterval(timer);
-  },[room.id,room.status,room.updated_at,refreshRoom]);
+  },[room.id,room.status,room.updated_at,refreshRoom,isRanked]);
   useEffect(()=>{
     if(!isHost||room.status!=="active"||!battle||players.length!==2||submittedCount!==2)return;
     const turn=Number(room.current_turn||battle.turn||1); if(resolvingTurn.current===turn)return; resolvingTurn.current=turn;
     const left=room.pending_actions?.[players[0].user_id], right=room.pending_actions?.[players[1].user_id];
     if(!left||!right){resolvingTurn.current=null;return;}
     const next=resolveShowdownPvPTurn(battle,left,right); let alive=true;
-    (async()=>{const {error}=await supabase.rpc("es_advance_room_battle",{p_room_id:room.id,p_turn:turn,p_battle_state:next,p_finished:Boolean(next.finished)});
+    (async()=>{const {error}=await supabase.rpc(isRanked ? "es_advance_ranked_match" : "es_advance_room_battle", isRanked
+      ? {p_match_id:room.id,p_turn:turn,p_battle_state:next,p_finished:Boolean(next.finished)}
+      : {p_room_id:room.id,p_turn:turn,p_battle_state:next,p_finished:Boolean(next.finished)});
       if(!alive)return; if(error){if(!String(error.message||"").toLowerCase().includes("already been resolved"))setBattleError(error.message);}
       else{setBattleError("");setMenuTab("fight");await refreshRoom(room.id);} resolvingTurn.current=null;})();
     return()=>{alive=false;};
-  },[isHost,room.id,room.status,room.current_turn,room.pending_actions,room.battle_state,submittedCount,players.length,players[0]?.user_id,players[1]?.user_id,refreshRoom]);
+  },[isHost,isRanked,room.id,room.status,room.current_turn,room.pending_actions,room.battle_state,submittedCount,players.length,players[0]?.user_id,players[1]?.user_id,refreshRoom]);
   async function submitAction(action){
     if(submitted||actionBusy||room.status!=="active")return;setActionBusy(true);setBattleError("");
-    const {error}=await supabase.rpc("es_submit_room_action",{p_room_id:room.id,p_turn:Number(room.current_turn||battle.turn||1),p_action:action});
+    const {error}=await supabase.rpc(isRanked ? "es_submit_ranked_action" : "es_submit_room_action", isRanked
+      ? {p_match_id:room.id,p_turn:Number(room.current_turn||battle.turn||1),p_action:action}
+      : {p_room_id:room.id,p_turn:Number(room.current_turn||battle.turn||1),p_action:action});
     if(error)setBattleError(error.message);else await refreshRoom(room.id);setActionBusy(false);
   }
+  useEffect(() => {
+    if (!battle) return undefined;
+    const previous = previousBattle.current;
+    if (!previous || previous.roomId !== room.id) {
+      previousBattle.current = { roomId: room.id, state: battle };
+      return undefined;
+    }
+    const oldState = previous.state;
+    const newLines = (battle.log || []).slice((oldState.log || []).length);
+    previousBattle.current = { roomId: room.id, state: battle };
+    if (!newLines.length) return undefined;
+    let cancelled = false;
+    const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
+    const animate = async () => {
+      for (const line of newLines) {
+        if (cancelled) return;
+        if (line.includes(" used ")) {
+          const actorName = line.split(" used ")[0];
+          const actorSide = own.team.some(member => member.name === actorName || member.eleon?.name === actorName) ? "player" : "opponent";
+          const moveName = line.slice(line.indexOf(" used ") + 6).split(/[!,]/)[0].trim();
+          const oldTargetSide = actorSide === "player" ? enemySide : mySide;
+          const beforeTarget = oldState[oldTargetSide]?.team?.[oldState[oldTargetSide]?.activeIndex];
+          const afterTarget = battle[oldTargetSide]?.team?.find(member => member.name === beforeTarget?.name) || battle[oldTargetSide]?.team?.[battle[oldTargetSide]?.activeIndex];
+          const damage = Math.max(0, (beforeTarget?.hp || 0) - (afterTarget?.hp || 0));
+          const damagePercent = beforeTarget?.maxHp ? damage / beforeTarget.maxHp * 100 : 0;
+          setBattleActionLabel("");
+          setBattleMoveCallout({ side: actorSide, text: moveName });
+          setBattleAnimation(actorSide === "player" ? "player-attack" : "opponent-attack");
+          await wait(760);
+          if (cancelled) return;
+          setBattleMoveCallout({ side: actorSide, text: damage > 0 ? moveName + " · " + damagePercent.toFixed(1) + "% damage" : moveName + " · No HP damage" });
+          await wait(520);
+        } else if (line.includes("was knocked out") || line.includes("fainted")) {
+          setBattleActionLabel(line);
+          setBattleAnimation("enemy-faint");
+          await wait(520);
+        } else if (line.includes("sent out") || line.includes("Go,")) {
+          setBattleMoveCallout(null);
+          setBattleActionLabel(line);
+          setBattleAnimation("enemy-switch-in");
+          await wait(520);
+        } else {
+          setBattleActionLabel(line);
+          await wait(300);
+        }
+      }
+      if (!cancelled) {
+        setBattleAnimation("");
+        setBattleActionLabel("");
+        setBattleMoveCallout(null);
+      }
+    };
+    animate();
+    return () => { cancelled = true; };
+  }, [room.id, battle?.turn, battle?.log?.length]);
+
+  useEffect(() => {
+    if (!battle?.field) return;
+    setFieldCueKey(key => key + 1);
+  }, [battle?.field?.terrain, battle?.field?.turns]);
+
   if(!battle||!active||!opposing)return <div className="panel showdown-command"><p>Preparing the shared battle…</p></div>;
   const hp=m=>Math.max(0,m.hp/Math.max(1,m.maxHp)*100), ownBench=own.team.map((m,index)=>({...m,index})).filter(m=>m.index!==own.activeIndex);
   const enemyTeam=enemy.team||[], ownHazards=battle.hazards?.[mySide]||{}, enemyHazards=battle.hazards?.[enemySide]||{}, waiting=submitted||actionBusy;
   const hazard=h=><>{(Number(h.caltrops)||0)>0&&<span className="battle-card-hazard caltrops-counter">✣ Caltrops <b>{h.caltrops}×</b></span>}{h.tripwire&&<span className="battle-card-hazard">⌁ Tripwire</span>}{h.poisonShards&&<span className="battle-card-hazard poison-counter">◆ Poison Shards</span>}</>;
   const opponentName=players.find(p=>p.user_id!==userId)?.profile?.username||"OPPONENT";
-  const sideCard=(member,isEnemy,hazards)=><div className={"showdown-active-card"+(isEnemy?" enemy-information-hover":"")}><div className="showdown-card-top"><b>{member.name}</b><span>{isEnemy?opponentName:"YOUR ACTIVE ELEON"}</span></div><div className="showdown-hp-track"><i className={hp(member)<=20?"low":""} style={{width:hp(member)+"%"}}/></div><div className="showdown-hp-text">{member.hp} / {member.maxHp} HP · {hp(member).toFixed(1)}%</div><div className="battle-card-hazards">{hazard(hazards)}</div><div className="battle-stage-line">{member.passive&&<span className="passive-chip">ABILITY · {member.passive}</span>}{Object.entries(member.stages||{}).filter(([,v])=>v!==0).map(([key,value])=><span key={key}>{key.replace("magic","M. ")} {value>0?"+":""}{value}</span>)}{member.status&&<span className={"battle-status status-"+member.status.toLowerCase()}>{member.status.toUpperCase()}</span>}</div><div className="showdown-types">{(member.eleon.types||[]).map(type=><span className={"type-chip type-"+type.toLowerCase()} key={type}>{type}</span>)}</div></div>;
+  const sideCard=(member,isEnemy,hazards)=><div className={"showdown-active-card"+(isEnemy?" enemy-information-hover":"")}><div className="showdown-card-top"><b>{member.name}</b><span>{isEnemy?opponentName:"YOUR ACTIVE ELEON"}</span></div><div className="showdown-hp-track"><i className={hp(member)<=20?"low":""} style={{width:hp(member)+"%"}}/></div><div className="showdown-hp-text">{member.hp} / {member.maxHp} HP · {hp(member).toFixed(1)}%</div><div className="battle-card-hazards">{hazard(hazards)}</div><div className="battle-stage-line"><span className={"passive-chip"+(isEnemy?" enemy-passive-hover":"")} title={"Ability: "+(member.passive||"Unknown")+" — "+(member.passiveDescription||"No description recorded.")}>{member.passive?"ABILITY · "+member.passive:"ABILITY · UNKNOWN"}</span>{Object.entries(member.stages||{}).filter(([,v])=>v!==0).map(([key,value])=><span key={key}>{key.replace("magic","M. ")} {value>0?"+":""}{value}</span>)}{member.status&&<span className={"battle-status status-"+member.status.toLowerCase()}>{member.status.toUpperCase()}</span>}{member.heldItem&&<span className="battle-item">ITEM: {member.heldItem}</span>}{member.tauntTurns>0&&<span className="battle-status status-taunt">TAUNT {member.tauntTurns}</span>}</div><div className="showdown-types">{(member.eleon.types||[]).map(type=><span className={"type-chip type-"+type.toLowerCase()} key={type}>{type}</span>)}</div></div>;
   return <div className="online-battle showdown-online-battle">
-    <div className="showdown-field arena-abyss"><div className="battlefield-label"><b>Online Arena</b>{battle.field?.terrain&&<span className="battlefield-condition-pill"><i aria-hidden="true"/> {battle.field.terrain}{battle.field.turns>0?" · "+battle.field.turns+" TURNS":" · ACTIVE"}</span>}</div><div className="arena-atmosphere atmosphere-abyss" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/></div>
-      <div className="showdown-side enemy-side">{sideCard(opposing,true,enemyHazards)}<div className="showdown-sprite enemy-sprite">{opposing.eleon.sprite?<img src={opposing.eleon.sprite} alt={opposing.name}/>:"?"}</div></div>
-      <div className="showdown-side player-side"><div className="showdown-sprite player-sprite">{active.eleon.sprite?<img src={active.eleon.sprite} alt={active.name}/>:"?"}</div>{sideCard(active,false,ownHazards)}</div>
+    <div className={"showdown-field arena-abyss "+(battleAnimation ? "battle-impact-active battle-animation-"+battleAnimation : "")}><div className="battlefield-label"><b>{isRanked ? "Ranked Arena" : "Friendly Arena"}</b>{battle.field?.terrain&&<span key={fieldCueKey} className="battlefield-condition-pill"><i aria-hidden="true"/> {battle.field.terrain}{battle.field.turns>0?" · "+battle.field.turns+" TURNS":" · ACTIVE"}</span>}</div>{battleActionLabel&&<div className="battle-action-banner" key={battleActionLabel}>{battleActionLabel}</div>}<div className="arena-atmosphere atmosphere-abyss" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/></div>
+      <div className="showdown-side enemy-side">{battleMoveCallout?.side==="opponent"&&<div className="battle-move-callout" key={battleMoveCallout.text}>{battleMoveCallout.text}</div>}{sideCard(opposing,true,enemyHazards)}<div className={"showdown-sprite enemy-sprite "+(battleAnimation==="player-attack"?"battle-hit":battleAnimation==="opponent-attack"?"battle-attack":battleAnimation==="enemy-faint"?"battle-faint":battleAnimation==="enemy-switch-in"?"battle-switch-in":"")}>{opposing.eleon.sprite?<img src={opposing.eleon.sprite} alt={opposing.name}/>:"?"}</div></div>
+      <div className="showdown-side player-side">{battleMoveCallout?.side==="player"&&<div className="battle-move-callout" key={battleMoveCallout.text}>{battleMoveCallout.text}</div>}<div className={"showdown-sprite player-sprite "+(battleAnimation==="player-attack"?"battle-attack":battleAnimation==="opponent-attack"?"battle-hit":battleAnimation==="player-switch-in"?"battle-switch-in":"")}>{active.eleon.sprite?<img src={active.eleon.sprite} alt={active.name}/>:"?"}</div>{sideCard(active,false,ownHazards)}</div>
     </div>
     <div className="battle-field-status"><span>FIELD CONDITION</span><b>{battle.field?.terrain??"Neutral"}</b>{battle.field?.turns>0&&<small>{battle.field.turns} turns remaining</small>}</div>
     <div className="showdown-team-strip"><div><small>YOUR TEAM · TAP TO SWITCH</small>{own.team.map((m,i)=><button type="button" className={"team-chip team-chip-button "+(m.hp<=0?"fainted":i===own.activeIndex?"active":"")} key={m.eleon.id||m.name+i} disabled={waiting||m.hp<=0||i===own.activeIndex||battle.finished} aria-label={"Switch to "+(m.eleon.name||m.name)} title={m.hp<=0?"Fainted":i===own.activeIndex?"Currently active":"Tap to switch to "+(m.eleon.name||m.name)} onClick={()=>submitAction({type:"switch",index:i})}><span className="team-chip-art">{m.eleon.sprite?<img src={m.eleon.sprite} alt=""/>:"?"}</span><span className="team-chip-name">{m.eleon.name||m.name}</span><i><b style={{width:hp(m)+"%"}}/></i></button>)}</div></div>
-    <div className="opponent-team-strip"><small>OPPONENT TEAM</small>{enemyTeam.map((m,i)=><div className={"team-chip "+(m.hp<=0?"fainted":i===enemy.activeIndex?"active":"")} key={m.eleon.id||m.name+i}><span className="team-chip-art">{m.eleon.sprite?<img src={m.eleon.sprite} alt=""/>:"?"}</span><span className="team-chip-name">{m.eleon.name||m.name}</span><i><b style={{width:hp(m)+"%"}}/></i></div>)}</div>
-    <div className="online-damage-calc-row"><button type="button" className="btn secondary opponent-damage-calc" onClick={()=>onOpenDamageCalculator?.(battle,mySide)} disabled={!onOpenDamageCalculator}><Calculator size={15}/> Damage Calculator</button><small>Uses your active Eleon, revealed matchup, current HP, stages, abilities and terrain.</small></div>
+    <div className="opponent-team-strip"><small>OPPONENT TEAM</small>{enemyTeam.map((m,i)=><div className={"team-chip "+(m.hp<=0?"fainted":i===enemy.activeIndex?"active":"")} key={m.eleon.id||m.name+i}><span className="team-chip-art">{m.eleon.sprite?<img src={m.eleon.sprite} alt=""/>:"?"}</span><span className="team-chip-name">{m.eleon.name||m.name}</span><i><b style={{width:hp(m)+"%"}}/></i></div>)}<button type="button" className="btn secondary opponent-damage-calc" onClick={()=>onOpenDamageCalculator?.(battle,mySide)} disabled={!onOpenDamageCalculator}><Calculator size={15}/> Damage Calculator</button></div>
     <div className="showdown-command panel"><div className="showdown-command-head"><div><span className="eyebrow">TURN {battle.turn}</span><h3>{battle.finished?"Battle over":battle.needsSwitch?"Choose a replacement!":"What will "+active.name+" do?"}</h3></div><span className="command-hint">{battle.finished?"Match complete":battle.needsSwitch?"Your active Eleon fainted":submitted?"Action submitted · waiting for opponent":submittedCount?"Opponent has submitted":"Choose one action this turn"}</span></div>
-      {!battle.finished&&!battle.needsSwitch&&<div className="battle-menu-tabs"><button className="selected" type="button">FIGHT</button><span className="command-hint">Tap an Eleon in your team below to switch</span></div>}
+      {!battle.finished&&!battle.needsSwitch&&<><div className="turn-clock-track online-turn-status"><i className={submitted?"urgent":""} style={{width:submitted?"100%":submittedCount?"50%":"0%"}}/></div><div className="battle-menu-tabs"><button className="selected" type="button">FIGHT</button><span className="command-hint">Tap an Eleon in your team below to switch</span></div></>}
       {!battle.finished&&!battle.needsSwitch&&menuTab==="fight"&&<div className="showdown-moves">{active.moves.map((m,i)=><button key={m.name+i} data-type={(m.type||"Basic").toLowerCase().replace(/[^a-z0-9]+/g,"-")} className="showdown-move" title={m.effect||m.name} disabled={waiting||m.pp<=0} onClick={()=>submitAction({type:"move",move:m.name})}><b>{m.name}</b><span>{m.type} · {m.category}</span><small>{m.category==="status"?"STATUS":"POWER "+(m.power??"—")} · ACC {m.accuracy??"—"} · PP {m.pp}/{m.maxPp}</small>{m.effect&&<em className="move-effect-preview">{m.effect}</em>}</button>)}</div>}
       
       {battle.needsSwitch&&!battle.finished&&<div className="forced-switch-list">{ownBench.filter(m=>m.hp>0).map(m=><button key={m.index} className="btn secondary forced-switch-card" disabled={waiting} onClick={()=>submitAction({type:"switch",index:m.index})}><span className="forced-switch-art">{m.eleon.sprite?<img src={m.eleon.sprite} alt=""/>:"?"}</span><span className="forced-switch-info"><b>Send out {m.name}</b><small>{m.hp} / {m.maxHp} HP</small><i><em style={{width:hp(m)+"%"}}/></i><small>{(m.eleon.types||[]).join(" / ")}</small></span></button>)}</div>}
-      {battle.finished&&<div className="online-battle-result"><b>{own.team.some(m=>m.hp>0)?"Victory!":"Defeat"}</b><span>Room closes in {closeSeconds}s</span></div>}
+      {battle.finished&&<div className="online-battle-result"><b>{own.team.some(m=>m.hp>0)?"Victory!":"Defeat"}</b><span>{isRanked ? "Ranked match complete" : "Room closes in "+closeSeconds+"s"}</span></div>}
       {submitted&&!battle.finished&&<div className="notice">Your action is locked in. The turn resolves when your opponent submits.</div>}{battleError&&<div className="online-feedback error">{battleError}</div>}
     </div>
     <div className="panel battle-log"><div className="panel-title battle-log-heading"><span>BATTLE LOG</span><span className="battle-log-actions"><small>LIVE · TURN {battle.turn}</small></span></div><div className="battle-log-scroll">{(battle.log||[]).slice(-12).map((line,i)=><p key={i} className={i===Math.min(11,(battle.log||[]).length-1)?"latest":""}>{line}</p>)}</div></div>

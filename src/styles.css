@@ -4239,3 +4239,23 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
     font-size:8px!important;
   }
 }
+
+
+/* Team share dialog: readable text and stable sizing on desktop and mobile. */
+.modal-backdrop:has(.team-export-modal){z-index:1100;padding:clamp(12px,3vw,32px);overflow-y:auto;overscroll-behavior:contain}
+.team-export-modal{width:min(760px,100%);max-height:min(88dvh,820px);overflow-y:auto;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.team-export-modal .modal-head{margin:0;align-items:center}
+.team-export-modal .modal-head h2{font-size:clamp(30px,4vw,38px)}
+.team-export-modal>.muted{font-size:13px;line-height:1.65;letter-spacing:0;margin:0;color:#aab3c6}
+.team-export-text{display:block;width:100%;min-height:260px;max-height:48dvh;resize:vertical;padding:16px;border:1px solid #414963;border-radius:9px;background:#090e18;color:#f0edff;font:500 15px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0;white-space:pre;overflow:auto;tab-size:2;outline:none}
+.team-export-text:focus{border-color:#a78aff;box-shadow:0 0 0 3px #a78aff26}
+.team-export-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.team-export-actions .btn{min-height:42px;font-size:13px}
+.team-export-modal .team-import-message{font-size:12px;line-height:1.5}
+@media(max-width:600px){
+ .modal-backdrop:has(.team-export-modal){padding:10px;align-items:center}
+ .team-export-modal{width:100%;max-height:calc(100dvh - 20px);padding:18px;gap:12px}
+ .team-export-text{min-height:220px;max-height:45dvh;font-size:14px;padding:12px}
+ .team-export-actions{display:grid;grid-template-columns:1fr 1fr}
+ .team-export-actions .btn:first-child{grid-column:1/-1}
+}

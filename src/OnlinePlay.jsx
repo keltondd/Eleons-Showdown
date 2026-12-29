@@ -525,32 +525,47 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   },[room.id,room.status,room.updated_at,refreshRoom,isRanked]);
   useEffect(()=>{
     if(room.status!=="active"||!battle||players.length!==2||submittedCount!==2)return;
-    const turn=Number(room.current_turn||battle.turn||1); if(resolvingTurn.current===turn)return; resolvingTurn.current=turn;
+    const turn=Number(room.current_turn||battle.turn||1);
+    if(resolvingTurn.current===turn)return;
+    resolvingTurn.current=turn;
     const left=room.pending_actions?.[players[0].user_id], right=room.pending_actions?.[players[1].user_id];
     if(!left||!right){resolvingTurn.current=null;return;}
     // The server owns turn resolution; clients only submit legal actions.
     let alive=true;
     (async()=>{
-      const {data,error}=await supabase.functions.invoke("resolve-pvp-turn",{
-        body:{battleId:room.id,mode:isRanked?"ranked":"friendly"}
-      });
-      if(!alive)return;
-      if(error){setBattleError(error.message||"The battle server could not resolve this turn.");}
-      else if(data?.status==="resolved"||data?.status==="already_resolved"){
-        setBattleError("");setMenuTab("fight");await refreshRoom(room.id);
-      } else if(data?.status==="waiting"){
+      try{
+        const {data,error}=await supabase.functions.invoke("resolve-pvp-turn",{
+          body:{battleId:room.id,mode:isRanked?"ranked":"friendly"}
+        });
+        if(error)throw error;
+        if(data?.status==="resolved"||data?.status==="already_resolved"){
+          if(alive){setBattleError("");setMenuTab("fight");}
+        }else if(data?.status!=="waiting"){
+          throw new Error(data?.message||"The battle server returned an unexpected response.");
+        }
         await refreshRoom(room.id);
+      }catch(error){
+        if(alive)setBattleError(error?.message||"The battle server could not resolve this turn. Refresh to retry.");
+      }finally{
+        if(resolvingTurn.current===turn)resolvingTurn.current=null;
       }
-      resolvingTurn.current=null;
     })();
     return()=>{alive=false;};
   },[isRanked,room.id,room.status,room.current_turn,room.pending_actions,room.battle_state,submittedCount,players.length,players[0]?.user_id,players[1]?.user_id,refreshRoom]);
   async function submitAction(action){
-    if(submitted||actionBusy||room.status!=="active")return;setActionBusy(true);setBattleError("");
-    const {error}=await supabase.rpc(isRanked ? "es_submit_ranked_action" : "es_submit_room_action", isRanked
-      ? {p_match_id:room.id,p_turn:Number(room.current_turn||battle.turn||1),p_action:action}
-      : {p_room_id:room.id,p_turn:Number(room.current_turn||battle.turn||1),p_action:action});
-    if(error)setBattleError(error.message);else await refreshRoom(room.id);setActionBusy(false);
+    if(submitted||actionBusy||room.status!=="active")return;
+    setActionBusy(true);setBattleError("");
+    try{
+      const {error}=await supabase.rpc(isRanked ? "es_submit_ranked_action" : "es_submit_room_action", isRanked
+        ? {p_match_id:room.id,p_turn:Number(room.current_turn||battle.turn||1),p_action:action}
+        : {p_room_id:room.id,p_turn:Number(room.current_turn||battle.turn||1),p_action:action});
+      if(error)throw error;
+      await refreshRoom(room.id);
+    }catch(error){
+      setBattleError(error?.message||"Your action could not be submitted. Please try again.");
+    }finally{
+      setActionBusy(false);
+    }
   }
   useEffect(() => {
     if (!battle || !own || !enemy) return undefined;

@@ -1199,14 +1199,14 @@ function useMove(state, actorSide, move, level, roll, rng) {
       continue;
     }
     if (/does not faint the target|leaving it with at least 1 HP/i.test(move.effect ?? "")) hitDamage = Math.min(hitDamage, Math.max(0, target.hp - 1));
-    if (targetPassive === "Last Stand" && target.hp === target.maxHp && hitDamage >= target.hp) {
-      target.hp = 1;
-      state.log.push(target.name + "'s Last Stand kept it standing at 1 HP!");
-    } else target.hp = Math.max(0, target.hp - hitDamage);
     if (target.hardShellTurns > 0 && target.hp - hitDamage <= 0) {
       hitDamage = Math.max(0, target.hp - 1);
       state.log.push(target.name + "'s Hard Shell kept it standing!");
     }
+    if (targetPassive === "Last Stand" && target.hp === target.maxHp && hitDamage >= target.hp) {
+      target.hp = 1;
+      state.log.push(target.name + "'s Last Stand kept it standing at 1 HP!");
+    } else target.hp = Math.max(0, target.hp - hitDamage);
     finalDamage += hitDamage;
     target.lastDamagedTurn = state.turn;
     if (multiHit) state.log.push("Hit " + hit + " dealt " + hitDamage + " damage!");

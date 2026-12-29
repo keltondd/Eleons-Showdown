@@ -56,7 +56,7 @@ export default function BattleArena({
   if (!player || !enemy) return <div className="showdown-field arena-abyss">Preparing the battle arena…</div>;
   const playerSpriteClass = getBattleSpriteClass(battleAnimation, "player");
   const enemySpriteClass = getBattleSpriteClass(battleAnimation, "opponent");
-  return <div className={`showdown-field arena-${battlefieldId} ${battleAnimation ? "battle-impact-active battle-animation-" + battleAnimation : ""}`}>
+  return <div className={`showdown-field battle-arena-shared arena-${battlefieldId} ${battleAnimation ? "battle-impact-active battle-animation-" + battleAnimation : ""}`}>
     <div className="battlefield-label"><b>{battlefieldName}</b></div>
     {battle.field?.terrain && <div className="battlefield-field-effect" key={fieldCueKey}><span>FIELD EFFECT</span><b>{battle.field.terrain}</b>{battle.field.turns > 0 && <small>{battle.field.turns} TURNS LEFT</small>}</div>}
     {battleActionLabel && <div className="battle-action-banner" key={battleActionLabel}>{battleActionLabel}</div>}

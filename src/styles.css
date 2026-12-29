@@ -4206,3 +4206,36 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
   .online-battle.showdown-online-battle .showdown-move span,
   .online-battle.showdown-online-battle .showdown-move small {font-size:8px!important}
 }
+
+
+/* Cross-format move sizing: override the older compact desktop rule so the final readability pass wins in every live battle mode. */
+@media (min-width:901px) {
+  .page:has(>.showdown-field)>.showdown-command .showdown-move b,
+  .online-battle.showdown-online-battle>.showdown-command .showdown-move b {
+    font-size:13px!important;
+  }
+  .page:has(>.showdown-field)>.showdown-command .showdown-move span,
+  .page:has(>.showdown-field)>.showdown-command .showdown-move small,
+  .online-battle.showdown-online-battle>.showdown-command .showdown-move span,
+  .online-battle.showdown-online-battle>.showdown-command .showdown-move small {
+    font-size:9px!important;
+  }
+}
+@media (max-width:900px) and (min-width:521px) {
+  .page:has(>.showdown-field)>.showdown-command .showdown-move b,
+  .online-battle.showdown-online-battle>.showdown-command .showdown-move b {
+    font-size:12px!important;
+  }
+}
+@media (max-width:520px) {
+  .page:has(>.showdown-field)>.showdown-command .showdown-move b,
+  .online-battle.showdown-online-battle>.showdown-command .showdown-move b {
+    font-size:11px!important;
+  }
+  .page:has(>.showdown-field)>.showdown-command .showdown-move span,
+  .page:has(>.showdown-field)>.showdown-command .showdown-move small,
+  .online-battle.showdown-online-battle>.showdown-command .showdown-move span,
+  .online-battle.showdown-online-battle>.showdown-command .showdown-move small {
+    font-size:8px!important;
+  }
+}

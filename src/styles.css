@@ -3378,3 +3378,17 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .battlefield-field-effect>b{color:#f4efff;font-size:12px;font-weight:900;line-height:1.2}
 .battlefield-field-effect>small{color:#a9b2c5;font-size:8px;font-weight:800;letter-spacing:.5px}
 @media(max-width:560px){.battlefield-field-effect{top:9px;left:9px;padding:6px 8px;max-width:45%}.battlefield-field-effect>b{font-size:10px}}
+
+
+/* More expressive move feedback: deliberate casting, clean hit flashes, and status impact. */
+.showdown-sprite.battle-cast{animation:eleon-cast .72s cubic-bezier(.2,.7,.25,1)}
+.showdown-sprite.battle-status-hit{animation:eleon-status-impact .88s ease-out}
+.battle-animation-player-attack .enemy-sprite.battle-hit,
+.battle-animation-opponent-attack .player-sprite.battle-hit{filter:drop-shadow(0 0 14px rgba(255,235,190,.8))}
+.battle-animation-player-status .enemy-sprite.battle-status-hit,
+.battle-animation-opponent-status .player-sprite.battle-status-hit{filter:drop-shadow(0 0 16px rgba(174,145,255,.9))}
+@keyframes eleon-cast{0%{transform:scale(1);filter:brightness(1)}35%{transform:scale(1.08) translateY(-7px);filter:brightness(1.5) drop-shadow(0 0 16px rgba(164,137,255,.85))}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes eleon-status-impact{0%{transform:scale(1);filter:brightness(1)}22%{transform:scale(1.05);filter:brightness(1.65) drop-shadow(0 0 18px rgba(170,145,255,.95))}58%{transform:scale(.98);filter:brightness(1.3) drop-shadow(0 0 12px rgba(120,205,255,.8))}100%{transform:scale(1);filter:brightness(1)}}
+.battle-animation-player-status .enemy-sprite.battle-status-hit,
+.battle-animation-opponent-status .player-sprite.battle-status-hit{animation:eleon-status-impact .88s ease-out}
+@media(prefers-reduced-motion:reduce){.showdown-sprite.battle-cast,.showdown-sprite.battle-status-hit,.battle-animation-player-status .enemy-sprite.battle-status-hit,.battle-animation-opponent-status .player-sprite.battle-status-hit{animation:none!important}}

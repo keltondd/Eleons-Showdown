@@ -40,3 +40,23 @@ test("all JSX components used by the main app are defined or imported", () => {
     assert.deepEqual(unresolved, [], `Unresolved JSX component(s) in ${path}: ${unresolved.join(", ")}`);
   }
 });
+
+import { createShowdownBattle, resolveShowdownTurn } from "./engine/showdownBattle.js";
+import starterData from "./data/eleons.json" with { type: "json" };
+
+test("Battle Lab can build and resolve a battle from the current canonical Eleon data", () => {
+  const player = starterData.eleons.find(eleon => eleon.name === "Vinuki");
+  const opponent = starterData.eleons.find(eleon => eleon.name === "Scoraptor");
+  assert.ok(player?.baseStats && player.learnset?.length);
+  assert.ok(opponent?.baseStats && opponent.learnset?.length);
+  const battle = createShowdownBattle(
+    [{ ...player, moves: player.learnset.filter(move => Number(move.power) > 0).slice(0, 4).map(move => move.name) }],
+    [{ ...opponent, moves: opponent.learnset.filter(move => Number(move.power) > 0).slice(0, 4).map(move => move.name) }]
+  );
+  assert.equal(battle.left.team.length, 1);
+  assert.equal(battle.right.team.length, 1);
+  assert.ok(battle.left.team[0].moves.length > 0);
+  const resolved = resolveShowdownTurn(battle, { type: "move", move: battle.left.team[0].moves[0].name });
+  assert.ok(resolved.turn >= battle.turn);
+  assert.ok(Array.isArray(resolved.log));
+});

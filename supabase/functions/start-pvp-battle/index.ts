@@ -1,9 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { createShowdownBattle } from "./engine/showdownBattle.js";
-import starterData from "./data/eleons.json" with { type: "json" };
-import heldItemCatalog from "./data/items.json" with { type: "json" };
-import { normalizeNatureName } from "./data/natures.js";
+import { canonicalizeTeam } from "./engine/canonicalTeam.js";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -17,37 +15,6 @@ function json(data: unknown, status = 200) {
 function reorderLead(team: any[], leadIndex: number) {
   return [...team.slice(leadIndex), ...team.slice(0, leadIndex)];
 }
-const canonicalEleons = new Map<string, any>(starterData.eleons.map((eleon: any) => [eleon.id, eleon]));
-const validItems = new Set<string>(heldItemCatalog.items.map((item: any) => item.name));
-function canonicalizeTeam(team: any[], min = 1, max = 6) {
-  if (!Array.isArray(team) || team.length < min || team.length > max) throw new Error("The submitted team size is invalid.");
-  return team.map((slot: any, index: number) => {
-    const supplied = slot?.eleon ?? slot;
-    const canonical = canonicalEleons.get(String(supplied?.id ?? ""));
-    if (!canonical || !canonical.baseStats || !Array.isArray(canonical.learnset)) {
-      throw new Error("Unknown or incomplete Eleon in team slot " + (index + 1) + ".");
-    }
-    const moveNames = Array.isArray(slot?.moves) ? slot.moves.map((name: unknown) => String(name)) : [];
-    if (moveNames.length > 4 || new Set(moveNames.map(name => name.toLowerCase())).size !== moveNames.length) {
-      throw new Error(canonical.name + " has an invalid or duplicate moveset.");
-    }
-    const legalMoves = new Set(canonical.learnset.map((move: any) => String(move.name).toLowerCase()));
-    if (moveNames.some(name => !legalMoves.has(name.toLowerCase()))) {
-      throw new Error(canonical.name + " has a move outside its recorded learnset.");
-    }
-    const requestedAbility = String(slot?.ability ?? supplied?.passive ?? canonical.passive ?? "");
-    const legalAbilities = [canonical.passive, canonical.hiddenPassive].filter(Boolean);
-    if (requestedAbility && !legalAbilities.includes(requestedAbility)) {
-      throw new Error(requestedAbility + " is not a recorded ability for " + canonical.name + ".");
-    }
-    const heldItem = String(slot?.heldItem ?? supplied?.heldItem ?? "");
-    if (heldItem && !validItems.has(heldItem)) throw new Error(heldItem + " is not a recorded held item.");
-    const nature = normalizeNatureName(String(slot?.nature ?? supplied?.nature ?? "Steady"));
-    const eleon = { ...canonical, passive: requestedAbility || canonical.passive || "", heldItem, nature };
-    return { eleon, moves: moveNames, heldItem, nature };
-  });
-}
-
 Deno.serve(async (request: Request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (request.method !== "POST") return json({ error: "POST required." }, 405);
@@ -80,7 +47,7 @@ Deno.serve(async (request: Request) => {
       if (match.status !== "ready" || match.battle_state) return json({ error: "This Ranked match is not ready to start." }, 409);
       if (match.lead_one == null || match.lead_two == null) return json({ error: "Both players must lock in a lead first." }, 409);
       let teamOne: any[], teamTwo: any[];
-      try { teamOne = canonicalizeTeam(match.team_one, 6, 6); teamTwo = canonicalizeTeam(match.team_two, 6, 6); }
+      try { teamOne = canonicalizeTeam(match.team_one, { min: 6, max: 6 }); teamTwo = canonicalizeTeam(match.team_two, { min: 6, max: 6 }); }
       catch (error) { return json({ error: error instanceof Error ? error.message : "A Ranked team is invalid." }, 409); }
       if (match.lead_one < 0 || match.lead_one >= match.team_one.length || match.lead_two < 0 || match.lead_two >= match.team_two.length) {
         return json({ error: "A selected lead is outside its registered team." }, 409);

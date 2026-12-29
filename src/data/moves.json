@@ -3615,8 +3615,8 @@
     "accuracy": 100,
     "uses": null,
     "effect": "The user takes 33% of the damage dealt as recoil.",
-    "source": "https://eleonstrat.com/eleons/vinuki/",
-    "dataStatus": "community-recorded-egg-move"
+    "source": "https://eleonstrat.com/moves",
+    "dataStatus": "community-recorded"
   },
   {
     "name": "Toxic Slash",
@@ -3626,8 +3626,8 @@
     "accuracy": 100,
     "uses": null,
     "effect": "",
-    "source": "https://eleondb.com/moves",
-    "dataStatus": "community-recorded-egg-move"
+    "source": "https://eleonstrat.com/moves",
+    "dataStatus": "community-recorded"
   },
   {
     "name": "Lightning Kick",
@@ -3637,7 +3637,7 @@
     "accuracy": 100,
     "uses": null,
     "effect": "",
-    "source": "https://eleondb.com/moves",
-    "dataStatus": "community-recorded-egg-move"
+    "source": "https://eleonstrat.com/moves",
+    "dataStatus": "community-recorded"
   }
 ]

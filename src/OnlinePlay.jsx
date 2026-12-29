@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./lib/supabase.js";
-import { Users, Trophy, Swords, LogIn, LogOut, UserPlus, Copy, RefreshCw, ShieldCheck, Wifi, DoorOpen, CheckCircle2, Clock3, ArrowLeftRight, Calculator, Download, Play, Upload } from "lucide-react";
+import { Users, Trophy, Swords, LogIn, LogOut, UserPlus, Copy, RefreshCw, ShieldCheck, Wifi, DoorOpen, CheckCircle2, Clock3, ArrowLeftRight, Calculator, Download, Play, Upload, Share2 } from "lucide-react";
 import { createShowdownBattle, resolveShowdownPvPTurn, getActiveMember } from "./engine/showdownBattle.js";
 import ReplayViewer from "./ReplayViewer.jsx";
+import SpectatorHub from "./SpectatorHub.jsx";
 
 const ROOM_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function makeRoomCode() {
@@ -27,6 +28,9 @@ function teamPayload(slots) {
   }));
 }
 function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
+  const spectatorParams = new URLSearchParams(window.location.search);
+  const spectatorBattleId = spectatorParams.get("spectate") || "";
+  const spectatorMode = spectatorParams.get("mode") || "";
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
   const [authMode, setAuthMode] = useState("signin");
@@ -36,7 +40,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [tab, setTab] = useState("friendly");
+  const [tab, setTab] = useState(spectatorBattleId ? "spectate" : "friendly");
   const [friendQuery, setFriendQuery] = useState("");
   const [friends, setFriends] = useState([]);
   const [requests, setRequests] = useState([]);
@@ -176,16 +180,17 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   }, [rankedMatch?.id, refreshRankedMatch]);
 
   useEffect(() => {
-    if (!rankedMatch?.id || rankedMatch.status !== "ready" || rankedMatch.battle_state || !session?.user?.id) return;
+    if (!rankedMatch?.id || rankedMatch.status !== "ready" || rankedMatch.battle_state || rankedMatch.lead_one == null || rankedMatch.lead_two == null || !session?.user?.id) return;
     if (startingRankedMatch.current === rankedMatch.id) return;
     startingRankedMatch.current = rankedMatch.id;
-    const initialBattle = createShowdownBattle(rankedMatch.team_one, rankedMatch.team_two, { isPvP: true });
+    const reorderLead = (roster, index) => [...(roster || []).slice(index), ...(roster || []).slice(0, index)];
+    const initialBattle = createShowdownBattle(reorderLead(rankedMatch.team_one, rankedMatch.lead_one), reorderLead(rankedMatch.team_two, rankedMatch.lead_two), { isPvP: true });
     supabase.rpc("es_start_ranked_match", { p_match_id: rankedMatch.id, p_battle_state: initialBattle })
       .then(async ({ error: startError }) => {
         if (startError) { setError(startError.message); startingRankedMatch.current = null; }
         else await refreshRankedMatch(rankedMatch.id);
       });
-  }, [rankedMatch?.id, rankedMatch?.status, rankedMatch?.battle_state, rankedMatch?.player_one, rankedMatch?.team_one, rankedMatch?.team_two, session?.user?.id, refreshRankedMatch]);
+  }, [rankedMatch?.id, rankedMatch?.status, rankedMatch?.battle_state, rankedMatch?.lead_one, rankedMatch?.lead_two, rankedMatch?.player_one, rankedMatch?.team_one, rankedMatch?.team_two, session?.user?.id, refreshRankedMatch]);
 
   async function handleAuth(event) {
     event.preventDefault(); setBusy(true); setError(""); setMessage("");
@@ -400,6 +405,15 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     setQueueState("idle"); setRankedMatch(null); setMessage("Queue cancelled.");
   }
 
+  async function saveRankedLead() {
+    if (!rankedMatch?.id || !session?.user?.id) return;
+    setBusy(true); setError("");
+    const { error: leadError } = await supabase.rpc("es_set_ranked_lead", { p_match_id: rankedMatch.id, p_lead_index: selectedLeadIndex });
+    if (leadError) setError(leadError.message);
+    else { await refreshRankedMatch(rankedMatch.id); setMessage("Lead locked in. Waiting for the other player."); }
+    setBusy(false);
+  }
+
   const teamCount = teamPayload(team).length;
   const roomIsHost = room?.host_id === session?.user?.id;
   const mySeat = roomPlayers.find(player => player.user_id === session?.user?.id);
@@ -435,7 +449,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   return <section className="page online-page">
     <div className="page-title"><div><span className="eyebrow">YOUR COMPETITIVE PROFILE</span><h1>Online Play</h1><p>Signed in as <b>{profile?.username || session.user.email}</b>. Your local team is ready to take online.</p></div><button className="btn secondary" onClick={signOut}><LogOut size={15}/> Sign out</button></div>
     <div className="online-profile-strip panel"><div className="online-player-avatar">{(profile?.username || "P").slice(0,1).toUpperCase()}</div><div className="online-profile-main"><small>PLAYER PROFILE</small><b>{profile?.username || "Loading profile…"}</b><span>{profile?.wins || 0} W · {profile?.losses || 0} L</span></div><div className="online-rating"><small>SINGLES RATING</small><b>{profile?.rating_singles ?? 1000}</b></div><div className="online-rating"><small>DOUBLES RATING</small><b>{profile?.rating_doubles ?? 1000}</b></div><div className="online-profile-edit"><input value={profileName} onChange={e=>setProfileName(e.target.value)} maxLength={20} aria-label="Player username"/><button className="btn secondary small" onClick={saveProfile} disabled={busy}>Save name</button></div></div>
-    <div className="online-tabs"><button className={tab==="friendly"?"active":""} onClick={()=>setTab("friendly")}><Users size={16}/> Friends & Friendly</button><button className={tab==="ranked"?"active":""} onClick={()=>setTab("ranked")}><Trophy size={16}/> Ranked Matchmaking</button></div>
+    <div className="online-tabs"><button className={tab==="friendly"?"active":""} onClick={()=>setTab("friendly")}><Users size={16}/> Friends & Friendly</button><button className={tab==="ranked"?"active":""} onClick={()=>setTab("ranked")}><Trophy size={16}/> Ranked Matchmaking</button><button className={tab==="spectate"?"active":""} onClick={()=>setTab("spectate")}><Eye size={16}/> Spectate</button></div>
     {tab==="friendly" && <div className="online-social-grid">
       <div className="panel online-panel"><div className="online-panel-head"><div><span className="eyebrow">SOCIAL</span><h2>Your friends</h2></div><span className="online-count">{friends.length}</span></div>
         <form className="online-inline-form" onSubmit={addFriend}><input value={friendQuery} onChange={e=>setFriendQuery(e.target.value)} placeholder="Exact player username"/><button className="btn primary small" disabled={busy || !friendQuery.trim()}><UserPlus size={14}/> Add</button></form>
@@ -453,7 +467,8 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
       </div>
     </div>}
     {room?.battle_state && <OnlineBattle room={room} roomPlayers={roomPlayers} userId={session.user.id} refreshRoom={refreshRoom} onOpenDamageCalculator={onOpenDamageCalculator}/>}
-    {tab==="ranked" && <div className="panel online-ranked-panel"><div className="online-ranked-copy"><div className="online-icon"><Trophy/></div><div><span className="eyebrow">COMPETITIVE LADDER</span><h2>Find your next opponent.</h2><p>Ranked matchmaking pairs players in the same format, prioritizing close ratings. Your team and rating are saved with the match.</p></div></div><div className="online-ranked-controls"><label>QUEUE FORMAT<select value={format} onChange={e=>setFormat(e.target.value)}><option value="singles">Ranked Singles</option><option value="doubles" disabled>Ranked Doubles · coming soon</option></select></label><div className="online-team-ready"><span>Eligible team</span><b>{teamName} · {teamCount}/6 Eleons</b></div>{queueState==="idle" && <button className="btn primary" onClick={joinQueue} disabled={busy}><Swords size={16}/> Find match</button>}{queueState==="queued" && <button className="btn secondary" onClick={cancelQueue}><RefreshCw size={16}/> Searching · Cancel</button>}{rankedMatch && <div className="online-match-found"><CheckCircle2/><div><b>{rankedMatch.status === "completed" ? "Match complete" : rankedMatch.battle_state ? "Opponent found" : "Opponent found · preparing arena"}</b><span>Match {String(rankedMatch.id).slice(0,8).toUpperCase()} · {String(rankedMatch.format || format).toUpperCase()}</span></div><span className={"status-pill " + (rankedMatch.status === "completed" ? "success" : "warning")}>{rankedMatch.status?.toUpperCase()}</span></div>}</div><div className="online-ranked-note"><ShieldCheck size={16}/> Ranked matches use synchronized turn submissions and shared battle resolution. Ratings remain unchanged until verified result tracking is enabled.</div></div>}
+    {tab==="spectate" && <SpectatorHub initialBattleId={spectatorBattleId} initialMode={spectatorMode}/>}
+    {tab==="ranked" && <div className="panel online-ranked-panel"><div className="online-ranked-copy"><div className="online-icon"><Trophy/></div><div><span className="eyebrow">COMPETITIVE LADDER</span><h2>Find your next opponent.</h2><p>Ranked matchmaking pairs players in the same format, prioritizing close ratings. Your team and rating are saved with the match.</p></div></div><div className="online-ranked-controls"><label>QUEUE FORMAT<select value={format} onChange={e=>setFormat(e.target.value)}><option value="singles">Ranked Singles</option><option value="doubles" disabled>Ranked Doubles · coming soon</option></select></label><div className="online-team-ready"><span>Eligible team</span><b>{teamName} · {teamCount}/6 Eleons</b></div>{queueState==="idle" && <button className="btn primary" onClick={joinQueue} disabled={busy}><Swords size={16}/> Find match</button>}{queueState==="queued" && <button className="btn secondary" onClick={cancelQueue}><RefreshCw size={16}/> Searching · Cancel</button>}{rankedMatch && <div className="online-match-found"><CheckCircle2/><div><b>{rankedMatch.status === "completed" ? "Match complete" : rankedMatch.battle_state ? "Opponent found" : "Opponent found · preparing arena"}</b><span>Match {String(rankedMatch.id).slice(0,8).toUpperCase()} · {String(rankedMatch.format || format).toUpperCase()}</span></div><span className={"status-pill " + (rankedMatch.status === "completed" ? "success" : "warning")}>{rankedMatch.status?.toUpperCase()}</span></div>}</div>{tab==="ranked" && rankedMatch?.status==="ready" && !rankedMatch?.battle_state && <div className="panel ranked-lead-panel"><div><span className="eyebrow">TEAM PREVIEW</span><h3>Choose your lead Eleon</h3><p>Both players must lock in a lead before the Ranked battle begins.</p></div><div className="ranked-lead-columns">{[{id:rankedMatch.player_one,name:rankedMatch.playerOneProfile?.username||"Player 1",team:rankedMatch.team_one||[],lead:rankedMatch.lead_one},{id:rankedMatch.player_two,name:rankedMatch.playerTwoProfile?.username||"Player 2",team:rankedMatch.team_two||[],lead:rankedMatch.lead_two}].map((side,sideIndex)=>{const mine=side.id===session.user.id;return <div className="online-lead-team" key={side.id}><div className="online-lead-team-title"><b>{side.name}</b><span>{mine?"YOUR TEAM":"OPPONENT"}</span></div>{side.team.map((slot,index)=>{const eleon=slot.eleon||slot;const isLead=side.lead===index||(mine&&side.lead==null&&selectedLeadIndex===index);return <button type="button" key={(eleon.id||eleon.name||"eleon")+index} className={"online-lead-member"+(isLead?" selected":"")} disabled={!mine||side.lead!=null||busy} onClick={()=>setSelectedLeadIndex(index)}>{eleon.sprite&&<img src={eleon.sprite} alt=""/>}<span><b>{eleon.name||"Unknown Eleon"}</b><small>{(eleon.types||[]).join(" / ")}</small></span>{isLead&&<em>{side.lead!=null?"LOCKED":"LEAD"}</em>}</button>})}</div>})}</div>{(()=>{const myLead=rankedMatch.player_one===session.user.id?rankedMatch.lead_one:rankedMatch.lead_two;return <div className="ranked-lead-actions">{myLead==null?<button className="btn primary" onClick={saveRankedLead} disabled={busy}>Lock in lead</button>:<span className="status-pill success">YOUR LEAD LOCKED</span>}<small>{rankedMatch.lead_one!=null&&rankedMatch.lead_two!=null?"Both leads selected · preparing battle":"Waiting for both players to lock in their leads."}</small></div>})()}</div>}<div className="online-ranked-note"><ShieldCheck size={16}/> Ranked matches use synchronized turn submissions and shared battle resolution. Ratings remain unchanged until verified result tracking is enabled.</div></div>}
     {tab === "ranked" && rankedRoom?.battle_state && <OnlineBattle room={rankedRoom} roomPlayers={rankedPlayers} userId={session.user.id} refreshRoom={refreshRankedMatch} onOpenDamageCalculator={onOpenDamageCalculator} mode="ranked" />}
     {(error || message) && <div className={error?"online-feedback error":"online-feedback"}>{error || message}</div>}
   </section>;
@@ -464,7 +479,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   const isRanked = mode === "ranked";
   const resolvingTurn=useRef(null), closingRoom=useRef(false), previousBattle=useRef(null), [closeSeconds,setCloseSeconds]=useState(20), [battleAnimation,setBattleAnimation]=useState(""), [battleActionLabel,setBattleActionLabel]=useState(""), [battleMoveCallout,setBattleMoveCallout]=useState(null), [fieldCueKey,setFieldCueKey]=useState(0), battle=room.battle_state, players=[...roomPlayers].sort((a,b)=>a.seat-b.seat);
   const replayRef=useRef({roomId:null,initialState:null,turns:[],lastLogLength:0,lastTurn:null});
-  const [replayViewer,setReplayViewer]=useState(null);
+  const [replayViewer,setReplayViewer]=useState(null), [shareCopied,setShareCopied]=useState(false);
   const me=players.find(p=>p.user_id===userId), mySide=me?.seat===1?"left":"right", enemySide=mySide==="left"?"right":"left";
   const own=battle?.[mySide], enemy=battle?.[enemySide], active=own?getActiveMember(own):null, opposing=enemy?getActiveMember(enemy):null;
   const submitted=Boolean(room.pending_actions?.[userId]), submittedCount=Object.keys(room.pending_actions||{}).length;
@@ -484,6 +499,11 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
       replay.lastTurn=battle.turn;
     }
   },[room.id,battle?.turn,battle?.log?.length]);
+  async function shareSpectatorLink(){
+    const url=window.location.origin+window.location.pathname+"?spectate="+encodeURIComponent(room.id)+"&mode="+(isRanked?"ranked":"friendly");
+    try{await navigator.clipboard.writeText(url);setShareCopied(true);window.setTimeout(()=>setShareCopied(false),1800);}
+    catch{setBattleError("Could not copy the spectator link. Copy the URL from your browser address bar instead.");}
+  }
   function downloadOnlineReplay(){
     const replay=replayRef.current;
     if(replay.roomId!==room.id||!replay.initialState||!replay.turns.length)return;
@@ -633,7 +653,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
       {battle.finished&&<div className="online-battle-result"><b>{own.team.some(m=>m.hp>0)?"Victory!":"Defeat"}</b><span>{isRanked ? "Ranked match complete" : "Room closes in "+closeSeconds+"s"}</span></div>}
       {submitted&&!battle.finished&&<div className="notice">Your action is locked in. The turn resolves when your opponent submits.</div>}{battleError&&<div className="online-feedback error">{battleError}</div>}
     </div>
-    <div className="panel battle-log"><div className="panel-title battle-log-heading"><span>BATTLE LOG</span><span className="battle-log-actions"><button type="button" className="btn secondary small" onClick={downloadOnlineReplay} disabled={!replayRef.current.initialState||!replayRef.current.turns.length} title="Download this ranked or friendly battle replay"><Download size={14}/> Save Replay</button><button type="button" className="btn secondary small" onClick={()=>setReplayViewer({loadOnly:true})} title="Load a replay file from your device"><Upload size={14}/> Load Replay</button><button type="button" className="btn secondary small" onClick={()=>setReplayViewer({format:"eleons-showdown-replay",version:1,mode:isRanked?"ranked":"friendly",roomId:room.id,players:players.map(player=>({username:player.profile?.username||"Player",seat:player.seat,team:player.team||[]})),completed:Boolean(battle.finished),winner:battle.winner??null,viewerSide:mySide,initialState:replayRef.current.initialState,turns:replayRef.current.turns})} disabled={!replayRef.current.initialState||!replayRef.current.turns.length} title="Watch this ranked or friendly battle"><Play size={14}/> View Replay</button><small>LIVE · TURN {battle.turn}</small></span></div><div className="battle-log-scroll">{(battle.log||[]).slice(-12).map((line,i)=><p key={i} className={i===Math.min(11,(battle.log||[]).length-1)?"latest":""}>{line}</p>)}</div></div>
+    <div className="panel battle-log"><div className="panel-title battle-log-heading"><span>BATTLE LOG</span><span className="battle-log-actions"><button type="button" className="btn secondary small" onClick={shareSpectatorLink} title="Copy a spectator link for this battle"><Share2 size={14}/>{shareCopied?"Copied":"Share"}</button><button type="button" className="btn secondary small" onClick={downloadOnlineReplay} disabled={!replayRef.current.initialState||!replayRef.current.turns.length} title="Download this ranked or friendly battle replay"><Download size={14}/> Save Replay</button><button type="button" className="btn secondary small" onClick={()=>setReplayViewer({loadOnly:true})} title="Load a replay file from your device"><Upload size={14}/> Load Replay</button><button type="button" className="btn secondary small" onClick={()=>setReplayViewer({format:"eleons-showdown-replay",version:1,mode:isRanked?"ranked":"friendly",roomId:room.id,players:players.map(player=>({username:player.profile?.username||"Player",seat:player.seat,team:player.team||[]})),completed:Boolean(battle.finished),winner:battle.winner??null,viewerSide:mySide,initialState:replayRef.current.initialState,turns:replayRef.current.turns})} disabled={!replayRef.current.initialState||!replayRef.current.turns.length} title="Watch this ranked or friendly battle"><Play size={14}/> View Replay</button><small>LIVE · TURN {battle.turn}</small></span></div><div className="battle-log-scroll">{(battle.log||[]).slice(-12).map((line,i)=><p key={i} className={i===Math.min(11,(battle.log||[]).length-1)?"latest":""}>{line}</p>)}</div></div>
   </div>;
 }
 export default OnlinePlay;

@@ -725,6 +725,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   const priorMoveUses = Number(actor.moveUseCounts?.[move.name] ?? 0);
   const effectiveType = actor.passive === "Firepower" && move.type === "Basic" ? "Fire" : actor.passive === "Enlighten" && move.type === "Basic" ? "Fairy" : move.type;
+  const nextWaterPowerMultiplier = effectiveType === "Water" && actor.nextWaterPowerBoost ? actor.nextWaterPowerBoost : 1;
+  if (nextWaterPowerMultiplier > 1) actor.nextWaterPowerBoost = 1;
   const piercesBarriers = move.name === "Devastation" || /cuts through barriers|strikes through protection/i.test(move.effect ?? "");
   const damagingMove = move.category !== "status" && move.power != null;
   if (!isStartingCharge && damagingMove && !piercesBarriers && target.shieldTurns > 0) {
@@ -911,9 +913,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const moveUseMultiplier = move.name === "Thousand Cuts" ? 2 ** priorMoveUses : 1;
   const terrainPowerMultiplier = move.name === "Nature Pulse" && state.field?.terrain === "Overgrown" ? 2 : 1;
   const toxinPowerMultiplier = move.name === "Lethal Dosage" && ["Poison", "Envenomate"].includes(target.status) ? 2 : 1;
-  const nextWaterPowerMultiplier = effectiveType === "Water" && actor.nextWaterPowerBoost ? actor.nextWaterPowerBoost : 1;
   const effectiveMove = { ...move, type: effectiveType, power: move.power == null ? null : Number(move.power) * moveUseMultiplier * terrainPowerMultiplier * toxinPowerMultiplier * nextWaterPowerMultiplier };
-  if (nextWaterPowerMultiplier > 1) actor.nextWaterPowerBoost = 1;
   const effectiveAttacker = actor.passive === "Versatile" ? { ...actor.eleon, types: [effectiveType] } : actor.eleon;
   let effectiveDefenderTypes = actor.passive === "Magnified" && effectiveType === "Fairy" ? target.eleon.types.filter(type => type !== "Flora") : [...target.eleon.types];
   if (effectiveType === "Earth" && target.earthSusceptibleTurns > 0) effectiveDefenderTypes = effectiveDefenderTypes.filter(type => type !== "Air");

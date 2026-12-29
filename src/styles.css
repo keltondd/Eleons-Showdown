@@ -4136,3 +4136,73 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
   .showdown-command .showdown-moves {gap:5px!important}
   .showdown-command .showdown-move {padding:6px!important}
 }
+
+
+/* Final move-button readability pass: larger move names and clear type tints,
+   while preserving the compact two-column, no-scroll battle layout. */
+.showdown-command .showdown-move,
+.page:has(>.showdown-field) .showdown-move,
+.online-battle.showdown-online-battle .showdown-move {
+  border:1px solid var(--move-edge,#65748a)!important;
+  border-left:4px solid var(--move-accent,#9aa7b8)!important;
+  background:linear-gradient(105deg,var(--move-wash,rgba(125,145,170,.16)),rgba(16,23,35,.97) 76%)!important;
+  padding:8px 10px!important;
+  gap:4px!important;
+}
+.showdown-command .showdown-move b,
+.page:has(>.showdown-field) .showdown-move b,
+.online-battle.showdown-online-battle .showdown-move b {
+  font-size:13px!important;
+  line-height:1.2!important;
+  font-weight:850!important;
+  letter-spacing:.01em!important;
+  color:#f7f8fc!important;
+}
+.showdown-command .showdown-move span,
+.showdown-command .showdown-move small,
+.page:has(>.showdown-field) .showdown-move span,
+.page:has(>.showdown-field) .showdown-move small,
+.online-battle.showdown-online-battle .showdown-move span,
+.online-battle.showdown-online-battle .showdown-move small {
+  font-size:9px!important;
+  line-height:1.25!important;
+  color:#c3ccda!important;
+}
+.showdown-move[data-type="fire"]{--move-accent:#ff795f;--move-edge:#a94f42;--move-wash:rgba(190,70,48,.25)}
+.showdown-move[data-type="water"]{--move-accent:#65b8ff;--move-edge:#397eae;--move-wash:rgba(45,125,195,.25)}
+.showdown-move[data-type="flora"]{--move-accent:#75d58c;--move-edge:#438d58;--move-wash:rgba(55,145,75,.24)}
+.showdown-move[data-type="electric"]{--move-accent:#ffe16a;--move-edge:#a88b32;--move-wash:rgba(190,155,35,.24)}
+.showdown-move[data-type="earth"]{--move-accent:#d9aa78;--move-edge:#98704b;--move-wash:rgba(145,100,55,.25)}
+.showdown-move[data-type="air"]{--move-accent:#b4d5f5;--move-edge:#718eae;--move-wash:rgba(115,155,195,.22)}
+.showdown-move[data-type="bug"]{--move-accent:#b5d76b;--move-edge:#748e3d;--move-wash:rgba(125,155,55,.24)}
+.showdown-move[data-type="toxic"]{--move-accent:#c69aff;--move-edge:#8660ad;--move-wash:rgba(130,75,175,.25)}
+.showdown-move[data-type="dark"]{--move-accent:#b1a6ce;--move-edge:#716580;--move-wash:rgba(95,80,125,.27)}
+.showdown-move[data-type="fairy"]{--move-accent:#ffb6dc;--move-edge:#ad7195;--move-wash:rgba(175,95,145,.24)}
+.showdown-move[data-type="psychic"]{--move-accent:#ff9fc1;--move-edge:#aa607e;--move-wash:rgba(175,75,115,.24)}
+.showdown-move[data-type="martial"]{--move-accent:#ffb27d;--move-edge:#aa7047;--move-wash:rgba(180,95,45,.24)}
+.showdown-move[data-type="crystal"]{--move-accent:#8ce9f2;--move-edge:#4d9ca7;--move-wash:rgba(55,155,170,.24)}
+.showdown-move[data-type="ice"]{--move-accent:#a8f0f2;--move-edge:#639da4;--move-wash:rgba(80,165,175,.24)}
+.showdown-move[data-type="metal"]{--move-accent:#c4d0df;--move-edge:#78889b;--move-wash:rgba(115,135,160,.25)}
+.showdown-move[data-type="spirit"]{--move-accent:#c1aaff;--move-edge:#806bb4;--move-wash:rgba(115,85,180,.25)}
+.showdown-move[data-type="basic"]{--move-accent:#d1d6df;--move-edge:#818b9b;--move-wash:rgba(125,140,160,.2)}
+.showdown-move:disabled{filter:saturate(.58);opacity:.58}
+.showdown-move:not(:disabled):hover{filter:brightness(1.14);transform:translateY(-1px)}
+@media(max-width:900px){
+  .showdown-command .showdown-move,
+  .page:has(>.showdown-field) .showdown-move,
+  .online-battle.showdown-online-battle .showdown-move {padding:7px 8px!important}
+  .showdown-command .showdown-move b,
+  .page:has(>.showdown-field) .showdown-move b,
+  .online-battle.showdown-online-battle .showdown-move b {font-size:12px!important}
+}
+@media(max-width:520px){
+  .showdown-command .showdown-move b,
+  .page:has(>.showdown-field) .showdown-move b,
+  .online-battle.showdown-online-battle .showdown-move b {font-size:11px!important}
+  .showdown-command .showdown-move span,
+  .showdown-command .showdown-move small,
+  .page:has(>.showdown-field) .showdown-move span,
+  .page:has(>.showdown-field) .showdown-move small,
+  .online-battle.showdown-online-battle .showdown-move span,
+  .online-battle.showdown-online-battle .showdown-move small {font-size:8px!important}
+}

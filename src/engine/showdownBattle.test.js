@@ -1132,3 +1132,14 @@ test("Scarlet Vow also defeats the attacker if its user is knocked out before it
   assert.equal(next.right.team[0].hp, 0);
   assert.ok(next.log.some(line => line.includes("Scarlet Vow")));
 });
+
+
+test("guaranteed poison, paralysis, and panic descriptions map to the correct ailments", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 } };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1000, hp: 5000 } };
+  for (const [move, expected] of [["Envenomate", "Poison"], ["Static Shock", "Stun"], ["Unease", "Panic"]]) {
+    const battle = createShowdownBattle([{ eleon: attacker, moves: [move] }], [{ eleon: defender, moves: [] }]);
+    const next = resolveShowdownTurn(battle, { type: "move", move }, 50, 1, () => 0.5);
+    assert.equal(next.right.team[0].status, expected, move + ": " + next.log.join(" | "));
+  }
+});

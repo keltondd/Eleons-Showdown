@@ -273,11 +273,6 @@ function applyRecordedEffect(state, actor, target, move) {
     applyStatChange(state, actor, "Magic Attack", 2, move.name);
     matched = true;
   }
-  if (/lowers? (?:both defenses|its Defense and Magic Defense)/i.test(effect)) {
-    applyStatChange(state, actor, "Defense", -1, move.name);
-    applyStatChange(state, actor, "Magic Defense", -1, move.name);
-    matched = true;
-  }
   const statChange = effect.match(/(Raises|Lowers) (?:(?:the user's|the target's|an opponent's) )?(Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy) by (\d+)/i);
   if (statChange && !multiStat) {
     const recipient = /user's|its|their/i.test(effect) || /^Raises/i.test(effect) ? actor : target;

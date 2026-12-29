@@ -777,7 +777,7 @@ test("Blow Away clears hazards and binding effects", () => {
 
 test("Thermal Shield halves Fire and Frost damage for five turns", () => {
   const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
-  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000, magicDefense: 9999 } };
+  const defender = { ...cascub, passive: null, hiddenPassive: null, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000, magicDefense: 9999 } };
   const runAttack = (attackMove, useShield) => {
     const battle = createShowdownBattle(
       [{ eleon: attacker, moves: [attackMove, "Bulk"] }],

@@ -1320,7 +1320,7 @@ function pvpSwitch(state, side, index) {
   }
   sideState.activeIndex = Number(index);
   if (active?.sleepyTurns > 0) { active.sleepyTurns = 0; active.sleepySetTurn = null; }
-  if (active) { active.chargingMove = null; active.chargeTurnsRemaining = 0; }
+  if (active) { active.chargingMove = null; active.chargeTurnsRemaining = 0; active.maintenanceActive = false; }
   const otherSide = side === "left" ? "right" : "left";
   const boundOpponent = state[otherSide].team[state[otherSide].activeIndex];
   if (boundOpponent?.soulBoundBy === side) boundOpponent.soulBoundBy = null;

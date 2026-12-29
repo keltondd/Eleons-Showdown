@@ -775,7 +775,14 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
     let cancelled = false;
     const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
     const animate = async () => {
-      for (const line of newLines) {
+      // If this turn contains a knockout, show every move that actually executed
+      // before starting faint animations. This mirrors Battle Lab and prevents
+      // a faint log entry from interrupting the slower actor's move callout.
+      const hasKnockout = newLines.some(line => line.includes("was knocked out") || line.includes("fainted"));
+      const animationLines = hasKnockout
+        ? [...newLines.filter(line => line.includes(" used ")), ...newLines.filter(line => !line.includes(" used "))]
+        : newLines;
+      for (const line of animationLines) {
         if (cancelled) return;
         if (line.includes(" used ")) {
           const actorName = line.split(" used ")[0];

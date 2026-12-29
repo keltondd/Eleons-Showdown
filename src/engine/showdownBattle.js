@@ -250,8 +250,15 @@ function applyRecordedEffect(state, actor, target, move) {
   const sourceFor = recipient => recipient === target && recipient !== actor ? move.name + " from opponent" : move.name;
   let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paralyz|poison|freeze|sleep|panic/i.test(effect);
   if (move.name === "Mind Meld") {
-    target.passiveRevealed = true;
-    state.log.push(actor.name + " revealed " + target.name + "'s passive: " + (target.passive || "none") + "!");
+    const formChanging = new Set(["Form Shift", "Adaptive Form"]);
+    if (formChanging.has(actor.passive) || formChanging.has(target.passive)) {
+      state.log.push("Mind Meld failed because a form-changing passive cannot be swapped!");
+    } else {
+      const previousPassive = actor.passive;
+      actor.passive = target.passive;
+      target.passive = previousPassive;
+      state.log.push(actor.name + " and " + target.name + " swapped passives!");
+    }
     matched = true;
   }
   if (move.name === "Fairy Ring") {

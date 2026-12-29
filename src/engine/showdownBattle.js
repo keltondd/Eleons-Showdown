@@ -70,7 +70,7 @@ function applyEntryHazards(state, side, member) {
   if (!hazards || !member || member.hp <= 0) return;
   const grounded = !(member.eleon.types ?? []).includes("Air");
   if (grounded && hazards.caltrops > 0 && !["Extremophile","Arcane Veil"].includes(member.passive)) {
-    const damage = Math.max(1, Math.floor(member.maxHp * (hazards.caltrops / 8)));
+    const damage = Math.max(1, Math.floor(member.maxHp * (hazards.caltrops / 8) * (state.field?.terrain === "Rocky" ? 2 : 1)));
     member.hp = Math.max(0, member.hp - damage);
     state.log.push(member.name + " took " + damage + " damage from Caltrops!");
   }
@@ -110,7 +110,7 @@ function forceSwitchSide(state, side, source) {
   const replacement = nextAlive(state[side].team, state[side].activeIndex);
   if (replacement < 0) return false;
   if (active?.cannotSwitch || active?.bindTurns > 0 || active?.soulBoundBy) { state.log.push(active.name + " cannot switch out!"); return false; }
-  if (active) { active.chargingMove = null; active.chargeTurnsRemaining = 0; }
+  if (active) { active.chargingMove = null; active.chargeTurnsRemaining = 0; active.maintenanceActive = false; }
   if (side === "left" && !state.isPvP) {
     state.needsSwitch = true;
     state.log.push(active.name + " was forced to switch by " + source + "!");
@@ -160,6 +160,15 @@ function activateEntryPassive(state, member) {
   const terrain = passive === "Flowerfall" ? "Overgrown" : passive === "Rainfall" ? "Flooded" : passive === "Ashfall" ? "Burning" : passive === "Snowfall" ? "Icy" : null;
   const side = state.left.team.includes(member) ? "left" : "right";
   const opponent = state[side === "left" ? "right" : "left"].team[state[side === "left" ? "right" : "left"].activeIndex];
+  if (state[side].finalHopePending) {
+    member.hp = member.maxHp;
+    member.status = null;
+    member.statusTurns = 0;
+    delete member.envenomateTurns;
+    member.sleepyTurns = 0;
+    state[side].finalHopePending = false;
+    state.log.push(member.name + " was fully restored by Final Hope!");
+  }
   if (passive === "Observant" && opponent?.heldItem) state.log.push(member.name + "'s Observant revealed " + opponent.heldItem + "!");
   if (itemActive(member, "Thornberry")) {
     member.hp = Math.max(1, Math.floor(member.maxHp / 2));
@@ -249,9 +258,69 @@ function applyRecordedEffect(state, actor, target, move) {
   if (!effect) return;
   const sourceFor = recipient => recipient === target && recipient !== actor ? move.name + " from opponent" : move.name;
   let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paralyz|poison|freeze|sleep|panic/i.test(effect);
+  if (move.name === "Halve Life" && target.hp > 1) {
+    const lost = Math.floor(target.hp / 2);
+    target.hp = Math.max(1, target.hp - lost);
+    state.log.push(target.name + " lost " + lost + " HP to Halve Life!");
+    matched = true;
+  }
+  if (move.name === "Final Hope") {
+    state[actorSide].finalHopePending = true;
+    actor.hp = 0;
+    state.log.push(actor.name + " fainted to Final Hope; its replacement will be fully restored!");
+    matched = true;
+  }
+  if (move.name === "Memento Mori") {
+    applyStatChange(state, target, "Attack", -2, sourceFor(target));
+    applyStatChange(state, target, "Magic Attack", -2, sourceFor(target));
+    actor.hp = 0;
+    state.log.push(actor.name + " fainted after using Memento Mori!");
+    matched = true;
+  }
+  if (move.name === "Maintenance") {
+    actor.maintenanceActive = true;
+    state.log.push(actor.name + " will recover 1/16 of its maximum Health each turn until it leaves battle!");
+    matched = true;
+  }
+  if (move.name === "Splash About") {
+    applyStatChange(state, actor, "Magic Defense", 1, move.name);
+    actor.nextWaterPowerBoost = 2;
+    matched = true;
+  }
+  if (move.name === "Starlight") {
+    const healing = Math.min(actor.maxHp - actor.hp, Math.max(1, Math.floor(actor.hp / 4)));
+    actor.hp += healing;
+    actor.status = null;
+    actor.statusTurns = 0;
+    delete actor.envenomateTurns;
+    actor.sleepyTurns = 0;
+    state.log.push(actor.name + " restored " + healing + " HP and was cured of its status ailments!");
+    matched = true;
+  }
+  if (move.name === "Telepathy") {
+    actor.stages = { ...target.stages };
+    state.log.push(actor.name + " copied " + target.name + "'s stat changes!");
+    matched = true;
+  }
+  if (move.name === "Level Terrain") {
+    state.field = { terrain: null, turns: 0 };
+    state.deadlockTurns = 0;
+    for (const side of ["left", "right"]) {
+      const hazards = state.hazards[side];
+      hazards.caltrops = 0;
+      hazards.poisonShards = false;
+      delete hazards.poisonShardsLayers;
+      hazards.toxicMist = false;
+      hazards.tripwire = false;
+      hazards.windBarrier = false;
+    }
+    state.log.push("Level Terrain cleared all field conditions and entry hazards!");
+    matched = true;
+  }
+  if (move.name === "Clear Landing") actor.earthSusceptibleTurns = 1;
   if (move.name === "Mind Meld") {
-    const formChanging = new Set(["Form Shift", "Adaptive Form"]);
-    if (formChanging.has(actor.passive) || formChanging.has(target.passive)) {
+    const formChanging = Boolean(actor.eleon.formChangingPassive || target.eleon.formChangingPassive || actor.formChangingPassive || target.formChangingPassive);
+    if (formChanging) {
       state.log.push("Mind Meld failed because a form-changing passive cannot be swapped!");
     } else {
       const previousPassive = actor.passive;
@@ -349,7 +418,7 @@ function applyRecordedEffect(state, actor, target, move) {
   if (!multiStat && !statChange) {
     const genericStats = [...effect.matchAll(/(raises?|boosts?|increases?|lowers?|reduces?) (?:the user's|the target's|user's|target's|its|their) (Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy)(?: by (\d+))?(?: tier| tiers| stage| stages)?/gi)];
     for (const change of genericStats) {
-      const recipient = /user's|its|their/i.test(change[0]) && !/target's/i.test(change[0]) || /raises|boosts|increases/i.test(change[1]) ? actor : target;
+      const recipient = /user's|its/i.test(change[0]) && !/target's/i.test(change[0]) || /raises|boosts|increases/i.test(change[1]) ? actor : target;
       const verb = change[1].toLowerCase();
       const amount = Number(change[3] ?? (/sharply/i.test(effect) ? 2 : /harshly/i.test(effect) ? 3 : 1));
       const delta = /lower|reduce/i.test(verb) ? -amount : amount;
@@ -383,7 +452,7 @@ function applyRecordedEffect(state, actor, target, move) {
     state.log.push(actor.name + " is protected from status conditions for 5 turns!");
     matched = true;
   }
-  const terrainMove = { Wildfire: "Burning", Flooding: "Flooded", Cultivate: "Overgrown", "Temporal Warp": "Temporal Warp", "Level Terrain": "Rocky" }[move.name];
+  const terrainMove = { Wildfire: "Burning", Flooding: "Flooded", Cultivate: "Overgrown", "Temporal Warp": "Temporal Warp", "Lay Waste": "Rocky" }[move.name];
   if (terrainMove) {
     state.field = { terrain: terrainMove, turns: 5 };
     state.log.push(move.name + " changed the battlefield to " + terrainMove + " for 5 turns!");
@@ -509,6 +578,12 @@ function applyEndTurnEffects(state, rng = Math.random) {
   for (const side of ["left", "right"]) {
     const member = state[side].team[state[side].activeIndex];
     if (!member || member.hp <= 0) continue;
+    if (member.maintenanceActive) {
+      const healing = Math.min(member.maxHp - member.hp, Math.max(1, Math.floor(member.maxHp / 16)));
+      member.hp += healing;
+      if (healing > 0) state.log.push(member.name + "'s Maintenance restored " + healing + " HP!");
+    }
+    if (member.earthSusceptibleTurns > 0) member.earthSusceptibleTurns -= 1;
     if (member.status === "Envenomate" && member.passive !== "Arcane Veil") {
       member.envenomateTurns = (member.envenomateTurns ?? 0) + 1;
       const damage = Math.max(1, Math.floor(member.maxHp * member.envenomateTurns / 16));
@@ -708,7 +783,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(target.name + " was protected from the priority skill by Gale Storm!");
     return;
   }
-  const neverMisses = /never misses/i.test(move.effect ?? "");
+  const rockySureHit = state.field?.terrain === "Rocky" && effectiveType === "Earth" && (!(target.eleon.types ?? []).includes("Air") || target.earthSusceptibleTurns > 0);
+  const neverMisses = /never misses/i.test(move.effect ?? "") || rockySureHit;
   if (!isStartingCharge && accuracy > 0 && !neverMisses && !pointBlank && !galeAccuracy && !cofoSureHit && !readjusted && rng() * 100 >= Math.min(100, effectiveAccuracy * accuracyMultiplier)) {
     actor.lastMove = move.name;
     actor.lastMoveMissed = true;
@@ -827,9 +903,12 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const moveUseMultiplier = move.name === "Thousand Cuts" ? 2 ** priorMoveUses : 1;
   const terrainPowerMultiplier = move.name === "Nature Pulse" && state.field?.terrain === "Overgrown" ? 2 : 1;
   const toxinPowerMultiplier = move.name === "Lethal Dosage" && ["Poison", "Envenomate"].includes(target.status) ? 2 : 1;
-  const effectiveMove = { ...move, type: effectiveType, power: move.power == null ? null : Number(move.power) * moveUseMultiplier * terrainPowerMultiplier * toxinPowerMultiplier };
+  const nextWaterPowerMultiplier = effectiveType === "Water" && actor.nextWaterPowerBoost ? actor.nextWaterPowerBoost : 1;
+  const effectiveMove = { ...move, type: effectiveType, power: move.power == null ? null : Number(move.power) * moveUseMultiplier * terrainPowerMultiplier * toxinPowerMultiplier * nextWaterPowerMultiplier };
+  if (nextWaterPowerMultiplier > 1) actor.nextWaterPowerBoost = 1;
   const effectiveAttacker = actor.passive === "Versatile" ? { ...actor.eleon, types: [effectiveType] } : actor.eleon;
   let effectiveDefenderTypes = actor.passive === "Magnified" && effectiveType === "Fairy" ? target.eleon.types.filter(type => type !== "Flora") : [...target.eleon.types];
+  if (effectiveType === "Earth" && target.earthSusceptibleTurns > 0) effectiveDefenderTypes = effectiveDefenderTypes.filter(type => type !== "Air");
   if (actor.passive === "See-through") effectiveDefenderTypes = effectiveDefenderTypes.filter(type => typeEffectiveness(effectiveType, [type]) >= 1);
   if (move.name === "Elemental Fury") effectiveDefenderTypes = [];
   if (targetPassive === "Shadow Step" && target.shadowStepAvailable && move.category !== "status") {
@@ -1109,6 +1188,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
     if (player.sleepyTurns > 0) { player.sleepyTurns = 0; player.sleepySetTurn = null; }
     player.chargingMove = null;
     player.chargeTurnsRemaining = 0;
+    player.maintenanceActive = false;
     const boundOpponent = next.right.team[next.right.activeIndex];
     if (boundOpponent?.soulBoundBy === "left") boundOpponent.soulBoundBy = null;
     if (boundOpponent?.bindSource === "left") {

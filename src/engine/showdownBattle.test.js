@@ -33,21 +33,21 @@ test("description-driven ailment effects respect their stated chance", () => {
     createShowdownBattle([{ eleon: attacker, moves: ["Zap"] }], [{ eleon: defender, moves: [] }]),
     { type: "move", move: "Zap" }, 50, 1, () => 0
   );
-  assert.equal(triggered.right.team[0].status, "Stun");
+  assert.equal(triggered.right.team[0].status, "Stun", triggered.log.join(" | "));
 });
 
 test("Floral Hex selects one of its four documented ailments", () => {
   const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const battle = createShowdownBattle([{ eleon: fast, moves: ["Floral Hex"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Floral Hex" }, 50, 1, () => 0);
-  assert.equal(next.right.team[0].status, "Poison");
+  assert.equal(next.right.team[0].status, "Poison", next.log.join(" | "));
 });
 
 test("guaranteed status descriptions apply their named ailment without inferring extra ailments", () => {
   const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
   const battle = createShowdownBattle([{ eleon: fast, moves: ["Hoarfrost"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Hoarfrost" }, 50, 1, () => 0);
-  assert.equal(next.right.team[0].status, "Freeze");
+  assert.equal(next.right.team[0].status, "Freeze", next.log.join(" | "));
 });
 
 test("all indexed Eleons have six base stats, their own learnsets, and documented passives", () => {
@@ -340,7 +340,7 @@ test("Drain Seed damages the target and heals its user at turn end", () => {
   battle.left.team[0].hp = 10;
   const targetBefore = battle.right.team[0].hp;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Drain Seed" }, 50, 1, () => 0);
-  assert.equal(next.right.team[0].leechSeededBy, "left");
+  assert.equal(next.right.team[0].leechSeededBy, "left", next.log.join(" | "));
   assert.ok(next.right.team[0].hp < targetBefore);
   assert.ok(next.left.team[0].hp > 10);
 });

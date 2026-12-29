@@ -1137,7 +1137,7 @@ test("Scarlet Vow also defeats the attacker if its user is knocked out before it
 test("guaranteed poison, paralysis, and panic descriptions map to the correct ailments", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 } };
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1000, hp: 5000 } };
-  for (const [move, expected] of [["Envenomate", "Poison"], ["Static Shock", "Stun"], ["Unease", "Panic"]]) {
+  for (const [move, expected] of [["Envenomate", "Envenomate"], ["Static Shock", "Stun"], ["Unease", "Panic"]]) {
     const battle = createShowdownBattle([{ eleon: attacker, moves: [move] }], [{ eleon: defender, moves: [] }]);
     const next = resolveShowdownTurn(battle, { type: "move", move }, 50, 1, () => 0.5);
     assert.equal(next.right.team[0].status, expected, move + ": " + next.log.join(" | "));
@@ -1167,4 +1167,47 @@ test("Mind Meld reveals the opposing Eleon's active passive", () => {
   const next = resolveShowdownTurn(battle, { type: "move", move: "Mind Meld" }, 50, 1, () => 0.5);
   assert.equal(next.right.team[0].passiveRevealed, true);
   assert.ok(next.log.some(line => line.includes("Drench")));
+});
+
+
+test("Envenomate damage starts at 1/16 max HP and increases by 1/16 each turn", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Envenomate", "Bulk"] }], [{ eleon: defender, moves: [] }]);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Envenomate" }, 50, 1, () => 0.5);
+  assert.equal(first.right.team[0].status, "Envenomate");
+  const firstDamage = 5000 - first.right.team[0].hp;
+  const second = resolveShowdownTurn(first, { type: "move", move: "Bulk" }, 50, 1, () => 0.5);
+  const secondDamage = first.right.team[0].hp - second.right.team[0].hp;
+  assert.equal(firstDamage, 312);
+  assert.equal(secondDamage, 625);
+});
+
+test("Lethal Dosage doubles its power against Poisoned and Envenomated targets", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: [] };
+  const damageFor = status => {
+    const battle = createShowdownBattle([{ eleon: attacker, moves: ["Lethal Dosage"] }], [{ eleon: defender, moves: [] }]);
+    battle.right.team[0].status = status;
+    const next = resolveShowdownTurn(battle, { type: "move", move: "Lethal Dosage" }, 50, 1, () => 0.5);
+    const line = next.log.find(entry => entry.includes("used Lethal Dosage!"));
+    return Number(line.match(/(\\d+) damage/)?.[1]);
+  };
+  const normal = damageFor(null);
+  const poisoned = damageFor("Poison");
+  const envenomated = damageFor("Envenomate");
+  assert.ok(poisoned > normal * 1.5);
+  assert.equal(envenomated, poisoned);
+});
+
+test("two layers of Poison Shards Envenomate grounded Eleons entering the field", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const active = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: [] };
+  const reserve = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 1, hp: 5000 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Poison Shards", "Bulk"] }], [{ eleon: active, moves: [] }, { eleon: reserve, moves: [] }]);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Poison Shards" }, 50, 1, () => 0.5);
+  const second = resolveShowdownTurn(first, { type: "move", move: "Poison Shards" }, 50, 1, () => 0.5);
+  assert.equal(second.hazards.right.poisonShardsLayers, 2);
+  const switched = resolveShowdownPvPTurn(second, { type: "move", move: "Bulk" }, { type: "switch", index: 1 }, 50, 1, () => 0.5);
+  assert.equal(switched.right.team[1].status, "Envenomate");
 });

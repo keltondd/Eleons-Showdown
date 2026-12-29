@@ -502,6 +502,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   const isRanked = mode === "ranked";
   const resolvingTurn=useRef(null), resolveFailures=useRef({turn:null,count:0}), closingRoom=useRef(false), previousBattle=useRef(null), [closeSeconds,setCloseSeconds]=useState(20), [battleAnimation,setBattleAnimation]=useState(""), [battleActionLabel,setBattleActionLabel]=useState(""), [battleMoveCallout,setBattleMoveCallout]=useState(null), [fieldCueKey,setFieldCueKey]=useState(0), battle=room.battle_state, players=[...roomPlayers].sort((a,b)=>a.seat-b.seat);
   const replayRef=useRef({roomId:null,initialState:null,turns:[],lastLogLength:0,lastTurn:null});
+  const [arenaBattleOverride,setArenaBattleOverride]=useState(null);
   const [replayViewer,setReplayViewer]=useState(null), [shareCopied,setShareCopied]=useState(false);
   const me=players.find(p=>p.user_id===userId), mySide=me?.seat===1?"left":"right", enemySide=mySide==="left"?"right":"left";
   const own=battle?.[mySide], enemy=battle?.[enemySide], active=own?getActiveMember(own):null, opposing=enemy?getActiveMember(enemy):null;
@@ -651,9 +652,15 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
         } else if (line.includes("was knocked out") || line.includes("fainted")) {
           const faintName = line.split(" was knocked out")[0].split(" fainted")[0];
           const faintSide = own.team.some(member => member.name === faintName || member.eleon?.name === faintName) ? "player" : "opponent";
+          const faintSideKey = faintSide === "player" ? mySide : enemySide;
+          const faintedArenaState = structuredClone(battle);
+          if (oldState?.[faintSideKey]) faintedArenaState[faintSideKey].activeIndex = oldState[faintSideKey].activeIndex;
+          setArenaBattleOverride(faintedArenaState);
           setBattleActionLabel(line);
           setBattleAnimation(faintSide === "player" ? "player-faint" : "enemy-faint");
           await wait(900);
+          if (cancelled) return;
+          setArenaBattleOverride(null);
         } else if (line.includes("sent out") || line.includes("Go,")) {
           const sentOutName = line.includes("Go,") ? line.split("Go,").pop().replace(/[!.].*$/, "").trim() : line.split("sent out").pop().replace(/[!.].*$/, "").trim();
           const switchSide = own.team.some(member => member.name === sentOutName || member.eleon?.name === sentOutName) ? "player" : "opponent";
@@ -673,7 +680,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
       }
     };
     animate();
-    return () => { cancelled = true; };
+    return () => { cancelled = true; setArenaBattleOverride(null); };
   }, [room.id, battle?.turn, battle?.log?.length]);
 
   useEffect(() => {
@@ -689,7 +696,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   const sideCard=(member,isEnemy,hazards)=><div className={"showdown-active-card"+(isEnemy?" enemy-information-hover":"")}><div className="showdown-card-top"><b>{member.name}</b><span>{isEnemy?opponentName:"YOUR ACTIVE ELEON"}</span></div><div className="showdown-hp-track"><i className={hp(member)<=20?"low":""} style={{width:hp(member)+"%"}}/></div><div className="showdown-hp-text">{member.hp} / {member.maxHp} HP · {hp(member).toFixed(1)}%</div><div className="battle-card-hazards">{hazard(hazards)}</div><div className="battle-stage-line">{!isEnemy&&<span className="passive-chip" title={"Ability: "+(member.passive||"Unknown")+" — "+(member.passiveDescription||"No description recorded.")}>{member.passive?"ABILITY · "+member.passive:"ABILITY · UNKNOWN"}</span>}{Object.entries(member.stages||{}).filter(([,v])=>v!==0).map(([key,value])=><span key={key}>{key.replace("magic","M. ")} {value>0?"+":""}{value}</span>)}{member.status&&<span className={"battle-status status-"+member.status.toLowerCase()}>{member.status.toUpperCase()}</span>}{member.heldItem&&<span className="battle-item">ITEM: {member.heldItem}</span>}{member.tauntTurns>0&&<span className="battle-status status-taunt">TAUNT {member.tauntTurns}</span>}</div><div className="showdown-types">{(member.eleon.types||[]).map(type=><span className={"type-chip type-"+type.toLowerCase()} key={type}>{type}</span>)}</div></div>;
   return <div className="online-battle showdown-online-battle">
     {replayViewer && <ReplayViewer replay={replayViewer} onClose={()=>setReplayViewer(null)}/>}
-    <BattleArena battle={battle} playerSide={mySide} battleAnimation={battleAnimation} battleActionLabel={battleActionLabel} battleMoveCallout={battleMoveCallout} fieldCueKey={fieldCueKey} battlefieldId="abyss" battlefieldName={isRanked ? "Ranked Arena" : "Friendly Arena"} opponentLabel={opponentName}/>
+    <BattleArena battle={arenaBattleOverride || battle} playerSide={mySide} battleAnimation={battleAnimation} battleActionLabel={battleActionLabel} battleMoveCallout={battleMoveCallout} fieldCueKey={fieldCueKey} battlefieldId="abyss" battlefieldName={isRanked ? "Ranked Arena" : "Friendly Arena"} opponentLabel={opponentName}/>
     <div className="battle-field-status"><span>FIELD CONDITION</span><b>{battle.field?.terrain??"Neutral"}</b>{battle.field?.turns>0&&<small>{battle.field.turns} turns remaining</small>}</div>
     <div className="opponent-team-strip"><small>OPPONENT TEAM</small>{enemyTeam.filter((m,i)=>i!==enemy.activeIndex).map((m,i)=><div className={"team-chip "+(m.hp<=0?"fainted":"")} key={m.eleon.id||m.name+i}><span className="team-chip-art">{m.eleon.sprite?<img src={m.eleon.sprite} alt=""/>:"?"}</span><span className="team-chip-name">{m.eleon.name||m.name}</span><i><b style={{width:hp(m)+"%"}}/></i></div>)}<button type="button" className="btn secondary opponent-damage-calc" onClick={()=>onOpenDamageCalculator?.(battle,mySide)} disabled={!onOpenDamageCalculator}><Calculator size={15}/> Damage Calculator</button></div>
     <div className="showdown-command panel"><div className="showdown-command-head"><div><span className="eyebrow">TURN {battle.turn}</span><h3>{battle.finished?"Battle over":battle.needsSwitch?"Choose a replacement!":active.chargingMove?"Charging "+active.chargingMove:"What will "+active.name+" do?"}</h3></div><span className="command-hint">{battle.finished?"Match complete":battle.needsSwitch?"Your active Eleon fainted":submitted?"Action submitted · waiting for opponent":submittedCount?"Opponent has submitted":"Choose one action this turn"}</span></div>

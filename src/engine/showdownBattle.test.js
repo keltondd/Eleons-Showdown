@@ -733,11 +733,12 @@ test("Tripwire lowers Speed when a member enters its affected side", () => {
   assert.equal(next.left.team[1].stages.speed, -1);
 });
 
-test("Clear Landing removes all entry hazards from the user's side", () => {
+test("Clear Landing leaves entry hazards in place while making the user vulnerable to Earth skills", () => {
   const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Clear Landing"] }], [cascub]);
-  battle.hazards.left = { caltrops: 2, poisonShards: true, toxicMist: true, tripwire: true };
+  battle.hazards.left = { caltrops: 2, poisonShards: true, toxicMist: true, tripwire: true, windBarrier: false };
   const next = resolveShowdownTurn(battle, { type: "move", move: "Clear Landing" }, 50, 1, () => 0.99);
-  assert.deepEqual(next.hazards.left, { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: false });
+  assert.deepEqual(next.hazards.left, { caltrops: 2, poisonShards: true, toxicMist: true, tripwire: true, windBarrier: false });
+  assert.ok(next.log.some(line => line.includes("vulnerable to Earth skills")));
 });
 
 test("Dispose damages the target and clears all hazards plus binding and draining from the user's side", () => {

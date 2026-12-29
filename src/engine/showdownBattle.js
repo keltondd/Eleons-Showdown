@@ -74,7 +74,10 @@ function applyEntryHazards(state, side, member) {
     member.hp = Math.max(0, member.hp - damage);
     state.log.push(member.name + " took " + damage + " damage from Caltrops!");
   }
-  if (grounded && (hazards.poisonShards || hazards.toxicMist)) applyAilment(state, member, "Poison", hazards.toxicMist ? "Toxic Mist" : "Poison Shards");
+  if (grounded && hazards.poisonShards) {
+    const layers = Number(hazards.poisonShardsLayers ?? 1);
+    applyAilment(state, member, layers >= 2 ? "Envenomate" : "Poison", "Poison Shards");
+  } else if (grounded && hazards.toxicMist) applyAilment(state, member, "Poison", "Toxic Mist");
   if (hazards.tripwire) applyStatChange(state, member, "Speed", -1, "Tripwire");
 }
 
@@ -84,6 +87,7 @@ function applyHazardRemovalEffects(state, actor, actorSide, move) {
     const hazards = state.hazards[actorSide];
     hazards.caltrops = 0;
     hazards.poisonShards = false;
+    delete hazards.poisonShardsLayers;
     hazards.toxicMist = false;
     hazards.tripwire = false;
     // Keep the hazard state shape stable while preserving an active Wind Barrier.
@@ -431,6 +435,8 @@ function applyAilment(state, target, ailment, source) {
   }
   target.status = ailment;
   target.statusTurns = ailment === "Sleep" ? 2 : 0;
+  if (ailment === "Envenomate") target.envenomateTurns = 0;
+  else delete target.envenomateTurns;
   state.log.push(target.name + " was afflicted with " + ailment + " by " + source + "!");
   return true;
 }
@@ -439,6 +445,7 @@ function applyDescriptionAilment(state, actor, target, move, rng) {
   if (!target || target.hp <= 0) return false;
   const effect = String(move.effect ?? "");
   const applyNamed = name => applyAilment(state, target, name === "Paralyze" ? "Stun" : name, move.name);
+  if (move.name === "Envenomate") return applyAilment(state, target, "Envenomate", move.name);
   const chanceMatch = effect.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze|Freeze|Sleep|Panic)(?: the target| the opponent)?/i);
   if (chanceMatch) {
     if (rng() * 100 >= Number(chanceMatch[1])) return false;
@@ -495,7 +502,13 @@ function applyEndTurnEffects(state, rng = Math.random) {
   for (const side of ["left", "right"]) {
     const member = state[side].team[state[side].activeIndex];
     if (!member || member.hp <= 0) continue;
-    if (member.status === "Poison" && member.passive === "Ill Revital") {
+    if (member.status === "Envenomate" && member.passive !== "Arcane Veil") {
+      member.envenomateTurns = (member.envenomateTurns ?? 0) + 1;
+      const damage = Math.max(1, Math.floor(member.maxHp * member.envenomateTurns / 16));
+      member.hp = Math.max(0, member.hp - damage);
+      state.log.push(member.name + " took " + damage + " escalating Envenomate damage (turn " + member.envenomateTurns + ")!");
+      if (member.hp === 0) state.log.push(member.name + " was knocked out by Envenomate!");
+    } else if (member.status === "Poison" && member.passive === "Ill Revital") {
       const healing = Math.min(member.maxHp - member.hp, Math.max(1, Math.floor(member.maxHp / 8)));
       member.hp += healing;
       state.log.push(member.name + "'s Ill Revital restored " + healing + " HP!");
@@ -737,7 +750,13 @@ function useMove(state, actorSide, move, level, roll, rng) {
       target.soulBoundBy = actorSide;
       state.log.push(target.name + " was bound and cannot switch while " + actor.name + " remains active!");
     }
-    if (move.name === "Poison Shards") { state.hazards[targetSide].poisonShards = true; state.log.push("Poison Shards were scattered on the opposing side!"); }
+    if (move.name === "Poison Shards") {
+      const hazards = state.hazards[targetSide];
+      const layers = Number(hazards.poisonShardsLayers ?? (hazards.poisonShards ? 1 : 0));
+      hazards.poisonShardsLayers = Math.min(2, layers + 1);
+      hazards.poisonShards = true;
+      state.log.push("Poison Shards were scattered on the opposing side (" + hazards.poisonShardsLayers + "/2 layers" + (hazards.poisonShardsLayers === 2 ? "; grounded entrants will be Envenomated" : "") + ")!");
+    }
     if (move.name === "Toxic Mist") { state.hazards[targetSide].toxicMist = true; state.log.push("A Toxic Mist now covers the opposing side!"); }
     if (move.name === "Sleight of Hand" && target.heldItem && !actor.heldItem) {
       if (targetPassive === "Emergency Rations" && !target.emergencyRationsUsed) {
@@ -800,7 +819,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const effectiveDefense = ignoresBoosts ? baseDefense : defense;
   const moveUseMultiplier = move.name === "Thousand Cuts" ? 2 ** priorMoveUses : 1;
   const terrainPowerMultiplier = move.name === "Nature Pulse" && state.field?.terrain === "Overgrown" ? 2 : 1;
-  const effectiveMove = { ...move, type: effectiveType, power: move.power == null ? null : Number(move.power) * moveUseMultiplier * terrainPowerMultiplier };
+  const toxinPowerMultiplier = move.name === "Lethal Dosage" && ["Poison", "Envenomate"].includes(target.status) ? 2 : 1;
+  const effectiveMove = { ...move, type: effectiveType, power: move.power == null ? null : Number(move.power) * moveUseMultiplier * terrainPowerMultiplier * toxinPowerMultiplier };
   const effectiveAttacker = actor.passive === "Versatile" ? { ...actor.eleon, types: [effectiveType] } : actor.eleon;
   let effectiveDefenderTypes = actor.passive === "Magnified" && effectiveType === "Fairy" ? target.eleon.types.filter(type => type !== "Flora") : [...target.eleon.types];
   if (actor.passive === "See-through") effectiveDefenderTypes = effectiveDefenderTypes.filter(type => typeEffectiveness(effectiveType, [type]) >= 1);

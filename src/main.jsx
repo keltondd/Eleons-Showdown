@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { supabase } from "./lib/supabase.js";
 import OnlinePlay from "./OnlinePlay.jsx";
 import { createRoot } from "react-dom/client";
 import { Swords, Users, Calculator, BookOpen, Trophy, Settings, Search, Plus, Trash2, Upload, ChevronRight, ChevronLeft, Zap, Shield, Heart, Activity, Clock3, Sparkles, Menu, X, Download, Info } from "lucide-react";
@@ -126,6 +127,8 @@ function AbilitySelect({ value, options, onChange }) {
 
 function App() {
   const [page, setPage] = useState("home");
+  const [rankedUsage, setRankedUsage] = useState([]);
+  const [rankedUsageError, setRankedUsageError] = useState("");
   const [mobileNav, setMobileNav] = useState(false);
   const [roster, setRoster] = useState(() => {
     const starters = new Map(starterData.eleons.map(e => [e.id, e]));
@@ -222,6 +225,27 @@ function App() {
   const [aiDifficulty, setAiDifficulty] = useState("standard");
   const [battleSetupError, setBattleSetupError] = useState("");
   const [abilitySearch, setAbilitySearch] = useState("");
+
+  React.useEffect(() => {
+    let active = true;
+    const refreshRankedUsage = async () => {
+      const { data, error: usageError } = await supabase
+        .from("es_ranked_eleon_usage")
+        .select("usage_rank,eleon_id,eleon_name,usage_count,total_picks,usage_percent")
+        .order("usage_percent", { ascending: false })
+        .order("usage_count", { ascending: false })
+        .limit(10);
+      if (!active) return;
+      if (usageError) setRankedUsageError(usageError.message || "Could not load ranked usage.");
+      else {
+        setRankedUsage(data || []);
+        setRankedUsageError("");
+      }
+    };
+    refreshRankedUsage();
+    const interval = window.setInterval(refreshRankedUsage, 15000);
+    return () => { active = false; window.clearInterval(interval); };
+  }, []);
 
   React.useEffect(() => save("es-roster", roster), [roster]);
   React.useEffect(() => {
@@ -846,6 +870,23 @@ function App() {
           <div className="section-heading command-heading"><div><span className="eyebrow">YOUR WORKSPACE</span><h2>Command center</h2></div><div className="command-logo-lockup"><span className="command-logo-glyph">E</span><span><b>ELEONS</b><small>SHOWDOWN</small></span></div></div>
           <div className="dashboard-grid"><button className="dash-card" onClick={() => changePage("team")}><div className="dash-icon purple"><Users/></div><div><small>TEAM BUILDER</small><h3>{teamCount}/6 <span>slots filled</span></h3><p>Build and export your lineup</p></div><ChevronRight className="dash-arrow"/></button><button className="dash-card" onClick={() => changePage("calculator")}><div className="dash-icon blue"><Calculator/></div><div><small>DAMAGE LAB</small><h3>Damage <span>calculator</span></h3><p>Compare percentage damage ranges</p></div><ChevronRight className="dash-arrow"/></button><button className="dash-card" onClick={() => changePage("dex")}><div className="dash-icon green"><BookOpen/></div><div><small>DATABASE</small><h3>{roster.length} <span>records loaded</span></h3><p>Import and browse Eleon data</p></div><ChevronRight className="dash-arrow"/></button><button className="dash-card" onClick={() => changePage("battle")}><div className="dash-icon orange"><Swords/></div><div><small>BATTLE LAB</small><h3>Practice <span>mode</span></h3><p>Test the battle sandbox</p></div><ChevronRight className="dash-arrow"/></button></div>
           <section className="starter-showcase"><div className="starter-showcase-heading"><div><span className="eyebrow">MEET THE ORIGINAL THREE</span><h2>The starter lineup</h2><p>Three paths. One showdown. Choose your first partner.</p></div><span className="starter-count">THE ORIGINAL 3</span></div><div className="starter-feature-art"><div className="starter-feature-orb starter-orb-left"/><div className="starter-feature-orb starter-orb-right"/><div className="starter-feature-brand"><span className="starter-feature-mark">E</span><span><b>ELEONS</b><small>SHOWDOWN</small></span></div><div className="starter-feature-characters">{starterData.eleons.filter(eleon => eleon.rarity === "Starter").map(eleon => <button type="button" className={`starter-feature-character starter-feature-${eleon.types?.[0]?.toLowerCase() || "basic"}`} key={eleon.id} onClick={() => { setSelectedDexEleonId(eleon.id); changePage("dex"); }} aria-label={`View ${eleon.name}`}><img src={eleon.sprite} alt={eleon.name} loading="lazy"/><span><b>{eleon.name}</b><small>{(eleon.types || []).join(" · ").toUpperCase()}</small></span></button>)}</div><div className="starter-feature-tag">THE ORIGINAL STARTERS <span>✦</span> BUILT FOR BATTLE</div></div></section>
+          <section className="ranked-usage-panel panel">
+            <div className="ranked-usage-heading">
+              <div><span className="eyebrow">RANKED LADDER · LIVE PICK RATES</span><h3>Eleon usage stats</h3><p>Percentage of all Eleon picks submitted by both players entering ranked matchmaking.</p></div>
+              <span className="ranked-usage-sample">{rankedUsage[0]?.total_picks ?? 0} TEAM PICKS</span>
+            </div>
+            {rankedUsage.length ? <div className="ranked-usage-list">{rankedUsage.map(item => {
+              const usageEleon = roster.find(eleon => eleon.id === item.eleon_id || eleon.name === item.eleon_name);
+              return <div className="ranked-usage-row" key={item.eleon_id}>
+                <span className="ranked-usage-rank">#{item.usage_rank}</span>
+                <span className="ranked-usage-art">{usageEleon?.sprite ? <img src={usageEleon.sprite} alt="" loading="lazy"/> : <Sparkles size={17}/>}</span>
+                <span className="ranked-usage-name">{item.eleon_name}<small>{item.usage_count} ranked picks</small></span>
+                <span className="ranked-usage-meter"><i><em style={{width: `${Math.max(1, Number(item.usage_percent) || 0)}%`}}/></i></span>
+                <b className="ranked-usage-percent">{Number(item.usage_percent).toFixed(1)}%</b>
+              </div>;
+            })}</div> : <div className="ranked-usage-empty">{rankedUsageError ? "Ranked usage stats are temporarily unavailable." : "No ranked picks recorded yet. Stats will populate as players enter the ranked queue."}</div>}
+            <div className="ranked-usage-footnote">Counts each player's full six-Eleon team once per queue entry. Refreshes automatically every 15 seconds.</div>
+          </section>
           <Notice>Accounts, friend requests, private room creation, ready checks, and ranked opponent matching are connected. Live turn-by-turn battle controls and verified rating updates are not enabled yet.</Notice>
         </section>}
 

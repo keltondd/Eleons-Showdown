@@ -19,7 +19,7 @@ const scoraptor = { ...rawScoraptor, learnset: mechanicsLearnset };
 
 
 test("description-driven ailment effects respect their stated chance", () => {
-  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 } };
   const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
   const chanceMove = { ...mechanicsLearnset.find(move => move.name === "Zap"), accuracy: 100 };
   const attacker = { ...fast, learnset: [chanceMove] };
@@ -47,7 +47,8 @@ test("Floral Hex selects one of its four documented ailments", () => {
 
 test("guaranteed status descriptions apply their named ailment without inferring extra ailments", () => {
   const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const battle = createShowdownBattle([{ eleon: fast, moves: ["Hoarfrost"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
+  const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
+  const battle = createShowdownBattle([{ eleon: fast, moves: ["Hoarfrost"] }], [{ eleon: slow, moves: [] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Hoarfrost" }, 50, 1, () => 0.5);
   assert.equal(next.right.team[0].status, "Freeze", next.log.join(" | "));
 });
@@ -1113,10 +1114,10 @@ test("All Out raises the user's offenses and lowers the user's defenses", () => 
 
 
 test("Floral Hex can apply its documented Leech Seed effect", () => {
-  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const floralMoves = mechanicsLearnset.map(move => move.name === "Floral Hex" ? { ...move, accuracy: 100 } : move);
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 }, learnset: floralMoves };
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
-  const slowDefender = { ...defender, baseStats: { ...defender.baseStats, speed: 1, hp: 5000 } };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Floral Hex"] }], [{ eleon: slowDefender, moves: [] }]);
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Floral Hex"] }], [{ eleon: defender, moves: [] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Floral Hex" }, 50, 1, () => 0.99);
   assert.equal(next.right.team[0].leechSeededBy, "left");
 });

@@ -168,6 +168,7 @@ export function createShowdownBattle(playerTeam = [starterData.eleons[0]], enemy
     turn: 1,
     aiDifficulty: ["easy", "standard", "expert"].includes(options.aiDifficulty) ? options.aiDifficulty : "standard",
     finished: false,
+    isPvP: Boolean(options.isPvP),
     needsSwitch: false,
     field: { terrain: null, turns: 0 },
     hazards: { left: { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: false }, right: { caltrops: 0, poisonShards: false, toxicMist: false, tripwire: false, windBarrier: false } },

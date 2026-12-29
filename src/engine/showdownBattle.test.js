@@ -1794,3 +1794,29 @@ test("Deadlock blocks switching and stat changes until Level Terrain clears it",
   const cleared = resolveShowdownTurn(first, { type: "move", move: "Level Terrain" }, 50, 1, () => 0.5);
   assert.equal(cleared.deadlockTurns, 0);
 });
+
+
+test("server-resolved PvP turns are deterministic for the same state, actions, and seed", () => {
+  const battle = createShowdownBattle(
+    [{ eleon: vinuki, moves: ["Nature Beam"] }],
+    [{ eleon: cascub, moves: ["Mini Fireball"] }],
+    { isPvP: true }
+  );
+  const seeded = seed => () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const first = resolveShowdownPvPTurn(
+    structuredClone(battle),
+    { type: "move", move: "Nature Beam" },
+    { type: "move", move: "Mini Fireball" },
+    50, null, seeded(20261229)
+  );
+  const second = resolveShowdownPvPTurn(
+    structuredClone(battle),
+    { type: "move", move: "Nature Beam" },
+    { type: "move", move: "Mini Fireball" },
+    50, null, seeded(20261229)
+  );
+  assert.deepEqual(first, second);
+});

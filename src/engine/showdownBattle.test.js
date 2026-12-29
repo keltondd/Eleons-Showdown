@@ -233,6 +233,87 @@ test("Stone Wall blocks multi-target attacks for the user's side", () => {
   assert.ok(next.log.some(line => line.includes("Stone Wall blocked the multi-target skill Bloom Bomb")));
 });
 
+
+
+test("Glacial Shift creates the Icy field", () => {
+  const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Glacial Shift"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Glacial Shift" }, 50, 1, () => 0.5);
+  assert.equal(next.field.terrain, "Icy");
+});
+
+test("Festival Flare burns when its secondary effect triggers and lowers the user's Magic Attack", () => {
+  const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Festival Flare"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Festival Flare" }, 50, 1, () => 0.05);
+  assert.equal(next.left.team[0].stages.magicAttack, -2);
+  assert.equal(next.right.team[0].status, "Burn");
+});
+
+test("Can-described stat effects trigger and target the correct stat", () => {
+  const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+  for (const [name, key, value, side] of [
+    ["Flowing Maw", "defense", -1, "right"],
+    ["Corrosion", "magicDefense", -1, "right"],
+    ["Shout of Power", "magicAttack", 1, "left"],
+    ["Slime Wave", "accuracy", -1, "right"]
+  ]) {
+    const battle = createShowdownBattle([{ eleon: vinuki, moves: [name] }], [{ eleon: target, moves: ["Bulk"] }]);
+    const next = resolveShowdownTurn(battle, { type: "move", move: name }, 50, 1, () => 0.05);
+    assert.equal(next[side].team[side === "left" ? next.left.activeIndex : next.right.activeIndex].stages[key], value, name + ": " + next.log.join(" | "));
+  }
+});
+
+test("Chow Down and Sap Siphon take a consumable wild item from the target", () => {
+  for (const name of ["Chow Down", "Sap Siphon"]) {
+    const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+    const battle = createShowdownBattle([{ eleon: vinuki, moves: [name] }], [{ eleon: target, moves: ["Bulk"] }]);
+    battle.right.team[0].heldItem = "Fresh Milk";
+    const next = resolveShowdownTurn(battle, { type: "move", move: name }, 50, 1, () => 0.5);
+    assert.equal(next.left.team[0].heldItem, "Fresh Milk", name + ": " + next.log.join(" | "));
+    assert.equal(next.right.team[0].heldItem, "");
+  }
+});
+
+test("Incantation doubles after a teammate has used it", () => {
+  const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+  const battle = createShowdownBattle(
+    [{ eleon: vinuki, moves: ["Incantation"] }, { eleon: scoraptor, moves: ["Incantation"] }],
+    [{ eleon: target, moves: ["Bulk"] }]
+  );
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Incantation" }, 50, 1, () => 0.5);
+  first.left.activeIndex = 1;
+  const second = resolveShowdownTurn(first, { type: "move", move: "Incantation" }, 50, 1, () => 0.5);
+  assert.ok(second.log.some(line => line.includes("Incantation doubled in power")));
+});
+
+test("Vengeance doubles after an ally is defeated", () => {
+  const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+  const battle = createShowdownBattle(
+    [{ eleon: vinuki, moves: ["Vengeance"] }, { eleon: scoraptor, moves: ["Cantrip"] }],
+    [{ eleon: target, moves: ["Bulk"] }]
+  );
+  battle.left.allyFaintedTurn = battle.turn;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Vengeance" }, 50, 1, () => 0.5);
+  assert.ok(next.log.some(line => line.includes("Vengeance doubled in power")));
+});
+
+test("Reclaim forces the user to rest on the following turn if the target survives", () => {
+  const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Reclaim", "Bulk"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Reclaim" }, 50, 1, () => 0.5);
+  assert.equal(first.left.team[0].mustRestTurn, first.turn);
+  const second = resolveShowdownTurn(first, { type: "move", move: "Bulk" }, 50, 1, () => 0.5);
+  assert.ok(second.log.some(line => line.includes("must rest after using Reclaim")));
+});
+
+test("Spine Shot checks its Poison chance on each hit", () => {
+  const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Spine Shot"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Spine Shot" }, 50, 1, () => 0.05);
+  assert.equal(next.right.team[0].status, "Poison");
+});
+
 test("every status move has an implemented battle effect", () => {
   const unimplemented = [];
   for (const move of moveCatalog.filter(entry => entry.category === "status")) {

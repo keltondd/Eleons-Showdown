@@ -829,7 +829,7 @@ function App() {
               const nextAttackLine = attackLines[attackLines.indexOf(line) + 1];
               const nextActorName = nextAttackLine?.split(" used ")[0];
               const nextActorIsOpponent = nextActorName && !current.left.team.some(member => member.name === nextActorName);
-              if (isPlayer && Boolean(nextAttackLine) && nextActorIsOpponent) await wait(700);
+              if (isPlayer && Boolean(nextAttackLine) && nextActorIsOpponent) await wait(1100);
             }
             setBattle(resolved);
             await wait(180);

@@ -778,38 +778,43 @@ test("Blow Away clears hazards and binding effects", () => {
 test("Thermal Shield halves Fire and Frost damage for five turns", () => {
   const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
   const defender = { ...cascub, passive: null, hiddenPassive: null, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000, magicDefense: 9999 } };
+  const makeBattle = () => createShowdownBattle(
+    [{ eleon: attacker, moves: ["Fireball", "Freeze Beam", "Bulk"] }],
+    [{ eleon: defender, moves: ["Thermal Shield", "Bulk"] }]
+  );
+
+  // Verify the move activates on its user's side and preserves five full turns
+  // after the activation turn has ended.
+  let activation = resolveShowdownPvPTurn(
+    makeBattle(),
+    { type: "move", move: "Bulk" },
+    { type: "move", move: "Thermal Shield" },
+    50, 1, () => 0
+  );
+  assert.equal(activation.right.team[0].thermalShieldTurns, 5, "Thermal Shield should leave five protected turns after activation");
+
+  // Compare identical single-turn attacks, changing only whether the defender
+  // has Thermal Shield active. This isolates the reduction from turn-order,
+  // prior-move, and passive side effects.
   const runAttack = (attackMove, useShield) => {
-    const battle = createShowdownBattle(
-      [{ eleon: attacker, moves: [attackMove, "Bulk"] }],
-      [{ eleon: defender, moves: useShield ? ["Thermal Shield", "Bulk"] : ["Bulk"] }]
-    );
-    let state = battle;
-    if (useShield) {
-      // The defender must select Thermal Shield on its own side; the previous
-      // test accidentally submitted that action for the attacker.
-      state = resolveShowdownPvPTurn(
-        state,
-        { type: "move", move: "Bulk" },
-        { type: "move", move: "Thermal Shield" },
-        50, 1, () => 0
-      );
-      assert.equal(state.right.team[0].thermalShieldTurns, 5, "activation turn should leave five full turns");
-    }
-    const before = state.right.team[0].hp;
-    state = resolveShowdownPvPTurn(
-      state,
+    const battle = makeBattle();
+    if (useShield) battle.right.team[0].thermalShieldTurns = 5;
+    const before = battle.right.team[0].hp;
+    const next = resolveShowdownPvPTurn(
+      battle,
       { type: "move", move: attackMove },
       { type: "move", move: "Bulk" },
       50, 1, () => 0
     );
-    return { damage: before - state.right.team[0].hp, turns: state.right.team[0].thermalShieldTurns };
+    return { damage: before - next.right.team[0].hp, turns: next.right.team[0].thermalShieldTurns };
   };
+
   for (const move of ["Fireball", "Freeze Beam"]) {
     const normal = runAttack(move, false).damage;
     const protectedHit = runAttack(move, true);
     assert.ok(normal > 0, move + " should deal baseline damage");
     assert.ok(protectedHit.damage > 0, move + " should still deal damage through Thermal Shield");
-    assert.ok(protectedHit.damage <= Math.ceil(normal * 0.55), move + " should deal about half damage");
+    assert.ok(protectedHit.damage <= Math.ceil(normal * 0.55), move + " should deal about half damage (normal: " + normal + ", shielded: " + protectedHit.damage + ")");
     assert.ok(protectedHit.damage >= Math.floor(normal * 0.4), move + " should not be fully blocked");
     assert.equal(protectedHit.turns, 4, "one of the five protected turns should elapse after this attack");
   }

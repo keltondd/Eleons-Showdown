@@ -779,13 +779,29 @@ test("Thermal Shield halves Fire and Frost damage for five turns", () => {
   const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000, magicDefense: 9999 } };
   const runAttack = (attackMove, useShield) => {
-    const defenderMoves = useShield ? ["Thermal Shield", "Bulk"] : ["Bulk"];
-    const battle = createShowdownBattle([{ eleon: attacker, moves: [attackMove] }], [{ eleon: defender, moves: defenderMoves }]);
+    const battle = createShowdownBattle(
+      [{ eleon: attacker, moves: [attackMove, "Bulk"] }],
+      [{ eleon: defender, moves: useShield ? ["Thermal Shield", "Bulk"] : ["Bulk"] }]
+    );
     let state = battle;
-    if (useShield) state = resolveShowdownTurn(state, { type: "move", move: "Thermal Shield" }, 50, 1, () => 0.99);
+    if (useShield) {
+      // The defender must select Thermal Shield on its own side; the previous
+      // test accidentally submitted that action for the attacker.
+      state = resolveShowdownPvPTurn(
+        state,
+        { type: "move", move: "Bulk" },
+        { type: "move", move: "Thermal Shield" },
+        50, 1, () => 0
+      );
+      assert.equal(state.right.team[0].thermalShieldTurns, 5, "activation turn should leave five full turns");
+    }
     const before = state.right.team[0].hp;
-    if (useShield) state.right.team[0].moves[0].pp = 0;
-    state = resolveShowdownTurn(state, { type: "move", move: attackMove }, 50, 1, () => 0);
+    state = resolveShowdownPvPTurn(
+      state,
+      { type: "move", move: attackMove },
+      { type: "move", move: "Bulk" },
+      50, 1, () => 0
+    );
     return { damage: before - state.right.team[0].hp, turns: state.right.team[0].thermalShieldTurns };
   };
   for (const move of ["Fireball", "Freeze Beam"]) {
@@ -795,7 +811,7 @@ test("Thermal Shield halves Fire and Frost damage for five turns", () => {
     assert.ok(protectedHit.damage > 0, move + " should still deal damage through Thermal Shield");
     assert.ok(protectedHit.damage <= Math.ceil(normal * 0.55), move + " should deal about half damage");
     assert.ok(protectedHit.damage >= Math.floor(normal * 0.4), move + " should not be fully blocked");
-    assert.equal(protectedHit.turns, 5, "Thermal Shield should have five turns remaining after activation");
+    assert.equal(protectedHit.turns, 4, "one of the five protected turns should elapse after this attack");
   }
 });
 

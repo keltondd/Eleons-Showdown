@@ -529,13 +529,26 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
           const afterTarget = battle[oldTargetSide]?.team?.find(member => member.name === beforeTarget?.name) || battle[oldTargetSide]?.team?.[battle[oldTargetSide]?.activeIndex];
           const damage = Math.max(0, (beforeTarget?.hp || 0) - (afterTarget?.hp || 0));
           const damagePercent = beforeTarget?.maxHp ? damage / beforeTarget.maxHp * 100 : 0;
+          const actorMember = (actorSide === "player" ? own : enemy)?.team?.find(member => member.name === actorName || member.eleon?.name === actorName);
+          const moveData = actorMember?.moves?.find(move => move.name === moveName);
+          const statusMove = moveData?.category === "status" || moveData?.power == null;
+          const effectLine = newLines.find(entry => entry !== line && (entry.includes(beforeTarget?.name || "\u0000") || /status|poison|burn|paraly|stun|sleep|freeze|panic|rose|fell|restored|protected|shield|terrain|trapped|taunt/i.test(entry)));
           setBattleActionLabel("");
           setBattleMoveCallout({ side: actorSide, text: moveName });
-          setBattleAnimation(actorSide === "player" ? "player-attack" : "opponent-attack");
-          await wait(760);
-          if (cancelled) return;
-          setBattleMoveCallout({ side: actorSide, text: damage > 0 ? moveName + " · " + damagePercent.toFixed(1) + "% damage" : moveName + " · No HP damage" });
-          await wait(520);
+          if (statusMove) {
+            setBattleAnimation(actorSide === "player" ? "player-cast" : "opponent-cast");
+            await wait(700);
+            if (cancelled) return;
+            setBattleAnimation(actorSide === "player" ? "player-status" : "opponent-status");
+            setBattleMoveCallout({ side: actorSide, text: effectLine || moveName });
+            await wait(900);
+          } else {
+            setBattleAnimation(actorSide === "player" ? "player-attack" : "opponent-attack");
+            await wait(760);
+            if (cancelled) return;
+            setBattleMoveCallout({ side: actorSide, text: damage > 0 ? moveName + " · " + damagePercent.toFixed(1) + "% damage" : moveName + " · It had no effect" });
+            await wait(560);
+          }
         } else if (line.includes("was knocked out") || line.includes("fainted")) {
           const faintName = line.split(" was knocked out")[0].split(" fainted")[0];
           const faintSide = own.team.some(member => member.name === faintName || member.eleon?.name === faintName) ? "player" : "opponent";
@@ -577,8 +590,8 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   const sideCard=(member,isEnemy,hazards)=><div className={"showdown-active-card"+(isEnemy?" enemy-information-hover":"")}><div className="showdown-card-top"><b>{member.name}</b><span>{isEnemy?opponentName:"YOUR ACTIVE ELEON"}</span></div><div className="showdown-hp-track"><i className={hp(member)<=20?"low":""} style={{width:hp(member)+"%"}}/></div><div className="showdown-hp-text">{member.hp} / {member.maxHp} HP · {hp(member).toFixed(1)}%</div><div className="battle-card-hazards">{hazard(hazards)}</div><div className="battle-stage-line">{!isEnemy&&<span className="passive-chip" title={"Ability: "+(member.passive||"Unknown")+" — "+(member.passiveDescription||"No description recorded.")}>{member.passive?"ABILITY · "+member.passive:"ABILITY · UNKNOWN"}</span>}{Object.entries(member.stages||{}).filter(([,v])=>v!==0).map(([key,value])=><span key={key}>{key.replace("magic","M. ")} {value>0?"+":""}{value}</span>)}{member.status&&<span className={"battle-status status-"+member.status.toLowerCase()}>{member.status.toUpperCase()}</span>}{member.heldItem&&<span className="battle-item">ITEM: {member.heldItem}</span>}{member.tauntTurns>0&&<span className="battle-status status-taunt">TAUNT {member.tauntTurns}</span>}</div><div className="showdown-types">{(member.eleon.types||[]).map(type=><span className={"type-chip type-"+type.toLowerCase()} key={type}>{type}</span>)}</div></div>;
   return <div className="online-battle showdown-online-battle">
     <div className={"showdown-field arena-abyss "+(battleAnimation ? "battle-impact-active battle-animation-"+battleAnimation : "")}><div className="battlefield-label"><b>{isRanked ? "Ranked Arena" : "Friendly Arena"}</b></div>{battle.field?.terrain&&<div className="battlefield-field-effect" key={fieldCueKey}><span>FIELD EFFECT</span><b>{battle.field.terrain}</b>{battle.field.turns>0&&<small>{battle.field.turns} TURNS LEFT</small>}</div>}{battleActionLabel&&<div className="battle-action-banner" key={battleActionLabel}>{battleActionLabel}</div>}<div className="arena-atmosphere atmosphere-abyss" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/></div>
-      <div className="showdown-side enemy-side">{battleMoveCallout?.side==="opponent"&&<div className="battle-move-callout" key={battleMoveCallout.text}>{battleMoveCallout.text}</div>}{sideCard(opposing,true,enemyHazards)}<div className={"showdown-sprite enemy-sprite "+(battleAnimation==="player-attack"?"battle-hit":battleAnimation==="opponent-attack"?"battle-attack":(battleAnimation==="enemy-faint"||battleAnimation==="player-faint")?"battle-faint":battleAnimation==="enemy-switch-in"?"battle-switch-in":"")}>{opposing.eleon.sprite?<img src={opposing.eleon.sprite} alt={opposing.name}/>:"?"}</div></div>
-      <div className="showdown-side player-side">{battleMoveCallout?.side==="player"&&<div className="battle-move-callout" key={battleMoveCallout.text}>{battleMoveCallout.text}</div>}<div className={"showdown-sprite player-sprite "+(battleAnimation==="player-attack"?"battle-attack":battleAnimation==="opponent-attack"?"battle-hit":battleAnimation==="player-switch-in"?"battle-switch-in":battleAnimation==="player-faint"?"battle-faint":"")}>{active.eleon.sprite?<img src={active.eleon.sprite} alt={active.name}/>:"?"}</div>{sideCard(active,false,ownHazards)}</div>
+      <div className="showdown-side enemy-side">{battleMoveCallout?.side==="opponent"&&<div className="battle-move-callout" key={battleMoveCallout.text}>{battleMoveCallout.text}</div>}{sideCard(opposing,true,enemyHazards)}<div className={"showdown-sprite enemy-sprite "+(battleAnimation==="player-attack"?"battle-hit":battleAnimation==="opponent-attack"?"battle-attack":(battleAnimation==="player-cast"?"battle-cast":battleAnimation==="opponent-status"?"battle-status-hit":(battleAnimation==="enemy-faint"||battleAnimation==="player-faint"))?"battle-faint":battleAnimation==="enemy-switch-in"?"battle-switch-in":"")}>{opposing.eleon.sprite?<img src={opposing.eleon.sprite} alt={opposing.name}/>:"?"}</div></div>
+      <div className="showdown-side player-side">{battleMoveCallout?.side==="player"&&<div className="battle-move-callout" key={battleMoveCallout.text}>{battleMoveCallout.text}</div>}<div className={"showdown-sprite player-sprite "+(battleAnimation==="player-attack"?"battle-attack":battleAnimation==="opponent-attack"?"battle-hit":battleAnimation==="opponent-cast"?"battle-cast":battleAnimation==="player-status"?"battle-status-hit":battleAnimation==="player-switch-in"?"battle-switch-in":battleAnimation==="player-faint"?"battle-faint":"")}>{active.eleon.sprite?<img src={active.eleon.sprite} alt={active.name}/>:"?"}</div>{sideCard(active,false,ownHazards)}</div>
     </div>
     <div className="battle-field-status"><span>FIELD CONDITION</span><b>{battle.field?.terrain??"Neutral"}</b>{battle.field?.turns>0&&<small>{battle.field.turns} turns remaining</small>}</div>
     <div className="showdown-team-strip"><div><small>YOUR TEAM · TAP TO SWITCH</small>{own.team.map((m,i)=><button type="button" className={"team-chip team-chip-button "+(m.hp<=0?"fainted":i===own.activeIndex?"active":"")} key={m.eleon.id||m.name+i} disabled={waiting||m.hp<=0||i===own.activeIndex||battle.finished} aria-label={"Switch to "+(m.eleon.name||m.name)} title={m.hp<=0?"Fainted":i===own.activeIndex?"Currently active":"Tap to switch to "+(m.eleon.name||m.name)} onClick={()=>submitAction({type:"switch",index:i})}><span className="team-chip-art">{m.eleon.sprite?<img src={m.eleon.sprite} alt=""/>:"?"}</span><span className="team-chip-name">{m.eleon.name||m.name}</span><i><b style={{width:hp(m)+"%"}}/></i></button>)}</div></div>

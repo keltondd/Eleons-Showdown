@@ -752,6 +752,10 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
             const effectivenessMatch = line.match(/([0-9.]+)× effectiveness/i); const effectiveness = effectivenessMatch ? Number(effectivenessMatch[1]) : null; const abilityLine = newLines.find(entry => entry !== line && /ability|passive|boosted|activated|prevented|shield|terrain/i.test(entry)); const moveCues = [line.includes("A critical hit!") ? "CRITICAL HIT" : "", effectiveness > 1 ? "SUPER EFFECTIVE" : effectiveness > 0 && effectiveness < 1 ? "NOT VERY EFFECTIVE" : effectiveness === 0 ? "IMMUNE" : ""].filter(Boolean); const immune = effectiveness === 0 || newLines.some(entry => /immune to/i.test(entry)); setBattleMoveCallout({ side: actorSide, text: damage > 0 ? moveName + " · " + damagePercent.toFixed(1) + "% damage" + (moveCues.length ? " · " + moveCues.join(" · ") : "") + (abilityLine ? " · " + abilityLine.slice(0,70) : "") : moveName + " · " + (immune ? "IMMUNE" : "NO EFFECT") + (abilityLine ? " · " + abilityLine.slice(0,70) : "") });
             await wait(560);
           }
+          const nextAttackLine = newLines.slice(newLines.indexOf(line) + 1).find(entry => entry.includes(" used "));
+          const nextActorName = nextAttackLine?.split(" used ")[0];
+          const nextActorSide = nextActorName && own.team.some(member => member.name === nextActorName || member.eleon?.name === nextActorName) ? "player" : "opponent";
+          if (actorSide === "player" && nextAttackLine && nextActorSide === "opponent") await wait(700);
         } else if (line.includes("was knocked out") || line.includes("fainted")) {
           const faintName = line.split(" was knocked out")[0].split(" fainted")[0];
           const faintSide = own.team.some(member => member.name === faintName || member.eleon?.name === faintName) ? "player" : "opponent";

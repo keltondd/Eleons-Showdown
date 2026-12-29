@@ -141,3 +141,17 @@ test("additional EleonDB egg learner records are tagged as egg moves", () => {
     for (const name of moves) assert.equal(eleon.learnset.find(move => move.name === name)?.eggMove, true, speciesName + " missing egg move " + name);
   }
 });
+
+
+test("final verified egg rows include all additional source-only pairs", () => {
+  const expected = {
+    Decompear: ["Cultivate","Leaf Cutter","Lethal Dosage","Toxic Swipe"],
+    Marollimo: ["Freeze Punch","Lightning Kick","Lightning Punch","Soul Punch"],
+    Pyrurnace: ["Bulk","Detonate","Fireball","Hurl","Pixie Prance","Prismatic Beam"],
+    Finghoul: ["Aggravate","Daze Punch","Disarm","Drowsy Spell","Meditation","Raise Spirits","Stone Wall","Toxic Swipe","Unease","Vanishing Strike"]
+  };
+  for (const [speciesName, moves] of Object.entries(expected)) {
+    const eleon = eleonData.eleons.find(item => item.name === speciesName);
+    for (const name of moves) assert.equal(eleon.learnset.find(move => move.name === name)?.eggMove, true, speciesName + " missing egg move " + name);
+  }
+});

@@ -338,8 +338,8 @@ function applyRecordedEffect(state, actor, target, move) {
     matched = true;
   }
   if (move.name === "Hope") {
-    state[actorSide].hopePending = Math.floor(actor.maxHp * 0.5);
-    state.log.push(actor.name + " made a wish; the active ally will be healed next turn!");
+    state[actorSide].hopePending = { amount: Math.floor(actor.maxHp * 0.5), dueTurn: state.turn + 1 };
+    state.log.push(actor.name + " made a wish; the active ally will be healed at the end of next turn!");
     matched = true;
   }
   if (move.name === "Purge") {
@@ -779,8 +779,10 @@ function applyEndTurnEffects(state, rng = Math.random) {
     }
     if (state[side].stoneWallTurns > 0) state[side].stoneWallTurns -= 1;
     state.hazards[side].windBarrier = false;
-    const pendingHeal = Number(state[side].hopePending ?? 0);
-    if (pendingHeal > 0) {
+    const hope = state[side].hopePending;
+    const pendingHeal = Number(typeof hope === "object" ? hope.amount : hope ?? 0);
+    const dueTurn = Number(typeof hope === "object" ? hope.dueTurn : state.turn);
+    if (pendingHeal > 0 && state.turn >= dueTurn) {
       const ally = state[side].team[state[side].activeIndex];
       if (ally && ally.hp > 0) {
         const healing = Math.min(ally.maxHp - ally.hp, pendingHeal);

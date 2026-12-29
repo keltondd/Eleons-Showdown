@@ -314,6 +314,114 @@ test("Spine Shot checks its Poison chance on each hit", () => {
   assert.equal(next.right.team[0].status, "Poison");
 });
 
+
+
+test("Aid restores half of the most injured living bench ally's maximum HP", () => {
+  const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+  const battle = createShowdownBattle(
+    [{ eleon: vinuki, moves: ["Aid"] }, { eleon: scoraptor, moves: ["Cantrip"] }],
+    [{ eleon: target, moves: ["Bulk"] }]
+  );
+  battle.left.team[1].hp = Math.floor(battle.left.team[1].maxHp / 2);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Aid" }, 50, 1, () => 0.5);
+  assert.ok(next.left.team[1].hp > Math.floor(battle.left.team[1].maxHp / 2));
+});
+
+test("Life Force costs half the user's maximum HP", () => {
+  const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Life Force"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  const maxHp = battle.left.team[0].maxHp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Life Force" }, 50, 1, () => 0.5);
+  assert.ok(next.left.team[0].hp <= maxHp - Math.floor(maxHp / 2));
+});
+
+test("Calamitous Kick costs half maximum HP when it misses", () => {
+  const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Calamitous Kick"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  const maxHp = battle.left.team[0].maxHp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Calamitous Kick" }, 50, 1, () => 0.99);
+  assert.equal(next.left.team[0].hp, maxHp - Math.floor(maxHp / 2));
+});
+
+test("Decimate and Obliterate require rest if they fail to knock out the target", () => {
+  for (const name of ["Decimate", "Obliterate"]) {
+    const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+    const battle = createShowdownBattle([{ eleon: vinuki, moves: [name, "Bulk"] }], [{ eleon: target, moves: ["Bulk"] }]);
+    const first = resolveShowdownTurn(battle, { type: "move", move: name }, 50, 1, () => 0.5);
+    assert.equal(first.left.team[0].mustRestTurn, first.turn, name);
+  }
+});
+
+test("Round Trip and Vanishing Strike switch the user out after attacking", () => {
+  for (const name of ["Round Trip", "Vanishing Strike"]) {
+    const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+    const battle = createShowdownBattle(
+      [{ eleon: vinuki, moves: [name] }, { eleon: scoraptor, moves: ["Cantrip"] }],
+      [{ eleon: target, moves: ["Bulk"] }]
+    );
+    const next = resolveShowdownTurn(battle, { type: "move", move: name }, 50, 1, () => 0.5);
+    assert.equal(next.needsSwitch, true, name);
+  }
+});
+
+test("Forage Frenzy raises Attack by three tiers when it knocks out a target", () => {
+  const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Forage Frenzy"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  battle.right.team[0].hp = 1;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Forage Frenzy" }, 50, 1, () => 0.5);
+  assert.equal(next.left.team[0].stages.attack, 3);
+});
+
+test("Shrapnel doubles in power when its user was damaged this turn", () => {
+  const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Shrapnel"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  battle.left.team[0].lastDamagedTurn = battle.turn;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Shrapnel" }, 50, 1, () => 0.5);
+  assert.ok(next.log.some(line => line.includes("Shrapnel doubled in power")));
+});
+
+test("Somniloquy only works while the user is asleep", () => {
+  const target = { ...cascub, passive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
+  const awake = createShowdownBattle([{ eleon: vinuki, moves: ["Somniloquy"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  const failed = resolveShowdownTurn(awake, { type: "move", move: "Somniloquy" }, 50, 1, () => 0.5);
+  assert.ok(failed.log.some(line => line.includes("only use Somniloquy while asleep")));
+  const asleep = createShowdownBattle([{ eleon: vinuki, moves: ["Somniloquy"] }], [{ eleon: target, moves: ["Bulk"] }]);
+  asleep.left.team[0].status = "Sleep";
+  asleep.left.team[0].statusTurns = 2;
+  const used = resolveShowdownTurn(asleep, { type: "move", move: "Somniloquy" }, 50, 1, () => 0.5);
+  assert.ok(used.log.some(line => line.includes("used Somniloquy")));
+});
+
+test("Nature Beam is cancelled by a super-effective hit while charging", () => {
+  const user = { ...vinuki, types: ["Flora"], passive: "", baseStats: { ...vinuki.baseStats, speed: 999, hp: 9999 } };
+  const ally = { ...scoraptor, passive: "" };
+  const attacker = { ...cascub, types: ["Fire"], passive: "", baseStats: { ...cascub.baseStats, speed: 1, attack: 1, magicAttack: 1, hp: 9999 } };
+  const battle = createShowdownBattle(
+    [{ eleon: user, moves: ["Nature Beam"] }, { eleon: ally, moves: ["Cantrip"] }],
+    [{ eleon: attacker, moves: ["Mini Fireball"] }]
+  );
+  const next = resolveShowdownPvPTurn(battle, { type: "move", move: "Nature Beam" }, { type: "move", move: "Mini Fireball" }, 50, 1, () => 0.5);
+  assert.equal(next.left.team[0].chargingMove, null);
+  assert.equal(next.left.team[0].status, "Stun");
+  assert.equal(next.left.team[1].stages.magicDefense, 2);
+});
+
+test("Fairy Swarm burns physical attackers that touch it while charging", () => {
+  const user = { ...vinuki, passive: "", baseStats: { ...vinuki.baseStats, speed: 999, hp: 9999 } };
+  const attacker = { ...scoraptor, passive: "", baseStats: { ...scoraptor.baseStats, speed: 1, attack: 1, magicAttack: 1, hp: 9999 } };
+  const battle = createShowdownBattle([{ eleon: user, moves: ["Fairy Swarm"] }], [{ eleon: attacker, moves: ["Aerial Impact"] }]);
+  const next = resolveShowdownPvPTurn(battle, { type: "move", move: "Fairy Swarm" }, { type: "move", move: "Aerial Impact" }, 50, 1, () => 0.5);
+  assert.equal(next.right.team[0].status, "Burn");
+});
+
+test("Dark Descent vanishes while charging and avoids the opponent's move", () => {
+  const user = { ...vinuki, passive: "", baseStats: { ...vinuki.baseStats, speed: 999, hp: 9999 } };
+  const attacker = { ...scoraptor, passive: "", baseStats: { ...scoraptor.baseStats, speed: 1, attack: 1, magicAttack: 1, hp: 9999 } };
+  const battle = createShowdownBattle([{ eleon: user, moves: ["Dark Descent"] }], [{ eleon: attacker, moves: ["Cantrip"] }]);
+  const next = resolveShowdownPvPTurn(battle, { type: "move", move: "Dark Descent" }, { type: "move", move: "Cantrip" }, 50, 1, () => 0.5);
+  assert.ok(next.log.some(line => line.includes("vanished and avoided Cantrip")));
+});
+
 test("every status move has an implemented battle effect", () => {
   const unimplemented = [];
   for (const move of moveCatalog.filter(entry => entry.category === "status")) {

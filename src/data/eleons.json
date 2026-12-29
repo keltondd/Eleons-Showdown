@@ -23564,8 +23564,7 @@
           "effect": "Draws opponents' attacks to the user.",
           "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null,
-          "eggMove": true
+          "level": null
         },
         {
           "name": "Spirit Burst",
@@ -25270,8 +25269,7 @@
           "effect": "Taunts the target for 3 turns.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null,
-          "eggMove": true
+          "level": null
         },
         {
           "name": "Determination",

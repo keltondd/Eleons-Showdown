@@ -1059,7 +1059,7 @@ test("Wind Barrier blocks one opposing priority attack", () => {
   );
   assert.equal(barrier.hazards.left.windBarrier, false, "Wind Barrier expires at the end of the turn");
   assert.equal(barrier.left.team[0].hp, user.baseStats.hp);
-  assert.ok(barrier.log.some(line => line.includes("Wind Barrier blocked Pixie Prance")), barrier.log.join(" | "));
+  assert.ok(barrier.log.some(line => line.includes("Wind Barrier blocked the priority skill Pixie Prance")), barrier.log.join(" | "));
 });
 
 test("Devastation destroys active protective barriers", () => {

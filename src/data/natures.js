@@ -57,3 +57,10 @@ export function getNatureDescription(natureName) {
   if (!nature || !nature.up) return "No stat changes";
   return "+10% " + NATURE_STAT_LABELS[nature.up] + " · −10% " + NATURE_STAT_LABELS[nature.down];
 }
+
+export function getNatureShortDescription(natureName) {
+  const nature = NATURES.find(entry => entry.name === normalizeNatureName(natureName));
+  if (!nature || !nature.up) return "No changes";
+  const short = { attack: "Attack", defense: "Defense", magicAttack: "M. Attack", magicDefense: "M. Defense", speed: "Speed" };
+  return "+" + short[nature.up] + " −" + short[nature.down];
+}

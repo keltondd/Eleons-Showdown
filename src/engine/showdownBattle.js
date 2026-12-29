@@ -670,6 +670,9 @@ function applyEndTurnEffects(state, rng = Math.random) {
       state.log.push(member.name + " took " + bindDamage + " binding damage!");
       if (member.bindTurns === 0) state.log.push(member.name + " escaped Vine Bind!");
     }
+    if (member.shieldTurns > 0) member.shieldTurns -= 1;
+    if (member.magicShieldTurns > 0) member.magicShieldTurns -= 1;
+    if (member.thermalShieldTurns > 0) member.thermalShieldTurns -= 1;
     if (member.magicMirrorTurns > 0) member.magicMirrorTurns -= 1;
     if (member.statusProtectedTurns > 0) member.statusProtectedTurns -= 1;
     if (member.tauntTurns > 0) {
@@ -758,21 +761,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (nextWaterPowerMultiplier > 1) actor.nextWaterPowerBoost = 1;
   const piercesBarriers = move.name === "Devastation" || /cuts through barriers|strikes through protection/i.test(move.effect ?? "");
   const damagingMove = move.category !== "status" && move.power != null;
-  if (!isStartingCharge && damagingMove && !piercesBarriers && target.shieldTurns > 0) {
-    target.shieldTurns = 0;
-    state.log.push(target.name + "'s Forcefield blocked " + move.name + "!");
-    return;
-  }
-  if (!isStartingCharge && damagingMove && !piercesBarriers && (move.category === "special" || move.category === "magic") && target.magicShieldTurns > 0) {
-    target.magicShieldTurns = 0;
-    state.log.push(target.name + "'s Mystic Shield blocked " + move.name + "!");
-    return;
-  }
-  if (!isStartingCharge && move.category !== "status" && move.power != null && effectiveType === "Fire" && target.thermalShieldTurns > 0) {
-    target.thermalShieldTurns = 0;
-    state.log.push(target.name + "'s Thermal Shield blocked " + move.name + "!");
-    return;
-  }
+
   const absorbType = ["Hydrate","Hydro Absorber"].includes(targetPassive) ? "Water" : targetPassive === "Flame Absorber" ? "Fire" : targetPassive === "Growth Absorber" ? "Flora" : null;
   if (!isStartingCharge && absorbType && effectiveType === absorbType) {
     const healing = Math.min(target.maxHp - target.hp, Math.max(1, Math.floor(target.maxHp * 0.25)));
@@ -890,16 +879,16 @@ function useMove(state, actorSide, move, level, roll, rng) {
       }
     }
     if (move.name === "Forcefield") {
-    actor.shieldTurns = 1;
-    state.log.push(actor.name + " is protected by Forcefield!");
+    actor.shieldTurns = 5;
+    state.log.push(actor.name + " raised Forcefield, halving incoming Physical damage for 5 turns!");
   }
   if (move.name === "Mystic Shield") {
-    actor.magicShieldTurns = 1;
-    state.log.push(actor.name + " is protected from the next Special skill!");
+    actor.magicShieldTurns = 5;
+    state.log.push(actor.name + " raised Mystic Shield, halving incoming Special damage for 5 turns!");
   }
   if (move.name === "Thermal Shield") {
-    actor.thermalShieldTurns = 1;
-    state.log.push(actor.name + " is protected from the next Fire skill!");
+    actor.thermalShieldTurns = 5;
+    state.log.push(actor.name + " raised Thermal Shield, halving incoming Fire and Frost damage for 5 turns!");
   }
   if (move.name === "Wind Barrier") {
     state.hazards[actorSide].windBarrier = true;

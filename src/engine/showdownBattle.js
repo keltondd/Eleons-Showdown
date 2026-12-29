@@ -681,6 +681,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     }
     return;
   }
+  if (actor.scarletVowArmed && move.name !== "Scarlet Vow") actor.scarletVowArmed = false;
   actor.lastMove = move.name;
   actor.lastMoveMissed = false;
   actor.moveUseCounts ??= {};
@@ -875,6 +876,11 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.hp = Math.max(0, actor.hp - reflectedDamage);
     state.log.push(target.name + "'s Magic Mirror reflected " + reflectedDamage + " damage back to " + actor.name + "!");
     return;
+  }
+  if (target.hp === 0 && target.scarletVowArmed) {
+    target.scarletVowArmed = false;
+    actor.hp = 0;
+    state.log.push(actor.name + " was also defeated by " + target.name + "'s Scarlet Vow!");
   }
   if (multiHit) state.log.push("The attack hit " + landedHits + " time" + (landedHits === 1 ? "" : "s") + "!");
   if (move.struggle) {

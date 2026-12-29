@@ -1427,6 +1427,8 @@
 @media(prefers-reduced-motion:reduce){.battle-faint,.battle-switch-in{animation:none!important}}
 
 .skill-book-label{display:inline-flex;align-items:center;margin-left:7px;padding:2px 6px;border:1px solid rgba(164,130,255,.38);border-radius:5px;color:#c4a9ff;font-size:9px;font-style:normal;font-weight:800;letter-spacing:.06em;vertical-align:middle}
+.egg-move-label{display:inline-flex;align-items:center;margin-left:7px;padding:2px 6px;border:1px solid rgba(230,184,91,.42);border-radius:5px;background:rgba(151,105,30,.12);color:#f1c979;font-size:9px;font-style:normal;font-weight:850;letter-spacing:.07em;vertical-align:middle}
+.moveset-detail-labels{display:flex;flex-wrap:wrap;gap:5px;margin:-5px 0 12px}
 
 
 /* Active field condition is displayed beside the arena name and briefly pulses when set. */

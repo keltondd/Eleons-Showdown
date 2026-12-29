@@ -792,10 +792,10 @@ function App() {
                 if (damage > 0) {
                   const staged = {...current,[targetSide]:{...current[targetSide],team:current[targetSide].team.map((member,index)=>index===current[targetSide].activeIndex?{...member,hp:afterTarget.hp}:member)}};
                   setBattle(staged);
-                  const effectivenessMatch = line.match(/([0-9.]+)× effectiveness/i); const effectiveness = effectivenessMatch ? Number(effectivenessMatch[1]) : null; const moveCues = [line.includes("A critical hit!") ? "CRITICAL HIT" : "", effectiveness > 1 ? "SUPER EFFECTIVE" : effectiveness > 0 && effectiveness < 1 ? "NOT VERY EFFECTIVE" : effectiveness === 0 ? "NO EFFECT" : ""].filter(Boolean); setBattleMoveCallout({ side: isPlayer ? "player" : "opponent", text: `${moveName} · ${damagePercent.toFixed(1)}% damage${moveCues.length ? " · " + moveCues.join(" · ") : ""}` });
+                  const effectivenessMatch = line.match(/([0-9.]+)× effectiveness/i); const effectiveness = effectivenessMatch ? Number(effectivenessMatch[1]) : null; const abilityLine = actionLines.find(entry => entry !== line && /ability|passive|boosted|activated|prevented|shield|terrain/i.test(entry)); const moveCues = [line.includes("A critical hit!") ? "CRITICAL HIT" : "", effectiveness > 1 ? "SUPER EFFECTIVE" : effectiveness > 0 && effectiveness < 1 ? "NOT VERY EFFECTIVE" : effectiveness === 0 ? "IMMUNE" : ""].filter(Boolean); setBattleMoveCallout({ side: isPlayer ? "player" : "opponent", text: `${moveName} · ${damagePercent.toFixed(1)}% damage${moveCues.length ? " · " + moveCues.join(" · ") : ""}${abilityLine ? " · " + abilityLine.slice(0,70) : ""}` });
                   await wait(760);
                 } else {
-                  setBattleMoveCallout({ side: isPlayer ? "player" : "opponent", text: `${moveName} · It had no effect` });
+                  const effectivenessMatch = line.match(/([0-9.]+)× effectiveness/i); const immune = (effectivenessMatch && Number(effectivenessMatch[1]) === 0) || actionLines.some(entry => /immune to/i.test(entry)); const abilityLine = actionLines.find(entry => entry !== line && /ability|passive|boosted|activated|prevented|shield|terrain/i.test(entry)); setBattleMoveCallout({ side: isPlayer ? "player" : "opponent", text: `${moveName} · ${immune ? "IMMUNE" : "NO EFFECT"}${abilityLine ? " · " + abilityLine.slice(0,70) : ""}` });
                   await wait(650);
                 }
               }

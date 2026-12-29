@@ -745,6 +745,14 @@ function applyEndTurnEffects(state, rng = Math.random) {
     }
   }
   for (const side of ["left", "right"]) {
+    for (const [index, member] of state[side].team.entries()) {
+      if (index === state[side].activeIndex) continue;
+      if (member.shieldTurns > 0) member.shieldTurns -= 1;
+      if (member.magicShieldTurns > 0) member.magicShieldTurns -= 1;
+      if (member.thermalShieldTurns > 0) member.thermalShieldTurns -= 1;
+      if (member.statusProtectedTurns > 0) member.statusProtectedTurns -= 1;
+      if (member.magicMirrorTurns > 0) member.magicMirrorTurns -= 1;
+    }
     const pendingHeal = Number(state[side].hopePending ?? 0);
     if (pendingHeal > 0) {
       const ally = state[side].team[state[side].activeIndex];

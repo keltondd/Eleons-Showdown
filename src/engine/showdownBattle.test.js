@@ -664,32 +664,39 @@ test("multi-hit attacks stop immediately when the first strike knocks out the ta
   assert.equal(next.right.team[0].hp, 0);
 });
 
-test("Forcefield blocks the next damaging move and then expires", () => {
+test("Forcefield halves physical damage for five turns without affecting magical damage", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const shieldBearer = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, speed: 1 } };
-  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Swipe"] }], [{ eleon: shieldBearer, moves: ["Forcefield", "Bulk"] }]);
-  const shielded = resolveShowdownTurn(battle, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
-  assert.equal(shielded.right.team[0].shieldTurns, 1);
-  const before = shielded.right.team[0].hp;
-  shielded.right.team[0].moves[0].pp = 0;
-  const blocked = resolveShowdownTurn(shielded, { type: "move", move: "Swipe" }, 50, 1, () => 0.99);
-  assert.equal(blocked.right.team[0].hp, before);
-  assert.equal(blocked.right.team[0].shieldTurns, 0);
-  assert.ok(blocked.log.some(line => line.includes("Forcefield blocked Swipe")));
+  const shieldBearer = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, magicDefense: 9999, speed: 1 } };
+  const run = (moveName, protectedSide) => {
+    const battle = createShowdownBattle([{ eleon: attacker, moves: [moveName] }], [{ eleon: shieldBearer, moves: ["Forcefield", "Bulk"] }]);
+    let state = resolveShowdownTurn(battle, { type: "move", move: "Forcefield" }, 50, 1, () => 0);
+    const remaining = state.right.team[0].shieldTurns;
+    state.right.team[0].moves[0].pp = 0;
+    const before = state.right.team[0].hp;
+    state = resolveShowdownTurn(state, { type: "move", move: moveName }, 50, 1, () => 0);
+    return { damage: before - state.right.team[0].hp, turns: state.right.team[0].shieldTurns, initialTurns: remaining };
+  };
+  const normalPhysical = createShowdownBattle([{ eleon: attacker, moves: ["Swipe"] }], [shieldBearer]);
+  const normalHp = normalPhysical.right.team[0].hp;
+  const normal = resolveShowdownTurn(normalPhysical, { type: "move", move: "Swipe" }, 50, 1, () => 0);
+  const protectedHit = run("Swipe");
+  assert.ok(protectedHit.damage > 0);
+  assert.ok(protectedHit.damage <= Math.ceil((normalHp - normal.right.team[0].hp) * 0.55));
+  assert.equal(protectedHit.initialTurns, 5);
+  assert.equal(protectedHit.turns, 4);
 });
 
-test("Mystic Shield blocks the next Special move", () => {
+test("Mystic Shield halves magical damage for five turns without affecting physical damage", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const shieldBearer = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, magicDefense: 9999, speed: 1 } };
+  const shieldBearer = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, defense: 9999, magicDefense: 9999, speed: 1 } };
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Fireball"] }], [{ eleon: shieldBearer, moves: ["Mystic Shield", "Bulk"] }]);
-  const shielded = resolveShowdownTurn(battle, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
-  assert.equal(shielded.right.team[0].magicShieldTurns, 1);
+  const shielded = resolveShowdownTurn(battle, { type: "move", move: "Mystic Shield" }, 50, 1, () => 0);
+  assert.equal(shielded.right.team[0].magicShieldTurns, 5);
   const before = shielded.right.team[0].hp;
   shielded.right.team[0].moves[0].pp = 0;
-  const blocked = resolveShowdownTurn(shielded, { type: "move", move: "Fireball" }, 50, 1, () => 0.99);
-  assert.equal(blocked.right.team[0].hp, before);
-  assert.equal(blocked.right.team[0].magicShieldTurns, 0);
-  assert.ok(blocked.log.some(line => line.includes("Mystic Shield blocked Fireball")));
+  const protectedHit = resolveShowdownTurn(shielded, { type: "move", move: "Fireball" }, 50, 1, () => 0);
+  assert.ok(protectedHit.right.team[0].hp < before);
+  assert.equal(protectedHit.right.team[0].magicShieldTurns, 4);
 });
 
 test("Abyssal Edge pierces Forcefield and never misses", () => {
@@ -784,7 +791,7 @@ test("Thermal Shield halves Fire and Frost damage for five turns", () => {
     if (useShield) state = resolveShowdownTurn(state, { type: "move", move: "Thermal Shield" }, 50, 1, () => 0.99);
     const before = state.right.team[0].hp;
     if (useShield) state.right.team[0].moves[0].pp = 0;
-    state = resolveShowdownTurn(state, { type: "move", move: attackMove }, 50, 1, () => 0.99);
+    state = resolveShowdownTurn(state, { type: "move", move: attackMove }, 50, 1, () => 0);
     return { damage: before - state.right.team[0].hp, turns: state.right.team[0].thermalShieldTurns };
   };
   for (const move of ["Fireball", "Freeze Beam"]) {

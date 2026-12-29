@@ -23,7 +23,7 @@ test("description-driven ailment effects respect their stated chance", () => {
   const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
   const chanceMove = { ...mechanicsLearnset.find(move => move.name === "Zap"), accuracy: 100 };
   const attacker = { ...fast, learnset: [chanceMove] };
-  const defender = { ...slow, learnset: mechanicsLearnset };
+  const defender = { ...slow, learnset: [] };
   const failed = resolveShowdownTurn(
     createShowdownBattle([{ eleon: attacker, moves: ["Zap"] }], [{ eleon: defender, moves: [] }]),
     { type: "move", move: "Zap" }, 50, 1, () => 0.99
@@ -38,16 +38,16 @@ test("description-driven ailment effects respect their stated chance", () => {
 });
 
 test("Floral Hex selects one of its four documented ailments", () => {
-  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 } };
+  const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: [] };
   const battle = createShowdownBattle([{ eleon: fast, moves: ["Floral Hex"] }], [{ eleon: slow, moves: [] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Floral Hex" }, 50, 1, () => 0);
   assert.equal(next.right.team[0].status, "Poison", next.log.join(" | "));
 });
 
 test("guaranteed status descriptions apply their named ailment without inferring extra ailments", () => {
-  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 } };
+  const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: [] };
   const battle = createShowdownBattle([{ eleon: fast, moves: ["Hoarfrost"] }], [{ eleon: slow, moves: [] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Hoarfrost" }, 50, 1, () => 0.5);
   assert.equal(next.right.team[0].status, "Freeze", next.log.join(" | "));
@@ -1091,7 +1091,7 @@ test("PvP switching is synchronized and the opposing move targets the new Eleon"
 
 test("Bully lowers the opposing Eleon's Defense and Magic Defense, not the user's", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
-  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: [] };
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Bully"] }], [{ eleon: defender, moves: [] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Bully" }, 50, 1, () => 0);
   assert.equal(next.left.team[0].stages.defense, 0);
@@ -1115,7 +1115,7 @@ test("All Out raises the user's offenses and lowers the user's defenses", () => 
 
 test("Floral Hex can apply its documented Leech Seed effect", () => {
   const floralMoves = mechanicsLearnset.map(move => move.name === "Floral Hex" ? { ...move, accuracy: 100 } : move);
-  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 }, learnset: floralMoves };
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: floralMoves };
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Floral Hex"] }], [{ eleon: defender, moves: [] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Floral Hex" }, 50, 1, () => 0.99);

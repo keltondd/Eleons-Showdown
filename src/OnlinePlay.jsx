@@ -7,6 +7,16 @@ const ROOM_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function makeRoomCode() {
   return Array.from({ length: 6 }, () => ROOM_CHARS[Math.floor(Math.random() * ROOM_CHARS.length)]).join("");
 }
+function createTurnRandom(seedText) {
+  let seed = 2166136261;
+  for (let i = 0; i < seedText.length; i++) seed = Math.imul(seed ^ seedText.charCodeAt(i), 16777619);
+  return () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let value = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    value ^= value + Math.imul(value ^ (value >>> 7), 61 | value);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
 function teamPayload(slots) {
   return (slots || []).filter(slot => slot.eleon).map(slot => ({
     eleon: slot.eleon,
@@ -477,7 +487,9 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
     const turn=Number(room.current_turn||battle.turn||1); if(resolvingTurn.current===turn)return; resolvingTurn.current=turn;
     const left=room.pending_actions?.[players[0].user_id], right=room.pending_actions?.[players[1].user_id];
     if(!left||!right){resolvingTurn.current=null;return;}
-    const next=resolveShowdownPvPTurn(battle,left,right); let alive=true;
+    // Both clients derive the same turn result from the same room/match and turn seed.
+    // This keeps simultaneous resolution deterministic while allowing either player to coordinate.
+    const next=resolveShowdownPvPTurn(battle,left,right,50,null,createTurnRandom(room.id+":"+turn)); let alive=true;
     (async()=>{const {error}=await supabase.rpc(isRanked ? "es_advance_ranked_match" : "es_advance_room_battle", isRanked
       ? {p_match_id:room.id,p_turn:turn,p_battle_state:next,p_finished:Boolean(next.finished)}
       : {p_room_id:room.id,p_turn:turn,p_battle_state:next,p_finished:Boolean(next.finished)});

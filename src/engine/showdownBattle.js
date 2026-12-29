@@ -265,7 +265,8 @@ function applyRecordedEffect(state, actor, target, move) {
     matched = true;
   }
   if (move.name === "Final Hope") {
-    state[actorSide].finalHopePending = true;
+    const finalHopeSide = state.left.team.includes(actor) ? "left" : "right";
+    state[finalHopeSide].finalHopePending = true;
     actor.hp = 0;
     state.log.push(actor.name + " fainted to Final Hope; its replacement will be fully restored!");
     matched = true;
@@ -389,6 +390,7 @@ function applyRecordedEffect(state, actor, target, move) {
     }
   }
   let heal = effect.match(/(?:heals?|restores?|recovers?) (?:the user by |the user |an ally by |the target by )?(half|one third|25%|50%|95%) of (?:the user's |its |an ally's |the target's )?max(?:imum)? (?:HP|Health)/i) || (effect.includes("1/3") ? [effect, "one third"] : effect.includes("1/4") ? [effect, "25%"] : effect.includes("1/2") ? [effect, "half"] : null);
+  if (move.name === "Starlight") heal = null;
   if (/when used on an ally|if used on an ally/i.test(effect)) heal = null;
   if (move.name === "Deluge Heal") {
     const fraction = state.field?.terrain === "Flooded" ? 0.5 : 0.25;

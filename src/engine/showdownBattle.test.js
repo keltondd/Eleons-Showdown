@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createShowdownBattle, resolveShowdownTurn, resolveShowdownPvPTurn, getActiveMember } from "./showdownBattle.js";
+import { createShowdownBattle, resolveShowdownTurn, resolveShowdownPvPTurn, getActiveMember, getKnockedOutActiveSides } from "./showdownBattle.js";
 import starterData from "../data/eleons.json" with { type: "json" };
 import moveCatalog from "../data/moves.json" with { type: "json" };
 import passiveData from "../data/passives.json" with { type: "json" };
@@ -19,6 +19,30 @@ const scoraptor = { ...rawScoraptor, learnset: mechanicsLearnset };
 
 
 
+
+test("faint detection catches a player's knockout even when the active index stays unchanged for forced switching", () => {
+  const before = {
+    left: { activeIndex: 0, team: [{ hp: 100 }, { hp: 100 }] },
+    right: { activeIndex: 0, team: [{ hp: 100 }, { hp: 100 }] }
+  };
+  const after = {
+    left: { activeIndex: 0, team: [{ hp: 0 }, { hp: 100 }] , needsSwitch: true },
+    right: { activeIndex: 0, team: [{ hp: 100 }, { hp: 100 }] }
+  };
+  assert.deepEqual(getKnockedOutActiveSides(before, after), ["left"]);
+});
+
+test("faint detection catches an opponent knockout even when the engine auto-selects its replacement", () => {
+  const before = {
+    left: { activeIndex: 0, team: [{ hp: 100 }, { hp: 100 }] },
+    right: { activeIndex: 0, team: [{ hp: 100 }, { hp: 100 }] }
+  };
+  const after = {
+    left: { activeIndex: 0, team: [{ hp: 100 }, { hp: 100 }] },
+    right: { activeIndex: 1, team: [{ hp: 0 }, { hp: 100 }] }
+  };
+  assert.deepEqual(getKnockedOutActiveSides(before, after), ["right"]);
+});
 
 test("move records are canonical across every Eleon learnset", () => {
   const canonical = new Map(moveCatalog.map(move => [move.name.toLowerCase(), move]));

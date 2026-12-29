@@ -18,6 +18,37 @@ const scoraptor = { ...rawScoraptor, learnset: mechanicsLearnset };
 
 
 
+
+
+test("move records are canonical across every Eleon learnset", () => {
+  const canonical = new Map(moveCatalog.map(move => [move.name.toLowerCase(), move]));
+  for (const eleon of starterData.eleons) {
+    for (const learned of eleon.learnset) {
+      const move = canonical.get(learned.name.toLowerCase());
+      assert.ok(move, eleon.name + " has an unknown move " + learned.name);
+      for (const key of ["type", "category", "power", "accuracy", "uses", "effect"]) {
+        assert.equal(learned[key] ?? null, move[key] ?? null, eleon.name + " / " + learned.name + " has mismatched " + key);
+      }
+    }
+  }
+});
+
+test("Steam Blast is Water-type and has its 30% burn effect", () => {
+  const steamBlast = moveCatalog.find(move => move.name === "Steam Blast");
+  assert.deepEqual(
+    [steamBlast.type, steamBlast.category, steamBlast.power, steamBlast.accuracy, steamBlast.uses],
+    ["Water", "special", 80, 100, 10]
+  );
+  assert.match(steamBlast.effect, /30% chance.*Burn/i);
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 } };
+  const durable = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: fast, moves: ["Steam Blast"] }], [{ eleon: durable, moves: [] }]);
+  const burned = resolveShowdownTurn(battle, { type: "move", move: "Steam Blast" }, 50, 1, () => 0.29);
+  assert.equal(burned.right.team[0].status, "Burn", burned.log.join(" | "));
+  const unburned = resolveShowdownTurn(battle, { type: "move", move: "Steam Blast" }, 50, 1, () => 0.31);
+  assert.equal(unburned.right.team[0].status, null, unburned.log.join(" | "));
+});
+
 test("description-driven ailment effects respect their stated chance", () => {
   const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 } };
   const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };

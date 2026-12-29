@@ -111,6 +111,42 @@ test("Purge resets negative stat stages without removing positive stages", () =>
   assert.deepEqual(next.left.team[0].stages, { attack: 0, defense: 1, magicAttack: 0, magicDefense: 0, speed: 0, accuracy: 0 });
 });
 
+
+
+test("Assistance boosts the next skill used by a living bench ally", () => {
+  const battle = createShowdownBattle(
+    [{ eleon: vinuki, moves: ["Assistance"] }, { eleon: scoraptor, moves: ["Cantrip"] }],
+    [{ eleon: { ...cascub, passive: "", hiddenPassive: "" }, moves: [] }]
+  );
+  const assisted = resolveShowdownTurn(battle, { type: "move", move: "Assistance" }, 50, 1, () => 0.5);
+  assert.equal(assisted.left.team[1].assistanceBoost, 1.5);
+  assisted.left.activeIndex = 1;
+  const used = resolveShowdownTurn(assisted, { type: "move", move: "Cantrip" }, 50, 1, () => 0.99);
+  assert.ok(used.log.some(line => line.includes("assisted skill dealt 50% more damage")));
+  assert.equal(used.left.team[1].assistanceBoost, 1);
+});
+
+test("Drain Seed affects non-Flora targets but not Flora targets", () => {
+  const normal = createShowdownBattle([{ eleon: vinuki, moves: ["Drain Seed"] }], [{ eleon: { ...cascub, passive: "" }, moves: [] }]);
+  const seeded = resolveShowdownTurn(normal, { type: "move", move: "Drain Seed" }, 50, 1, () => 0.5);
+  assert.equal(seeded.right.team[0].leechSeededBy, "left");
+  const floraTarget = { ...cascub, types: ["Flora"], passive: "" };
+  const immune = createShowdownBattle([{ eleon: vinuki, moves: ["Drain Seed"] }], [{ eleon: floraTarget, moves: [] }]);
+  const notSeeded = resolveShowdownTurn(immune, { type: "move", move: "Drain Seed" }, 50, 1, () => 0.5);
+  assert.equal(notSeeded.right.team[0].leechSeededBy, undefined);
+});
+
+test("Blink and Recall request an ally switch instead of doing nothing", () => {
+  for (const name of ["Blink", "Recall"]) {
+    const battle = createShowdownBattle(
+      [{ eleon: vinuki, moves: [name] }, { eleon: scoraptor, moves: ["Cantrip"] }],
+      [{ eleon: { ...cascub, passive: "" }, moves: [] }]
+    );
+    const next = resolveShowdownTurn(battle, { type: "move", move: name }, 50, 1, () => 0.99);
+    assert.equal(next.needsSwitch, true, name + " should open the player's switch flow");
+  }
+});
+
 test("every status move has an implemented battle effect", () => {
   const unimplemented = [];
   for (const move of moveCatalog.filter(entry => entry.category === "status")) {

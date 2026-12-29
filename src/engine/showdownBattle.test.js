@@ -1212,3 +1212,117 @@ test("two layers of Poison Shards Envenomate grounded Eleons entering the field"
   const switched = resolveShowdownPvPTurn(second, { type: "move", move: "Bulk" }, { type: "switch", index: 1 }, 50, 1, () => 0.5);
   assert.equal(switched.right.team[1].status, "Envenomate");
 });
+
+
+test("Down Coat lowers the opponent's Speed by two tiers", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Down Coat"] }], [{ eleon: defender, moves: [] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Down Coat" }, 50, 1, () => 0.5);
+  assert.equal(next.right.team[0].stages.speed, -2);
+});
+
+test("Clear Landing heals half max HP and lets an Air target be hit by Earth skills for that turn", () => {
+  const airborne = { ...vinuki, types: ["Air"], baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const earthAttacker = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle([{ eleon: airborne, moves: ["Clear Landing"] }], [{ eleon: earthAttacker, moves: ["Tremor"] }]);
+  battle.left.team[0].hp = 2500;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Clear Landing" }, 50, 1, () => 0.5);
+  assert.ok(next.left.team[0].hp < 5000);
+  assert.ok(next.log.some(line => line.includes("vulnerable to Earth skills")));
+  assert.ok(next.log.some(line => line.includes("1× effectiveness")));
+});
+
+test("Halve Life cuts the target's remaining HP in half", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Halve Life"] }], [{ eleon: defender, moves: ["Bulk"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Halve Life" }, 50, 1, () => 0.5);
+  assert.equal(next.right.team[0].hp, 2500);
+});
+
+test("Final Hope fully restores the ally that replaces its user", () => {
+  const user = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const reserve = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000 }, learnset: mechanicsLearnset };
+  const enemy = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle([{ eleon: user, moves: ["Final Hope"] }, { eleon: reserve, moves: ["Bulk"] }], [{ eleon: enemy, moves: ["Bulk"] }]);
+  battle.left.team[1].hp = 1000;
+  battle.left.team[1].status = "Poison";
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Final Hope" }, 50, 1, () => 0.5);
+  assert.equal(first.left.team[0].hp, 0);
+  assert.equal(first.needsSwitch, true);
+  const next = resolveShowdownTurn(first, { type: "switch", index: 1 }, 50, 1, () => 0.5);
+  assert.equal(next.left.team[1].hp, next.left.team[1].maxHp);
+  assert.equal(next.left.team[1].status, null);
+  assert.equal(next.left.finalHopePending, false);
+});
+
+test("Memento Mori faints its user and lowers the target's Attack stats by two tiers", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Memento Mori"] }], [{ eleon: defender, moves: [] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Memento Mori" }, 50, 1, () => 0.5);
+  assert.equal(next.left.team[0].hp, 0);
+  assert.equal(next.right.team[0].stages.attack, -2);
+  assert.equal(next.right.team[0].stages.magicAttack, -2);
+});
+
+test("Maintenance restores 1/16 max HP each turn and ends when its user switches out", () => {
+  const user = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const reserve = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000 }, learnset: mechanicsLearnset };
+  const enemy = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle([{ eleon: user, moves: ["Maintenance"] }, { eleon: reserve, moves: ["Bulk"] }], [{ eleon: enemy, moves: ["Bulk"] }]);
+  battle.left.team[0].hp = 2500;
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Maintenance" }, 50, 1, () => 0.5);
+  assert.equal(first.left.team[0].hp, 2812);
+  assert.equal(first.left.team[0].maintenanceActive, true);
+  const next = resolveShowdownTurn(first, { type: "switch", index: 1 }, 50, 1, () => 0.5);
+  assert.equal(next.left.team[0].maintenanceActive, false);
+});
+
+test("Splash About raises Magic Defense and doubles the next Water skill", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Splash About", "Water Ball"] }], [{ eleon: defender, moves: ["Bulk"] }]);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Splash About" }, 50, 1, () => 0.5);
+  assert.equal(first.left.team[0].stages.magicDefense, 1);
+  assert.equal(first.left.team[0].nextWaterPowerBoost, 2);
+  const next = resolveShowdownTurn(first, { type: "move", move: "Water Ball" }, 50, 1, () => 0.5);
+  assert.equal(next.left.team[0].nextWaterPowerBoost, 1);
+});
+
+test("Starlight heals one quarter of current HP and cures status", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Starlight"] }], [{ eleon: defender, moves: ["Bulk"] }]);
+  battle.left.team[0].hp = 2000;
+  battle.left.team[0].status = "Poison";
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Starlight" }, 50, 1, () => 0.5);
+  assert.equal(next.left.team[0].hp, 2500);
+  assert.equal(next.left.team[0].status, null);
+});
+
+test("Telepathy copies the target's stat stages", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: [] };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Telepathy"] }], [{ eleon: defender, moves: [] }]);
+  battle.right.team[0].stages = { attack: 2, defense: -1, magicAttack: 1, magicDefense: 0, speed: 1, accuracy: -1 };
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Telepathy" }, 50, 1, () => 0.5);
+  assert.deepEqual(next.left.team[0].stages, next.right.team[0].stages);
+});
+
+test("Lay Waste creates Rocky terrain and Level Terrain clears field conditions and hazards", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Lay Waste", "Level Terrain"] }], [{ eleon: defender, moves: ["Bulk"] }]);
+  const first = resolveShowdownTurn(battle, { type: "move", move: "Lay Waste" }, 50, 1, () => 0.5);
+  assert.equal(first.field.terrain, "Rocky");
+  first.hazards.left.caltrops = 2;
+  first.hazards.right.poisonShards = true;
+  first.hazards.right.poisonShardsLayers = 2;
+  const next = resolveShowdownTurn(first, { type: "move", move: "Level Terrain" }, 50, 1, () => 0.5);
+  assert.equal(next.field.terrain, null);
+  assert.equal(next.hazards.left.caltrops, 0);
+  assert.equal(next.hazards.right.poisonShards, false);
+  assert.equal(next.hazards.right.poisonShardsLayers, undefined);
+});

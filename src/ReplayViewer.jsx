@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import BattleArena from "./BattleArena.jsx";
 import { Play, Pause, ChevronLeft, ChevronRight, Upload, X, SkipBack, SkipForward } from "lucide-react";
 
 function readSide(side) {
@@ -120,25 +121,7 @@ export default function ReplayViewer({ replay: initialReplay, onClose }) {
       {error && <div className="online-feedback error" role="alert">{error}</div>}
 
       {replay && frame && <>
-        <div className="replay-scoreboard">
-          {orderedSides.map((side, position) => {
-            const member = activeFor(side);
-            const label = replay.viewerSide ? (position === 0 ? "YOUR SIDE" : "OPPONENT") : sideName(replay, side);
-            return <article className="replay-combatant" key={side}>
-              <small>{label}</small>
-              <div className="replay-combatant-main">
-                {member?.eleon?.sprite || member?.sprite ? <img src={member.eleon?.sprite || member.sprite} alt={memberName(member)}/> : <span className="replay-sprite-placeholder">?</span>}
-                <div>
-                  <b>{memberName(member)}</b>
-                  <span>{member ? Number(member.hp ?? 0) + " / " + Number(member.maxHp ?? 0) + " HP" : "No active Eleon"}</span>
-                  <i><em style={{width: healthPercent(member) + "%"}}/></i>
-                  <small>{(member?.eleon?.types || member?.types || []).join(" / ")}{member?.status ? " · " + String(member.status).toUpperCase() : ""}</small>
-                </div>
-              </div>
-            </article>;
-          })}
-        </div>
-
+        <BattleArena battle={state} playerSide={viewerSide} battlefieldId="abyss" battlefieldName="Replay Arena" fieldCueKey={frame.turn || 0} opponentLabel={sideName(replay, viewerSide === "left" ? "right" : "left")}/>
         <div className="replay-turn-heading"><b>{frame.label}</b><span>Turn {frame.turn} · {index + 1} / {frames.length}</span></div>
         <input className="replay-scrubber" aria-label="Replay turn" type="range" min="0" max={Math.max(0, frames.length - 1)} value={index} onChange={event => { setPlaying(false); setIndex(Number(event.target.value)); }}/>
         <div className="replay-controls">

@@ -165,7 +165,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   }, [rankedMatch?.id, refreshRankedMatch]);
 
   useEffect(() => {
-    if (!rankedMatch?.id || rankedMatch.status !== "ready" || rankedMatch.battle_state || rankedMatch.player_one !== session?.user?.id) return;
+    if (!rankedMatch?.id || rankedMatch.status !== "ready" || rankedMatch.battle_state || !session?.user?.id) return;
     if (startingRankedMatch.current === rankedMatch.id) return;
     startingRankedMatch.current = rankedMatch.id;
     const initialBattle = createShowdownBattle(rankedMatch.team_one, rankedMatch.team_two, { isPvP: true });
@@ -454,7 +454,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   const resolvingTurn=useRef(null), closingRoom=useRef(false), previousBattle=useRef(null), [closeSeconds,setCloseSeconds]=useState(20), [battleAnimation,setBattleAnimation]=useState(""), [battleActionLabel,setBattleActionLabel]=useState(""), [battleMoveCallout,setBattleMoveCallout]=useState(null), [fieldCueKey,setFieldCueKey]=useState(0), battle=room.battle_state, players=[...roomPlayers].sort((a,b)=>a.seat-b.seat);
   const me=players.find(p=>p.user_id===userId), mySide=me?.seat===1?"left":"right", enemySide=mySide==="left"?"right":"left";
   const own=battle?.[mySide], enemy=battle?.[enemySide], active=own?getActiveMember(own):null, opposing=enemy?getActiveMember(enemy):null;
-  const submitted=Boolean(room.pending_actions?.[userId]), submittedCount=Object.keys(room.pending_actions||{}).length, isHost=room.host_id===userId;
+  const submitted=Boolean(room.pending_actions?.[userId]), submittedCount=Object.keys(room.pending_actions||{}).length;
   useEffect(()=>{
     if(isRanked || room.status!=="completed") { closingRoom.current=false; setCloseSeconds(20); return undefined; }
     const completedAt=Date.parse(room.updated_at || new Date().toISOString());
@@ -473,7 +473,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
     return()=>window.clearInterval(timer);
   },[room.id,room.status,room.updated_at,refreshRoom,isRanked]);
   useEffect(()=>{
-    if(!isHost||room.status!=="active"||!battle||players.length!==2||submittedCount!==2)return;
+    if(room.status!=="active"||!battle||players.length!==2||submittedCount!==2)return;
     const turn=Number(room.current_turn||battle.turn||1); if(resolvingTurn.current===turn)return; resolvingTurn.current=turn;
     const left=room.pending_actions?.[players[0].user_id], right=room.pending_actions?.[players[1].user_id];
     if(!left||!right){resolvingTurn.current=null;return;}
@@ -484,7 +484,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
       if(!alive)return; if(error){if(!String(error.message||"").toLowerCase().includes("already been resolved"))setBattleError(error.message);}
       else{setBattleError("");setMenuTab("fight");await refreshRoom(room.id);} resolvingTurn.current=null;})();
     return()=>{alive=false;};
-  },[isHost,isRanked,room.id,room.status,room.current_turn,room.pending_actions,room.battle_state,submittedCount,players.length,players[0]?.user_id,players[1]?.user_id,refreshRoom]);
+  },[isRanked,room.id,room.status,room.current_turn,room.pending_actions,room.battle_state,submittedCount,players.length,players[0]?.user_id,players[1]?.user_id,refreshRoom]);
   async function submitAction(action){
     if(submitted||actionBusy||room.status!=="active")return;setActionBusy(true);setBattleError("");
     const {error}=await supabase.rpc(isRanked ? "es_submit_ranked_action" : "es_submit_room_action", isRanked

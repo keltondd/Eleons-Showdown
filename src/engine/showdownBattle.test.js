@@ -478,6 +478,7 @@ test("a slower Eleon knocked out before its action never announces or spends PP 
     [{ eleon: slow, moves: ["Bulk"] }],
     [{ eleon: fast, moves: ["Aerial Impact"] }]
   );
+  battle.left.team[0].hp = 1;
   const selectedMove = battle.left.team[0].moves.find(move => move.name === "Bulk");
   const initialPp = selectedMove.pp;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0.5);

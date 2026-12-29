@@ -342,6 +342,149 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Allure",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Lowers the target's Accuracy by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Doze Off",
+          "type": "Basic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "The user restores 95% of its maximum Health, cures its status condition, then falls asleep for 2 turns.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Mind Meld",
+          "type": "Psychic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Reveals the target's passive ability.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Head Rush",
+          "type": "Psychic",
+          "category": "physical",
+          "power": 120,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "The user takes 33% of the damage dealt as recoil.",
+          "source": "https://eleonstrat.com/eleons/vinuki/",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Ward",
+          "type": "Mystic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Protects the user and its allies from status ailments for 5 turns.",
+          "source": "https://eleonstrat.com/eleons/vinuki/",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Temporal Warp",
+          "type": "Mystic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 5,
+          "effect": "",
+          "source": "https://eleonstrat.com/eleons/vinuki/",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Shimmer Burst",
+          "type": "Fairy",
+          "category": "special",
+          "power": 80,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "Hits all opponents.",
+          "source": "https://eleonstrat.com/eleons/vinuki/",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Wild Rush",
+          "type": "Basic",
+          "category": "physical",
+          "power": 120,
+          "accuracy": 100,
+          "uses": 5,
+          "effect": "",
+          "source": "https://eleonstrat.com/eleons/vinuki/",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Final Hope",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleonstrat.com/eleons/vinuki/",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Energy Flow",
+          "type": "Flora",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Heals the user by one third of its maximum Health.",
+          "source": "https://eleonstrat.com/eleons/vinuki/",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Assistance",
+          "type": "Basic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "An ally's next skill deals 50% more damage.",
+          "source": "https://eleonstrat.com/eleons/vinuki/",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/vinuki",
@@ -449,9 +592,10 @@
           "accuracy": null,
           "uses": 40,
           "effect": "Raises the user's Defense by 1.",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Wave Breaker",
@@ -656,6 +800,84 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Deluge",
+          "type": "Water",
+          "category": "special",
+          "power": 110,
+          "accuracy": 85,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Deluge Heal",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "Heals 25% of max HP, or 50% on a Flooded battlefield.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Echo Strike",
+          "type": "Air",
+          "category": "special",
+          "power": 75,
+          "accuracy": null,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Marine Beam",
+          "type": "Water",
+          "category": "special",
+          "power": 90,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Quick Draw",
+          "type": "Basic",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 30,
+          "effect": "Usually goes first.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Radio Wave",
+          "type": "Electric",
+          "category": "special",
+          "power": 85,
+          "accuracy": 90,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/cascub",
@@ -994,6 +1216,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Shadow Surge",
+          "type": "Dark",
+          "category": "special",
+          "power": 75,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Sparkshower",
+          "type": "Fire",
+          "category": "special",
+          "power": 60,
+          "accuracy": 95,
+          "uses": 20,
+          "effect": "Hits all opponents; 15% chance to Burn.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/scoraptor",
@@ -1392,6 +1640,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Allure",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Lowers the target's Accuracy by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Doze Off",
+          "type": "Basic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "The user restores 95% of its maximum Health, cures its status condition, then falls asleep for 2 turns.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Mind Meld",
+          "type": "Psychic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Reveals the target's passive ability.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/tynooki",
@@ -1894,6 +2181,45 @@
           "source": "https://eleonadventure.com/pedia/floruxie",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Allure",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Lowers the target's Accuracy by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Doze Off",
+          "type": "Basic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "The user restores 95% of its maximum Health, cures its status condition, then falls asleep for 2 turns.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Mind Meld",
+          "type": "Psychic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Reveals the target's passive ability.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/floruxie",
@@ -2001,9 +2327,10 @@
           "accuracy": null,
           "uses": 40,
           "effect": "Raises the user's Defense by 1.",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Wave Breaker",
@@ -2256,6 +2583,84 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Deluge",
+          "type": "Water",
+          "category": "special",
+          "power": 110,
+          "accuracy": 85,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Deluge Heal",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "Heals 25% of max HP, or 50% on a Flooded battlefield.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Echo Strike",
+          "type": "Air",
+          "category": "special",
+          "power": 75,
+          "accuracy": null,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Marine Beam",
+          "type": "Water",
+          "category": "special",
+          "power": 90,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Quick Draw",
+          "type": "Basic",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 30,
+          "effect": "Usually goes first.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Radio Wave",
+          "type": "Electric",
+          "category": "special",
+          "power": 85,
+          "accuracy": 90,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/samurain",
@@ -2364,9 +2769,10 @@
           "accuracy": null,
           "uses": 40,
           "effect": "Raises the user's Defense by 1.",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Wave Breaker",
@@ -2667,6 +3073,84 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Deluge",
+          "type": "Water",
+          "category": "special",
+          "power": 110,
+          "accuracy": 85,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Deluge Heal",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "Heals 25% of max HP, or 50% on a Flooded battlefield.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Echo Strike",
+          "type": "Air",
+          "category": "special",
+          "power": 75,
+          "accuracy": null,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Marine Beam",
+          "type": "Water",
+          "category": "special",
+          "power": 90,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Quick Draw",
+          "type": "Basic",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 30,
+          "effect": "Usually goes first.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Radio Wave",
+          "type": "Electric",
+          "category": "special",
+          "power": 85,
+          "accuracy": 90,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/excalibear",
@@ -2824,7 +3308,8 @@
           "effect": "Hits all opponents; 15% chance to Burn.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Static Shock",
@@ -3041,6 +3526,19 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Shadow Surge",
+          "type": "Dark",
+          "category": "special",
+          "power": 75,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/scovello",
@@ -3199,7 +3697,8 @@
           "effect": "Hits all opponents; 15% chance to Burn.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Static Shock",
@@ -3464,6 +3963,19 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Shadow Surge",
+          "type": "Dark",
+          "category": "special",
+          "power": 75,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/scorvern",
@@ -3767,6 +4279,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Determination",
+          "type": "Martial",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 25,
+          "effect": "Raises the user's Attack and Defense by 1.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Enchantment",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Raises the user's Magic Attack and Magic Defense by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Shadow Surge",
+          "type": "Dark",
+          "category": "special",
+          "power": 75,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/strigump",
@@ -4094,6 +4645,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Determination",
+          "type": "Martial",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 25,
+          "effect": "Raises the user's Attack and Defense by 1.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Enchantment",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Raises the user's Magic Attack and Magic Defense by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Shadow Surge",
+          "type": "Dark",
+          "category": "special",
+          "power": 75,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/timburnal",
@@ -4177,9 +4767,10 @@
           "accuracy": null,
           "uses": 25,
           "effect": "Raises the user's Attack and Defense by 1.",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Vanishing Strike",
@@ -4420,6 +5011,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Blight",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Clears stat changes of every other Eleon on the field.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Bulk",
+          "type": "Martial",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 40,
+          "effect": "Raises the user's Defense by 1.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Burning Slash",
+          "type": "Fire",
+          "category": "physical",
+          "power": 70,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "High critical-hit chance.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/squipup",
@@ -4807,6 +5437,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Blight",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Clears stat changes of every other Eleon on the field.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Bulk",
+          "type": "Martial",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 40,
+          "effect": "Raises the user's Defense by 1.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Burning Slash",
+          "type": "Fire",
+          "category": "physical",
+          "power": 70,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "High critical-hit chance.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/knighterrier",
@@ -4950,9 +5619,10 @@
           "accuracy": 100,
           "uses": 25,
           "effect": "Hits twice; 10% chance to Poison.",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Parasite Fangs",
@@ -5157,6 +5827,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Dispose",
+          "type": "Basic",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 20,
+          "effect": "Clears hazards from the user's side and frees allies from binding and draining.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Purify",
+          "type": "Toxic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 5,
+          "effect": "Removes the user's status ailments and negative stat stages.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/leaftid",
@@ -5313,9 +6009,10 @@
           "accuracy": 100,
           "uses": 25,
           "effect": "Hits twice; 10% chance to Poison.",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Parasite Fangs",
@@ -5568,6 +6265,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Dispose",
+          "type": "Basic",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 20,
+          "effect": "Clears hazards from the user's side and frees allies from binding and draining.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Purify",
+          "type": "Toxic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 5,
+          "effect": "Removes the user's status ailments and negative stat stages.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/telafold",
@@ -5724,9 +6447,10 @@
           "accuracy": 100,
           "uses": 25,
           "effect": "Hits twice; 10% chance to Poison.",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Parasite Fangs",
@@ -6039,6 +6763,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Dispose",
+          "type": "Basic",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 20,
+          "effect": "Clears hazards from the user's side and frees allies from binding and draining.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Purify",
+          "type": "Toxic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 5,
+          "effect": "Removes the user's status ailments and negative stat stages.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/orchardgami",
@@ -6342,6 +7092,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Detonate",
+          "type": "Basic",
+          "category": "special",
+          "power": 300,
+          "accuracy": 100,
+          "uses": 1,
+          "effect": "Hits the whole field and knocks out the user.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Fireball",
+          "type": "Fire",
+          "category": "special",
+          "power": 110,
+          "accuracy": 80,
+          "uses": 5,
+          "effect": "20% chance to Burn the target.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Shadow Surge",
+          "type": "Dark",
+          "category": "special",
+          "power": 75,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/kindernal",
@@ -6705,6 +7494,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Detonate",
+          "type": "Basic",
+          "category": "special",
+          "power": 300,
+          "accuracy": 100,
+          "uses": 1,
+          "effect": "Hits the whole field and knocks out the user.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Fireball",
+          "type": "Fire",
+          "category": "special",
+          "power": 110,
+          "accuracy": 80,
+          "uses": 5,
+          "effect": "20% chance to Burn the target.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Shadow Surge",
+          "type": "Dark",
+          "category": "special",
+          "power": 75,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/flitchili",
@@ -7104,6 +7932,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Detonate",
+          "type": "Basic",
+          "category": "special",
+          "power": 300,
+          "accuracy": 100,
+          "uses": 1,
+          "effect": "Hits the whole field and knocks out the user.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Fireball",
+          "type": "Fire",
+          "category": "special",
+          "power": 110,
+          "accuracy": 80,
+          "uses": 5,
+          "effect": "20% chance to Burn the target.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Shadow Surge",
+          "type": "Dark",
+          "category": "special",
+          "power": 75,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/quinferno",
@@ -7418,6 +8285,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Allure",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Lowers the target's Accuracy by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Blow Away",
+          "type": "Air",
+          "category": "status",
+          "power": null,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "Frees the user from binding effects and clears entry hazards.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Enchantment",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Raises the user's Magic Attack and Magic Defense by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/chordapillar",
@@ -7648,6 +8554,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Allure",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Lowers the target's Accuracy by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Blow Away",
+          "type": "Air",
+          "category": "status",
+          "power": null,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "Frees the user from binding effects and clears entry hazards.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Enchantment",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Raises the user's Magic Attack and Magic Defense by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/cocoonome",
@@ -7842,7 +8787,8 @@
           "effect": "Raises the user's Magic Attack and Magic Defense by 1 tier.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Pixie Pounce",
@@ -8143,6 +9089,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Allure",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Lowers the target's Accuracy by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Blow Away",
+          "type": "Air",
+          "category": "status",
+          "power": null,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "Frees the user from binding effects and clears entry hazards.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/symphonifly",
@@ -9743,6 +10715,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Deluge Heal",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "Heals 25% of max HP, or 50% on a Flooded battlefield.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Disarm",
+          "type": "Dark",
+          "category": "physical",
+          "power": 60,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "Removes the target's held item; deals 50% more damage if an item is removed.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/freever",
@@ -10154,6 +11152,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Deluge Heal",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "Heals 25% of max HP, or 50% on a Flooded battlefield.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Disarm",
+          "type": "Dark",
+          "category": "physical",
+          "power": 60,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "Removes the target's held item; deals 50% more damage if an item is removed.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/brawlcicle",
@@ -10360,7 +11384,8 @@
           "effect": "Raises the user's Magic Attack and Magic Defense by 1 tier.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Primal Breath",
@@ -10517,6 +11542,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Allure",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Lowers the target's Accuracy by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Blow Away",
+          "type": "Air",
+          "category": "status",
+          "power": null,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "Frees the user from binding effects and clears entry hazards.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/drootea",
@@ -10723,7 +11774,8 @@
           "effect": "Raises the user's Magic Attack and Magic Defense by 1 tier.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Resonant Wave",
@@ -10940,6 +11992,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Allure",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Lowers the target's Accuracy by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Blow Away",
+          "type": "Air",
+          "category": "status",
+          "power": null,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "Frees the user from binding effects and clears entry hazards.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/hyteadra",
@@ -11146,7 +12224,8 @@
           "effect": "Raises the user's Magic Attack and Magic Defense by 1 tier.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Resonant Wave",
@@ -11399,6 +12478,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Allure",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Lowers the target's Accuracy by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Blow Away",
+          "type": "Air",
+          "category": "status",
+          "power": null,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "Frees the user from binding effects and clears entry hazards.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/porcelagon",
@@ -13431,6 +14536,19 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Briar Bash",
+          "type": "Flora",
+          "category": "physical",
+          "power": 65,
+          "accuracy": 90,
+          "uses": null,
+          "effect": "Lowers the target's Defense by 1.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/bambymph",
@@ -13758,6 +14876,19 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Briar Bash",
+          "type": "Flora",
+          "category": "physical",
+          "power": 65,
+          "accuracy": 90,
+          "uses": null,
+          "effect": "Lowers the target's Defense by 1.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/sproutoon",
@@ -14241,6 +15372,19 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Gravelrocks",
+          "type": "Earth",
+          "category": "physical",
+          "power": 15,
+          "accuracy": 90,
+          "uses": 20,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/dranipulse",
@@ -14482,7 +15626,8 @@
           "effect": "Raises the user's Magic Attack and Magic Defense by 1 tier.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Parasite Fangs",
@@ -14615,6 +15760,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Allure",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Lowers the target's Accuracy by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Blow Away",
+          "type": "Air",
+          "category": "status",
+          "power": null,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "Frees the user from binding effects and clears entry hazards.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/podapea",
@@ -14857,7 +16028,8 @@
           "effect": "Raises the user's Magic Attack and Magic Defense by 1 tier.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Resonant Wave",
@@ -15038,6 +16210,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Allure",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Lowers the target's Accuracy by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Blow Away",
+          "type": "Air",
+          "category": "status",
+          "power": null,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "Frees the user from binding effects and clears entry hazards.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/callipea",
@@ -16091,6 +17289,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Deluge Heal",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "Heals 25% of max HP, or 50% on a Flooded battlefield.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Double Sting",
+          "type": "Bug",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 25,
+          "effect": "Hits twice; 10% chance to Poison.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Mend",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 15,
+          "effect": "Restores 25% of the user's maximum Health.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/moldarv",
@@ -16454,6 +17691,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Deluge Heal",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "Heals 25% of max HP, or 50% on a Flooded battlefield.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Double Sting",
+          "type": "Bug",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 25,
+          "effect": "Hits twice; 10% chance to Poison.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Mend",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 15,
+          "effect": "Restores 25% of the user's maximum Health.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/slimpture",
@@ -16793,6 +18069,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Deluge Heal",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "Heals 25% of max HP, or 50% on a Flooded battlefield.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Double Sting",
+          "type": "Bug",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 25,
+          "effect": "Hits twice; 10% chance to Poison.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Mend",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 15,
+          "effect": "Restores 25% of the user's maximum Health.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/dandeboon",
@@ -17180,6 +18495,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Deluge Heal",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "Heals 25% of max HP, or 50% on a Flooded battlefield.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Double Sting",
+          "type": "Bug",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 25,
+          "effect": "Hits twice; 10% chance to Poison.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Mend",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 15,
+          "effect": "Restores 25% of the user's maximum Health.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/wuchimian",
@@ -18351,6 +19705,19 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Blow Away",
+          "type": "Air",
+          "category": "status",
+          "power": null,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "Frees the user from binding effects and clears entry hazards.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://eleon.wiki/database/eleons/victrious",
@@ -20998,6 +22365,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Airburst",
+          "type": "Air",
+          "category": "special",
+          "power": 65,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "High critical-hit chance.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Chi-Pulse",
+          "type": "Martial",
+          "category": "special",
+          "power": 65,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Disarm",
+          "type": "Dark",
+          "category": "physical",
+          "power": 60,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "Removes the target's held item; deals 50% more damage if an item is removed.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/decompear/",
@@ -21166,9 +22572,10 @@
           "accuracy": null,
           "uses": 10,
           "effect": "Draws opponents' attacks to the user.",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Spirit Burst",
@@ -21397,6 +22804,71 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Airburst",
+          "type": "Air",
+          "category": "special",
+          "power": 65,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "High critical-hit chance.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Chi-Pulse",
+          "type": "Martial",
+          "category": "special",
+          "power": 65,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Disarm",
+          "type": "Dark",
+          "category": "physical",
+          "power": 60,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "Removes the target's held item; deals 50% more damage if an item is removed.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Enchantment",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Raises the user's Magic Attack and Magic Defense by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Purify",
+          "type": "Toxic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 5,
+          "effect": "Removes the user's status ailments and negative stat stages.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/pestipith/",
@@ -22326,9 +23798,10 @@
           "accuracy": null,
           "uses": 25,
           "effect": "Raises the user's Attack and Defense by 1.",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Aggravate",
@@ -22497,6 +23970,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Enchantment",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Raises the user's Magic Attack and Magic Defense by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Shadow Surge",
+          "type": "Dark",
+          "category": "special",
+          "power": 75,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/minarch/",
@@ -22714,7 +24213,8 @@
           "effect": "Taunts the target for 3 turns.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Determination",
@@ -22724,9 +24224,10 @@
           "accuracy": null,
           "uses": 25,
           "effect": "Raises the user's Attack and Defense by 1.",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Memento Mori",
@@ -22859,6 +24360,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Enchantment",
+          "type": "Fairy",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "Raises the user's Magic Attack and Magic Defense by 1 tier.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Shadow Surge",
+          "type": "Dark",
+          "category": "special",
+          "power": 75,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/squachess/",
@@ -23027,9 +24554,10 @@
           "accuracy": null,
           "uses": 15,
           "effect": "Taunts the target for 3 turns; it can only use attacking skills.",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Torment",
@@ -23209,7 +24737,8 @@
           "effect": "Makes the target Sleepy; it falls asleep next turn unless it switches out.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
-          "skillBook": true
+          "skillBook": true,
+          "eggMove": true
         },
         {
           "name": "Disarm",
@@ -23221,7 +24750,8 @@
           "effect": "Removes the target's held item; deals 50% more damage if an item is removed.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
-          "skillBook": true
+          "skillBook": true,
+          "eggMove": true
         },
         {
           "name": "Daze Punch",
@@ -23450,9 +24980,10 @@
           "accuracy": null,
           "uses": 15,
           "effect": "Taunts the target for 3 turns; it can only use attacking skills.",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Memento Mori",
@@ -23486,9 +25017,10 @@
           "accuracy": 100,
           "uses": 10,
           "effect": "Removes the target's held item and deals 50% more damage if it has one.",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Furious Fists",
@@ -23656,7 +25188,8 @@
           "effect": "Makes the target Sleepy; it falls asleep next turn unless it switches out.",
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
-          "skillBook": true
+          "skillBook": true,
+          "eggMove": true
         },
         {
           "name": "Daze Punch",
@@ -23767,7 +25300,8 @@
           "effect": "Restores 25% of the user's maximum Health.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Washdown",
@@ -23839,7 +25373,8 @@
           "effect": "Heals the user by half the damage dealt.",
           "source": "https://bloxinformer.com/wikis/eleons/skills/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Deluge Heal",
@@ -23960,6 +25495,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Disarm",
+          "type": "Dark",
+          "category": "physical",
+          "power": 60,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "Removes the target's held item; deals 50% more damage if an item is removed.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Drain Seed",
+          "type": "Flora",
+          "category": "status",
+          "power": null,
+          "accuracy": 95,
+          "uses": 20,
+          "effect": "Drains 1/16 of opposing Eleons' maximum Health each turn.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/dewplett/",
@@ -24058,7 +25619,8 @@
           "effect": "Restores 25% of the user's maximum Health.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Washdown",
@@ -24130,7 +25692,8 @@
           "effect": "Heals the user by half the damage dealt.",
           "source": "https://bloxinformer.com/wikis/eleons/skills/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Deluge Heal",
@@ -24395,6 +25958,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Disarm",
+          "type": "Dark",
+          "category": "physical",
+          "power": 60,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "Removes the target's held item; deals 50% more damage if an item is removed.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Drain Seed",
+          "type": "Flora",
+          "category": "status",
+          "power": null,
+          "accuracy": 95,
+          "uses": 20,
+          "effect": "Drains 1/16 of opposing Eleons' maximum Health each turn.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/pitcherine/",
@@ -24493,7 +26082,8 @@
           "effect": "Restores 25% of the user's maximum Health.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Washdown",
@@ -24565,7 +26155,8 @@
           "effect": "Heals the user by half the damage dealt.",
           "source": "https://bloxinformer.com/wikis/eleons/skills/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Deluge Heal",
@@ -24866,6 +26457,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Disarm",
+          "type": "Dark",
+          "category": "physical",
+          "power": 60,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "Removes the target's held item; deals 50% more damage if an item is removed.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Drain Seed",
+          "type": "Flora",
+          "category": "status",
+          "power": null,
+          "accuracy": 95,
+          "uses": 20,
+          "effect": "Drains 1/16 of opposing Eleons' maximum Health each turn.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/fountal/",
@@ -25180,6 +26797,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Determination",
+          "type": "Martial",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 25,
+          "effect": "Raises the user's Attack and Defense by 1.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Gravelrocks",
+          "type": "Earth",
+          "category": "physical",
+          "power": 15,
+          "accuracy": 90,
+          "uses": 20,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/squirumpit/",
@@ -25554,6 +27197,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Determination",
+          "type": "Martial",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 25,
+          "effect": "Raises the user's Attack and Defense by 1.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Gravelrocks",
+          "type": "Earth",
+          "category": "physical",
+          "power": 15,
+          "accuracy": 90,
+          "uses": 20,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/squirumptious/",
@@ -27389,7 +29058,8 @@
           "effect": "Restores 25% of the user's maximum Health.",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Mudball",
@@ -39764,6 +41434,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Burning Maw",
+          "type": "Fire",
+          "category": "physical",
+          "power": 80,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Doze Off",
+          "type": "Basic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "The user restores 95% of its maximum Health, cures its status condition, then falls asleep for 2 turns.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Spirit Claw",
+          "type": "Soul",
+          "category": "physical",
+          "power": 95,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/lampurr/",
@@ -40211,6 +41920,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Burning Maw",
+          "type": "Fire",
+          "category": "physical",
+          "power": 80,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Doze Off",
+          "type": "Basic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 10,
+          "effect": "The user restores 95% of its maximum Health, cures its status condition, then falls asleep for 2 turns.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Spirit Claw",
+          "type": "Soul",
+          "category": "physical",
+          "power": 95,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/illumeow/",
@@ -44405,6 +46153,19 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Dive Punch",
+          "type": "Air",
+          "category": "physical",
+          "power": 75,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "10% chance to lower Speed by 1 or Stun.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/marollimo/",
@@ -44744,6 +46505,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Dispose",
+          "type": "Basic",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 20,
+          "effect": "Clears hazards from the user's side and frees allies from binding and draining.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Drain Seed",
+          "type": "Flora",
+          "category": "status",
+          "power": null,
+          "accuracy": 95,
+          "uses": 20,
+          "effect": "Drains 1/16 of opposing Eleons' maximum Health each turn.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Purify",
+          "type": "Toxic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 5,
+          "effect": "Removes the user's status ailments and negative stat stages.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/araktid/",
@@ -45167,6 +46967,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Dispose",
+          "type": "Basic",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 20,
+          "effect": "Clears hazards from the user's side and frees allies from binding and draining.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Drain Seed",
+          "type": "Flora",
+          "category": "status",
+          "power": null,
+          "accuracy": 95,
+          "uses": 20,
+          "effect": "Drains 1/16 of opposing Eleons' maximum Health each turn.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Purify",
+          "type": "Toxic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 5,
+          "effect": "Removes the user's status ailments and negative stat stages.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/orbacle/",
@@ -47066,6 +48905,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Bulk",
+          "type": "Martial",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 40,
+          "effect": "Raises the user's Defense by 1.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Detonate",
+          "type": "Basic",
+          "category": "special",
+          "power": 300,
+          "accuracy": 100,
+          "uses": 1,
+          "effect": "Hits the whole field and knocks out the user.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Fireball",
+          "type": "Fire",
+          "category": "special",
+          "power": 110,
+          "accuracy": 80,
+          "uses": 5,
+          "effect": "20% chance to Burn the target.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/ursinder/",
@@ -47354,9 +49232,10 @@
           "accuracy": null,
           "uses": 40,
           "effect": "Raises the user's Defense by 1.",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Boulder Crash",
@@ -47441,6 +49320,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Detonate",
+          "type": "Basic",
+          "category": "special",
+          "power": 300,
+          "accuracy": 100,
+          "uses": 1,
+          "effect": "Hits the whole field and knocks out the user.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Fireball",
+          "type": "Fire",
+          "category": "special",
+          "power": 110,
+          "accuracy": 80,
+          "uses": 5,
+          "effect": "20% chance to Burn the target.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/pyrurnace/",
@@ -47780,6 +49685,45 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Barb Lash",
+          "type": "Toxic",
+          "category": "physical",
+          "power": 95,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Bully",
+          "type": "Dark",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 30,
+          "effect": "Lowers Defense and Magic Defense by 1.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Splash About",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/salagmite/",
@@ -48032,9 +49976,10 @@
           "accuracy": 100,
           "uses": null,
           "effect": "",
-          "source": "https://eleonadventure.com/skills",
+          "source": "https://eleondb.com/moves",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Tremor",
@@ -48191,6 +50136,32 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Bully",
+          "type": "Dark",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 30,
+          "effect": "Lowers Defense and Magic Defense by 1.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Splash About",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/dreadrakel/",
@@ -51959,7 +53930,8 @@
           "effect": "",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Scuttle",
@@ -52092,6 +54064,58 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Caltrops",
+          "type": "Earth",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 20,
+          "effect": "Scatters spikes on the opposing side; grounded Eleons take damage when switching in.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Marine Beam",
+          "type": "Water",
+          "category": "special",
+          "power": 90,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Mend",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 15,
+          "effect": "Restores 25% of the user's maximum Health.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Speed Jab",
+          "type": "Martial",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 20,
+          "effect": "Usually goes first.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/ninark/",
@@ -52310,7 +54334,8 @@
           "effect": "",
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
-          "level": null
+          "level": null,
+          "eggMove": true
         },
         {
           "name": "Hydro Force",
@@ -52467,6 +54492,58 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Caltrops",
+          "type": "Earth",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 20,
+          "effect": "Scatters spikes on the opposing side; grounded Eleons take damage when switching in.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Marine Beam",
+          "type": "Water",
+          "category": "special",
+          "power": 90,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Mend",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 15,
+          "effect": "Restores 25% of the user's maximum Health.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Speed Jab",
+          "type": "Martial",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 20,
+          "effect": "Usually goes first.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/narcloak/",
@@ -52842,6 +54919,71 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Caltrops",
+          "type": "Earth",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 20,
+          "effect": "Scatters spikes on the opposing side; grounded Eleons take damage when switching in.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Marine Beam",
+          "type": "Water",
+          "category": "special",
+          "power": 90,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Mend",
+          "type": "Water",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 15,
+          "effect": "Restores 25% of the user's maximum Health.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Shadow Surge",
+          "type": "Dark",
+          "category": "special",
+          "power": 75,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Speed Jab",
+          "type": "Martial",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 20,
+          "effect": "Usually goes first.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/shinark/",
@@ -53144,6 +55286,58 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Beast Chomp",
+          "type": "Mystic",
+          "category": "physical",
+          "power": 80,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "10% chance to Stun.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Burning Maw",
+          "type": "Fire",
+          "category": "physical",
+          "power": 80,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Drain Seed",
+          "type": "Flora",
+          "category": "status",
+          "power": null,
+          "accuracy": 95,
+          "uses": 20,
+          "effect": "Drains 1/16 of opposing Eleons' maximum Health each turn.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Spirit Claw",
+          "type": "Soul",
+          "category": "physical",
+          "power": 95,
+          "accuracy": 100,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/lurmaw/",
@@ -54340,6 +56534,58 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Blow Away",
+          "type": "Air",
+          "category": "status",
+          "power": null,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "Frees the user from binding effects and clears entry hazards.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Double Sting",
+          "type": "Bug",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 25,
+          "effect": "Hits twice; 10% chance to Poison.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Down Coat",
+          "type": "Frost",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Purify",
+          "type": "Toxic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 5,
+          "effect": "Removes the user's status ailments and negative stat stages.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/zapfee/",
@@ -54763,6 +57009,58 @@
           "source": "https://eleonadventure.com/skill-books",
           "dataStatus": "community-recorded-skill-book",
           "skillBook": true
+        },
+        {
+          "name": "Blow Away",
+          "type": "Air",
+          "category": "status",
+          "power": null,
+          "accuracy": 100,
+          "uses": 15,
+          "effect": "Frees the user from binding effects and clears entry hazards.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Double Sting",
+          "type": "Bug",
+          "category": "physical",
+          "power": 40,
+          "accuracy": 100,
+          "uses": 25,
+          "effect": "Hits twice; 10% chance to Poison.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Down Coat",
+          "type": "Frost",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": null,
+          "effect": "",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
+        },
+        {
+          "name": "Purify",
+          "type": "Toxic",
+          "category": "status",
+          "power": null,
+          "accuracy": null,
+          "uses": 5,
+          "effect": "Removes the user's status ailments and negative stat stages.",
+          "source": "https://eleondb.com/moves",
+          "dataStatus": "community-recorded-egg-move",
+          "level": null,
+          "eggMove": true
         }
       ],
       "source": "https://bloxinformer.com/wikis/eleons/stingadin/",

@@ -777,7 +777,7 @@ function App() {
                 if (damage > 0) {
                   const staged = {...current,[targetSide]:{...current[targetSide],team:current[targetSide].team.map((member,index)=>index===current[targetSide].activeIndex?{...member,hp:afterTarget.hp}:member)}};
                   setBattle(staged);
-                  setBattleMoveCallout({ side: isPlayer ? "player" : "opponent", text: `${moveName} · ${damagePercent.toFixed(1)}% damage` });
+                  const effectivenessMatch = line.match(/([0-9.]+)× effectiveness/i); const effectiveness = effectivenessMatch ? Number(effectivenessMatch[1]) : null; const moveCues = [line.includes("A critical hit!") ? "CRITICAL HIT" : "", effectiveness > 1 ? "SUPER EFFECTIVE" : effectiveness > 0 && effectiveness < 1 ? "NOT VERY EFFECTIVE" : effectiveness === 0 ? "NO EFFECT" : ""].filter(Boolean); setBattleMoveCallout({ side: isPlayer ? "player" : "opponent", text: `${moveName} · ${damagePercent.toFixed(1)}% damage${moveCues.length ? " · " + moveCues.join(" · ") : ""}` });
                   await wait(760);
                 } else {
                   setBattleMoveCallout({ side: isPlayer ? "player" : "opponent", text: `${moveName} · It had no effect` });

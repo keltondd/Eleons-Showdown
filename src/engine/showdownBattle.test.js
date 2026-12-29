@@ -82,6 +82,32 @@ test("Injection can apply Envenomate at its recorded 10% chance", () => {
   assert.equal(next.right.team[0].status, "Envenomate");
 });
 
+
+
+test("Envenomate and Static Shock apply their guaranteed status effects", () => {
+  const venomBattle = createShowdownBattle([{ eleon: vinuki, moves: ["Envenomate"] }], [{ eleon: cascub, moves: [] }]);
+  const venomResult = resolveShowdownTurn(venomBattle, { type: "move", move: "Envenomate" }, 50, 1, () => 0.5);
+  assert.equal(venomResult.right.team[0].status, "Envenomate");
+  const shockBattle = createShowdownBattle([{ eleon: vinuki, moves: ["Static Shock"] }], [{ eleon: cascub, moves: [] }]);
+  const shockResult = resolveShowdownTurn(shockBattle, { type: "move", move: "Static Shock" }, 50, 1, () => 0.5);
+  assert.equal(shockResult.right.team[0].status, "Stun");
+});
+
+test("Hope heals the active ally at the end of the next turn", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Hope"] }], [{ eleon: cascub, moves: [] }]);
+  battle.left.team[0].hp = 100;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Hope" }, 50, 1, () => 0.5);
+  assert.ok(next.left.team[0].hp > 100);
+  assert.equal(next.left.hopePending, undefined);
+});
+
+test("Purge resets negative stat stages without removing positive stages", () => {
+  const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Purge"] }], [{ eleon: cascub, moves: [] }]);
+  battle.left.team[0].stages = { attack: -2, defense: 1, magicAttack: -1, magicDefense: 0, speed: -3, accuracy: 0 };
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Purge" }, 50, 1, () => 0.5);
+  assert.deepEqual(next.left.team[0].stages, { attack: 0, defense: 1, magicAttack: 0, magicDefense: 0, speed: 0, accuracy: 0 });
+});
+
 test("every status move has an implemented battle effect", () => {
   const unimplemented = [];
   for (const move of moveCatalog.filter(entry => entry.category === "status")) {

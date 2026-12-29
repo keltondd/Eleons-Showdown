@@ -17,6 +17,39 @@ const cascub = { ...rawCascub, learnset: mechanicsLearnset };
 const scoraptor = { ...rawScoraptor, learnset: mechanicsLearnset };
 
 
+
+test("description-driven ailment effects respect their stated chance", () => {
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
+  const chanceMove = { ...mechanicsLearnset.find(move => move.name === "Zap"), accuracy: 100 };
+  const attacker = { ...fast, learnset: [chanceMove] };
+  const defender = { ...slow, learnset: mechanicsLearnset };
+  const failed = resolveShowdownTurn(
+    createShowdownBattle([{ eleon: attacker, moves: ["Zap"] }], [{ eleon: defender, moves: ["Bulk"] }]),
+    { type: "move", move: "Zap" }, 50, 1, () => 0.99
+  );
+  assert.equal(failed.right.team[0].status, null);
+  const triggered = resolveShowdownTurn(
+    createShowdownBattle([{ eleon: attacker, moves: ["Zap"] }], [{ eleon: defender, moves: ["Bulk"] }]),
+    { type: "move", move: "Zap" }, 50, 1, () => 0
+  );
+  assert.equal(triggered.right.team[0].status, "Stun");
+});
+
+test("Floral Hex selects one of its four documented ailments", () => {
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: fast, moves: ["Floral Hex"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Floral Hex" }, 50, 1, () => 0);
+  assert.equal(next.right.team[0].status, "Poison");
+});
+
+test("guaranteed status descriptions apply their named ailment without inferring extra ailments", () => {
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const battle = createShowdownBattle([{ eleon: fast, moves: ["Hoarfrost"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Hoarfrost" }, 50, 1, () => 0);
+  assert.equal(next.right.team[0].status, "Freeze");
+});
+
 test("all indexed Eleons have six base stats, their own learnsets, and documented passives", () => {
   const statKeys = ["hp", "attack", "defense", "magicAttack", "magicDefense", "speed"];
   const passiveNames = new Set(passiveData.passives.map(passive => passive.name));

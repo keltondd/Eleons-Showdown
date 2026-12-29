@@ -554,7 +554,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
           const faintSide = own.team.some(member => member.name === faintName || member.eleon?.name === faintName) ? "player" : "opponent";
           setBattleActionLabel(line);
           setBattleAnimation(faintSide === "player" ? "player-faint" : "enemy-faint");
-          await wait(520);
+          await wait(900);
         } else if (line.includes("sent out") || line.includes("Go,")) {
           const sentOutName = line.includes("Go,") ? line.split("Go,").pop().replace(/[!.].*$/, "").trim() : line.split("sent out").pop().replace(/[!.].*$/, "").trim();
           const switchSide = own.team.some(member => member.name === sentOutName || member.eleon?.name === sentOutName) ? "player" : "opponent";

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./lib/supabase.js";
 import { Users, Trophy, Swords, LogIn, LogOut, UserPlus, Copy, RefreshCw, ShieldCheck, Wifi, DoorOpen, CheckCircle2, Clock3, ArrowLeftRight, Calculator, Download, Play, Upload, Share2, Eye } from "lucide-react";
-import { createShowdownBattle, getActiveMember } from "./engine/showdownBattle.js";
+import { getActiveMember } from "./engine/showdownBattle.js";
 import ReplayViewer from "./ReplayViewer.jsx";
 import SpectatorHub from "./SpectatorHub.jsx";
 import CompetitiveSeasonPanel from "./CompetitiveSeasonPanel.jsx";
@@ -9,16 +9,6 @@ import CompetitiveSeasonPanel from "./CompetitiveSeasonPanel.jsx";
 const ROOM_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function makeRoomCode() {
   return Array.from({ length: 6 }, () => ROOM_CHARS[Math.floor(Math.random() * ROOM_CHARS.length)]).join("");
-}
-function createTurnRandom(seedText) {
-  let seed = 2166136261;
-  for (let i = 0; i < seedText.length; i++) seed = Math.imul(seed ^ seedText.charCodeAt(i), 16777619);
-  return () => {
-    seed = (seed + 0x6D2B79F5) | 0;
-    let value = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    value ^= value + Math.imul(value ^ (value >>> 7), 61 | value);
-    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-  };
 }
 function teamPayload(slots) {
   return (slots || []).filter(slot => slot.eleon).map(slot => ({
@@ -184,13 +174,14 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     if (!rankedMatch?.id || rankedMatch.status !== "ready" || rankedMatch.battle_state || rankedMatch.lead_one == null || rankedMatch.lead_two == null || !session?.user?.id) return;
     if (startingRankedMatch.current === rankedMatch.id) return;
     startingRankedMatch.current = rankedMatch.id;
-    const reorderLead = (roster, index) => [...(roster || []).slice(index), ...(roster || []).slice(0, index)];
-    const initialBattle = createShowdownBattle(reorderLead(rankedMatch.team_one, rankedMatch.lead_one), reorderLead(rankedMatch.team_two, rankedMatch.lead_two), { isPvP: true });
-    supabase.rpc("es_start_ranked_match", { p_match_id: rankedMatch.id, p_battle_state: initialBattle })
-      .then(async ({ error: startError }) => {
-        if (startError) { setError(startError.message); startingRankedMatch.current = null; }
-        else await refreshRankedMatch(rankedMatch.id);
-      });
+    supabase.functions.invoke("start-pvp-battle", {
+      body: { battleId: rankedMatch.id, mode: "ranked" }
+    }).then(async ({ data, error: startError }) => {
+      if (startError || data?.error) {
+        setError(startError?.message || data.error);
+        startingRankedMatch.current = null;
+      } else await refreshRankedMatch(rankedMatch.id);
+    });
   }, [rankedMatch?.id, rankedMatch?.status, rankedMatch?.battle_state, rankedMatch?.lead_one, rankedMatch?.lead_two, rankedMatch?.player_one, rankedMatch?.team_one, rankedMatch?.team_two, session?.user?.id, refreshRankedMatch]);
 
   async function handleAuth(event) {
@@ -366,10 +357,10 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     if (!room || room.host_id !== session?.user?.id || roomPlayers.length !== 2 || !roomPlayers.every(player => player.ready)) return;
     setBusy(true); setError("");
     try {
-      const orderedPlayers = [...roomPlayers].sort((a,b) => a.seat - b.seat);
-      const initialBattle = createShowdownBattle(orderedPlayers[0].team, orderedPlayers[1].team, { isPvP: true });
-      const { error: startError } = await supabase.rpc("es_start_room_battle", { p_room_id: room.id, p_battle_state: initialBattle });
-      if (startError) throw startError;
+      const { data, error: startError } = await supabase.functions.invoke("start-pvp-battle", {
+        body: { battleId: room.id, mode: "friendly" }
+      });
+      if (startError || data?.error) throw new Error(startError?.message || data.error);
       await refreshRoom(room.id);
       setMessage("Battle started! Choose a move each turn.");
     } catch (e) { setError(e.message || "Could not start the battle."); }

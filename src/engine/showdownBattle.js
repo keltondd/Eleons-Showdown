@@ -280,18 +280,42 @@ function applyRecordedEffect(state, actor, target, move) {
     applyStatChange(state, actor, "Defense", 1, move.name);
     return;
   }
-  let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paralyz|poison|freeze|sleep|panic/i.test(effect);
+  let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|drains? 1\/16 of (?:the opposing|opposing) Eleons'? maximum Health each turn|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paraly|poison|freeze|sleep|panic/i.test(effect) || ["Assistance","Blink","Drain Seed","Envenomate","Forcefield","Hope","Mystic Shield","Purge","Recall","Sleight of Hand","Static Shock","Thermal Shield"].includes(move.name);
   if (move.name === "Halve Life" && target.hp > 1) {
     const lost = Math.floor(target.hp / 2);
     target.hp = Math.max(1, target.hp - lost);
     state.log.push(target.name + " lost " + lost + " HP to Halve Life!");
     matched = true;
   }
+  const actorSide = state.left.team.includes(actor) ? "left" : "right";
   if (move.name === "Final Hope") {
-    const finalHopeSide = state.left.team.includes(actor) ? "left" : "right";
+    const finalHopeSide = actorSide;
     state[finalHopeSide].finalHopePending = true;
     actor.hp = 0;
     state.log.push(actor.name + " fainted to Final Hope; its replacement will be fully restored!");
+    matched = true;
+  }
+  if (move.name === "Assistance") {
+    const ally = state[actorSide].team.find((member, index) => index !== state[actorSide].activeIndex && member.hp > 0);
+    if (ally) {
+      ally.assistanceBoost = 1.5;
+      state.log.push(actor.name + " prepared " + ally.name + "'s next skill to deal 50% more damage!");
+    } else state.log.push(actor.name + " called for an ally, but no teammate is available to assist.");
+    matched = true;
+  }
+  if (move.name === "Blink" || move.name === "Recall") {
+    forceSwitchSide(state, actorSide, move.name);
+    matched = true;
+  }
+  if (move.name === "Hope") {
+    state[actorSide].hopePending = Math.floor(actor.maxHp * 0.5);
+    state.log.push(actor.name + " made a wish; the active ally will be healed next turn!");
+    matched = true;
+  }
+  if (move.name === "Purge") {
+    if (state.deadlockTurns > 0) state.log.push("Deadlock prevented Purge from resetting stat changes!");
+    else for (const key of Object.keys(actor.stages)) if (actor.stages[key] < 0) actor.stages[key] = 0;
+    state.log.push(actor.name + " purged its lowered stat stages!");
     matched = true;
   }
   if (move.name === "Memento Mori") {
@@ -709,6 +733,18 @@ function applyEndTurnEffects(state, rng = Math.random) {
       if (member.tauntTurns === 0) state.log.push(member.name + " is no longer taunted.");
     }
   }
+  for (const side of ["left", "right"]) {
+    const pendingHeal = Number(state[side].hopePending ?? 0);
+    if (pendingHeal > 0) {
+      const ally = state[side].team[state[side].activeIndex];
+      if (ally && ally.hp > 0) {
+        const healing = Math.min(ally.maxHp - ally.hp, pendingHeal);
+        ally.hp += healing;
+        state.log.push(ally.name + "'s Hope restored " + healing + " HP!");
+      }
+      delete state[side].hopePending;
+    }
+  }
   if (state.deadlockTurns > 0) {
     state.deadlockTurns -= 1;
     if (state.deadlockTurns === 0) state.log.push("Deadlock ended; switching and stat changes are possible again.");
@@ -856,6 +892,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (actor.scarletVowArmed && move.name !== "Scarlet Vow") actor.scarletVowArmed = false;
   actor.lastMove = move.name;
   actor.lastMoveMissed = false;
+  const assistanceBoost = Number(actor.assistanceBoost ?? 1);
+  actor.assistanceBoost = 1;
   actor.moveUseCounts ??= {};
   actor.moveUseCounts[move.name] = (actor.moveUseCounts[move.name] ?? 0) + 1;
   if (cofoSureHit) { actor.sureHit = false; if (itemActive(actor, "Cofo Bean")) consumeHeldItem(state, actor, "guaranteed hit"); }
@@ -977,6 +1015,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
     move: effectiveMove, level, roll: roll ?? (0.85 + rng() * 0.15)
   });
   if (critical) result.damage = Math.floor(result.damage * 1.5);
+  if (assistanceBoost > 1) {
+    result.damage = Math.floor(result.damage * assistanceBoost);
+    state.log.push(actor.name + "'s assisted skill dealt 50% more damage!");
+  }
   if (move.name === "Frostlash" && target.lastDamagedTurn === state.turn) {
     result.damage *= 2;
     state.log.push("Frostlash doubled in power because its target was already hurt this turn!");

@@ -304,7 +304,7 @@ function applyRecordedEffect(state, actor, target, move) {
     applyStatChange(state, actor, "Defense", 1, move.name);
     return;
   }
-  let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|drains? 1\/16 of (?:the opposing|opposing) Eleons'? maximum Health each turn|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paraly|poison|freeze|sleep|panic/i.test(effect) || ["Allure","Assistance","Blink","Drain Seed","Envenomate","Forcefield","Guard Up","Hard Shell","Hope","Mystic Shield","Purge","Recall","Sleight of Hand","Static Shock","Stone Wall","Thermal Shield","Ward","Wind Barrier"].includes(move.name);
+  let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|drains? 1\/16 of (?:the opposing|opposing) Eleons'? maximum Health each turn|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paraly|poison|freeze|sleep|panic/i.test(effect) || ["Aid","Allure","Assistance","Blink","Drain Seed","Envenomate","Forcefield","Guard Up","Hard Shell","Hope","Mystic Shield","Purge","Recall","Sleight of Hand","Static Shock","Stone Wall","Thermal Shield","Ward","Wind Barrier"].includes(move.name);
   if (move.name === "Halve Life" && target.hp > 1) {
     const lost = Math.floor(target.hp / 2);
     target.hp = Math.max(1, target.hp - lost);
@@ -326,6 +326,16 @@ function applyRecordedEffect(state, actor, target, move) {
       ally.assistanceBoost = 1.5;
       state.log.push(actor.name + " prepared " + ally.name + "'s next skill to deal 50% more damage!");
     } else state.log.push(actor.name + " called for an ally, but no teammate is available to assist.");
+    matched = true;
+  }
+  if (move.name === "Aid") {
+    const ally = state[actorSide].team.filter(member => member !== actor && member.hp > 0)
+      .sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
+    if (ally) {
+      const healing = Math.min(ally.maxHp - ally.hp, Math.max(1, Math.floor(ally.maxHp * 0.5)));
+      ally.hp += healing;
+      state.log.push(actor.name + " used Aid to restore " + healing + " HP to " + ally.name + "!");
+    } else state.log.push(actor.name + " used Aid, but no injured ally was available.");
     matched = true;
   }
   if (move.name === "Allure") {
@@ -791,6 +801,7 @@ function applyEndTurnEffects(state, rng = Math.random) {
     if (member.statusProtectedTurns > 0) member.statusProtectedTurns -= 1;
     if (member.guardUpTurns > 0) member.guardUpTurns -= 1;
     if (member.hardShellTurns > 0) member.hardShellTurns -= 1;
+    if (member.vanishedTurns > 0) member.vanishedTurns -= 1;
     if (member.tauntTurns > 0) {
       member.tauntTurns -= 1;
       if (member.tauntTurns === 0) state.log.push(member.name + " is no longer taunted.");
@@ -805,6 +816,7 @@ function applyEndTurnEffects(state, rng = Math.random) {
       if (member.statusProtectedTurns > 0) member.statusProtectedTurns -= 1;
       if (member.guardUpTurns > 0) member.guardUpTurns -= 1;
       if (member.hardShellTurns > 0) member.hardShellTurns -= 1;
+      if (member.vanishedTurns > 0) member.vanishedTurns -= 1;
       if (member.magicMirrorTurns > 0) member.magicMirrorTurns -= 1;
     }
     if (state[side].stoneWallTurns > 0) state[side].stoneWallTurns -= 1;
@@ -852,6 +864,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
     return;
   }
   if (actor.mustRestTurn != null && actor.mustRestTurn < state.turn) actor.mustRestTurn = null;
+  if (target.vanishedTurns > 0) {
+    state.log.push(target.name + " vanished and avoided " + move.name + "!");
+    return;
+  }
   if (target.guardUpTurns > 0) {
     state.log.push(target.name + "'s Guard Up blocked " + move.name + "!");
     return;
@@ -862,6 +878,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   if (state[targetSide].stoneWallTurns > 0 && /all opponents|every opponent|every foe|all foes|all grounded|all Eleons|everyone|all other Eleons|whole field|hits? the opponents/i.test(move.effect ?? "")) {
     state.log.push(target.name + "'s Stone Wall blocked the multi-target skill " + move.name + "!");
+    return;
+  }
+  if (move.name === "Somniloquy" && actor.status !== "Sleep") {
+    state.log.push(actor.name + " can only use Somniloquy while asleep!");
     return;
   }
   if (move.name === "Feint" && actor.feintAvailableTurn !== state.turn) {
@@ -936,6 +956,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   } else if (chargeMatch) {
     actor.chargingMove = move.name;
     actor.chargeTurnsRemaining = chargeMatch[1].toLowerCase() === "two" ? 2 : 1;
+    if (["Dark Descent", "Lockbreaker", "Stardust Comet"].includes(move.name)) actor.vanishedTurns = 1;
     state.log.push(actor.name + " began charging " + move.name + "!");
     return;
   }
@@ -1001,10 +1022,17 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.lastMove = move.name;
     actor.lastMoveMissed = true;
     state.log.push(`${actor.name} used ${move.name}, but it missed!`);
-    if (/if it misses, the user loses half its maximum HP/i.test(move.effect ?? "")) {
+    if (/if it misses, the user loses half its maximum HP/i.test(move.effect ?? "") || move.name === "Calamitous Kick") {
       const penalty = Math.max(1, Math.floor(actor.maxHp / 2));
       actor.hp = Math.max(0, actor.hp - penalty);
       state.log.push(actor.name + " lost " + penalty + " HP because the attack missed!");
+      if (actor.hp === 0) state[actorSide].allyFaintedTurn = state.turn;
+    }
+    if (move.name === "Life Force") {
+      const cost = Math.max(1, Math.floor(actor.maxHp / 2));
+      actor.hp = Math.max(0, actor.hp - cost);
+      state.log.push(actor.name + " lost " + cost + " HP from Life Force!");
+      if (actor.hp === 0) state[actorSide].allyFaintedTurn = state.turn;
     }
     return;
   }
@@ -1153,6 +1181,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
     result.damage *= 2;
     state.log.push("Incantation doubled in power after an ally used it!");
   }
+  if (move.name === "Shrapnel" && actor.lastDamagedTurn === state.turn) {
+    result.damage *= 2;
+    state.log.push("Shrapnel doubled in power because its user was hurt this turn!");
+  }
   if (vengeanceBoost) {
     result.damage *= 2;
     state.log.push("Vengeance doubled in power because an ally was just defeated!");
@@ -1257,6 +1289,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     finalDamage += hitDamage;
     target.lastDamagedTurn = state.turn;
     if (move.name === "Spine Shot" && target.hp > 0 && rng() < 0.3) applyAilment(state, target, "Poison", move.name);
+    if (target.chargingMove === "Fairy Swarm" && move.category === "physical" && target.hp > 0) applyAilment(state, actor, "Burn", "Fairy Swarm");
     if (multiHit) state.log.push("Hit " + hit + " dealt " + hitDamage + " damage!");
     if (target.hp === 0) break;
   }
@@ -1327,6 +1360,13 @@ function useMove(state, actorSide, move, level, roll, rng) {
       state.log.push(actor.name + " took " + recoil + " recoil damage!");
     }
   }
+  if (target.hp > 0 && target.chargingMove === "Nature Beam" && result.effectiveness > 1) {
+    target.chargingMove = null;
+    target.chargeTurnsRemaining = 0;
+    applyAilment(state, target, "Stun", "Nature Beam");
+    for (const ally of state[targetSide].team) if (ally !== target && ally.hp > 0) applyStatChange(state, ally, "Magic Defense", 2, "Nature Beam");
+    state.log.push(target.name + "'s Nature Beam was interrupted by a super-effective hit!");
+  }
   if (target.hp > 0 && move.name !== "Spine Shot") applyDescriptionAilment(state, actor, target, move, rng);
   const vagueStatEffect = String(move.effect ?? "").match(/\bcan (lower|raise) (?:(?:the )?(user|target|opponent)'s )?(Attack|Defense|Magic Attack|Magic Defense|Speed|Accuracy)\b/i);
   if (vagueStatEffect && rng() < 0.1) {
@@ -1335,9 +1375,14 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (vagueStatEffect[3].toLowerCase() === "accuracy") applyAccuracyChange(state, recipient, direction, move.name);
     else applyStatChange(state, recipient, vagueStatEffect[3], direction, move.name);
   }
-  if (move.name === "Reclaim" && target.hp > 0) {
+  if (["Reclaim", "Decimate", "Obliterate"].includes(move.name) && target.hp > 0) {
     actor.mustRestTurn = state.turn + 1;
-    state.log.push(actor.name + " must rest next turn after Reclaim failed to knock out its target!");
+    state.log.push(actor.name + " must rest next turn after " + move.name + " failed to knock out its target!");
+  }
+  if (move.name === "Life Force") {
+    const cost = Math.max(1, Math.floor(actor.maxHp / 2));
+    actor.hp = Math.max(0, actor.hp - cost);
+    state.log.push(actor.name + " lost " + cost + " HP from Life Force!");
   }
   if (move.name === "Mystic Force" && target.hp > 0) forceSwitchSide(state, targetSide, move.name);
   if (target.hp > 0 && targetPassive === "Blistering" && move.category === "physical" && rng() < 0.3) {
@@ -1402,6 +1447,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   if (target.hp === 0) {
     state[targetSide].allyFaintedTurn = state.turn;
+    if (move.name === "Forage Frenzy") applyStatChange(state, actor, "Attack", 3, move.name);
     state.log.push(`${target.name} was knocked out!`);
     if (state.field?.terrain === "Gale Storm" && state.field.sourceSide === targetSide) state.field = { terrain: null, turns: 0 };
     if (actor.passive === "Victory Lap") applyStatChange(state, actor, "Speed", 1, actor.passive);
@@ -1418,6 +1464,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
       state.needsSwitch = alive(state.left.team);
     }
   }
+  if (["Round Trip", "Vanishing Strike"].includes(move.name) && actor.hp > 0) forceSwitchSide(state, actorSide, move.name);
 }
 function chooseCpuMove(member, target, difficulty = "standard", rng = Math.random) {
   const available = (member?.moves ?? []).filter(move =>

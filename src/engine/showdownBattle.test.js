@@ -469,6 +469,24 @@ test("guaranteed status descriptions apply their named ailment without inferring
   assert.equal(next.right.team[0].status, "Freeze", next.log.join(" | "));
 });
 
+
+
+test("a slower Eleon knocked out before its action never announces or spends PP on its selected move", () => {
+  const slow = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 1, hp: 1, defense: 1, magicDefense: 1 } };
+  const fast = { ...cascub, baseStats: { ...cascub.baseStats, speed: 999, attack: 999, magicAttack: 999 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle(
+    [{ eleon: slow, moves: ["Bulk"] }],
+    [{ eleon: fast, moves: ["Aerial Impact"] }]
+  );
+  const selectedMove = battle.left.team[0].moves.find(move => move.name === "Bulk");
+  const initialPp = selectedMove.pp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0.5);
+  assert.equal(next.left.team[0].hp, 0, next.log.join(" | "));
+  assert.equal(next.left.team[0].moves.find(move => move.name === "Bulk").pp, initialPp);
+  assert.equal(next.log.some(line => line.includes(" used Bulk!")), false, next.log.join(" | "));
+  assert.ok(next.log.some(line => line.includes(" used Aerial Impact!")), next.log.join(" | "));
+});
+
 test("all indexed Eleons have six base stats, their own learnsets, and documented passives", () => {
   const statKeys = ["hp", "attack", "defense", "magicAttack", "magicDefense", "speed"];
   const passiveNames = new Set(passiveData.passives.map(passive => passive.name));

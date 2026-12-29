@@ -250,11 +250,6 @@ function applyRecordedEffect(state, actor, target, move) {
     state.log.push(actor.name + " revealed " + target.name + "'s passive: " + (target.passive || "none") + "!");
     matched = true;
   }
-  if (move.name === "Raise Spirits") {
-    applyStatChange(state, actor, "Attack", 1, move.name);
-    applyStatChange(state, actor, "Magic Attack", 1, move.name);
-    matched = true;
-  }
   if (move.name === "Fairy Ring") {
     const before = target.stages.accuracy ?? 0;
     target.stages.accuracy = Math.max(-6, before - 1);

@@ -274,6 +274,12 @@ function applyRecordedEffect(state, actor, target, move) {
   const effect = String(move.effect ?? "");
   if (!effect) return;
   const sourceFor = recipient => recipient === target && recipient !== actor ? move.name + " from opponent" : move.name;
+  if (move.name === "Toughen Up") {
+    applyStatChange(state, actor, "Speed", -1, move.name);
+    applyStatChange(state, actor, "Attack", 1, move.name);
+    applyStatChange(state, actor, "Defense", 1, move.name);
+    return;
+  }
   let matched = /Taunts the target for \d+ turns|traps the target|prevents the target from switching|opposing Eleons entering lose|removes entry hazards|clears? (?:entry )?hazards|frees (?:the user|allies).*binding|scatters? (?:spikes|shards)|toxic mist|protects? the user(?: and its allies)? from (?:the next damaging skill|the next Special skill|Fire skills)|protects? the user's side from opposing priority skills|burn|paralyz|poison|freeze|sleep|panic/i.test(effect);
   if (move.name === "Halve Life" && target.hp > 1) {
     const lost = Math.floor(target.hp / 2);
@@ -555,6 +561,29 @@ function applyDescriptionAilment(state, actor, target, move, rng) {
   const effect = String(move.effect ?? "");
   const applyNamed = name => applyAilment(state, target, name === "Paralyze" ? "Stun" : name, move.name);
   if (move.name === "Envenomate") return applyAilment(state, target, "Envenomate", move.name);
+  const eitherChance = effect.match(/(\d+)% chance to either (Paralyze|Burn|Poison|Stun|Freeze|Sleep|Panic) or (Paralyze|Burn|Poison|Stun|Freeze|Sleep|Panic)/i);
+  if (eitherChance) {
+    if (rng() * 100 >= Number(eitherChance[1])) return false;
+    const options = [eitherChance[2], eitherChance[3]];
+    const chosen = options[Math.floor(rng() * options.length)];
+    return applyNamed(chosen);
+  }
+  const envenomateChance = effect.match(/(\d+)% chance to Envenomate(?: the target)?/i);
+  if (envenomateChance) {
+    if (rng() * 100 >= Number(envenomateChance[1])) return false;
+    return applyAilment(state, target, "Envenomate", move.name);
+  }
+  const randomStatusChance = effect.match(/(\d+)% chance to (?:give|inflict) the target a random status ailment/i);
+  if (randomStatusChance) {
+    if (rng() * 100 >= Number(randomStatusChance[1])) return false;
+    const options = ["Poison", "Envenomate", "Burn", "Stun", "Freeze", "Sleep", "Panic"];
+    return applyAilment(state, target, options[Math.floor(rng() * options.length)], move.name);
+  }
+  const splitStatusChance = effect.match(/(\d+)% chance to make the target (Panic) or to Stun/i);
+  if (splitStatusChance) {
+    if (rng() * 100 >= Number(splitStatusChance[1])) return false;
+    return applyAilment(state, target, rng() < 0.5 ? "Panic" : "Stun", move.name);
+  }
   const chanceMatch = effect.match(/(\d+)% chance to (Burn|Poison|Stun|Paralyze|Freeze|Sleep|Panic)(?: the target| the opponent)?/i);
   if (chanceMatch) {
     if (rng() * 100 >= Number(chanceMatch[1])) return false;
@@ -925,7 +954,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   const criticalChance = /high critical-hit chance/i.test(move.effect ?? "") ? 0.25 : 1 / 24;
   const critical = actor.passive === "Brutality" && ["Poison","Envenomate"].includes(target.status) || rng() < (move.name === "Swipe" ? 0.5 : criticalChance);
-  const ignoresBoosts = /ignores the target's (?:Defense|Magic Defense) boosts/i.test(move.effect ?? "");
+  const ignoresBoosts = move.name === "Psionic Surge" || /ignores the target's (?:(?:Defense|Magic Defense|defensive) )?boosts/i.test(move.effect ?? "");
   const baseDefense = Number(target.eleon.baseStats[usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]);
   const effectiveDefense = ignoresBoosts ? baseDefense : defense;
   const moveUseMultiplier = move.name === "Thousand Cuts" ? 2 ** priorMoveUses : 1;
@@ -948,6 +977,15 @@ function useMove(state, actorSide, move, level, roll, rng) {
     move: effectiveMove, level, roll: roll ?? (0.85 + rng() * 0.15)
   });
   if (critical) result.damage = Math.floor(result.damage * 1.5);
+  if (move.name === "Frostlash" && target.lastDamagedTurn === state.turn) {
+    result.damage *= 2;
+    state.log.push("Frostlash doubled in power because its target was already hurt this turn!");
+  }
+  if (move.name === "Stone Splitter" && (target.eleon.types ?? []).includes("Earth")) {
+    result.damage *= 2;
+    result.effectiveness *= 2;
+    state.log.push("Stone Splitter was especially effective against the Earth type!");
+  }
   const passive = String(actor.passive ?? "");
   const lowHealthBoost = actor.hp <= actor.maxHp * 0.25 && ((passive === "Grow" && effectiveType === "Flora") || (passive === "Drench" && effectiveType === "Water") || (passive === "Scorch" && effectiveType === "Fire"));
   if (lowHealthBoost) result.damage = Math.floor(result.damage * 1.5);
@@ -1029,6 +1067,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
       state.log.push(target.name + "'s Last Stand kept it standing at 1 HP!");
     } else target.hp = Math.max(0, target.hp - hitDamage);
     finalDamage += hitDamage;
+    target.lastDamagedTurn = state.turn;
     if (multiHit) state.log.push("Hit " + hit + " dealt " + hitDamage + " damage!");
     if (target.hp === 0) break;
   }

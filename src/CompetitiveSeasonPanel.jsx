@@ -11,6 +11,7 @@ export default function CompetitiveSeasonPanel({ userId }) {
   const [seasons,setSeasons]=useState([]);
   const [selectedSeasonId,setSelectedSeasonId]=useState("");
   const [standings,setStandings]=useState([]);
+  const [rewards,setRewards]=useState([]);
   const [stats,setStats]=useState({games:0,wins:0,losses:0,winRate:0,favoriteEleon:"—",favoriteMove:"—"});
   const [error,setError]=useState("");
 
@@ -36,6 +37,9 @@ export default function CompetitiveSeasonPanel({ userId }) {
         if(!active)return;
         if(leaderError)setError(leaderError.message);else setStandings(Array.isArray(leaders)?leaders:[]);
       }else setStandings([]);
+      const {data:rewardRows,error:rewardError}=await supabase.from("es_season_rewards").select("season_id,final_rank,reward_title,awarded_at").eq("user_id",userId).order("awarded_at",{ascending:false});
+      if(!active)return;
+      if(rewardError)setError(rewardError.message);else setRewards(rewardRows||[]);
       const rows=history||[];
       const wins=rows.filter(row=>row.winner_id===userId).length;
       const losses=rows.length-wins;
@@ -77,6 +81,7 @@ export default function CompetitiveSeasonPanel({ userId }) {
     <div className="season-standings"><div className="season-standings-title"><div><span className="eyebrow">SEASON LADDER</span><h4>Top players</h4></div><small>Ranked by current seasonal rating</small></div>
       {error?<div className="online-empty">{error}</div>:standings.length?<div className="season-standings-list">{standings.map((player,index)=><div className={"season-standing-row"+(player.user_id===userId?" mine":"")} key={player.user_id}><span className="season-standing-rank">{index===0?<Crown size={15}/>:index===1?<Medal size={15}/>:index+1}</span><b>{player.username}</b><span>{player.wins}W · {player.losses}L</span><strong>{player.rating}</strong></div>)}</div>:<div className="online-empty">No completed Ranked results in this season yet. Your standings will populate after your first verified match.</div>}
     </div>
+    <div className="season-awards"><div><span className="eyebrow">YOUR SEASON AWARDS</span><b>Career honors</b></div>{rewards.length?rewards.map(reward=><span className="season-award-chip" key={reward.season_id}><Crown size={13}/><b>{reward.reward_title}</b><small>Season {seasons.find(item=>item.id===reward.season_id)?.season_number||"—"} · #{reward.final_rank}</small></span>):<small>No season awards yet. Finish in the top 10 when a season closes to earn a title.</small>}</div>
     <small className="season-footnote"><Activity size={12}/> Match records and ELO are updated when a Ranked result is recorded. Friendly battles do not affect competitive ratings.</small>
   </section>;
 }

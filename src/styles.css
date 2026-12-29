@@ -3743,3 +3743,46 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
   .battle-arena-shared .showdown-active-card {flex-basis:116px!important;width:116px!important;max-width:116px!important}
   .battle-arena-shared .showdown-sprite {width:48px!important;height:48px!important}
 }
+
+
+/* Shared inward-facing battle layout: active cards sit toward midfield,
+   sprites face them from the outside lanes, and the arena is squarer. */
+.battle-arena-shared {
+  aspect-ratio: 1.38 / 1!important;
+  height:auto!important;
+  min-height:0!important;
+}
+.battle-arena-shared .enemy-side {
+  flex-direction:row!important;
+  justify-content:flex-start!important;
+}
+.battle-arena-shared .player-side {
+  flex-direction:row-reverse!important;
+  justify-content:flex-start!important;
+}
+.battle-arena-shared .battlefield-field-effect {
+  top:12px!important;
+  left:12px!important;
+  right:auto!important;
+}
+@media(max-width:700px) {
+  .battle-arena-shared {
+    aspect-ratio:1.08 / 1!important;
+    height:auto!important;
+    min-height:390px!important;
+  }
+  .battle-arena-shared .enemy-side {
+    flex-direction:row!important;
+    justify-content:flex-start!important;
+  }
+  .battle-arena-shared .player-side {
+    flex-direction:row-reverse!important;
+    justify-content:flex-start!important;
+  }
+}
+@media(max-width:420px) {
+  .battle-arena-shared {
+    aspect-ratio:1 / 1!important;
+    min-height:360px!important;
+  }
+}

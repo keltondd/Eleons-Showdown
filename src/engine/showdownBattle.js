@@ -1335,7 +1335,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (vagueStatEffect[3].toLowerCase() === "accuracy") applyAccuracyChange(state, recipient, direction, move.name);
     else applyStatChange(state, recipient, vagueStatEffect[3], direction, move.name);
   }
-  if (move.name === "Festival Flare") applyStatChange(state, actor, "Magic Attack", -2, move.name);
   if (move.name === "Reclaim" && target.hp > 0) {
     actor.mustRestTurn = state.turn + 1;
     state.log.push(actor.name + " must rest next turn after Reclaim failed to knock out its target!");

@@ -112,7 +112,7 @@ function OnlinePlay({ team, teamName, savedTeams = [], activeTeamId, onOpenDamag
     const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
       if (nextSession?.user?.id) refreshSocial(nextSession.user.id);
-      else { setProfile(null); setFriends([]); setRequests([]); setInvites([]); setRoom(null); setRoomPlayers([]); }
+      else { setProfile(null); setFriends([]); setRequests([]); setInvites([]); setRoom(null); setRoomPlayers([]); setRankedMatch(null); setQueueState("idle"); queueStartedAt.current = null; }
     });
     return () => { alive = false; listener.subscription.unsubscribe(); };
   }, [refreshSocial]);
@@ -200,6 +200,41 @@ function OnlinePlay({ team, teamName, savedTeams = [], activeTeamId, onOpenDamag
     } : current);
     setQueueState("matched");
   }, []);
+
+  // Restore an in-progress queue or ready/active match after refresh or reconnect.
+  // The RPC checks both records under the caller's identity without exposing the
+  // ranked queue table through a direct client SELECT policy.
+  useEffect(() => {
+    const userId = session?.user?.id;
+    if (!userId) return undefined;
+    let alive = true;
+    const restoreRankedPresence = async () => {
+      const { data, error: presenceError } = await supabase.rpc("es_get_ranked_presence");
+      if (!alive) return;
+      if (presenceError) {
+        setError(presenceError.message || "Could not restore your Ranked status.");
+        return;
+      }
+      if (data?.state === "matched" && data.match_id) {
+        queueStartedAt.current = null;
+        setQueueState("matched");
+        await refreshRankedMatch(data.match_id);
+        return;
+      }
+      if (data?.state === "queued") {
+        const createdAt = Date.parse(data.created_at);
+        queueStartedAt.current = Number.isFinite(createdAt) ? createdAt : Date.now();
+        setFormat(data.format === "doubles" ? "doubles" : "singles");
+        setQueueState("queued");
+        setMessage("Your Ranked search has been restored.");
+        return;
+      }
+      queueStartedAt.current = null;
+      setQueueState("idle");
+    };
+    restoreRankedPresence();
+    return () => { alive = false; };
+  }, [session?.user?.id, refreshRankedMatch]);
 
   useEffect(() => {
     if (!session?.user?.id || queueState !== "queued") return undefined;
@@ -303,7 +338,9 @@ function OnlinePlay({ team, teamName, savedTeams = [], activeTeamId, onOpenDamag
   }
 
   async function signOut() {
+    if (queueState === "queued") await supabase.rpc("es_cancel_ranked_queue");
     await supabase.auth.signOut();
+    queueStartedAt.current = null;
     setRoom(null); setRankedMatch(null); setQueueState("idle");
     setMessage("Signed out.");
   }

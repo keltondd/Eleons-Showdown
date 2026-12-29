@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./lib/supabase.js";
-import { Users, Trophy, Swords, LogIn, LogOut, UserPlus, Copy, RefreshCw, ShieldCheck, Wifi, DoorOpen, CheckCircle2, Clock3, ArrowLeftRight, Calculator, Download } from "lucide-react";
+import { Users, Trophy, Swords, LogIn, LogOut, UserPlus, Copy, RefreshCw, ShieldCheck, Wifi, DoorOpen, CheckCircle2, Clock3, ArrowLeftRight, Calculator, Download, Play } from "lucide-react";
 import { createShowdownBattle, resolveShowdownPvPTurn, getActiveMember } from "./engine/showdownBattle.js";
 import ReplayViewer from "./ReplayViewer.jsx";
 

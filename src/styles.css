@@ -3786,3 +3786,149 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
     min-height:360px!important;
   }
 }
+
+
+/* Battle UI cleanup v2 — sprites stay in the outer corners, with their
+   status/HP cards directly beside them toward the center of the field. */
+.battle-arena-shared {
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:1.28 / 1!important;
+  border-radius:12px!important;
+}
+.battle-arena-shared .showdown-side {
+  display:flex!important;
+  align-items:center!important;
+  width:auto!important;
+  max-width:calc(50% - 12px)!important;
+  gap:clamp(7px,1.2vw,14px)!important;
+}
+.battle-arena-shared .enemy-side {
+  top:58px!important;
+  right:clamp(10px,2vw,24px)!important;
+  left:auto!important;
+  bottom:auto!important;
+  flex-direction:row!important;
+  justify-content:flex-end!important;
+}
+.battle-arena-shared .player-side {
+  bottom:14px!important;
+  left:clamp(10px,2vw,24px)!important;
+  right:auto!important;
+  top:auto!important;
+  flex-direction:row!important;
+  justify-content:flex-start!important;
+}
+.battle-arena-shared .showdown-sprite {
+  flex:0 0 clamp(64px,8vw,100px)!important;
+  width:clamp(64px,8vw,100px)!important;
+  height:clamp(64px,8vw,100px)!important;
+  min-width:0!important;
+}
+.battle-arena-shared .showdown-active-card {
+  flex:0 1 174px!important;
+  width:174px!important;
+  max-width:174px!important;
+  min-width:0!important;
+  padding:8px 9px!important;
+  border-radius:9px!important;
+  background:linear-gradient(145deg,#111b2beF,#0a111df5)!important;
+  box-shadow:0 5px 14px #0006!important;
+}
+.battle-arena-shared .showdown-card-top {
+  align-items:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:3px 6px!important;
+}
+.battle-arena-shared .showdown-card-top b {
+  min-width:0!important;
+  overflow-wrap:anywhere!important;
+}
+.battle-arena-shared .showdown-card-top span {
+  opacity:.72!important;
+}
+.battle-arena-shared .showdown-hp-track {
+  height:4px!important;
+  margin-top:6px!important;
+}
+.battle-arena-shared .showdown-hp-text {
+  margin-top:3px!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.battle-arena-shared .battle-card-hazards,
+.battle-arena-shared .battle-stage-line,
+.battle-arena-shared .showdown-types {
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:3px!important;
+  margin-top:5px!important;
+}
+.battle-arena-shared .battle-card-hazard,
+.battle-arena-shared .battle-stage-line>span,
+.battle-arena-shared .showdown-types .type-chip {
+  padding:2px 5px!important;
+  font-size:7px!important;
+  line-height:1.25!important;
+}
+.battle-arena-shared .battlefield-field-effect {
+  top:10px!important;
+  left:10px!important;
+  right:auto!important;
+  max-width:42%!important;
+  padding:7px 9px!important;
+  border-radius:8px!important;
+}
+.battle-arena-shared .battlefield-label {
+  top:10px!important;
+  max-width:40%!important;
+  padding:5px 9px!important;
+  font-size:8px!important;
+}
+@media(max-width:700px) {
+  .battle-arena-shared {
+    aspect-ratio:1.06 / 1!important;
+    min-height:370px!important;
+  }
+  .battle-arena-shared .showdown-side {
+    max-width:calc(50% - 6px)!important;
+    gap:4px!important;
+  }
+  .battle-arena-shared .enemy-side {
+    top:54px!important;
+    right:6px!important;
+  }
+  .battle-arena-shared .player-side {
+    bottom:8px!important;
+    left:6px!important;
+  }
+  .battle-arena-shared .showdown-sprite {
+    flex-basis:clamp(46px,13vw,66px)!important;
+    width:clamp(46px,13vw,66px)!important;
+    height:clamp(46px,13vw,66px)!important;
+  }
+  .battle-arena-shared .showdown-active-card {
+    flex:0 1 126px!important;
+    width:126px!important;
+    max-width:126px!important;
+    padding:6px!important;
+  }
+  .battle-arena-shared .showdown-card-top {font-size:9px!important}
+  .battle-arena-shared .showdown-card-top span {display:none!important}
+  .battle-arena-shared .showdown-hp-track {height:3px!important}
+  .battle-arena-shared .showdown-hp-text {font-size:7px!important}
+  .battle-arena-shared .battle-card-hazard,
+  .battle-arena-shared .battle-stage-line>span,
+  .battle-arena-shared .showdown-types .type-chip {font-size:6px!important}
+}
+@media(max-width:420px) {
+  .battle-arena-shared {aspect-ratio:1 / 1!important;min-height:350px!important}
+  .battle-arena-shared .showdown-side {max-width:calc(50% - 4px)!important;gap:3px!important}
+  .battle-arena-shared .showdown-sprite {
+    flex-basis:44px!important;width:44px!important;height:44px!important;
+  }
+  .battle-arena-shared .showdown-active-card {
+    flex-basis:112px!important;width:112px!important;max-width:112px!important;
+  }
+  .battle-arena-shared .battlefield-label {left:auto!important;right:8px!important;transform:none!important}
+}

@@ -806,7 +806,7 @@ test("Thermal Shield halves Fire and Frost damage for five turns", () => {
       { type: "move", move: "Bulk" },
       50, 1, () => 0
     );
-    return { damage: before - next.right.team[0].hp, turns: next.right.team[0].thermalShieldTurns };
+    return { damage: before - next.right.team[0].hp, turns: next.right.team[0].thermalShieldTurns, log: next.log };
   };
 
   for (const move of ["Fireball", "Freeze Beam"]) {

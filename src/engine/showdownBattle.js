@@ -1007,7 +1007,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (target.magicShieldTurns > 0 && special) hitDamage = Math.floor(hitDamage * 0.5);
     // Check the defender's live shield state at the exact point each hit is applied.
     // This covers all Fire/Frost moves regardless of physical/special category.
-    if (Number(target.thermalShieldTurns ?? 0) > 0 && ["Fire", "Frost"].includes(effectiveType)) hitDamage = Math.floor(hitDamage * 0.5);
+    if (Number(target.thermalShieldTurns ?? 0) > 0 && ["Fire", "Frost"].includes(effectiveType)) {
+      hitDamage = Math.floor(hitDamage * 0.5);
+      if (hit === 1) state.log.push(target.name + "'s Thermal Shield halved " + move.name + "'s damage!");
+    }
     if (targetPassive === "Chunky" && ["Fire", "Frost"].includes(effectiveType)) hitDamage = Math.floor(hitDamage * 0.5);
     if (result.effectiveness > 1 && targetPassive === "Solid") hitDamage = Math.floor(hitDamage * 0.75);
     if (honorGuard) hitDamage = Math.floor(hitDamage * 0.9);

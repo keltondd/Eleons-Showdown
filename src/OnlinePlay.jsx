@@ -274,16 +274,18 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     if (!payload.length) { setError("Add at least one Eleon to your team before creating a friendly room."); return; }
     setBusy(true); setError(""); setMessage("");
     try {
-      let created = null;
-      for (let attempt = 0; attempt < 4 && !created; attempt++) {
+      let createdId = null;
+      for (let attempt = 0; attempt < 4 && !createdId; attempt++) {
         const code = makeRoomCode();
-        const { data, error: createError } = await supabase.from("es_battle_rooms").insert({ room_code: code, host_id: session.user.id, format }).select().single();
-        if (!createError) created = data;
+        const { data, error: createError } = await supabase.rpc("es_create_room", {
+          p_room_code: code, p_format: format, p_team: payload
+        });
+        if (!createError) createdId = data;
         else if (createError.code !== "23505") throw createError;
       }
-      if (!created) throw new Error("Could not reserve a room code. Try again.");
-      const { error: seatError } = await supabase.from("es_room_players").insert({ room_id: created.id, user_id: session.user.id, seat: 1, team: payload });
-      if (seatError) { await supabase.from("es_battle_rooms").delete().eq("id", created.id); throw seatError; }
+      if (!createdId) throw new Error("Could not reserve a room code. Try again.");
+      const { data: created, error: roomError } = await supabase.from("es_battle_rooms").select("*").eq("id", createdId).single();
+      if (roomError) throw roomError;
       if (challengedFriend) {
         const { error: inviteError } = await supabase.from("es_room_invites").insert({ room_id: created.id, sender_id: session.user.id, recipient_id: challengedFriend.id });
         if (inviteError) throw inviteError;
@@ -470,7 +472,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
 function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalculator, mode = "friendly" }) {
   const [actionBusy,setActionBusy]=useState(false), [battleError,setBattleError]=useState(""), [menuTab,setMenuTab]=useState("fight");
   const isRanked = mode === "ranked";
-  const resolvingTurn=useRef(null), closingRoom=useRef(false), previousBattle=useRef(null), [closeSeconds,setCloseSeconds]=useState(20), [battleAnimation,setBattleAnimation]=useState(""), [battleActionLabel,setBattleActionLabel]=useState(""), [battleMoveCallout,setBattleMoveCallout]=useState(null), [fieldCueKey,setFieldCueKey]=useState(0), battle=room.battle_state, players=[...roomPlayers].sort((a,b)=>a.seat-b.seat);
+  const resolvingTurn=useRef(null), resolveFailures=useRef({turn:null,count:0}), closingRoom=useRef(false), previousBattle=useRef(null), [closeSeconds,setCloseSeconds]=useState(20), [battleAnimation,setBattleAnimation]=useState(""), [battleActionLabel,setBattleActionLabel]=useState(""), [battleMoveCallout,setBattleMoveCallout]=useState(null), [fieldCueKey,setFieldCueKey]=useState(0), battle=room.battle_state, players=[...roomPlayers].sort((a,b)=>a.seat-b.seat);
   const replayRef=useRef({roomId:null,initialState:null,turns:[],lastLogLength:0,lastTurn:null});
   const [replayViewer,setReplayViewer]=useState(null), [shareCopied,setShareCopied]=useState(false);
   const me=players.find(p=>p.user_id===userId), mySide=me?.seat===1?"left":"right", enemySide=mySide==="left"?"right":"left";
@@ -526,6 +528,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   useEffect(()=>{
     if(room.status!=="active"||!battle||players.length!==2||submittedCount!==2)return;
     const turn=Number(room.current_turn||battle.turn||1);
+    if(resolveFailures.current.turn!==turn)resolveFailures.current={turn,count:0};
     if(resolvingTurn.current===turn)return;
     resolvingTurn.current=turn;
     const left=room.pending_actions?.[players[0].user_id], right=room.pending_actions?.[players[1].user_id];
@@ -539,6 +542,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
         });
         if(error)throw error;
         if(data?.status==="resolved"||data?.status==="already_resolved"){
+          resolveFailures.current={turn,count:0};
           if(alive){setBattleError("");setMenuTab("fight");}
         }else if(data?.status!=="waiting"){
           throw new Error(data?.message||"The battle server returned an unexpected response.");
@@ -546,6 +550,10 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
         await refreshRoom(room.id);
       }catch(error){
         if(alive)setBattleError(error?.message||"The battle server could not resolve this turn. Refresh to retry.");
+        if(resolveFailures.current.count<2){
+          resolveFailures.current.count+=1;
+          await refreshRoom(room.id);
+        }
       }finally{
         if(resolvingTurn.current===turn)resolvingTurn.current=null;
       }

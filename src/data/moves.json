@@ -94,7 +94,7 @@
     "power": null,
     "accuracy": null,
     "uses": 10,
-    "effect": "Lowers the target's Accuracy by 1 tier.",
+    "effect": "Foes' single-target attacks are redirected to the user this turn. Fails without an active ally. Priority +3.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -116,7 +116,7 @@
     "power": null,
     "accuracy": null,
     "uses": 10,
-    "effect": "An ally's next skill deals 50% more damage.",
+    "effect": "An ally's next skill deals 50% more damage. Priority +4.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -204,7 +204,7 @@
     "power": null,
     "accuracy": null,
     "uses": null,
-    "effect": "Swaps places with the user's ally. Can fail when used in a row.",
+    "effect": "Swaps places with an ally. A second use in a row fails half the time. Priority +1.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1040,7 +1040,7 @@
     "power": 40,
     "accuracy": 100,
     "uses": 30,
-    "effect": "The user blitzes the foe when they least expect it to Stun them. This only works if used immediately after entering battle.",
+    "effect": "Stuns the target, but only on the turn right after the user enters. Priority +1.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1172,7 +1172,7 @@
     "power": 80,
     "accuracy": 100,
     "uses": 10,
-    "effect": "May lower the target's Defense.",
+    "effect": "Has a 15% chance to lower the target's Defense by 1 tier.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1259,7 +1259,7 @@
     "category": "special",
     "power": 90,
     "accuracy": 100,
-    "uses": null,
+    "uses": 10,
     "effect": "15% chance to Freeze the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
@@ -1392,7 +1392,7 @@
     "power": null,
     "accuracy": null,
     "uses": 25,
-    "effect": "Raises the user's Defense by 1 tier.",
+    "effect": "Protects the user from all skills this turn. A second use in a row fails half the time; a third always fails. Priority +5.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1414,7 +1414,7 @@
     "power": null,
     "accuracy": null,
     "uses": 15,
-    "effect": "Raises the user's Defense by 2 tiers.",
+    "effect": "Survives any hit this turn with at least 1 HP. Can fail when repeated. Priority +5.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -1794,7 +1794,7 @@
   },
   {
     "name": "Mecha Mash",
-    "type": "Basic",
+    "type": "Metal",
     "category": "physical",
     "power": 50,
     "accuracy": 90,
@@ -1920,7 +1920,7 @@
     "power": 60,
     "accuracy": 100,
     "uses": 10,
-    "effect": "Forces the target to switch out.",
+    "effect": "Forces the target to switch out. Priority -6.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2118,7 +2118,7 @@
     "power": 40,
     "accuracy": 100,
     "uses": 30,
-    "effect": "Always goes first.",
+    "effect": "Always goes first. Priority +3.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2293,7 +2293,7 @@
     "category": "status",
     "power": null,
     "accuracy": null,
-    "uses": null,
+    "uses": 25,
     "effect": "Resets the user's lowered stats.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
@@ -2536,7 +2536,7 @@
     "power": 110,
     "accuracy": 75,
     "uses": 5,
-    "effect": "Hits opponents and may Burn them.",
+    "effect": "Has a 10% chance to Burn the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -2690,7 +2690,7 @@
     "power": 80,
     "accuracy": 100,
     "uses": 15,
-    "effect": "The user sends a slicing Whirlwind at opponents that ignores all of their defensive boosts.",
+    "effect": "Ignores the target's defensive boosts.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3086,7 +3086,7 @@
     "power": null,
     "accuracy": null,
     "uses": 15,
-    "effect": "Raises the user's Defense by 2 tiers.",
+    "effect": "Protects the user's side from skills that hit several targets. Can fail when repeated. Priority +5.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3460,7 +3460,7 @@
     "power": null,
     "accuracy": null,
     "uses": 10,
-    "effect": "Prevents status ailments and Stun for 5 turns.",
+    "effect": "Protects the user and its allies from status ailments and Stun for 5 turns.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3581,7 +3581,7 @@
     "power": null,
     "accuracy": null,
     "uses": 10,
-    "effect": "Protects the user's side from opposing priority skills.",
+    "effect": "Blocks opposing priority skills from affecting the user's side. Priority +6.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },
@@ -3625,7 +3625,7 @@
     "power": 70,
     "accuracy": 100,
     "uses": null,
-    "effect": "Has a high critical hit chance and may Poison the target.",
+    "effect": "Has a high critical hit chance and a 15% chance to Poison the target.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

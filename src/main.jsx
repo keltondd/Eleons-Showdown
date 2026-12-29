@@ -14,6 +14,7 @@ import { TYPES, TYPE_CHART, typeEffectiveness } from "./data/typeChart.js";
 import { resolveSimpleTurn } from "./engine/eleonDamage.js";
 import { createShowdownBattle, resolveShowdownTurn, getActiveMember } from "./engine/showdownBattle.js";
 import { parseShowdownTeamText } from "./engine/teamFormat.js";
+import { normalizeSavedTeams } from "./teamStorage.js";
 import { NATURES, getNatureMultiplier, getNatureDescription, getNatureShortDescription, normalizeNatureName } from "./data/natures.js";
 
 const NAV = [
@@ -139,7 +140,8 @@ function App() {
       return { ...merged, baseStatTotal: getBaseStatTotal(merged) };
     });
     const byId = new Map(indexed.map(e => [e.id, e]));
-    readSaved("es-roster", []).forEach(saved => {
+    const savedRoster = readSaved("es-roster", []);
+    (Array.isArray(savedRoster) ? savedRoster : []).forEach(saved => {
       const current = byId.get(saved.id) ?? {};
       byId.set(saved.id, { ...current, ...saved,
         baseStats: current.baseStats ?? saved.baseStats ?? saved.stats ?? null,
@@ -151,27 +153,27 @@ function App() {
     });
     return [...byId.values()].map(e => ({ ...e, baseStatTotal: getBaseStatTotal(e) }));
   });
-  const [savedTeams, setSavedTeams] = useState(() => {
-    const stored = readSaved("es-teams", null);
-    if (Array.isArray(stored) && stored.length) return stored;
-    return [{ id: "team-1", name: readSaved("es-team-name", "My Showdown Team"), slots: readSaved("es-team", EMPTY_TEAM) }];
+  const [savedTeams, setSavedTeams] = useState(() => normalizeSavedTeams(
+    readSaved("es-teams", null),
+    readSaved("es-team", EMPTY_TEAM),
+    readSaved("es-team-name", "My Showdown Team")
+  ));
+  const [activeTeamId, setActiveTeamId] = useState(() => {
+    const savedId = readSaved("es-active-team-id", null);
+    return savedTeams.some(item => item.id === savedId) ? savedId : savedTeams[0].id;
   });
-  const [activeTeamId, setActiveTeamId] = useState(() => readSaved("es-active-team-id", null) || savedTeams[0]?.id || "team-1");
   const [team, setTeam] = useState(() => {
-    const stored = readSaved("es-teams", null);
     const activeId = readSaved("es-active-team-id", null);
-    const selected = Array.isArray(stored) ? stored.find(item => item.id === activeId) ?? stored[0] : null;
-    const slots = selected?.slots ?? readSaved("es-team", EMPTY_TEAM);
-    return slots.map(slot => {
+    const selected = savedTeams.find(item => item.id === activeId) ?? savedTeams[0];
+    return selected.slots.map(slot => {
       if (!slot.eleon) return slot;
       const canonical = roster.find(e => e.id === slot.eleon.id);
       return canonical ? { ...slot, eleon: { ...slot.eleon, ...canonical, heldItem: slot.eleon.heldItem ?? "", passive: slot.eleon.passive || canonical.passive } } : slot;
     });
   });
   const [teamName, setTeamName] = useState(() => {
-    const stored = readSaved("es-teams", null);
     const activeId = readSaved("es-active-team-id", null);
-    return (Array.isArray(stored) ? stored.find(item => item.id === activeId) ?? stored[0] : null)?.name ?? readSaved("es-team-name", "My Showdown Team");
+    return (savedTeams.find(item => item.id === activeId) ?? savedTeams[0]).name;
   });
   const [search, setSearch] = useState("");
   const [rosterTypeFilter, setRosterTypeFilter] = useState("All types");

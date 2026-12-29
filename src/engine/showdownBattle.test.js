@@ -1143,3 +1143,18 @@ test("guaranteed poison, paralysis, and panic descriptions map to the correct ai
     assert.equal(next.right.team[0].status, expected, move + ": " + next.log.join(" | "));
   }
 });
+
+
+test("Bellow, Raise Spirits, and Fairy Ring apply their documented stat changes", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 } };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
+  for (const [move, verify] of [
+    ["Bellow", next => assert.equal(next.right.team[0].stages.attack, -1)],
+    ["Raise Spirits", next => { assert.equal(next.left.team[0].stages.attack, 1); assert.equal(next.left.team[0].stages.magicAttack, 1); }],
+    ["Fairy Ring", next => assert.equal(next.right.team[0].stages.accuracy, -1)]
+  ]) {
+    const battle = createShowdownBattle([{ eleon: attacker, moves: [move] }], [{ eleon: defender, moves: [] }]);
+    const next = resolveShowdownTurn(battle, { type: "move", move }, 50, 1, () => 0.5);
+    verify(next);
+  }
+});

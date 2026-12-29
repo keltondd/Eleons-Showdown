@@ -3543,3 +3543,27 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .season-award-chip{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #5b4b82;border-radius:7px;background:#27213b;color:#d6c8ff}
 .season-award-chip>b{font-size:8px}
 .season-award-chip>small{color:#a99cc8;font-size:7px}
+
+
+/* Expanded team matchup intelligence */
+.team-defense-type.immune{border-color:#428d9a;background:linear-gradient(145deg,#15353b,#142a34)}
+.team-defense-type.immune>b{color:#80dbe5}
+.immune-dot{background:#58d5e2}
+.team-coverage-warning{display:block;margin-top:3px;color:#ffb17e;font-size:8px;font-style:normal;font-weight:800}
+.team-analysis-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.team-analysis-card{min-width:0;padding:13px;border:1px solid #34364a;border-radius:11px;background:#ffffff05}
+.team-analysis-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.team-analysis-card-head h4{margin:3px 0 0;color:#f0edfa;font-size:14px}
+.team-analysis-card-head>strong{color:#d5c6ff;font:800 18px var(--display-font);text-align:right}
+.team-analysis-card-head>strong small{display:block;color:#8e98ad;font:800 7px var(--body-font);letter-spacing:.7px}
+.team-speed-row{display:grid;grid-template-columns:minmax(70px,1fr) minmax(40px,1.2fr) 28px;align-items:center;gap:8px;margin:8px 0}
+.team-speed-row>span{overflow:hidden;color:#c9cede;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.team-speed-row>i{height:6px;overflow:hidden;border-radius:8px;background:#ffffff12}
+.team-speed-row>i>em{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#6b5ab4,#9a83ec)}
+.team-speed-row>b{color:#d9d4ec;font-size:9px;text-align:right}
+.team-threat-row{display:grid;grid-template-columns:auto 34px minmax(0,1fr);align-items:center;gap:8px;margin:8px 0}
+.team-threat-row>b{color:#ffb17e;font-size:10px;text-align:right}
+.team-threat-row>small{color:#9ba5b8;font-size:8px}
+.team-analysis-note{display:block;margin-top:12px;color:#8994a9;font-size:8px;line-height:1.5}
+.team-analysis-card>p{color:#9ba5b8;font-size:9px}
+@media(max-width:700px){.team-analysis-extra{grid-template-columns:1fr}}

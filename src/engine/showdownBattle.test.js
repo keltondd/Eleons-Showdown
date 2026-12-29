@@ -1051,9 +1051,15 @@ test("Wind Barrier blocks one opposing priority attack", () => {
   const user = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 1, hp: 5000, defense: 9999 } };
   const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
   const battle = createShowdownBattle([{ eleon: user, moves: ["Wind Barrier", "Bulk"] }], [{ eleon: attacker, moves: ["Pixie Prance"] }]);
-  const barrier = resolveShowdownTurn(battle, { type: "move", move: "Wind Barrier" }, 50, 1, () => 0.99);
+  const barrier = resolveShowdownPvPTurn(
+    battle,
+    { type: "move", move: "Wind Barrier" },
+    { type: "move", move: "Pixie Prance" },
+    50, 1, () => 0.99
+  );
   assert.equal(barrier.hazards.left.windBarrier, false, "Wind Barrier expires at the end of the turn");
-  assert.ok(barrier.log.some(line => line.includes("Wind Barrier blocked Pixie Prance")));
+  assert.equal(barrier.left.team[0].hp, user.baseStats.hp);
+  assert.ok(barrier.log.some(line => line.includes("Wind Barrier blocked Pixie Prance")), barrier.log.join(" | "));
 });
 
 test("Devastation destroys active protective barriers", () => {

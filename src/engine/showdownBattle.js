@@ -317,7 +317,13 @@ function applyRecordedEffect(state, actor, target, move) {
     state.log.push("Level Terrain cleared all field conditions and entry hazards!");
     matched = true;
   }
-  if (move.name === "Clear Landing") actor.earthSusceptibleTurns = 1;
+  if (move.name === "Clear Landing") {
+    const healing = Math.min(actor.maxHp - actor.hp, Math.floor(actor.maxHp / 2));
+    actor.hp += healing;
+    actor.earthSusceptibleTurns = 1;
+    state.log.push(actor.name + " restored " + healing + " HP but became vulnerable to Earth skills!");
+    matched = true;
+  }
   if (move.name === "Mind Meld") {
     const formChanging = Boolean(actor.eleon.formChangingPassive || target.eleon.formChangingPassive || actor.formChangingPassive || target.formChangingPassive);
     if (formChanging) {

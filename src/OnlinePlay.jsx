@@ -49,6 +49,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   const [pendingConfirmation, setPendingConfirmation] = useState(false);
   const [confirmationEmail, setConfirmationEmail] = useState("");
   const startingRankedMatch = useRef(null);
+  const queueStartedAt = useRef(null);
 
   const refreshSocial = useCallback(async (userId) => {
     const [{ data: profileData }, { data: friendRows }, { data: requestRows }, { data: inviteRows }] = await Promise.all([
@@ -155,13 +156,15 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
   useEffect(() => {
     if (!session?.user?.id || queueState !== "queued") return undefined;
     const uid = session.user.id;
+    const queuedAfter = queueStartedAt.current;
+    if (!queuedAfter) return undefined;
     const onMatch = payload => { setQueueState("matched"); refreshRankedMatch(payload.new.id); };
     const channel = supabase.channel("eleon-ranked-" + uid)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "es_ranked_matches", filter: "player_one=eq." + uid }, onMatch)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "es_ranked_matches", filter: "player_two=eq." + uid }, onMatch)
       .subscribe();
     const poll = window.setInterval(async () => {
-      const { data } = await supabase.from("es_ranked_matches").select("id").or("player_one.eq." + uid + ",player_two.eq." + uid).in("status", ["ready","active","completed"]).order("created_at", { ascending: false }).limit(1).maybeSingle();
+      const { data } = await supabase.from("es_ranked_matches").select("id").or("player_one.eq." + uid + ",player_two.eq." + uid).gt("created_at", new Date(queuedAfter).toISOString()).in("status", ["ready","active"]).order("created_at", { ascending: false }).limit(1).maybeSingle();
       if (data) { setQueueState("matched"); refreshRankedMatch(data.id); }
     }, 4000);
     return () => { window.clearInterval(poll); supabase.removeChannel(channel); };
@@ -416,6 +419,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     if (payload.length !== 6) { setError("Ranked requires a complete six-Eleon team. Finish your Team Builder lineup first."); return; }
     if (new Set(payload.map(item => item.eleon.id)).size !== 6) { setError("Your ranked team cannot contain duplicate Eleons."); return; }
     setBusy(true); setError(""); setMessage(""); setRankedMatch(null);
+    queueStartedAt.current = Date.now();
     try {
       const { data, error: matchError } = await supabase.rpc("es_find_ranked_match", {
         p_format: format, p_team: payload, p_rating: format === "singles" ? profile?.rating_singles || 1000 : profile?.rating_doubles || 1000
@@ -424,6 +428,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
       if (data?.length) { setQueueState("matched"); await refreshRankedMatch(data[0].match_id); }
       else { setQueueState("queued"); setMessage("Searching for an opponent. Keep this page open."); }
     } catch (error) {
+      queueStartedAt.current = null;
       setError(error?.message || "Could not enter Ranked matchmaking. Please try again.");
     } finally {
       setBusy(false);
@@ -436,6 +441,7 @@ function OnlinePlay({ team, teamName, onOpenDamageCalculator }) {
     try {
       const { error } = await supabase.rpc("es_cancel_ranked_queue");
       if (error) throw error;
+      queueStartedAt.current = null;
       setQueueState("idle"); setRankedMatch(null); setMessage("Queue cancelled.");
     } catch (error) {
       setError(error?.message || "Could not cancel the Ranked search. Please try again.");

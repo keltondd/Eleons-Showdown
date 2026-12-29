@@ -142,6 +142,7 @@ function App() {
     const byId = new Map(indexed.map(e => [e.id, e]));
     const savedRoster = readSaved("es-roster", []);
     (Array.isArray(savedRoster) ? savedRoster : []).forEach(saved => {
+      if (!saved || typeof saved !== "object" || !saved.id) return;
       const current = byId.get(saved.id) ?? {};
       byId.set(saved.id, { ...current, ...saved,
         baseStats: current.baseStats ?? saved.baseStats ?? saved.stats ?? null,

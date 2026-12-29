@@ -25,7 +25,7 @@ export function normalizeSavedTeams(value, legacySlots, legacyName = "My Showdow
     return {
       id,
       name: typeof item.name === "string" && item.name.trim() ? item.name : "Untitled Team",
-      slots: normalizeTeamSlots(item.slots)
+      slots: normalizeTeamSlots(Array.isArray(item.slots) ? item.slots : legacySlots)
     };
   });
   if (teams.length) return teams;

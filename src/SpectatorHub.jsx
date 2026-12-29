@@ -19,6 +19,9 @@ export default function SpectatorHub({ initialBattleId = "", initialMode = "" })
     const rows = Array.isArray(data) ? data : [];
     setMatches(rows);
     setError("");
+    if (selected && !rows.some(row => row.id === selected.id && row.mode === selected.mode)) {
+      setSelected(null);
+    }
     if (initialBattleId && initialMode && !selected) {
       const found = rows.find(row => row.id === initialBattleId && row.mode === initialMode);
       if (found) setSelected({ id: found.id, mode: found.mode });
@@ -30,7 +33,7 @@ export default function SpectatorHub({ initialBattleId = "", initialMode = "" })
     const { data, error: requestError } = await supabase.rpc("es_get_spectator_battle", {
       p_battle_id: id, p_mode: mode
     });
-    if (requestError) { setError(requestError.message); return; }
+    if (requestError) { setSelected(null); setError(requestError.message); return; }
     setSelected(current => ({ id, mode, snapshot: data }));
     setError("");
   }, []);
@@ -49,7 +52,7 @@ export default function SpectatorHub({ initialBattleId = "", initialMode = "" })
         p_battle_id: selected.id, p_mode: selected.mode
       });
       if (!active) return;
-      if (requestError) setError(requestError.message);
+      if (requestError) { setError(requestError.message); setSelected(current => current?.id === selected.id && current?.mode === selected.mode ? null : current); }
       else {
         setError("");
         setSelected(current => current?.id === selected.id && current?.mode === selected.mode
@@ -88,7 +91,7 @@ export default function SpectatorHub({ initialBattleId = "", initialMode = "" })
       <div className="spectator-match-list">
         <div className="spectator-list-heading"><Radio size={14}/> AVAILABLE MATCHES <span>{matches.length}</span></div>
         {loading ? <p className="online-empty">Loading live matches…</p> : matches.length === 0
-          ? <p className="online-empty">No active battles are available right now. Completed battles remain here briefly while their room is available.</p>
+          ? <p className="online-empty">No live battles are available right now. Completed matches are only watchable through a replay file shared with you.</p>
           : matches.map(match => <button type="button" key={match.mode + match.id}
             className={"spectator-match-card" + (selected?.id === match.id ? " selected" : "")}
             onClick={() => { setSelected({ id: match.id, mode: match.mode }); loadBattle(match.id, match.mode); }}>

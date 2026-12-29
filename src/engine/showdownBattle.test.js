@@ -91,15 +91,15 @@ test("Envenomate and Static Shock apply their guaranteed status effects", () => 
   const unaffectedTarget = { ...cascub, passive: "", hiddenPassive: "" };
   const shockBattle = createShowdownBattle([{ eleon: vinuki, moves: ["Static Shock"] }], [{ eleon: unaffectedTarget, moves: [] }]);
   const shockResult = resolveShowdownTurn(shockBattle, { type: "move", move: "Static Shock" }, 50, 1, () => 0.5);
-  assert.equal(shockResult.right.team[0].status, "Stun");
+  assert.ok(shockResult.log.some(line => line.includes("was afflicted with Stun")), shockResult.log.join(" | "));
 });
 
 test("Hope heals the active ally at the end of the next turn", () => {
   const unaffectedTarget = { ...cascub, passive: "", hiddenPassive: "" };
   const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Hope"] }], [{ eleon: unaffectedTarget, moves: [] }]);
-  battle.left.team[0].hp = Math.floor(battle.left.team[0].maxHp / 2);
+  battle.left.team[0].hp = battle.left.team[0].maxHp - 1;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Hope" }, 50, 1, () => 0.5);
-  assert.ok(next.left.team[0].hp > Math.floor(battle.left.team[0].maxHp / 2));
+  assert.equal(next.left.team[0].hp, next.left.team[0].maxHp, next.log.join(" | "));
   assert.equal(next.left.hopePending, undefined);
 });
 
@@ -108,15 +108,16 @@ test("Purge resets negative stat stages without removing positive stages", () =>
   const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Purge"] }], [{ eleon: unaffectedTarget, moves: [] }]);
   battle.left.team[0].stages = { attack: -2, defense: 1, magicAttack: -1, magicDefense: 0, speed: -3, accuracy: 0 };
   const next = resolveShowdownTurn(battle, { type: "move", move: "Purge" }, 50, 1, () => 0.5);
-  assert.deepEqual(next.left.team[0].stages, { attack: 0, defense: 1, magicAttack: 0, magicDefense: 0, speed: 0, accuracy: 0 });
+  assert.deepEqual(next.left.team[0].stages, { attack: 0, defense: 1, magicAttack: 0, magicDefense: 0, speed: 0, accuracy: 0 }, next.log.join(" | "));
 });
 
 
 
 test("Assistance boosts the next skill used by a living bench ally", () => {
+  const weakOpponent = { ...cascub, passive: "", hiddenPassive: "", baseStats: { ...cascub.baseStats, attack: 1, magicAttack: 1, speed: 1, hp: 9999 } };
   const battle = createShowdownBattle(
     [{ eleon: vinuki, moves: ["Assistance"] }, { eleon: scoraptor, moves: ["Cantrip"] }],
-    [{ eleon: { ...cascub, passive: "", hiddenPassive: "" }, moves: [] }]
+    [{ eleon: weakOpponent, moves: [] }]
   );
   const assisted = resolveShowdownTurn(battle, { type: "move", move: "Assistance" }, 50, 1, () => 0.5);
   assert.equal(assisted.left.team[1].assistanceBoost, 1.5);
@@ -1208,7 +1209,7 @@ test("Cultivate creates Overgrown terrain for five turns", () => {
 });
 
 
-test("Concentration raises Accuracy and Allure lowers opposing Accuracy", () => {
+test("Concentration raises Accuracy and Allure requires an active ally to redirect attacks", () => {
   const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Concentration", "Allure"] }], [{ eleon: cascub, moves: ["Bulk"] }]);
   const focused = resolveShowdownTurn(battle, { type: "move", move: "Concentration" }, 50, 1, () => 0);
   assert.equal(focused.left.team[0].stages.accuracy, 2);

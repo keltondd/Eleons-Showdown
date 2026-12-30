@@ -804,7 +804,9 @@ function App() {
               const moveName = line.slice(line.indexOf(" used ") + 6).split(/[!,]/)[0].trim();
               const targetSide = isPlayer ? "right" : "left";
               const beforeTarget = current[targetSide].team[current[targetSide].activeIndex];
-              const afterTarget = resolved[targetSide].team[resolved[targetSide].activeIndex];
+              const actionSnapshot = (resolved.actionSnapshots || []).find(snapshot => snapshot.side === (isPlayer ? "left" : "right"));
+              const snapshotState = actionSnapshot?.state || resolved;
+              const afterTarget = snapshotState[targetSide].team[snapshotState[targetSide].activeIndex];
               const damage = Math.max(0, (beforeTarget?.hp ?? 0) - (afterTarget?.hp ?? 0));
               const damagePercent = beforeTarget?.maxHp ? damage / beforeTarget.maxHp * 100 : 0;
               const actor = current[isPlayer ? "left" : "right"].team.find(member => member.name === actorName);
@@ -830,7 +832,6 @@ function App() {
               } else {
                 setBattleAnimation(isPlayer ? "player-attack" : "opponent-attack");
                 await wait(760);
-                const actionSnapshot = (resolved.actionSnapshots || []).find(snapshot => snapshot.side === (isPlayer ? "left" : "right"));
                 if (actionSnapshot?.state) setBattle(actionSnapshot.state);
                 if (damage > 0) {
                   const staged = {...current,[targetSide]:{...current[targetSide],team:current[targetSide].team.map((member,index)=>index===current[targetSide].activeIndex?{...member,hp:afterTarget.hp}:member)}};

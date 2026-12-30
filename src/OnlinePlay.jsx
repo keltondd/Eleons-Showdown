@@ -802,6 +802,8 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
       const animationLines = hasKnockout
         ? [...newLines.filter(line => line.includes(" used ")), ...newLines.filter(line => !line.includes(" used "))]
         : newLines;
+      const actionSnapshots = battle.actionSnapshots || [];
+      let snapshotCursor = 0;
       for (const line of animationLines) {
         if (cancelled) return;
         if (line.includes(" used ")) {
@@ -809,8 +811,13 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
           const actorSide = own.team.some(member => member.name === actorName || member.eleon?.name === actorName) ? "player" : "opponent";
           const moveName = line.slice(line.indexOf(" used ") + 6).split(/[!,]/)[0].trim();
           const oldTargetSide = actorSide === "player" ? enemySide : mySide;
+          const snapshotSide = actorSide === "player" ? mySide : enemySide;
+          const snapshotIndex = actionSnapshots.findIndex((snapshot, index) => index >= snapshotCursor && snapshot.side === snapshotSide);
+          const actionSnapshot = snapshotIndex >= 0 ? actionSnapshots[snapshotIndex] : null;
+          if (snapshotIndex >= 0) snapshotCursor = snapshotIndex + 1;
+          const snapshotState = actionSnapshot?.state || battle;
           const beforeTarget = oldState[oldTargetSide]?.team?.[oldState[oldTargetSide]?.activeIndex];
-          const afterTarget = battle[oldTargetSide]?.team?.find(member => member.name === beforeTarget?.name) || battle[oldTargetSide]?.team?.[battle[oldTargetSide]?.activeIndex];
+          const afterTarget = snapshotState[oldTargetSide]?.team?.find(member => member.name === beforeTarget?.name) || snapshotState[oldTargetSide]?.team?.[snapshotState[oldTargetSide]?.activeIndex];
           const damage = Math.max(0, (beforeTarget?.hp || 0) - (afterTarget?.hp || 0));
           const damagePercent = beforeTarget?.maxHp ? damage / beforeTarget.maxHp * 100 : 0;
           const actorMember = (actorSide === "player" ? own : enemy)?.team?.find(member => member.name === actorName || member.eleon?.name === actorName);
@@ -823,6 +830,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
             setBattleAnimation(actorSide === "player" ? "player-cast" : "opponent-cast");
             await wait(700);
             if (cancelled) return;
+            if (actionSnapshot?.state) setArenaBattleOverride(actionSnapshot.state);
             setBattleAnimation(actorSide === "player" ? "player-status" : "opponent-status");
             setBattleMoveCallout({ side: actorSide, text: effectLine || moveName });
             await wait(900);
@@ -830,6 +838,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
             setBattleAnimation(actorSide === "player" ? "player-attack" : "opponent-attack");
             await wait(760);
             if (cancelled) return;
+            if (actionSnapshot?.state) setArenaBattleOverride(actionSnapshot.state);
             const effectivenessMatch = line.match(/([0-9.]+)× effectiveness/i); const effectiveness = effectivenessMatch ? Number(effectivenessMatch[1]) : null; const abilityLine = newLines.find(entry => entry !== line && /ability|passive|boosted|activated|prevented|shield|terrain/i.test(entry)); const moveCues = [line.includes("A critical hit!") ? "CRITICAL HIT" : "", effectiveness > 1 ? "SUPER EFFECTIVE" : effectiveness > 0 && effectiveness < 1 ? "NOT VERY EFFECTIVE" : effectiveness === 0 ? "IMMUNE" : ""].filter(Boolean); const immune = effectiveness === 0 || newLines.some(entry => /immune to/i.test(entry)); setBattleMoveCallout({ side: actorSide, text: damage > 0 ? moveName + " · " + damagePercent.toFixed(1) + "% damage" + (moveCues.length ? " · " + moveCues.join(" · ") : "") + (abilityLine ? " · " + abilityLine.slice(0,70) : "") : moveName + " · " + (immune ? "IMMUNE" : "NO EFFECT") + (abilityLine ? " · " + abilityLine.slice(0,70) : "") });
             await wait(560);
           }

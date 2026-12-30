@@ -820,14 +820,7 @@ function App() {
               if (statusMove) {
                 setBattleAnimation(isPlayer ? "player-cast" : "opponent-cast");
                 await wait(720);
-                const stagedStatus = {...current};
-                for (const side of ["left", "right"]) {
-                  const activeIndex = current[side].activeIndex;
-                  const activeMember = current[side].team[activeIndex];
-                  const resolvedMember = resolved[side].team[activeIndex];
-                  stagedStatus[side] = {...current[side], team: current[side].team.map((member, index) => index === activeIndex ? {...member, ...resolvedMember, hp: activeMember.hp} : member)};
-                }
-                setBattle(stagedStatus);
+                setBattle(snapshotState);
                 setBattleAnimation(isPlayer ? "player-status" : "opponent-status");
                 setBattleMoveCallout({ side: isPlayer ? "player" : "opponent", text: effectLine || moveName });
                 await wait(980);

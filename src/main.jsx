@@ -753,7 +753,11 @@ function App() {
           }
         }
         const faintedSides = getKnockedOutActiveSides(current, resolved);
-        const attackLines = actionLines.filter(line => line.includes(" used "));
+        const actionSnapshots = resolved.actionSnapshots || [];
+        const attackLines = actionSnapshots.filter(snapshot => snapshot.moveName).map(snapshot => {
+          const actor = snapshot.side === "left" ? current.left.team[current.left.activeIndex] : current.right.team[current.right.activeIndex];
+          return `${actor?.name || "Eleon"} used ${snapshot.moveName}!`;
+        });
         if (faintedSides.length) {
           // Keep each knocked-out active Eleon on screen until its faint animation finishes.
           // The player's activeIndex intentionally does not change while a forced replacement is chosen,
@@ -779,7 +783,7 @@ function App() {
             setBattleMoveCallout({ side: moveActorSide, text: moveName });
             setBattleAnimation(moveActorSide === "player" ? "player-attack" : "opponent-attack");
             await wait(760);
-            const actionSnapshot = (resolved.actionSnapshots || []).find(snapshot => snapshot.side === (moveActorSide === "player" ? "left" : "right"));
+            const actionSnapshot = actionSnapshots.find(snapshot => snapshot.side === (moveActorSide === "player" ? "left" : "right"));
             if (actionSnapshot?.state) setBattle({ ...actionSnapshot.state, left: { ...actionSnapshot.state.left, activeIndex: current.left.activeIndex }, right: { ...actionSnapshot.state.right, activeIndex: current.right.activeIndex } });
             const nextActorName = attackLines[index + 1]?.split(" used ")[0];
             const nextActorIsOpponent = nextActorName && !current.left.team.some(member => member.name === nextActorName);
@@ -806,7 +810,7 @@ function App() {
               const moveName = line.slice(line.indexOf(" used ") + 6).split(/[!,]/)[0].trim();
               const targetSide = isPlayer ? "right" : "left";
               const beforeTarget = current[targetSide].team[current[targetSide].activeIndex];
-              const actionSnapshot = (resolved.actionSnapshots || []).find(snapshot => snapshot.side === (isPlayer ? "left" : "right"));
+              const actionSnapshot = actionSnapshots.find(snapshot => snapshot.side === (isPlayer ? "left" : "right"));
               const snapshotState = actionSnapshot?.state || resolved;
               const afterTarget = snapshotState[targetSide].team[snapshotState[targetSide].activeIndex];
               const damage = Math.max(0, (beforeTarget?.hp ?? 0) - (afterTarget?.hp ?? 0));

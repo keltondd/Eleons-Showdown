@@ -797,7 +797,6 @@ function App() {
         } else {
           // Show the completed turn's HP and effects as soon as the first move
           // animation begins, rather than waiting for every callout to finish.
-          setBattle(resolved);
           if (attackLines.length) {
             for (const line of attackLines) {
               const actorName = line.split(" used ")[0];
@@ -831,6 +830,8 @@ function App() {
               } else {
                 setBattleAnimation(isPlayer ? "player-attack" : "opponent-attack");
                 await wait(760);
+                const actionSnapshot = (resolved.actionSnapshots || []).find(snapshot => snapshot.side === (isPlayer ? "left" : "right"));
+                if (actionSnapshot?.state) setBattle(actionSnapshot.state);
                 if (damage > 0) {
                   const staged = {...current,[targetSide]:{...current[targetSide],team:current[targetSide].team.map((member,index)=>index===current[targetSide].activeIndex?{...member,hp:afterTarget.hp}:member)}};
                   setBattle(staged);

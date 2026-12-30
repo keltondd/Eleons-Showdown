@@ -1499,10 +1499,10 @@ function chooseCpuMove(member, target, difficulty = "standard", rng = Math.rando
   return ranked[0]?.move ?? null;
 }
 
-function recordTurnActionSnapshot(state, side, logStart) {
+function recordTurnActionSnapshot(state, side, logStart, moveName) {
   const snapshot = structuredClone(state);
   delete snapshot.actionSnapshots;
-  state.actionSnapshots.push({ side, log: state.log.slice(logStart), state: snapshot });
+  state.actionSnapshots.push({ side, moveName: moveName || null, log: state.log.slice(logStart), state: snapshot });
 }
 
 export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng = Math.random) {
@@ -1585,7 +1585,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
       const opposingIndexBefore = next[opposingSide].activeIndex;
       const actionLogStart = next.log.length;
       if (active?.hp > 0 && opposing?.hp > 0 && chosen) { if (active.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(active.name + " is taunted and must use an attacking move!"); else useMove(next, side, chosen, level, roll, rng); }
-      recordTurnActionSnapshot(next, side, actionLogStart);
+      recordTurnActionSnapshot(next, side, actionLogStart, chosen?.name);
       // A replacement sent out after a knockout does not get to act in the same turn.
       if (side === "left" && next.right.activeIndex !== opposingIndexBefore) break;
     }

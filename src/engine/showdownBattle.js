@@ -1499,9 +1499,16 @@ function chooseCpuMove(member, target, difficulty = "standard", rng = Math.rando
   return ranked[0]?.move ?? null;
 }
 
+function recordTurnActionSnapshot(state, side, logStart) {
+  const snapshot = structuredClone(state);
+  delete snapshot.actionSnapshots;
+  state.actionSnapshots.push({ side, log: state.log.slice(logStart), state: snapshot });
+}
+
 export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng = Math.random) {
   if (battle.finished) return battle;
   const next = structuredClone(battle);
+  next.actionSnapshots = [];
   const player = next.left.team[next.left.activeIndex];
   const requested = action ?? {};
   if (requested.type === "switch") {
@@ -1576,7 +1583,9 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
       const active = next[side].team[next[side].activeIndex];
       const opposing = next[opposingSide].team[next[opposingSide].activeIndex];
       const opposingIndexBefore = next[opposingSide].activeIndex;
+      const actionLogStart = next.log.length;
       if (active?.hp > 0 && opposing?.hp > 0 && chosen) { if (active.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(active.name + " is taunted and must use an attacking move!"); else useMove(next, side, chosen, level, roll, rng); }
+      recordTurnActionSnapshot(next, side, actionLogStart);
       // A replacement sent out after a knockout does not get to act in the same turn.
       if (side === "left" && next.right.activeIndex !== opposingIndexBefore) break;
     }
@@ -1686,6 +1695,7 @@ function pvpSelectedMove(member, action) {
 export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 50, roll = null, rng = Math.random) {
   if (battle.finished) return battle;
   const next = structuredClone(battle);
+  next.actionSnapshots = [];
   next.isPvP = true;
   const actions = { left: leftAction ?? {}, right: rightAction ?? {} };
 
@@ -1727,10 +1737,12 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
       const active = next[side].team[next[side].activeIndex];
       const opposing = next[opposingSide].team[next[opposingSide].activeIndex];
       const opposingIndexBefore = next[opposingSide].activeIndex;
+      const actionLogStart = next.log.length;
       if (active?.hp > 0 && opposing?.hp > 0 && chosen) {
         if (active.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(active.name + " is taunted and must use an attacking move!");
         else useMove(next, side, chosen, level, roll, rng);
       }
+      recordTurnActionSnapshot(next, side, actionLogStart);
       // A knocked-out active Eleon cannot use its already-selected move after being replaced.
       if (next[opposingSide].activeIndex !== opposingIndexBefore) break;
     }

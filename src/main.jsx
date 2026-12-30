@@ -763,6 +763,10 @@ function App() {
             left: { ...resolved.left, activeIndex: current.left.activeIndex },
             right: { ...resolved.right, activeIndex: current.right.activeIndex }
           };
+          // Apply the resolved HP/status state before the move callouts. Keep the
+          // old active indices so a knocked-out sprite stays visible until its
+          // faint animation, but do not hold damage back until the whole sequence ends.
+          setBattle(faintedView);
           // Play every move that actually executed, in resolved speed order.
           // A knockout can happen on the second action, but the first attack must
           // still get its own callout/animation instead of being silently skipped.
@@ -791,6 +795,9 @@ function App() {
             await wait(520);
           }
         } else {
+          // Show the completed turn's HP and effects as soon as the first move
+          // animation begins, rather than waiting for every callout to finish.
+          setBattle(resolved);
           if (attackLines.length) {
             for (const line of attackLines) {
               const actorName = line.split(" used ")[0];

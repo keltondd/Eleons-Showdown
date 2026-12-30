@@ -766,7 +766,7 @@ function App() {
           // Apply the resolved HP/status state before the move callouts. Keep the
           // old active indices so a knocked-out sprite stays visible until its
           // faint animation, but do not hold damage back until the whole sequence ends.
-          setBattle(faintedView);
+          setBattle(current);
           // Play every move that actually executed, in resolved speed order.
           // A knockout can happen on the second action, but the first attack must
           // still get its own callout/animation instead of being silently skipped.
@@ -779,6 +779,8 @@ function App() {
             setBattleMoveCallout({ side: moveActorSide, text: moveName });
             setBattleAnimation(moveActorSide === "player" ? "player-attack" : "opponent-attack");
             await wait(760);
+            const actionSnapshot = (resolved.actionSnapshots || []).find(snapshot => snapshot.side === (moveActorSide === "player" ? "left" : "right"));
+            if (actionSnapshot?.state) setBattle({ ...actionSnapshot.state, left: { ...actionSnapshot.state.left, activeIndex: current.left.activeIndex }, right: { ...actionSnapshot.state.right, activeIndex: current.right.activeIndex } });
             const nextActorName = attackLines[index + 1]?.split(" used ")[0];
             const nextActorIsOpponent = nextActorName && !current.left.team.some(member => member.name === nextActorName);
             if (moveActorSide === "player" && nextActorIsOpponent) await wait(1100);

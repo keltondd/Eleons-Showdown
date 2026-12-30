@@ -799,10 +799,13 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
       // before starting faint animations. This mirrors Battle Lab and prevents
       // a faint log entry from interrupting the slower actor's move callout.
       const hasKnockout = newLines.some(line => line.includes("was knocked out") || line.includes("fainted"));
-      const animationLines = hasKnockout
-        ? [...newLines.filter(line => line.includes(" used ")), ...newLines.filter(line => !line.includes(" used "))]
-        : newLines;
       const actionSnapshots = battle.actionSnapshots || [];
+      const moveCalloutLines = actionSnapshots.filter(snapshot => snapshot.moveName).map(snapshot => {
+        const actor = battle[snapshot.side]?.team?.[battle[snapshot.side]?.activeIndex];
+        return (actor?.name || "Eleon") + " used " + snapshot.moveName + "!";
+      });
+      const nonMoveLines = newLines.filter(line => !line.includes(" used "));
+      const animationLines = [...moveCalloutLines, ...nonMoveLines];
       let snapshotCursor = 0;
       for (const line of animationLines) {
         if (cancelled) return;

@@ -2011,6 +2011,22 @@ test("PvP pivot moves still offer a replacement when they knock out the target",
   assert.equal(knockedOut.pendingPivotAction, undefined, "a fainted opponent's move must not be carried forward");
 });
 
+test("a fainted active Eleon does not get a move snapshot or attack callout", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle(
+    [{ eleon: attacker, moves: ["Lay Waste"] }],
+    [{ eleon: defender, moves: ["Bulk"] }],
+    { isPvP: true }
+  );
+  battle.right.team[0].hp = 1;
+  const resolved = resolveShowdownPvPTurn(
+    battle, { type: "move", move: "Lay Waste" }, { type: "move", move: "Bulk" }, 50, 1, () => 0.5
+  );
+  assert.equal(resolved.right.team[0].hp, 0);
+  assert.deepEqual(resolved.actionSnapshots.map(snapshot => snapshot.moveName), ["Lay Waste"]);
+});
+
 test("server-resolved PvP turns are deterministic for the same state, actions, and seed", () => {
   const battle = createShowdownBattle(
     [{ eleon: vinuki, moves: ["Nature Beam"] }],

@@ -623,7 +623,7 @@ function App() {
       if (eleon.passive) lines.push("Ability: " + eleon.passive);
       lines.push("Nature: " + (eleon.nature || "Steady"));
       const ivs = getEleonIvs(eleon);
-      lines.push("IVs: " + IV_STAT_KEYS.map(key => `${key} ${ivs[key]}`).join(" / "));
+      lines.push("IVs: " + IV_STAT_KEYS.map(key => `${ivs[key]} ${key}`).join(" / "));
       (slot.moves ?? []).filter(Boolean).forEach(name => lines.push("- " + name));
       return lines.join("\n");
     }).join("\n\n");
@@ -669,7 +669,8 @@ function App() {
       const requestedItem = set.item ?? source.heldItem ?? "";
       const item = requestedItem ? heldItemData.items.find(entry => entry.name.toLowerCase() === String(requestedItem).toLowerCase())?.name : "";
       if (requestedItem && !item) throw new Error("Unknown held item: " + requestedItem);
-      return { slot: index + 1, eleon: { ...eleon, passive: ability, heldItem: item || "", nature: NATURES.some(entry => entry.name === (set.nature ?? source.nature)) ? (set.nature ?? source.nature) : "Hardy" }, moves };
+      const ivs = getEleonIvs(set.ivs ?? source.ivs);
+      return { slot: index + 1, eleon: { ...eleon, passive: ability, heldItem: item || "", nature: NATURES.some(entry => entry.name === (set.nature ?? source.nature)) ? (set.nature ?? source.nature) : "Steady", ivs }, moves };
     });
     setTeam([...imported, ...EMPTY_TEAM.slice(imported.length)]);
     setTeamName(importedName || "Imported Team");

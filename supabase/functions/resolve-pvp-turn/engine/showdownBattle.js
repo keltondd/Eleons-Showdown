@@ -1844,11 +1844,15 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
       const opposing = next[opposingSide].team[next[opposingSide].activeIndex];
       const opposingIndexBefore = next[opposingSide].activeIndex;
       const actionLogStart = next.log.length;
+      let moveExecuted = false;
       if (active?.hp > 0 && opposing?.hp > 0 && chosen) {
         if (active.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(active.name + " is taunted and must use an attacking move!");
-        else useMove(next, side, chosen, level, roll, rng);
+        else {
+          useMove(next, side, chosen, level, roll, rng);
+          moveExecuted = true;
+        }
       }
-      recordTurnActionSnapshot(next, side, actionLogStart, chosen?.name);
+      if (moveExecuted) recordTurnActionSnapshot(next, side, actionLogStart, chosen?.name);
       // A pivoting move pauses for the user's replacement. Preserve the
       // opponent's submitted move so it can hit the new entrant.
       if (next.pivotPending?.side === side && selected[opposingSide] && next[opposingSide].team[next[opposingSide].activeIndex]?.hp > 0) {
@@ -1864,8 +1868,10 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
       const opposingSide = side === "left" ? "right" : "left";
       const opposing = next[opposingSide].team[next[opposingSide].activeIndex];
       const actionLogStart = next.log.length;
-      if (active?.hp > 0 && opposing?.hp > 0 && chosen) useMove(next, side, chosen, level, roll, rng);
-      if (chosen) recordTurnActionSnapshot(next, side, actionLogStart, chosen.name);
+      if (active?.hp > 0 && opposing?.hp > 0 && chosen) {
+        useMove(next, side, chosen, level, roll, rng);
+        recordTurnActionSnapshot(next, side, actionLogStart, chosen.name);
+      }
     }
   }
 

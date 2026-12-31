@@ -2130,3 +2130,14 @@ test("Magic Rebound reflects entry hazards onto the hazard user's side", () => {
     assert.ok(next.log.some(line => line.includes("Magic Rebound sent " + moveName)));
   }
 });
+
+test("Magic Mirror reflects incoming Status moves, including entry hazards", () => {
+  const caster = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };
+  const reflector = { ...cascub };
+  const battle = createShowdownBattle([{ eleon: caster, moves: ["Caltrops"] }], [reflector]);
+  battle.right.team[0].magicMirrorTurns = 1;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Caltrops" }, 50, 1, () => 0.5);
+  assert.ok(next.hazards.left.caltrops > 0, "Caltrops should bounce to the move user's side");
+  assert.equal(next.hazards.right.caltrops, 0, "Caltrops must not be placed on the reflector's side");
+  assert.ok(next.log.some(line => line.includes("Magic Mirror sent Caltrops back")));
+});

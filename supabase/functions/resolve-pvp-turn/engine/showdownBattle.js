@@ -1529,6 +1529,7 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
   if (battle.finished) return battle;
   const next = structuredClone(battle);
   next.actionSnapshots = [];
+  next.log.push(`— TURN ${next.turn} —`);
   const player = next.left.team[next.left.activeIndex];
   const requested = action ?? {};
   if (requested.type === "switch") {
@@ -1716,6 +1717,7 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
   if (battle.finished) return battle;
   const next = structuredClone(battle);
   next.actionSnapshots = [];
+  next.log.push(`— TURN ${next.turn} —`);
   next.isPvP = true;
   const actions = { left: leftAction ?? {}, right: rightAction ?? {} };
 

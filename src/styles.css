@@ -4462,3 +4462,22 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
   outline-offset:2px;
   filter:brightness(1.18);
 }
+
+
+/* Eight additional lightweight arenas shared by Battle Lab, Ranked, and Friendly. */
+.arena-moonlit{background-image:radial-gradient(ellipse at 50% 8%,#d6d5ff66,transparent 36%),radial-gradient(ellipse at 12% 85%,#6674a877,transparent 42%),linear-gradient(145deg,#182039,#242943 55%,#111827)}
+.arena-moonlit::before{background:radial-gradient(ellipse at 50% 0%,#f2eeff2a,transparent 44%),repeating-linear-gradient(90deg,transparent 0 110px,#d5d9ff0c 111px 113px)}
+.arena-neon{background-image:radial-gradient(ellipse at 15% 80%,#e052a766,transparent 38%),radial-gradient(ellipse at 85% 18%,#37c9e477,transparent 40%),linear-gradient(145deg,#17172b,#25203c 52%,#101927)}
+.arena-neon::before{background:repeating-linear-gradient(90deg,transparent 0 68px,#78eaff13 69px 72px),linear-gradient(0deg,#e65ab422,transparent 48%)}
+.arena-dunes{background-image:radial-gradient(ellipse at 18% 80%,#e6a34f77,transparent 42%),radial-gradient(ellipse at 82% 14%,#e8d18a66,transparent 40%),linear-gradient(145deg,#49352a,#6a4c32 54%,#25212a)}
+.arena-dunes::before{background:repeating-linear-gradient(165deg,transparent 0 48px,#f5d69a13 49px 52px),radial-gradient(ellipse at 50% 100%,#f3c47733,transparent 50%)}
+.arena-sakura{background-image:radial-gradient(ellipse at 12% 18%,#d879a477,transparent 42%),radial-gradient(ellipse at 88% 82%,#9b77b988,transparent 42%),linear-gradient(145deg,#30243a,#443044 55%,#1b2030)}
+.arena-sakura::before{background:radial-gradient(ellipse at 50% 100%,#f5a8c833,transparent 50%),repeating-linear-gradient(125deg,transparent 0 86px,#f5bfd218 87px 90px)}
+.arena-obsidian{background-image:radial-gradient(ellipse at 15% 82%,#e36a3e77,transparent 38%),radial-gradient(ellipse at 85% 18%,#8f4c4777,transparent 42%),linear-gradient(145deg,#211c22,#30232a 54%,#11151d)}
+.arena-obsidian::before{background:repeating-linear-gradient(145deg,transparent 0 58px,#ff9a5816 59px 62px),radial-gradient(ellipse at 50% 100%,#ff743522,transparent 48%)}
+.arena-aurora{background-image:radial-gradient(ellipse at 20% 12%,#64d7c477,transparent 40%),radial-gradient(ellipse at 78% 25%,#9b8cf088,transparent 42%),linear-gradient(145deg,#142a3a,#1b3545 55%,#101d2d)}
+.arena-aurora::before{background:repeating-linear-gradient(115deg,transparent 0 90px,#8fffe51a 91px 96px),radial-gradient(ellipse at 50% 0%,#b8ffe733,transparent 48%)}
+.arena-meadow{background-image:radial-gradient(ellipse at 12% 82%,#78a95d88,transparent 42%),radial-gradient(ellipse at 88% 16%,#d1c87566,transparent 40%),linear-gradient(145deg,#263d32,#40513a 55%,#17282a)}
+.arena-meadow::before{background:repeating-linear-gradient(105deg,transparent 0 76px,#d9e99e13 77px 80px),radial-gradient(ellipse at 50% 0%,#f2eaa52b,transparent 46%)}
+.arena-clockwork{background-image:radial-gradient(ellipse at 15% 18%,#c28c4d77,transparent 40%),radial-gradient(ellipse at 86% 80%,#6f899277,transparent 42%),linear-gradient(145deg,#2d2c30,#3b3430 55%,#171b23)}
+.arena-clockwork::before{background:repeating-linear-gradient(90deg,transparent 0 82px,#e3bd7518 83px 87px),repeating-linear-gradient(0deg,transparent 0 62px,#c7d6e011 63px 66px)}

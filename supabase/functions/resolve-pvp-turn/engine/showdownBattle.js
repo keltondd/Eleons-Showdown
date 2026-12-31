@@ -110,17 +110,46 @@ function itemActive(member, name) {
 function applyEntryHazards(state, side, member) {
   const hazards = state.hazards?.[side];
   if (!hazards || !member || member.hp <= 0) return;
-  const grounded = !(member.eleon.types ?? []).includes("Air");
-  if (grounded && hazards.caltrops > 0 && !["Extremophile","Arcane Veil"].includes(member.passive)) {
+  // Every entrant is affected regardless of type or passive. Only an explicit
+  // reflection ability can redirect a hazard when it is first used.
+  if (hazards.caltrops > 0) {
     const damage = Math.max(1, Math.floor(member.maxHp * (hazards.caltrops / 8) * (state.field?.terrain === "Rocky" ? 2 : 1)));
     member.hp = Math.max(0, member.hp - damage);
     state.log.push(member.name + " took " + damage + " damage from Caltrops!");
   }
-  if (grounded && hazards.poisonShards) {
+  if (hazards.poisonShards) {
     const layers = Number(hazards.poisonShardsLayers ?? 1);
     applyAilment(state, member, layers >= 2 ? "Envenomate" : "Poison", "Poison Shards");
-  } else if (grounded && hazards.toxicMist) applyAilment(state, member, "Poison", "Toxic Mist");
+  } else if (hazards.toxicMist) applyAilment(state, member, "Poison", "Toxic Mist");
   if (hazards.tripwire) applyStatChange(state, member, "Speed", -1, "Tripwire");
+}
+
+function applyEntryHazardMove(state, side, move) {
+  const sideLabel = side === "left" ? "your" : "the opposing";
+  if (move.name === "Caltrops") {
+    state.hazards[side].caltrops = Math.min(3, state.hazards[side].caltrops + 1);
+    state.log.push("Caltrops were scattered on " + sideLabel + " side!");
+    return true;
+  }
+  if (move.name === "Tripwire") {
+    state.hazards[side].tripwire = true;
+    state.log.push("Tripwire was placed on " + sideLabel + " side!");
+    return true;
+  }
+  if (move.name === "Poison Shards") {
+    const hazards = state.hazards[side];
+    const layers = Number(hazards.poisonShardsLayers ?? (hazards.poisonShards ? 1 : 0));
+    hazards.poisonShardsLayers = Math.min(2, layers + 1);
+    hazards.poisonShards = true;
+    state.log.push("Poison Shards were scattered on " + sideLabel + " side (" + hazards.poisonShardsLayers + "/2 layers)!");
+    return true;
+  }
+  if (move.name === "Toxic Mist") {
+    state.hazards[side].toxicMist = true;
+    state.log.push("A Toxic Mist now covers " + sideLabel + " side!");
+    return true;
+  }
+  return false;
 }
 
 function applyHazardRemovalEffects(state, actor, actorSide, move) {
@@ -1090,9 +1119,13 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (targetPassive === "Ill Fortune") applyAilment(state, actor, "Poison", target.name + "'s Ill Fortune");
     if (targetPassive === "Magic Rebound") {
       state.log.push(target.name + " reflected the Status skill with Magic Rebound!");
-      applyRecordedEffect(state, target, actor, move);
-      const reflectedTaunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\d+) turns|(?:Aggravated for) (\d+) turns/i);
-      if (reflectedTaunt) actor.tauntTurns = Number(reflectedTaunt[1] ?? reflectedTaunt[2]) + 1;
+      if (!applyEntryHazardMove(state, actorSide, move)) {
+        applyRecordedEffect(state, target, actor, move);
+        const reflectedTaunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\d+) turns|(?:Aggravated for) (\d+) turns/i);
+        if (reflectedTaunt) actor.tauntTurns = Number(reflectedTaunt[1] ?? reflectedTaunt[2]) + 1;
+      } else {
+        state.log.push("Magic Rebound sent " + move.name + " back onto " + actor.name + "'s side!");
+      }
       return;
     }
     applyRecordedEffect(state, actor, target, move);
@@ -1101,11 +1134,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
       target.sleepySetTurn = state.turn;
       state.log.push(target.name + " became Sleepy and will fall asleep next turn unless it switches!");
     }
-    if (move.name === "Caltrops") { state.hazards[targetSide].caltrops = Math.min(3, state.hazards[targetSide].caltrops + 1); state.log.push("Caltrops were scattered on the opposing side!"); }
-    if (move.name === "Tripwire") {
-      state.hazards[targetSide].tripwire = true;
-      state.log.push("Tripwire was placed on the opposing side!");
-    }
+    applyEntryHazardMove(state, targetSide, move);
     applyHazardRemovalEffects(state, actor, actorSide, move);
     if (move.name === "Vine Bind" && target.hp > 0) {
       target.bindTurns = 3;
@@ -1116,14 +1145,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
       target.soulBoundBy = actorSide;
       state.log.push(target.name + " was bound and cannot switch while " + actor.name + " remains active!");
     }
-    if (move.name === "Poison Shards") {
-      const hazards = state.hazards[targetSide];
-      const layers = Number(hazards.poisonShardsLayers ?? (hazards.poisonShards ? 1 : 0));
-      hazards.poisonShardsLayers = Math.min(2, layers + 1);
-      hazards.poisonShards = true;
-      state.log.push("Poison Shards were scattered on the opposing side (" + hazards.poisonShardsLayers + "/2 layers" + (hazards.poisonShardsLayers === 2 ? "; grounded entrants will be Envenomated" : "") + ")!");
-    }
-    if (move.name === "Toxic Mist") { state.hazards[targetSide].toxicMist = true; state.log.push("A Toxic Mist now covers the opposing side!"); }
+    
     if (move.name === "Sleight of Hand" && target.heldItem && !actor.heldItem) {
       if (targetPassive === "Emergency Rations" && !target.emergencyRationsUsed) {
         target.emergencyRationsUsed = true;

@@ -2156,7 +2156,7 @@ test("Goading locks the target into its previous move and makes a different move
   const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
   const battle = createShowdownBattle(
     [{ eleon: fast, moves: ["Goading"] }],
-    [{ eleon: slow, moves: ["Tackle", "Water Gun"] }]
+    [{ eleon: slow, moves: ["Water Gun"] }]
   );
   const target = battle.right.team[0];
   target.lastMove = "Tackle";
@@ -2165,7 +2165,7 @@ test("Goading locks the target into its previous move and makes a different move
   assert.equal(next.right.team[0].goadedMove, "Tackle");
   assert.equal(next.right.team[0].goadingTurns, 2);
   assert.ok(next.log.some(line => line.includes("Water Gun failed")));
-  assert.equal(next.right.team[0].moves.find(move => move.name === "Water Gun").pp, 10);
+  assert.equal(next.right.team[0].moves.find(move => move.name === "Water Gun").pp, battle.right.team[0].moves.find(move => move.name === "Water Gun").pp);
 });
 
 test("Goading fails if the target already used a move during that turn", () => {

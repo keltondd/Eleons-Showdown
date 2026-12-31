@@ -1916,7 +1916,9 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
     }
   }
 
-  applyPvPEndOfTurn(next, rng);
+  // A pivot turn is still in progress while the opponent's submitted move is deferred.
+  // Finish residual effects and field timers only after that move resolves against the replacement.
+  if (!next.pendingPivotAction) applyPvPEndOfTurn(next, rng);
   // In PvP, never choose a replacement automatically. Pause the match
   // and let the player whose active Eleon fainted select their own next team member.
   for (const side of ["left", "right"]) {

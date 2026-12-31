@@ -1764,7 +1764,7 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
         if (active.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(active.name + " is taunted and must use an attacking move!");
         else useMove(next, side, chosen, level, roll, rng);
       }
-      recordTurnActionSnapshot(next, side, actionLogStart);
+      recordTurnActionSnapshot(next, side, actionLogStart, chosen?.name);
       // A knocked-out active Eleon cannot use its already-selected move after being replaced.
       if (next[opposingSide].activeIndex !== opposingIndexBefore) break;
     }
@@ -1774,7 +1774,9 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
       const active = next[side].team[next[side].activeIndex];
       const opposingSide = side === "left" ? "right" : "left";
       const opposing = next[opposingSide].team[next[opposingSide].activeIndex];
+      const actionLogStart = next.log.length;
       if (active?.hp > 0 && opposing?.hp > 0 && chosen) useMove(next, side, chosen, level, roll, rng);
+      if (chosen) recordTurnActionSnapshot(next, side, actionLogStart, chosen.name);
     }
   }
 
@@ -1799,16 +1801,13 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
     next.field.turns -= 1;
     if (next.field.turns === 0) { next.log.push("The " + next.field.terrain + " battlefield condition ended."); next.field.terrain = null; }
   }
+  // In PvP, never choose a replacement automatically. Pause the match
+  // and let the player whose active Eleon fainted select their own next team member.
   for (const side of ["left", "right"]) {
     const active = next[side].team[next[side].activeIndex];
-    if (active && active.hp <= 0) {
-      const replacement = nextAlive(next[side].team, next[side].activeIndex);
-      if (replacement >= 0) {
-        next[side].activeIndex = replacement;
-        next.log.push((side === "left" ? "You sent out " : "The opposing trainer sent out ") + next[side].team[replacement].name + "!");
-        applyEntryHazards(next, side, next[side].team[replacement]);
-        activateEntryPassive(next, next[side].team[replacement]);
-      }
+    if (active && active.hp <= 0 && alive(next[side].team)) {
+      if (side === "left") next.needsSwitch = true;
+      else next.needsSwitchRight = true;
     }
   }
   if (!alive(next.left.team) || !alive(next.right.team)) {

@@ -53,6 +53,7 @@ export default function BattleArena({
   const enemySide = playerSide === "left" ? "right" : "left";
   const [damageFlash, setDamageFlash] = useState({ player: false, opponent: false });
   const previousHp = useRef(null);
+  const flashTimer = useRef(null);
   useEffect(() => {
     if (!battle?.left?.team || !battle?.right?.team) return;
     const current = {};
@@ -69,10 +70,11 @@ export default function BattleArena({
     previousHp.current = current;
     if (damaged.player || damaged.opponent) {
       setDamageFlash(damaged);
-      const timeout = window.setTimeout(() => setDamageFlash({ player: false, opponent: false }), 680);
-      return () => window.clearTimeout(timeout);
+      if (flashTimer.current) window.clearTimeout(flashTimer.current);
+      flashTimer.current = window.setTimeout(() => setDamageFlash({ player: false, opponent: false }), 680);
     }
   }, [battle, playerSide]);
+  useEffect(() => () => { if (flashTimer.current) window.clearTimeout(flashTimer.current); }, []);
   const player = battle?.[playerSide]?.team?.[battle[playerSide].activeIndex];
   const enemy = battle?.[enemySide]?.team?.[battle[enemySide].activeIndex];
   if (!player || !enemy) return <div className="showdown-field arena-abyss">Preparing the battle arena…</div>;

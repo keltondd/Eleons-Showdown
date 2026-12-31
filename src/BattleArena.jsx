@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Shield, Sparkles } from "lucide-react";
 import passiveData from "./data/passives.json";
 import itemData from "./data/items.json";
@@ -51,6 +51,28 @@ export default function BattleArena({
   battlefieldName = "Battle Arena", opponentLabel = "OPPOSING ELEON"
 }) {
   const enemySide = playerSide === "left" ? "right" : "left";
+  const [damageFlash, setDamageFlash] = useState({ player: false, opponent: false });
+  const previousHp = useRef(null);
+  useEffect(() => {
+    if (!battle?.left?.team || !battle?.right?.team) return;
+    const current = {};
+    const damaged = { player: false, opponent: false };
+    for (const side of ["left", "right"]) {
+      const activeIndex = battle[side]?.activeIndex;
+      const member = battle[side]?.team?.[activeIndex];
+      const prior = previousHp.current?.[side]?.[activeIndex];
+      current[side] = (battle[side]?.team || []).map(item => Number(item?.hp) || 0);
+      if (member && prior != null && Number(member.hp) < prior) {
+        damaged[side === playerSide ? "player" : "opponent"] = true;
+      }
+    }
+    previousHp.current = current;
+    if (damaged.player || damaged.opponent) {
+      setDamageFlash(damaged);
+      const timeout = window.setTimeout(() => setDamageFlash({ player: false, opponent: false }), 680);
+      return () => window.clearTimeout(timeout);
+    }
+  }, [battle, playerSide]);
   const player = battle?.[playerSide]?.team?.[battle[playerSide].activeIndex];
   const enemy = battle?.[enemySide]?.team?.[battle[enemySide].activeIndex];
   if (!player || !enemy) return <div className="showdown-field arena-abyss">Preparing the battle arena…</div>;
@@ -64,11 +86,11 @@ export default function BattleArena({
     <div className="showdown-side enemy-side">
       {battleMoveCallout?.side === "opponent" && <div className="battle-move-callout" key={battleMoveCallout.text}>{battleMoveCallout.text}</div>}
       <ActiveCard member={enemy} isPlayer={false} hazards={battle.hazards?.[enemySide]} opponentLabel={opponentLabel}/>
-      <div className={"showdown-sprite enemy-sprite " + enemySpriteClass}>{enemy.eleon?.sprite ? <img src={enemy.eleon.sprite} alt={enemy.name}/> : <Shield size={58}/>}</div>
+      <div className={"showdown-sprite enemy-sprite " + enemySpriteClass + (damageFlash.opponent ? " battle-damage-flash" : "")}>{enemy.eleon?.sprite ? <img src={enemy.eleon.sprite} alt={enemy.name}/> : <Shield size={58}/>}</div>
     </div>
     <div className="showdown-side player-side">
       {battleMoveCallout?.side === "player" && <div className="battle-move-callout" key={battleMoveCallout.text}>{battleMoveCallout.text}</div>}
-      <div className={"showdown-sprite player-sprite " + playerSpriteClass}>{player.eleon?.sprite ? <img src={player.eleon.sprite} alt={player.name}/> : <Sparkles size={58}/>}</div>
+      <div className={"showdown-sprite player-sprite " + playerSpriteClass + (damageFlash.player ? " battle-damage-flash" : "")}>{player.eleon?.sprite ? <img src={player.eleon.sprite} alt={player.name}/> : <Sparkles size={58}/>}</div>
       <ActiveCard member={player} isPlayer hazards={battle.hazards?.[playerSide]} opponentLabel={opponentLabel}/>
     </div>
   </div>;

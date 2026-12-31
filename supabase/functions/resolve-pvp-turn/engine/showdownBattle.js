@@ -4,12 +4,28 @@ import heldItemCatalog from "../data/items.json" with { type: "json" };
 import { typeEffectiveness } from "../data/typeChart.js";
 import { getNatureMultiplier } from "../data/natures.js";
 
+const IV_KEYS = ["hp", "attack", "defense", "magicAttack", "magicDefense", "speed"];
+function normalizeIvs(value) {
+  return Object.fromEntries(IV_KEYS.map(key => [key, Math.max(0, Math.min(31, Math.floor(Number(value?.[key] ?? 31) || 0)))]));
+}
+function calculateLevel50Stats(eleon, ivs) {
+  const stats = {};
+  for (const key of IV_KEYS) {
+    const base = Number(eleon.baseStats[key]) || 1;
+    const core = Math.floor((2 * base + ivs[key]) * 50 / 100);
+    stats[key] = key === "hp" ? core + 50 + 10 : Math.floor((core + 5) * getNatureMultiplier(eleon.nature || "Steady", key));
+  }
+  return stats;
+}
+
 
 
 function makeMember(entry) {
   const eleon = entry?.eleon ?? entry;
   if (!eleon?.baseStats || !Array.isArray(eleon.learnset)) return null;
   const chosen = Array.isArray(entry?.moves) ? entry.moves.filter(Boolean) : [];
+  const ivs = normalizeIvs(entry?.ivs ?? eleon.ivs);
+  const stats = calculateLevel50Stats(eleon, ivs);
   // A set may only contain moves in this Eleon's own recorded learnset.
   // Resolve names case-insensitively so older saved teams do not silently lose moves.
   const legalLearnset = eleon.learnset.filter(move => move && typeof move.name === "string");
@@ -22,6 +38,8 @@ function makeMember(entry) {
     eleon,
     name: eleon.name,
     level: 50,
+    ivs,
+    stats,
     missingMoves,
     passive: eleon.passive ?? "",
     hiddenPassive: eleon.hiddenPassive ?? "",
@@ -34,8 +52,8 @@ function makeMember(entry) {
     shieldTurns: 0,
     magicShieldTurns: 0,
     thermalShieldTurns: 0,
-    hp: Number(eleon.baseStats.hp),
-    maxHp: Number(eleon.baseStats.hp),
+    hp: stats.hp,
+    maxHp: stats.hp,
     status: null,
     statusTurns: 0,
     tauntTurns: 0,
@@ -234,7 +252,7 @@ function stageStat(member, key, field = null) {
   const terrain = member.passive === "Hydrodynamic" && key === "speed" && field?.terrain === "Flooded" ? 2 : 1;
   const overgrown = field?.terrain === "Overgrown" && key === "defense" && (member.eleon.types ?? []).some(t => ["Flora", "Toxic"].includes(t)) ? 1.25 : 1;
   const geo = member.passive === "Geospeed" && key === "speed" && field?.terrain === "Rocky" ? 2 : 1;
-  return Number(member.eleon.baseStats[key]) * getNatureMultiplier(member.eleon.nature || "Hardy", key) * stageMultiplier(member.stages[key] ?? 0) * shell * terrain * geo * overgrown;
+  return Number(member.stats?.[key] ?? member.eleon.baseStats[key]) * stageMultiplier(member.stages[key] ?? 0) * shell * terrain * geo * overgrown;
 }
 
 function applyAccuracyChange(state, member, amount, source) {
@@ -1149,7 +1167,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const criticalChance = /high critical-hit chance/i.test(move.effect ?? "") ? 0.25 : 1 / 24;
   const critical = actor.passive === "Brutality" && ["Poison","Envenomate"].includes(target.status) || rng() < (move.name === "Swipe" ? 0.5 : criticalChance);
   const ignoresBoosts = move.name === "Psionic Surge" || /ignores the target's (?:(?:Defense|Magic Defense|defensive) )?boosts/i.test(move.effect ?? "");
-  const baseDefense = Number(target.eleon.baseStats[usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]);
+  const baseDefense = Number(target.stats?.[usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"] ?? target.eleon.baseStats[usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]);
   const effectiveDefense = ignoresBoosts ? baseDefense : defense;
   const moveUseMultiplier = move.name === "Thousand Cuts" ? 2 ** priorMoveUses : 1;
   const terrainPowerMultiplier = move.name === "Nature Pulse" && state.field?.terrain === "Overgrown" ? 2 : 1;
@@ -1166,8 +1184,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
     return;
   }
   const result = resolveSimpleTurn({
-    attacker: { ...effectiveAttacker, baseStats: { ...actor.eleon.baseStats, [special ? "magicAttack" : "attack"]: attack } },
-    defender: { ...target.eleon, types: effectiveDefenderTypes, baseStats: { ...target.eleon.baseStats, [usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },
+    attacker: { ...effectiveAttacker, baseStats: { ...actor.stats, [special ? "magicAttack" : "attack"]: attack } },
+    defender: { ...target.eleon, types: effectiveDefenderTypes, baseStats: { ...target.stats, [usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },
     move: effectiveMove, level, roll: roll ?? (0.85 + rng() * 0.15)
   });
   if (move.name === "Dustdevil" && (target.eleon.types ?? []).includes("Earth") && result.effectiveness > 0 && result.effectiveness < 2) {
@@ -1486,8 +1504,8 @@ function chooseCpuMove(member, target, difficulty = "standard", rng = Math.rando
       return { move, score: useful + (healing ? 45 : 0) + (status ? 28 : 0) + (Number(move.accuracy) || 100) / 100 };
     }
     const special = move.category === "special" || move.category === "magic";
-    const offense = Number(member.eleon.baseStats[special ? "magicAttack" : "attack"]) || 1;
-    const defense = Number(target?.eleon.baseStats[special ? "magicDefense" : "defense"]) || 1;
+    const offense = Number(member.stats?.[special ? "magicAttack" : "attack"] ?? member.eleon.baseStats[special ? "magicAttack" : "attack"]) || 1;
+    const defense = Number(target?.stats?.[special ? "magicDefense" : "defense"] ?? target?.eleon.baseStats[special ? "magicDefense" : "defense"]) || 1;
     const effectiveness = typeEffectiveness(move.type, target?.eleon.types ?? []);
     const stab = (member.eleon.types ?? []).includes(move.type) ? 1.5 : 1;
     const accuracy = move.accuracy == null ? 1 : Math.max(0, Number(move.accuracy)) / 100;

@@ -45,3 +45,20 @@ test("canonical teams create a server-ready PvP battle with trusted stats and mo
   assert.equal(battle.right.team[0].maxHp, Math.floor((2 * cascub.baseStats.hp + 31) / 2) + 60);
   assert.equal(battle.left.team[0].moves[0].name, vinuki.learnset[0].name);
 });
+
+
+test("canonical teams allow every catalogued passive on any Eleon and retain its native passive", async () => {
+  const { default: passiveData } = await import("../data/passives.json", { with: { type: "json" } });
+  const alternate = passiveData.passives.find(passive => passive.name !== vinuki.passive && passive.name !== vinuki.hiddenPassive);
+  assert.ok(alternate, "test requires a passive not native to Vinuki");
+  const [member] = canonicalizeTeam([{ eleon: vinuki, ability: alternate.name, moves: [] }]);
+  assert.equal(member.eleon.passive, alternate.name);
+  assert.equal(member.eleon.hiddenPassive, vinuki.hiddenPassive);
+});
+
+test("canonical teams continue accepting each species' native hidden passive", () => {
+  const speciesWithHiddenPassive = starterData.eleons.find(eleon => eleon.hiddenPassive);
+  assert.ok(speciesWithHiddenPassive);
+  const [member] = canonicalizeTeam([{ eleon: speciesWithHiddenPassive, ability: speciesWithHiddenPassive.hiddenPassive, moves: [] }]);
+  assert.equal(member.eleon.passive, speciesWithHiddenPassive.hiddenPassive);
+});

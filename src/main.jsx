@@ -137,7 +137,7 @@ function AbilitySelect({ value, options, onChange }) {
     </button>
     {open && <div className="ability-select-menu" role="listbox" onKeyDown={event => { if (event.key === "Escape") { event.preventDefault(); setOpen(false); setQuery(""); } }}>
       <input autoFocus autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} value={query} onChange={event => setQuery(event.target.value)} placeholder="Search abilities…" aria-label="Search abilities"/>
-      {filtered.map(option => <button type="button" role="option" aria-selected={option.value === value} key={option.value || "none"} className={`ability-select-option ${option.value === value ? "selected" : ""}`} onPointerDown={event => { event.preventDefault(); closeAndChoose(option); }} onClick={event => { event.stopPropagation(); closeAndChoose(option); }}>
+      {filtered.map(option => <button type="button" role="option" aria-selected={option.value === value} key={option.value || "none"} className={`ability-select-option ${option.value === value ? "selected" : ""}`} onPointerDown={event => { event.preventDefault(); closeAndChoose(option); }} onClick={event => event.stopPropagation()} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); closeAndChoose(option); } }}>
         <b>{option.label}</b><small>{option.effect || "No description recorded."}</small>
       </button>)}
       {!filtered.length && <div className="ability-select-empty">No abilities match that search.</div>}

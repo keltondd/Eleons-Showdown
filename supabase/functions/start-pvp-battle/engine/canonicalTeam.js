@@ -28,11 +28,9 @@ export function canonicalizeTeam(team, { min = 1, max = 6 } = {}) {
     const requestedAbility = String(slot?.ability ?? supplied?.passive ?? canonical.passive ?? "").trim();
     const requestedAbilityKey = requestedAbility.toLowerCase();
     const speciesAbilities = [canonical.passive, canonical.hiddenPassive].filter(Boolean);
-    const canonicalAbility = validPassives.get(requestedAbilityKey)
-      || speciesAbilities.find(name => name.toLowerCase() === requestedAbilityKey)
-      || "";
+    const canonicalAbility = speciesAbilities.find(name => name.toLowerCase() === requestedAbilityKey) || "";
     if (requestedAbility && !canonicalAbility) {
-      throw new Error(requestedAbility + " is not a recorded ability/passive for " + canonical.name + ".");
+      throw new Error(requestedAbility + " is not a recorded ability for " + canonical.name + ".");
     }
     const heldItem = String(slot?.heldItem ?? supplied?.heldItem ?? "");
     if (heldItem && !validItems.has(heldItem)) throw new Error(heldItem + " is not a recorded held item.");

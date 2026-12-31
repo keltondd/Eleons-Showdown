@@ -27,11 +27,11 @@ test("status moves animate the opposing target, not the acting Eleon", () => {
 });
 
 test("online battle animation durations cover attacks, switches, casts, status, and fainting", () => {
-  assert.equal(getBattleAnimationDuration("player-attack"), 520);
-  assert.equal(getBattleAnimationDuration("opponent-attack"), 520);
-  assert.equal(getBattleAnimationDuration("player-switch-out"), 380);
-  assert.equal(getBattleAnimationDuration("enemy-switch-in"), 560);
-  assert.equal(getBattleAnimationDuration("player-cast"), 560);
-  assert.equal(getBattleAnimationDuration("opponent-status"), 900);
-  assert.equal(getBattleAnimationDuration("both-faint"), 950);
+  assert.equal(getBattleAnimationDuration("player-attack"), 420);
+  assert.equal(getBattleAnimationDuration("opponent-attack"), 420);
+  assert.equal(getBattleAnimationDuration("player-switch-out"), 280);
+  assert.equal(getBattleAnimationDuration("enemy-switch-in"), 420);
+  assert.equal(getBattleAnimationDuration("player-cast"), 420);
+  assert.equal(getBattleAnimationDuration("opponent-status"), 600);
+  assert.equal(getBattleAnimationDuration("both-faint"), 720);
 });

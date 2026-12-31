@@ -4343,3 +4343,8 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .iv-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
 .iv-grid label { display:grid; gap:4px; font-size:11px; font-weight:700; }
 .iv-grid input { width:100%; min-width:0; box-sizing:border-box; }
+
+
+/* Turn markers and unmistakable hit feedback across every battle format. */
+.battle-log-scroll p.battle-log-turn{margin:10px 0 5px;padding:6px 9px;border:1px solid #65528f;border-radius:6px;background:linear-gradient(90deg,#302344,#1a2030);color:#e7d9ff;font-size:10px;font-weight:900;letter-spacing:.13em;text-align:center;text-transform:uppercase;}
+.battle-move-callout{min-width:min(240px,80vw);border:2px solid #b69aff;background:linear-gradient(110deg,#38264ff7,#171d2bf7);box-shadow:0 0 0 2px #a78aff20,0 10px 30px #000b,0 0 22px #a78aff35;color:#fff;font-size:13px;font-weight:900;}

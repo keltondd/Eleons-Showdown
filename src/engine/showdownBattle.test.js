@@ -488,13 +488,13 @@ test("Floral Hex selects one of its four documented ailments", () => {
 test("Freeze acts as magical Burn: halves Magic Attack, deals burn-like residual damage, and never blocks actions", () => {
   const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, magicAttack: 200 } };
   const durable = { ...cascub, baseStats: { ...cascub.baseStats, hp: 8000, magicDefense: 200, speed: 1 }, learnset: [] };
-  const normalBattle = createShowdownBattle([{ eleon: fast, moves: ["Water Gun"] }], [{ eleon: durable, moves: [] }]);
-  const frozenBattle = createShowdownBattle([{ eleon: fast, moves: ["Water Gun"] }], [{ eleon: durable, moves: [] }]);
+  const normalBattle = createShowdownBattle([{ eleon: fast, moves: ["Cantrip"] }], [{ eleon: durable, moves: [] }]);
+  const frozenBattle = createShowdownBattle([{ eleon: fast, moves: ["Cantrip"] }], [{ eleon: durable, moves: [] }]);
   frozenBattle.left.team[0].status = "Freeze";
-  const normalDamage = normalBattle.right.team[0].hp - resolveShowdownTurn(normalBattle, { type: "move", move: "Water Gun" }).right.team[0].hp;
+  const normalDamage = normalBattle.right.team[0].hp - resolveShowdownTurn(normalBattle, { type: "move", move: "Cantrip" }).right.team[0].hp;
   const frozenBefore = frozenBattle.left.team[0].hp;
   const frozenTargetBefore = frozenBattle.right.team[0].hp;
-  const frozenNext = resolveShowdownTurn(frozenBattle, { type: "move", move: "Water Gun" });
+  const frozenNext = resolveShowdownTurn(frozenBattle, { type: "move", move: "Cantrip" });
   const frozenDamage = frozenTargetBefore - frozenNext.right.team[0].hp;
   assert.ok(frozenDamage > 0, frozenNext.log.join(" | "));
   assert.ok(frozenDamage < normalDamage, `Freeze should halve magical damage (normal=${normalDamage}, frozen=${frozenDamage})`);

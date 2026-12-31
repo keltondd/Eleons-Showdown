@@ -4285,3 +4285,12 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .recent-history-empty{display:grid;justify-items:center;gap:7px;padding:24px 10px;text-align:center;color:#8995aa}
 .recent-history-empty svg{color:#a994e8}.recent-history-empty b{font-size:12px;color:#d8d3e7}.recent-history-empty span{max-width:340px;font-size:10px;line-height:1.5}
 @media(max-width:560px){.recent-battle-history{padding:13px}.recent-history-row{gap:8px}.recent-history-main>b{font-size:11px}.recent-history-main>small{font-size:8px}.recent-history-rating{min-width:50px}.recent-history-heading h3{font-size:16px}}
+
+
+/* Consistent level badge and cleaner turn-based battle card metadata */
+.battle-card-meta{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.battle-level-chip{display:inline-flex;align-items:center;padding:2px 6px;border:1px solid #6b5b91;border-radius:5px;background:#29213a;color:#e2d4ff;font-size:9px;font-style:normal;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.showdown-card-top{gap:8px;align-items:center}
+.battle-move-callout{max-width:min(90%,420px);padding:8px 13px;border:1px solid #8b75b9;border-radius:9px;background:linear-gradient(110deg,#302344f2,#171d2bf2);box-shadow:0 8px 24px #0008;color:#f4eaff;font-size:12px;font-weight:800;line-height:1.35;letter-spacing:.02em;text-align:center;overflow-wrap:anywhere;animation:battle-callout-in .2s ease-out}
+@keyframes battle-callout-in{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.battle-move-callout{animation:none!important}}

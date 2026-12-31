@@ -31,7 +31,13 @@ export function canonicalizeTeam(team, { min = 1, max = 6 } = {}) {
     const heldItem = String(slot?.heldItem ?? supplied?.heldItem ?? "");
     if (heldItem && !validItems.has(heldItem)) throw new Error(heldItem + " is not a recorded held item.");
     const nature = normalizeNatureName(String(slot?.nature ?? supplied?.nature ?? "Steady"));
-    const eleon = { ...canonical, passive: requestedAbility || canonical.passive || "", heldItem, nature };
-    return { eleon, moves: moveNames, heldItem, nature };
+    const ivSource = slot?.ivs ?? supplied?.ivs ?? {};
+    const ivs = Object.fromEntries(["hp", "attack", "defense", "magicAttack", "magicDefense", "speed"].map(key => {
+      const raw = Number(ivSource[key] ?? 31);
+      if (!Number.isInteger(raw) || raw < 0 || raw > 31) throw new Error(canonical.name + " has an invalid " + key + " IV (must be 0–31).");
+      return [key, raw];
+    }));
+    const eleon = { ...canonical, passive: requestedAbility || canonical.passive || "", heldItem, nature, ivs };
+    return { eleon, moves: moveNames, heldItem, nature, ivs };
   });
 }

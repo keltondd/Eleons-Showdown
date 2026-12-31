@@ -877,13 +877,13 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
             if (Number(outgoingMember?.hp) > 0) {
               setBattleActionLabel("Come back, " + outgoing + "!");
               await playAnimation(switchSide === "player" ? "player-switch-out" : "enemy-switch-out");
-              await wait(320);
+              await wait(100);
             }
             if (cancelled) return;
             setArenaBattleOverride(actionState);
             setBattleActionLabel("Go, " + incoming + "!");
             await playAnimation(switchSide === "player" ? "player-switch-in" : "enemy-switch-in");
-            await wait(620);
+            await wait(100);
           } else if (snapshot.moveName) {
             const actorSide = snapshot.side === mySide ? "player" : "opponent";
             const actorName = snapshot.actorName || "Eleon";
@@ -896,18 +896,18 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
             setBattleMoveCallout({ side: actorSide, text: moveName });
             if (statusMove) {
               await playAnimation(actorSide === "player" ? "player-cast" : "opponent-cast");
-              await wait(700);
+              
               if (cancelled) return;
               setArenaBattleOverride(actionState);
               await playAnimation(actorSide === "player" ? "player-status" : "opponent-status");
               setBattleMoveCallout({ side: actorSide, text: moveName });
-              await wait(900);
+              
             } else {
               await playAnimation(actorSide === "player" ? "player-attack" : "opponent-attack");
-              await wait(760);
+              
               if (cancelled) return;
               setArenaBattleOverride(actionState);
-              await wait(560);
+              
             }
             const knockedOutSides = getKnockedOutActiveSides(priorActionState, actionState);
             if (knockedOutSides.length) {
@@ -916,7 +916,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
               const bothFainted = knockedOutSides.length === 2;
               setBattleActionLabel(bothFainted ? "Both active Eleons were knocked out!" : (knockedOutSides[0] === mySide ? "Your active Eleon was knocked out!" : "The opposing Eleon was knocked out!"));
               await playAnimation(bothFainted ? "both-faint" : knockedOutSides[0] === mySide ? "player-faint" : "enemy-faint");
-              await wait(900);
+              
             }
           }
           priorActionState = actionState;
@@ -931,7 +931,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
           const bothFainted = finalKnockouts.length === 2;
           setBattleActionLabel(bothFainted ? "Both active Eleons were knocked out!" : (finalKnockouts[0] === mySide ? "Your active Eleon was knocked out!" : "The opposing Eleon was knocked out!"));
           await playAnimation(bothFainted ? "both-faint" : finalKnockouts[0] === mySide ? "player-faint" : "enemy-faint");
-          await wait(900);
+          
         }
       } finally {
         if (!cancelled) {

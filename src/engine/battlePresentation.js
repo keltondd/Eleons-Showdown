@@ -28,3 +28,11 @@ export function getBattleAnimationDuration(animation) {
   if (String(animation).includes("attack")) return 420;
   return 500;
 }
+
+// Keep the engine's resolved action order intact for battle presentation.
+// Do not collapse snapshots by side: one side may act more than once in a turn.
+export function getMoveActionSnapshots(actionSnapshots = []) {
+  return (Array.isArray(actionSnapshots) ? actionSnapshots : []).filter(snapshot =>
+    snapshot?.kind === "move" && Boolean(snapshot.moveName)
+  );
+}

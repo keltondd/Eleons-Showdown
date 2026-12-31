@@ -664,7 +664,7 @@ function OnlinePlay({ team, teamName, savedTeams = [], activeTeamId, onOpenDamag
 }
 
 function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalculator, mode = "friendly" }) {
-  const [actionBusy,setActionBusy]=useState(false), [battleError,setBattleError]=useState(""), [menuTab,setMenuTab]=useState("fight");
+  const [actionBusy,setActionBusy]=useState(false), [battleError,setBattleError]=useState(""), [menuTab,setMenuTab]=useState("fight"), [selectedAction,setSelectedAction]=useState(null);
   const isRanked = mode === "ranked";
   const resolvingTurn=useRef(null), resolveFailures=useRef({turn:null,count:0}), closingRoom=useRef(false), previousBattle=useRef(null), [closeSeconds,setCloseSeconds]=useState(20), [battleAnimation,setBattleAnimation]=useState(""), [battleActionLabel,setBattleActionLabel]=useState(""), [battleMoveCallout,setBattleMoveCallout]=useState(null), [fieldCueKey,setFieldCueKey]=useState(0), battle=room.battle_state, players=[...roomPlayers].sort((a,b)=>a.seat-b.seat);
   const replayRef=useRef({roomId:null,initialState:null,turns:[],lastLogLength:0,lastTurn:null});
@@ -672,7 +672,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   const [replayViewer,setReplayViewer]=useState(null), [shareCopied,setShareCopied]=useState(false);
   const me=players.find(p=>p.user_id===userId), mySide=me?.seat===1?"left":"right", enemySide=mySide==="left"?"right":"left";
   const own=battle?.[mySide], enemy=battle?.[enemySide], active=own?getActiveMember(own):null, opposing=enemy?getActiveMember(enemy):null;
-  const submitted=Boolean(room.pending_actions?.[userId]), submittedCount=Object.keys(room.pending_actions||{}).length;
+  const submitted=Boolean(room.pending_actions?.[userId]), submittedCount=Object.keys(room.pending_actions||{}).length;\n  useEffect(()=>{setSelectedAction(null);},[room.id,battle?.turn]);
   useEffect(()=>{
     if(!battle)return;
     const replay=replayRef.current;
@@ -837,15 +837,15 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
         setBattleActionLabel("");
         setBattleMoveCallout({ side: actorSide, text: moveName });
         if (statusMove) {
-          setBattleAnimation(actorSide === "player" ? "player-cast" : "opponent-cast");
+          await playAnimation(actorSide === "player" ? "player-cast" : "opponent-cast");
           await wait(700);
           if (cancelled) return;
           setArenaBattleOverride(snapshot.state || battle);
-          setBattleAnimation(actorSide === "player" ? "player-status" : "opponent-status");
+          await playAnimation(actorSide === "player" ? "player-status" : "opponent-status");
           setBattleMoveCallout({ side: actorSide, text: effectLine || moveName });
           await wait(900);
         } else {
-          setBattleAnimation(actorSide === "player" ? "player-attack" : "opponent-attack");
+          await playAnimation(actorSide === "player" ? "player-attack" : "opponent-attack");
           await wait(760);
           if (cancelled) return;
           // Snapshot includes the damage/status result for this action only.
@@ -876,7 +876,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
         setBattleMoveCallout(null);
         const bothFainted = event.sides.length === 2;
         setBattleActionLabel(bothFainted ? "Both active Eleons were knocked out!" : (event.sides[0] === mySide ? "Your active Eleon was knocked out!" : "The opposing Eleon was knocked out!"));
-        setBattleAnimation(bothFainted ? "both-faint" : event.sides[0] === mySide ? "player-faint" : "enemy-faint");
+        await playAnimation(bothFainted ? "both-faint" : event.sides[0] === mySide ? "player-faint" : "enemy-faint");
         await wait(900);
         if (cancelled) return;
       }
@@ -891,7 +891,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
         setArenaBattleOverride(battle);
         setBattleMoveCallout(null);
         setBattleActionLabel(line);
-        setBattleAnimation(switchSide === "player" ? "player-switch-in" : "enemy-switch-in");
+        await playAnimation(switchSide === "player" ? "player-switch-in" : "enemy-switch-in");
         await wait(520);
       }
       if (!cancelled) {
@@ -929,13 +929,13 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
     <div className="opponent-team-strip"><small>OPPONENT TEAM</small>{enemyTeam.filter((m,i)=>i!==viewEnemy.activeIndex).map((m,i)=><div className={"team-chip "+(m.hp<=0?"fainted":"")} key={m.eleon.id||m.name+i}><span className="team-chip-art">{getAtlasSpriteUrl(m.eleon)?<img src={getAtlasSpriteUrl(m.eleon)} alt=""/>:"?"}</span><span className="team-chip-name">{m.eleon.name||m.name}</span><i><b style={{width:hp(m)+"%"}}/></i></div>)}<button type="button" className="btn secondary opponent-damage-calc" onClick={()=>onOpenDamageCalculator?.(viewBattle,mySide)} disabled={!onOpenDamageCalculator}><Calculator size={15}/> Damage Calculator</button></div>
     <div className="showdown-command panel"><div className="showdown-command-head"><div><span className="eyebrow">TURN {viewBattle.turn}</span><h3>{viewBattle.finished?"Battle over":mustChooseReplacement?"Choose a replacement!":viewActive.chargingMove?"Charging "+viewActive.chargingMove:"What will "+viewActive.name+" do?"}</h3></div><span className="command-hint">{viewBattle.finished?"Match complete":mustChooseReplacement?"Your active Eleon fainted":submitted?"Action submitted · waiting for opponent":submittedCount?"Opponent has submitted":"Choose one action this turn"}</span>{room.status==="active"&&!viewBattle.finished&&<button type="button" className="btn secondary small forfeit-button" onClick={forfeitBattle} disabled={actionBusy}>⚑ Forfeit</button>}</div>
       {!viewBattle.finished&&!mustChooseReplacement&&<><div className="turn-clock-track online-turn-status"><i className={submitted?"submitted":""} style={{width:submitted?"100%":submittedCount?"50%":"0%"}}/></div></>}
-      {!viewBattle.finished&&!mustChooseReplacement&&(viewActive.moves.some(move=>move.pp>0&&!(viewActive.tauntTurns>0&&(move.category==="status"||move.power==null)))?<div className="showdown-moves">{viewActive.moves.map((m,i)=><button key={m.name+i} data-type={(m.type||"Basic").toLowerCase().replace(/[^a-z0-9]+/g,"-")} className="showdown-move" title={m.effect||m.name} disabled={waiting||(m.pp<=0&&viewActive.chargingMove!==m.name)||(viewActive.chargingMove&&viewActive.chargingMove!==m.name)||(viewActive.tauntTurns>0&&(m.category==="status"||m.power==null))} onClick={()=>submitAction({type:"move",move:m.name})}><b>{m.name}</b><span>{m.type} · {m.category}</span><small>{m.category==="status"?"STATUS":"POWER "+(m.power??"—")} · ACC {m.accuracy??"—"} · PP {m.pp}/{m.maxPp}</small>{m.effect&&<em className="move-effect-preview">{m.effect}</em>}</button>)}</div>:viewActive.moves.length?<div className="showdown-moves"><button className="showdown-move struggle-move" data-type="basic" onClick={()=>submitAction({type:"struggle"})} disabled={waiting}><b>Struggle</b><span>Basic · physical</span><small>POWER 50 · ACC 100 · NO PP REQUIRED</small><em className="move-effect-preview">A last-resort attack. Deals recoil damage to its user.</em></button></div>:<div className="notice">{viewActive.name} has no recorded legal moves yet. Add this Eleon's verified learnset before using it in battle.</div>)}
+      {!viewBattle.finished&&!mustChooseReplacement&&(viewActive.moves.some(move=>move.pp>0&&!(viewActive.tauntTurns>0&&(move.category==="status"||move.power==null)))?<div className="showdown-moves">{viewActive.moves.map((m,i)=><button key={m.name+i} data-type={(m.type||"Basic").toLowerCase().replace(/[^a-z0-9]+/g,"-")} className={"showdown-move"+(selectedAction?.type==="move"&&selectedAction.move===m.name?" selected":"")} title={m.effect||m.name} disabled={waiting||(m.pp<=0&&viewActive.chargingMove!==m.name)||(viewActive.chargingMove&&viewActive.chargingMove!==m.name)||(viewActive.tauntTurns>0&&(m.category==="status"||m.power==null))} onClick={()=>submitAction({type:"move",move:m.name})}><b>{m.name}</b><span>{m.type} · {m.category}</span><small>{m.category==="status"?"STATUS":"POWER "+(m.power??"—")} · ACC {m.accuracy??"—"} · PP {m.pp}/{m.maxPp}</small>{m.effect&&<em className="move-effect-preview">{m.effect}</em>}</button>)}</div>:viewActive.moves.length?<div className="showdown-moves"><button className="showdown-move struggle-move" data-type="basic" onClick={()=>submitAction({type:"struggle"})} disabled={waiting}><b>Struggle</b><span>Basic · physical</span><small>POWER 50 · ACC 100 · NO PP REQUIRED</small><em className="move-effect-preview">A last-resort attack. Deals recoil damage to its user.</em></button></div>:<div className="notice">{viewActive.name} has no recorded legal moves yet. Add this Eleon's verified learnset before using it in battle.</div>)}
       
-    <div className="showdown-team-strip"><div><small>YOUR TEAM · TAP TO SWITCH</small>{viewOwn.team.map((m,i)=><button type="button" className={"team-chip team-chip-button "+(m.hp<=0?"fainted":i===viewOwn.activeIndex?"active":"")} key={m.eleon.id||m.name+i} disabled={waiting||m.hp<=0||i===viewOwn.activeIndex||viewBattle.finished} aria-label={"Switch to "+(m.eleon.name||m.name)} title={m.hp<=0?"Fainted":i===viewOwn.activeIndex?"Currently active":"Tap to switch to "+(m.eleon.name||m.name)} onClick={()=>submitAction({type:"switch",index:i})}><span className="team-chip-art">{getAtlasSpriteUrl(m.eleon)?<img src={getAtlasSpriteUrl(m.eleon)} alt=""/>:"?"}</span><span className="team-chip-name">{m.eleon.name||m.name}</span><i><b style={{width:hp(m)+"%"}}/></i></button>)}</div></div>
+    <div className="showdown-team-strip"><div><small>YOUR TEAM · TAP TO SWITCH</small>{viewOwn.team.map((m,i)=><button type="button" className={"team-chip team-chip-button "+(m.hp<=0?"fainted":i===viewOwn.activeIndex?"active":"")+(selectedAction?.type==="switch"&&selectedAction.index===i?" selected":"")} key={m.eleon.id||m.name+i} disabled={waiting||m.hp<=0||i===viewOwn.activeIndex||viewBattle.finished} aria-label={"Switch to "+(m.eleon.name||m.name)} title={m.hp<=0?"Fainted":i===viewOwn.activeIndex?"Currently active":"Tap to switch to "+(m.eleon.name||m.name)} onClick={()=>submitAction({type:"switch",index:i})}><span className="team-chip-art">{getAtlasSpriteUrl(m.eleon)?<img src={getAtlasSpriteUrl(m.eleon)} alt=""/>:"?"}</span><span className="team-chip-name">{m.eleon.name||m.name}</span><i><b style={{width:hp(m)+"%"}}/></i></button>)}</div></div>
 
       {mustChooseReplacement&&!viewBattle.finished&&<div className="forced-switch-list">{ownBench.filter(m=>m.hp>0).map(m=><button key={m.index} className="btn secondary forced-switch-card" disabled={waiting} onClick={()=>submitAction({type:"switch",index:m.index})}><span className="forced-switch-art">{getAtlasSpriteUrl(m.eleon)?<img src={getAtlasSpriteUrl(m.eleon)} alt=""/>:"?"}</span><span className="forced-switch-info"><b>Send out {m.name}</b><small>{m.hp} / {m.maxHp} HP</small><i><em style={{width:hp(m)+"%"}}/></i><small>{(m.eleon.types||[]).join(" / ")}</small></span></button>)}</div>}
       {viewBattle.finished&&<div className="online-battle-result"><b>{viewBattle.forfeit?(viewBattle.winner===userId?"Victory!":"Defeat"):viewOwn.team.some(m=>m.hp>0)?"Victory!":"Defeat"}</b><span>{viewBattle.forfeit?"Opponent won by forfeit":isRanked?"Ranked match complete":"Room closes in "+closeSeconds+"s"}</span></div>}
-      {submitted&&!viewBattle.finished&&<div className="notice">Your action is locked in. The turn resolves when your opponent submits.</div>}{battleError&&<div className="online-feedback error">{battleError}</div>}
+      {(submitted||selectedAction)&&!viewBattle.finished&&<div className="notice">{submitted?"Your action is locked in. The turn resolves when your opponent submits.":"Submitting your selected action…"}</div>}{battleError&&<div className="online-feedback error">{battleError}</div>}
     </div>
     <div className="panel battle-log"><div className="panel-title battle-log-heading"><span>BATTLE LOG</span><span className="battle-log-actions"><button type="button" className="btn secondary small" onClick={shareSpectatorLink} title="Copy a spectator link for this battle"><Share2 size={14}/>{shareCopied?"Copied":"Share"}</button><button type="button" className="btn secondary small" onClick={downloadOnlineReplay} disabled={!replayRef.current.initialState||!replayRef.current.turns.length} title="Download this ranked or friendly battle replay"><Download size={14}/> Save Replay</button><button type="button" className="btn secondary small" onClick={()=>setReplayViewer({loadOnly:true})} title="Load a replay file from your device"><Upload size={14}/> Load Replay</button><button type="button" className="btn secondary small" onClick={()=>setReplayViewer({format:"eleons-showdown-replay",version:1,mode:isRanked?"ranked":"friendly",roomId:room.id,players:players.map(player=>({username:player.profile?.username||"Player",seat:player.seat,team:player.team||[]})),completed:Boolean(battle.finished),winner:viewBattle.winner??null,viewerSide:mySide,initialState:replayRef.current.initialState,turns:replayRef.current.turns})} disabled={!replayRef.current.initialState||!replayRef.current.turns.length} title="Watch this ranked or friendly battle"><Play size={14}/> View Replay</button><small>LIVE · TURN {viewBattle.turn}</small></span></div><div className="battle-log-scroll">{(viewBattle.log||[]).slice(-40).map((line,i)=><p key={i} className={`${i===Math.min(11,(viewBattle.log||[]).length-1)?"latest":""} ${/^— TURN \d+ —$/.test(line)?"battle-log-turn":""}`}>{line}</p>)}</div></div>
   </div>;

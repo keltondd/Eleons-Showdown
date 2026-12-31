@@ -782,6 +782,27 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
       setActionBusy(false);
     }
   }
+
+  async function forfeitBattle(){
+    if(actionBusy||room.status!=="active")return;
+    const confirmed=window.confirm("Forfeit this battle? Your opponent will be declared the winner.");
+    if(!confirmed)return;
+    setActionBusy(true);setBattleError("");
+    try{
+      const {error}=await supabase.rpc("es_forfeit_online_battle",{
+        p_battle_id:room.id,
+        p_mode:isRanked?"ranked":"friendly"
+      });
+      if(error)throw error;
+      setArenaBattleOverride(null);
+      setBattleAnimation("");
+      await refreshRoom(room.id);
+    }catch(error){
+      setBattleError(error?.message||"Could not forfeit this battle. Please try again.");
+    }finally{
+      setActionBusy(false);
+    }
+  }
   useEffect(() => {
     if (!battle || !own || !enemy) return undefined;
     const previous = previousBattle.current;
@@ -906,7 +927,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
     <BattleArena battle={viewBattle} playerSide={mySide} battleAnimation={battleAnimation} battleActionLabel={battleActionLabel} battleMoveCallout={battleMoveCallout} fieldCueKey={fieldCueKey} battlefieldId="abyss" battlefieldName={isRanked ? "Ranked Arena" : "Friendly Arena"} opponentLabel={opponentName}/>
     <div className="battle-field-status"><span>FIELD CONDITION</span><b>{viewBattle.field?.terrain??"Neutral"}</b>{viewBattle.field?.turns>0&&<small>{viewBattle.field.turns} turns remaining</small>}</div>
     <div className="opponent-team-strip"><small>OPPONENT TEAM</small>{enemyTeam.filter((m,i)=>i!==viewEnemy.activeIndex).map((m,i)=><div className={"team-chip "+(m.hp<=0?"fainted":"")} key={m.eleon.id||m.name+i}><span className="team-chip-art">{getAtlasSpriteUrl(m.eleon)?<img src={getAtlasSpriteUrl(m.eleon)} alt=""/>:"?"}</span><span className="team-chip-name">{m.eleon.name||m.name}</span><i><b style={{width:hp(m)+"%"}}/></i></div>)}<button type="button" className="btn secondary opponent-damage-calc" onClick={()=>onOpenDamageCalculator?.(viewBattle,mySide)} disabled={!onOpenDamageCalculator}><Calculator size={15}/> Damage Calculator</button></div>
-    <div className="showdown-command panel"><div className="showdown-command-head"><div><span className="eyebrow">TURN {viewBattle.turn}</span><h3>{viewBattle.finished?"Battle over":mustChooseReplacement?"Choose a replacement!":viewActive.chargingMove?"Charging "+viewActive.chargingMove:"What will "+viewActive.name+" do?"}</h3></div><span className="command-hint">{viewBattle.finished?"Match complete":mustChooseReplacement?"Your active Eleon fainted":submitted?"Action submitted · waiting for opponent":submittedCount?"Opponent has submitted":"Choose one action this turn"}</span></div>
+    <div className="showdown-command panel"><div className="showdown-command-head"><div><span className="eyebrow">TURN {viewBattle.turn}</span><h3>{viewBattle.finished?"Battle over":mustChooseReplacement?"Choose a replacement!":viewActive.chargingMove?"Charging "+viewActive.chargingMove:"What will "+viewActive.name+" do?"}</h3></div><span className="command-hint">{viewBattle.finished?"Match complete":mustChooseReplacement?"Your active Eleon fainted":submitted?"Action submitted · waiting for opponent":submittedCount?"Opponent has submitted":"Choose one action this turn"}</span>{room.status==="active"&&!viewBattle.finished&&<button type="button" className="btn secondary small forfeit-button" onClick={forfeitBattle} disabled={actionBusy}>⚑ Forfeit</button>}</div>
       {!viewBattle.finished&&!mustChooseReplacement&&<><div className="turn-clock-track online-turn-status"><i className={submitted?"submitted":""} style={{width:submitted?"100%":submittedCount?"50%":"0%"}}/></div></>}
       {!viewBattle.finished&&!mustChooseReplacement&&(viewActive.moves.some(move=>move.pp>0&&!(viewActive.tauntTurns>0&&(move.category==="status"||move.power==null)))?<div className="showdown-moves">{viewActive.moves.map((m,i)=><button key={m.name+i} data-type={(m.type||"Basic").toLowerCase().replace(/[^a-z0-9]+/g,"-")} className="showdown-move" title={m.effect||m.name} disabled={waiting||(m.pp<=0&&viewActive.chargingMove!==m.name)||(viewActive.chargingMove&&viewActive.chargingMove!==m.name)||(viewActive.tauntTurns>0&&(m.category==="status"||m.power==null))} onClick={()=>submitAction({type:"move",move:m.name})}><b>{m.name}</b><span>{m.type} · {m.category}</span><small>{m.category==="status"?"STATUS":"POWER "+(m.power??"—")} · ACC {m.accuracy??"—"} · PP {m.pp}/{m.maxPp}</small>{m.effect&&<em className="move-effect-preview">{m.effect}</em>}</button>)}</div>:viewActive.moves.length?<div className="showdown-moves"><button className="showdown-move struggle-move" data-type="basic" onClick={()=>submitAction({type:"struggle"})} disabled={waiting}><b>Struggle</b><span>Basic · physical</span><small>POWER 50 · ACC 100 · NO PP REQUIRED</small><em className="move-effect-preview">A last-resort attack. Deals recoil damage to its user.</em></button></div>:<div className="notice">{viewActive.name} has no recorded legal moves yet. Add this Eleon's verified learnset before using it in battle.</div>)}
       

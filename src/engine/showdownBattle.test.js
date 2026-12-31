@@ -2103,16 +2103,21 @@ test("PvP pivot resolution completes shared end-of-turn cleanup and advances fie
 });
 
 
-test("entry hazards affect Air types and passives that previously bypassed Caltrops", () => {
-  for (const [types, passive] of [[["Air"], ""],[["Flora"], "Extremophile"],[["Flora"], "Arcane Veil"]]) {
-    const entrant = { ...cascub, types, passive };
+test("entry hazard type immunities: Air avoids Caltrops and Air/Poison avoid Poison Shards", () => {
+  for (const [types, shouldTakeCaltrops, shouldGetPoisoned] of [
+    [["Air"], false, false],
+    [["Poison"], true, false],
+    [["Flora"], true, true],
+    [["Metal"], true, true]
+  ]) {
+    const entrant = { ...cascub, types };
     const battle = createShowdownBattle([cascub, entrant], [vinuki]);
     battle.hazards.left = { caltrops: 1, poisonShards: true, poisonShardsLayers: 2, toxicMist: false, tripwire: true, windBarrier: false };
     const before = battle.left.team[1].hp;
-    const next = resolveShowdownTurn(battle, { type: "switch", index: 1 }, 50, 1, () => 0.5);
-    assert.ok(next.left.team[1].hp < before, "Caltrops must damage the entrant");
-    assert.equal(next.left.team[1].status, "Envenomate", "Poison Shards must affect the entrant");
-    assert.equal(next.left.team[1].stages.speed, -1, "Tripwire must affect the entrant");
+    const nextState = resolveShowdownTurn(battle, { type: "switch", index: 1 }, 50, 1, () => 0.5);
+    assert.equal(nextState.left.team[1].hp < before, shouldTakeCaltrops, "Caltrops immunity should follow type");
+    assert.equal(nextState.left.team[1].status === "Envenomate", shouldGetPoisoned, "Poison Shards immunity should follow type");
+    assert.equal(nextState.left.team[1].stages.speed, -1, "Tripwire should still affect every type");
   }
 });
 

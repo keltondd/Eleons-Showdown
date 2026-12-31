@@ -825,7 +825,7 @@ function applyEndTurnEffects(state, rng = Math.random) {
       member.hp += healing;
       state.log.push(member.name + "'s Ill Revital restored " + healing + " HP!");
     } else if ((member.status === "Burn" || member.status === "Freeze" || member.status === "Poison") && member.passive !== "Arcane Veil") {
-      const damage = Math.max(1, Math.floor(member.maxHp / 8));
+      const damage = Math.max(1, Math.floor(member.maxHp / (member.status === "Burn" || member.status === "Freeze" ? 16 : 8)));
       member.hp = Math.max(0, member.hp - damage);
       state.log.push(member.name + " took " + damage + " " + member.status.toLowerCase() + " damage!");
       if (member.hp === 0) {

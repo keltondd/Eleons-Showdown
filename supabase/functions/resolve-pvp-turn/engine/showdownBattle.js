@@ -111,7 +111,7 @@ function applyEntryHazards(state, side, member) {
   const hazards = state.hazards?.[side];
   if (!hazards || !member || member.hp <= 0) return;
   // Air-type Eleons avoid Caltrops; Air and Poison types resist Poison Shards.
-  const types = Array.isArray(member.types) ? member.types : [];
+  const types = Array.isArray(member.eleon?.types) ? member.eleon.types : Array.isArray(member.types) ? member.types : [];
   const isAir = types.includes("Air");
   const isPoison = types.includes("Poison");
   if (hazards.caltrops > 0 && !isAir) {
@@ -660,7 +660,7 @@ function applyRecordedEffect(state, actor, target, move) {
     actor.cannotSwitch = true;
     matched = true;
   }
-  if (/reflects? incoming Special skills/i.test(effect)) {
+  if (/reflects? incoming Special skills|reflects? all incoming Status moves/i.test(effect)) {
     actor.magicMirrorTurns = 1;
     state.log.push(actor.name + " raised a Magic Mirror for the next Special skill!");
     matched = true;

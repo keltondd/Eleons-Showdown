@@ -788,9 +788,9 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   }
 
   useEffect(()=>{
-    if(!opponentNeedsReplacement||submitted||actionBusy||animationLock.current||room.status!=="active")return;
+    if(!opponentNeedsReplacement||submitted||actionBusy||battleAnimating||animationLock.current||room.status!=="active")return;
     submitAction({type:"wait"});
-  },[opponentNeedsReplacement,submitted,actionBusy,room.status,battle?.turn,room.id]);
+  },[opponentNeedsReplacement,submitted,actionBusy,battleAnimating,room.status,battle?.turn,room.id]);
 
   async function forfeitBattle(){
     if(actionBusy||room.status!=="active")return;

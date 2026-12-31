@@ -1755,7 +1755,7 @@
     "power": null,
     "accuracy": null,
     "uses": 5,
-    "effect": "Reflects incoming Special skills.",
+    "effect": "Reflects all incoming Status moves.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

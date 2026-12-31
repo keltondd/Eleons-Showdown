@@ -894,18 +894,25 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
             const outgoingMember = switchBeforeState[snapshot.side]?.team?.[switchBeforeState[snapshot.side]?.activeIndex];
             setArenaBattleOverride(switchBeforeState);
             setBattleMoveCallout(null);
+            // Give the switch callout a readable beat before the outgoing animation.
             // A fainted Eleon has already left the field; do not play a second
             // "return" animation when its owner chooses the replacement.
             if (Number(outgoingMember?.hp) > 0) {
               setBattleActionLabel("Come back, " + outgoing + "!");
+              await wait(220);
+              if (cancelled) return;
               await playAnimation(switchSide === "player" ? "player-switch-out" : "enemy-switch-out");
-              await wait(100);
+              await wait(180);
             }
             if (cancelled) return;
             setArenaBattleOverride(actionState);
             setBattleActionLabel("Go, " + incoming + "!");
+            // Separate the send-out callout from the entry animation, then let
+            // the new Eleon settle before the opponent's move animation begins.
+            await wait(220);
+            if (cancelled) return;
             await playAnimation(switchSide === "player" ? "player-switch-in" : "enemy-switch-in");
-            await wait(100);
+            await wait(260);
           } else if (snapshot.moveName) {
             const actorSide = snapshot.side === mySide ? "player" : "opponent";
             const actorName = snapshot.actorName || "Eleon";

@@ -770,7 +770,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   },[isRanked,room.id,room.status,room.current_turn,room.pending_actions,room.battle_state,submittedCount,players.length,players[0]?.user_id,players[1]?.user_id,refreshRoom]);
   async function submitAction(action){
     if(submitted||actionBusy||room.status!=="active")return;
-    setActionBusy(true);setBattleError("");
+    setSelectedAction(action);setActionBusy(true);setBattleError("");
     try{
       const {error}=await supabase.rpc(isRanked ? "es_submit_ranked_action" : "es_submit_room_action", isRanked
         ? {p_match_id:room.id,p_turn:Number(room.current_turn||battle.turn||1),p_action:action}
@@ -778,6 +778,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
       if(error)throw error;
       await refreshRoom(room.id);
     }catch(error){
+      setSelectedAction(null);
       setBattleError(error?.message||"Your action could not be submitted. Please try again.");
     }finally{
       setActionBusy(false);
@@ -818,83 +819,80 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
     let cancelled = false;
     const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
     const animate = async () => {
-      const actionSnapshots = (battle.actionSnapshots || []).filter(snapshot => snapshot.moveName);
-      // Keep every panel on the same pre-turn state while the turn is animated.
-      // The previous version animated only the arena while the command panel and
-      // team HP strips jumped straight to the final server state.
+      const actionSnapshots = battle.actionSnapshots || [];
+      // Keep the full battle UI synchronized with each authoritative server snapshot.
       setArenaBattleOverride(oldState);
+      let priorActionState = oldState;
       for (let index = 0; index < actionSnapshots.length; index++) {
         if (cancelled) return;
         const snapshot = actionSnapshots[index];
-        const actorSide = snapshot.side === mySide ? "player" : "opponent";
-        const actorName = snapshot.actorName || "Eleon";
-        const moveName = snapshot.moveName;
-        const actor = oldState[snapshot.side]?.team?.find(member => member.name === actorName)
-          || battle[snapshot.side]?.team?.find(member => member.name === actorName);
-        const moveData = actor?.moves?.find(move => move.name === moveName);
-        const statusMove = moveData?.category === "status" || moveData?.power == null;
-        const actionLog = snapshot.log || [];
-        const effectLine = actionLog.find(line => line !== actorName + " used " + moveName + "!" && line.length > 0);
-        setBattleActionLabel("");
-        setBattleMoveCallout({ side: actorSide, text: moveName });
-        if (statusMove) {
-          await playAnimation(actorSide === "player" ? "player-cast" : "opponent-cast");
-          await wait(700);
-          if (cancelled) return;
-          setArenaBattleOverride(snapshot.state || battle);
-          await playAnimation(actorSide === "player" ? "player-status" : "opponent-status");
-          setBattleMoveCallout({ side: actorSide, text: effectLine || moveName });
-          await wait(900);
-        } else {
-          await playAnimation(actorSide === "player" ? "player-attack" : "opponent-attack");
-          await wait(760);
-          if (cancelled) return;
-          // Snapshot includes the damage/status result for this action only.
-          // Updating the whole battle view here also triggers the red hit flash.
-          setArenaBattleOverride(snapshot.state || battle);
-          await wait(560);
-        }
-        const nextSnapshot = actionSnapshots[index + 1];
-        if (actorSide === "player" && nextSnapshot && nextSnapshot.side !== mySide) await wait(1100);
-      }
-
-      // Detect knockouts from actual side-specific HP transitions, not log-name
-      // matching. Names can overlap between teams, and a log line alone cannot
-      // tell which on-field sprite should faint.
-      let priorActionState = oldState;
-      const faintEvents = [];
-      for (const snapshot of actionSnapshots) {
         const actionState = snapshot.state || battle;
-        const knockedOutSides = getKnockedOutActiveSides(priorActionState, actionState);
-        if (knockedOutSides.length) faintEvents.push({ state: actionState, sides: knockedOutSides });
+        if (snapshot.kind === "switch") {
+          const switchSide = snapshot.side === mySide ? "player" : "opponent";
+          const outgoing = snapshot.actorName || "Eleon";
+          const incoming = snapshot.targetName || "Eleon";
+          setArenaBattleOverride(snapshot.beforeState || priorActionState);
+          setBattleMoveCallout(null);
+          setBattleActionLabel("Come back, " + outgoing + "!");
+          await playAnimation(switchSide === "player" ? "player-switch-out" : "enemy-switch-out");
+          await wait(320);
+          if (cancelled) return;
+          setArenaBattleOverride(actionState);
+          setBattleActionLabel("Go, " + incoming + "!");
+          await playAnimation(switchSide === "player" ? "player-switch-in" : "enemy-switch-in");
+          await wait(620);
+        } else if (snapshot.moveName) {
+          const actorSide = snapshot.side === mySide ? "player" : "opponent";
+          const actorName = snapshot.actorName || "Eleon";
+          const moveName = snapshot.moveName;
+          const actor = priorActionState[snapshot.side]?.team?.find(member => member.name === actorName)
+            || oldState[snapshot.side]?.team?.find(member => member.name === actorName);
+          const moveData = actor?.moves?.find(move => move.name === moveName);
+          const statusMove = moveData?.category === "status" || moveData?.power == null;
+          const actionLog = snapshot.log || [];
+          const effectLine = actionLog.find(line => line !== actorName + " used " + moveName + "!" && line.length > 0);
+          setBattleActionLabel("");
+          setBattleMoveCallout({ side: actorSide, text: moveName });
+          if (statusMove) {
+            await playAnimation(actorSide === "player" ? "player-cast" : "opponent-cast");
+            await wait(700);
+            if (cancelled) return;
+            setArenaBattleOverride(actionState);
+            await playAnimation(actorSide === "player" ? "player-status" : "opponent-status");
+            setBattleMoveCallout({ side: actorSide, text: effectLine || moveName });
+            await wait(900);
+          } else {
+            await playAnimation(actorSide === "player" ? "player-attack" : "opponent-attack");
+            await wait(760);
+            if (cancelled) return;
+            setArenaBattleOverride(actionState);
+            await wait(560);
+          }
+          const knockedOutSides = getKnockedOutActiveSides(priorActionState, actionState);
+          if (knockedOutSides.length) {
+            setArenaBattleOverride(actionState);
+            setBattleMoveCallout(null);
+            const bothFainted = knockedOutSides.length === 2;
+            setBattleActionLabel(bothFainted ? "Both active Eleons were knocked out!" : (knockedOutSides[0] === mySide ? "Your active Eleon was knocked out!" : "The opposing Eleon was knocked out!"));
+            await playAnimation(bothFainted ? "both-faint" : knockedOutSides[0] === mySide ? "player-faint" : "enemy-faint");
+            await wait(900);
+          }
+        }
         priorActionState = actionState;
       }
-      const finalKnockouts = getKnockedOutActiveSides(priorActionState, battle);
-      if (finalKnockouts.length) faintEvents.push({ state: battle, sides: finalKnockouts });
-      for (const event of faintEvents) {
-        if (cancelled) return;
-        setArenaBattleOverride(event.state);
-        setBattleMoveCallout(null);
-        const bothFainted = event.sides.length === 2;
-        setBattleActionLabel(bothFainted ? "Both active Eleons were knocked out!" : (event.sides[0] === mySide ? "Your active Eleon was knocked out!" : "The opposing Eleon was knocked out!"));
-        await playAnimation(bothFainted ? "both-faint" : event.sides[0] === mySide ? "player-faint" : "enemy-faint");
-        await wait(900);
-        if (cancelled) return;
-      }
 
-      const switchLines = newLines.filter(line => line.includes("sent out") || line.includes("Go,"));
-      for (const line of switchLines) {
+      // Residual effects can knock out an Eleon after the final move snapshot.
+      const finalKnockouts = getKnockedOutActiveSides(priorActionState, battle);
+      if (finalKnockouts.length) {
         if (cancelled) return;
-        const sentOutName = line.includes("Go,")
-          ? line.split("Go,").pop().replace(/[!.].*$/, "").trim()
-          : line.split("sent out").pop().replace(/[!.].*$/, "").trim();
-        const switchSide = oldState[mySide]?.team?.some(member => member.name === sentOutName) ? "player" : "opponent";
         setArenaBattleOverride(battle);
         setBattleMoveCallout(null);
-        setBattleActionLabel(line);
-        await playAnimation(switchSide === "player" ? "player-switch-in" : "enemy-switch-in");
-        await wait(520);
+        const bothFainted = finalKnockouts.length === 2;
+        setBattleActionLabel(bothFainted ? "Both active Eleons were knocked out!" : (finalKnockouts[0] === mySide ? "Your active Eleon was knocked out!" : "The opposing Eleon was knocked out!"));
+        await playAnimation(bothFainted ? "both-faint" : finalKnockouts[0] === mySide ? "player-faint" : "enemy-faint");
+        await wait(900);
       }
+
       if (!cancelled) {
         setArenaBattleOverride(null);
         setBattleAnimation("");

@@ -131,7 +131,7 @@ function AbilitySelect({ value, options, onChange }) {
     </button>
     {open && <div className="ability-select-menu" role="listbox">
       <input autoFocus value={query} onChange={event => setQuery(event.target.value)} placeholder="Search abilities…" aria-label="Search abilities"/>
-      {filtered.map(option => <button type="button" role="option" aria-selected={option.value === value} key={option.value || "none"} className={`ability-select-option ${option.value === value ? "selected" : ""}`} onClick={() => { onChange(option.value); setOpen(false); setQuery(""); }}>
+      {filtered.map(option => <button type="button" role="option" aria-selected={option.value === value} key={option.value || "none"} className={`ability-select-option ${option.value === value ? "selected" : ""}`} onClick={event => { event.stopPropagation(); setOpen(false); setQuery(""); onChange(option.value); }}>
         <b>{option.label}</b><small>{option.effect || "No description recorded."}</small>
       </button>)}
       {!filtered.length && <div className="ability-select-empty">No abilities match that search.</div>}

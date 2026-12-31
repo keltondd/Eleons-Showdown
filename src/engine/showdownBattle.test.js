@@ -2149,3 +2149,33 @@ test("Magic Mirror reflects incoming Status moves, including entry hazards", () 
   assert.equal(next.hazards.right.caltrops, 0, "Caltrops must not be placed on the reflector's side");
   assert.ok(next.log.some(line => line.includes("Magic Mirror sent Caltrops back")));
 });
+
+
+test("Goading locks the target into its previous move and makes a different move fail", () => {
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 } };
+  const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
+  const battle = createShowdownBattle(
+    [{ eleon: fast, moves: ["Goading"] }],
+    [{ eleon: slow, moves: ["Tackle", "Water Gun"] }]
+  );
+  const target = battle.right.team[0];
+  target.lastMove = "Tackle";
+  target.lastMoveTurn = 0;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Goading" }, 50, 0.92, () => 0);
+  assert.equal(next.right.team[0].goadedMove, "Tackle");
+  assert.equal(next.right.team[0].goadingTurns, 2);
+  assert.ok(next.log.some(line => line.includes("Water Gun failed")));
+  assert.equal(next.right.team[0].moves.find(move => move.name === "Water Gun").pp, 10);
+});
+
+test("Goading fails if the target already used a move during that turn", () => {
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 1, hp: 5000 } };
+  const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 999, hp: 5000 } };
+  const battle = createShowdownBattle(
+    [{ eleon: fast, moves: ["Goading"] }],
+    [{ eleon: slow, moves: ["Tackle"] }]
+  );
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Goading" }, 50, 0.92, () => 0);
+  assert.equal(next.right.team[0].goadingTurns ?? 0, 0);
+  assert.ok(next.log.some(line => line.includes("Goading failed")));
+});

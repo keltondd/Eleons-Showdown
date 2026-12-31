@@ -4386,7 +4386,9 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
   30%,66% { filter: brightness(1.12) saturate(1.8) sepia(.7) hue-rotate(320deg) drop-shadow(0 0 10px rgba(255,35,35,.8)) }
 }
 @media(prefers-reduced-motion:reduce) {
-  .showdown-sprite.battle-damage-flash { animation:none!important; filter:brightness(1.35) saturate(2) sepia(.8) hue-rotate(315deg) drop-shadow(0 0 14px rgba(255,35,35,.95))!important; }
+  /* The flash is filter-only (no positional motion) and remains time-limited. */
+  .showdown-sprite.battle-damage-flash,
+  .showdown-sprite.battle-damage-flash img { animation:eleon-damage-red-flash .68s ease-out both!important; }
 }
 
 /* Fill the full right-hand column below the damage calculator / opponent

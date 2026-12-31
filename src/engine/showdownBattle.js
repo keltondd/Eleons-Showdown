@@ -110,16 +110,22 @@ function itemActive(member, name) {
 function applyEntryHazards(state, side, member) {
   const hazards = state.hazards?.[side];
   if (!hazards || !member || member.hp <= 0) return;
-  // Every entrant is affected regardless of type or passive. Only an explicit
-  // reflection ability can redirect a hazard when it is first used.
-  if (hazards.caltrops > 0) {
+  // Air-type Eleons avoid Caltrops; Air and Poison types resist Poison Shards.
+  const types = Array.isArray(member.types) ? member.types : [];
+  const isAir = types.includes("Air");
+  const isPoison = types.includes("Poison");
+  if (hazards.caltrops > 0 && !isAir) {
     const damage = Math.max(1, Math.floor(member.maxHp * (hazards.caltrops / 8) * (state.field?.terrain === "Rocky" ? 2 : 1)));
     member.hp = Math.max(0, member.hp - damage);
     state.log.push(member.name + " took " + damage + " damage from Caltrops!");
+  } else if (hazards.caltrops > 0 && isAir) {
+    state.log.push(member.name + " avoided Caltrops as an Air type!");
   }
-  if (hazards.poisonShards) {
+  if (hazards.poisonShards && !isAir && !isPoison) {
     const layers = Number(hazards.poisonShardsLayers ?? 1);
     applyAilment(state, member, layers >= 2 ? "Envenomate" : "Poison", "Poison Shards");
+  } else if (hazards.poisonShards && (isAir || isPoison)) {
+    state.log.push(member.name + " is immune to Poison Shards!");
   } else if (hazards.toxicMist) applyAilment(state, member, "Poison", "Toxic Mist");
   if (hazards.tripwire) applyStatChange(state, member, "Speed", -1, "Tripwire");
 }

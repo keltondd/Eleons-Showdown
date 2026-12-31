@@ -4481,3 +4481,12 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .arena-meadow::before{background:repeating-linear-gradient(105deg,transparent 0 76px,#d9e99e13 77px 80px),radial-gradient(ellipse at 50% 0%,#f2eaa52b,transparent 46%)}
 .arena-clockwork{background-image:radial-gradient(ellipse at 15% 18%,#c28c4d77,transparent 40%),radial-gradient(ellipse at 86% 80%,#6f899277,transparent 42%),linear-gradient(145deg,#2d2c30,#3b3430 55%,#171b23)}
 .arena-clockwork::before{background:repeating-linear-gradient(90deg,transparent 0 82px,#e3bd7518 83px 87px),repeating-linear-gradient(0deg,transparent 0 62px,#c7d6e011 63px 66px)}
+
+
+/* Keep CSS motion in sync with the shared turn-presentation clock. */
+.showdown-sprite.battle-attack,.showdown-sprite.battle-hit{animation-duration:.42s}
+.showdown-sprite.battle-cast{animation-duration:.42s}
+.showdown-sprite.battle-status-hit,.battle-animation-player-status .enemy-sprite.battle-status-hit,.battle-animation-opponent-status .player-sprite.battle-status-hit{animation-duration:.6s}
+.battle-faint,.battle-faint img{animation-duration:.72s}
+.battle-switch-in,.showdown-sprite.battle-switch-in,.battle-switch-in img{animation-duration:.42s}
+.showdown-sprite.battle-switch-out{animation-duration:.28s}

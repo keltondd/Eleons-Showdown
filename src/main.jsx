@@ -14,6 +14,7 @@ import passiveData from "./data/passives.json";
 import { TYPES, TYPE_CHART, typeEffectiveness } from "./data/typeChart.js";
 import { getAtlasSpriteUrl } from "./data/atlasSprites.js";
 import { resolveSimpleTurn } from "./engine/eleonDamage.js";
+import { getMoveActionSnapshots } from "./engine/battlePresentation.js";
 import { createShowdownBattle, resolveShowdownTurn, getActiveMember, getKnockedOutActiveSides } from "./engine/showdownBattle.js";
 import { parseShowdownTeamText } from "./engine/teamFormat.js";
 import { normalizeSavedTeams } from "./teamStorage.js";
@@ -767,6 +768,7 @@ function App() {
         }
         const faintedSides = getKnockedOutActiveSides(current, resolved);
         const actionSnapshots = resolved.actionSnapshots || [];
+        const moveActionSnapshots = getMoveActionSnapshots(actionSnapshots);
         const attackLines = actionSnapshots.filter(snapshot => snapshot.moveName).map(snapshot => {
           return `${snapshot.actorName || "Eleon"} used ${snapshot.moveName}!`;
         });
@@ -795,7 +797,7 @@ function App() {
             setBattleMoveCallout({ side: moveActorSide, text: moveName });
             setBattleAnimation(moveActorSide === "player" ? "player-attack" : "opponent-attack");
             await wait(420);
-            const actionSnapshot = actionSnapshots.find(snapshot => snapshot.side === (moveActorSide === "player" ? "left" : "right"));
+            const actionSnapshot = moveActionSnapshots[index];
             if (actionSnapshot?.state) setBattle({ ...actionSnapshot.state, left: { ...actionSnapshot.state.left, activeIndex: current.left.activeIndex }, right: { ...actionSnapshot.state.right, activeIndex: current.right.activeIndex } });
             const nextActorName = attackLines[index + 1]?.split(" used ")[0];
             const nextActorIsOpponent = nextActorName && !current.left.team.some(member => member.name === nextActorName);
@@ -816,13 +818,14 @@ function App() {
           // Show the completed turn's HP and effects as soon as the first move
           // animation begins, rather than waiting for every callout to finish.
           if (attackLines.length) {
-            for (const line of attackLines) {
+            for (let attackIndex = 0; attackIndex < attackLines.length; attackIndex++) {
+              const line = attackLines[attackIndex];
               const actorName = line.split(" used ")[0];
               const isPlayer = current.left.team.some(member => member.name === actorName);
               const moveName = line.slice(line.indexOf(" used ") + 6).split(/[!,]/)[0].trim();
               const targetSide = isPlayer ? "right" : "left";
               const beforeTarget = current[targetSide].team[current[targetSide].activeIndex];
-              const actionSnapshot = actionSnapshots.find(snapshot => snapshot.side === (isPlayer ? "left" : "right"));
+              const actionSnapshot = moveActionSnapshots[attackIndex];
               const snapshotState = actionSnapshot?.state || resolved;
               const afterTarget = snapshotState[targetSide].team[snapshotState[targetSide].activeIndex];
               const damage = Math.max(0, (beforeTarget?.hp ?? 0) - (afterTarget?.hp ?? 0));

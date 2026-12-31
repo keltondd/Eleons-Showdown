@@ -1743,7 +1743,44 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
     }
   }
 
-  // Switching happens before attacks, so a move targets the newly entered Eleon.
+  // A forced replacement is its own Battle Lab-style phase. The other
+  // player waits; their queued move must not hit the newly sent-out Eleon.
+  const forcedAtStart = {
+    left: Boolean(next.needsSwitch || next.left.team[next.left.activeIndex]?.hp <= 0),
+    right: Boolean(next.needsSwitchRight || next.right.team[next.right.activeIndex]?.hp <= 0)
+  };
+  if (forcedAtStart.left || forcedAtStart.right) {
+    for (const side of ["left", "right"]) {
+      if (forcedAtStart[side] && actions[side].type !== "switch") {
+        next.log.push((side === "left" ? "Your" : "The opposing") + " active Eleon must switch before continuing!");
+        return next;
+      }
+    }
+    for (const side of ["left", "right"]) {
+      if (forcedAtStart[side] && !pvpSwitch(next, side, actions[side].index)) {
+        throw new Error("That replacement is not legal. Choose a living Eleon on your bench.");
+      }
+    }
+    for (const side of ["left", "right"]) {
+      const active = next[side].team[next[side].activeIndex];
+      const hasLivingMember = alive(next[side].team);
+      if (active?.hp <= 0 && hasLivingMember) {
+        if (side === "left") next.needsSwitch = true;
+        else next.needsSwitchRight = true;
+      }
+    }
+    if (!alive(next.left.team) || !alive(next.right.team)) {
+      next.finished = true;
+      next.needsSwitch = false;
+      next.needsSwitchRight = false;
+      next.log.push(alive(next.left.team) ? "Player 1 won the battle!" : "Player 2 won the battle!");
+    } else if (!next.needsSwitch && !next.needsSwitchRight) {
+      next.turn += 1;
+    }
+    return next;
+  }
+
+  // Switching during a normal turn happens before either selected move.
   for (const side of ["left", "right"]) {
     if (actions[side].type === "switch" && !pvpSwitch(next, side, actions[side].index)) {
       throw new Error("That switch is not legal. Choose a living Eleon on your bench.");

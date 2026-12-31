@@ -673,6 +673,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   const [replayViewer,setReplayViewer]=useState(null), [shareCopied,setShareCopied]=useState(false);
   const me=players.find(p=>p.user_id===userId), mySide=me?.seat===1?"left":"right", enemySide=mySide==="left"?"right":"left";
   const opponentNeedsReplacement=Boolean(mySide==="left"?battle?.needsSwitchRight:battle?.needsSwitch);
+  const mustChooseReplacement=Boolean(mySide==="left"?battle?.needsSwitch:battle?.needsSwitchRight);
   const own=battle?.[mySide], enemy=battle?.[enemySide], active=own?getActiveMember(own):null, opposing=enemy?getActiveMember(enemy):null;
   const submitted=Boolean(room.pending_actions?.[userId]), submittedCount=Object.keys(room.pending_actions||{}).length;
   useEffect(()=>{setSelectedAction(null);},[room.id,battle?.turn]);
@@ -788,9 +789,9 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   }
 
   useEffect(()=>{
-    if(!opponentNeedsReplacement||submitted||actionBusy||battleAnimating||animationLock.current||room.status!=="active")return;
+    if(!opponentNeedsReplacement||mustChooseReplacement||submitted||actionBusy||battleAnimating||animationLock.current||room.status!=="active")return;
     submitAction({type:"wait"});
-  },[opponentNeedsReplacement,submitted,actionBusy,battleAnimating,room.status,battle?.turn,room.id]);
+  },[opponentNeedsReplacement,mustChooseReplacement,submitted,actionBusy,battleAnimating,room.status,battle?.turn,room.id]);
 
   async function forfeitBattle(){
     if(actionBusy||room.status!=="active")return;

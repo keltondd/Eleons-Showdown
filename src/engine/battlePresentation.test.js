@@ -17,3 +17,4 @@ test("only the correct side receives the faint animation", () => {
   assert.equal(getBattleSpriteClass("both-faint", "player"), "battle-faint");
   assert.equal(getBattleSpriteClass("both-faint", "opponent"), "battle-faint");
 });
+\n\ntest("status moves animate the opposing target, not the acting Eleon", () => {\n  assert.equal(getBattleSpriteClass("player-status", "opponent"), "battle-status-hit");\n  assert.notEqual(getBattleSpriteClass("player-status", "player"), "battle-status-hit");\n  assert.equal(getBattleSpriteClass("opponent-status", "player"), "battle-status-hit");\n  assert.notEqual(getBattleSpriteClass("opponent-status", "opponent"), "battle-status-hit");\n});\n

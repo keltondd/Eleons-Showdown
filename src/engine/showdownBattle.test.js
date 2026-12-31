@@ -2101,3 +2101,32 @@ test("PvP pivot resolution completes shared end-of-turn cleanup and advances fie
   );
   assert.equal(switched.field.turns, 1, "the deferred opponent action completes the turn and advances terrain duration");
 });
+
+
+test("entry hazards affect Air types and passives that previously bypassed Caltrops", () => {
+  for (const [types, passive] of [[["Air"], ""],[["Flora"], "Extremophile"],[["Flora"], "Arcane Veil"]]) {
+    const entrant = { ...cascub, types, passive };
+    const battle = createShowdownBattle([vinuki], [cascub, entrant]);
+    battle.hazards.right = { caltrops: 1, poisonShards: true, poisonShardsLayers: 2, toxicMist: false, tripwire: true, windBarrier: false };
+    const before = battle.right.team[1].hp;
+    const next = resolveShowdownTurn(battle, { type: "move", move: "Bulk" }, 50, 1, () => 0.5);
+    assert.ok(next.right.team[1].hp < before, "Caltrops must damage the entrant");
+    assert.equal(next.right.team[1].status, "Envenomate", "Poison Shards must affect the entrant");
+    assert.equal(next.right.team[1].stages.speed, -1, "Tripwire must affect the entrant");
+  }
+});
+
+test("Magic Rebound reflects entry hazards onto the hazard user's side", () => {
+  for (const moveName of ["Caltrops", "Tripwire", "Poison Shards", "Toxic Mist"]) {
+    const reflector = { ...cascub, passive: "Magic Rebound" };
+    const battle = createShowdownBattle([{ eleon: vinuki, moves: [moveName] }], [reflector]);
+    const next = resolveShowdownTurn(battle, { type: "move", move: moveName }, 50, 1, () => 0.5);
+    const key = moveName === "Caltrops" ? "caltrops" : moveName === "Tripwire" ? "tripwire" : moveName === "Poison Shards" ? "poisonShards" : "toxicMist";
+    assert.ok(next.hazards.left[key], moveName + " should be reflected to the user's side");
+    assert.equal(next.hazards.right.caltrops, 0);
+    assert.equal(next.hazards.right.poisonShards, false);
+    assert.equal(next.hazards.right.tripwire, false);
+    assert.equal(next.hazards.right.toxicMist, false);
+    assert.ok(next.log.some(line => line.includes("Magic Rebound sent " + moveName)));
+  }
+});

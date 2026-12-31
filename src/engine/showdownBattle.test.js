@@ -1583,6 +1583,39 @@ test("PvP switching is synchronized and the opposing move targets the new Eleon"
   assert.equal(next.turn, 2);
 });
 
+test("PvP allows either player to make a voluntary switch, including simultaneous switches", () => {
+  const battle = createShowdownBattle(
+    [{ eleon: vinuki, moves: ["Bulk"] }, { eleon: cascub, moves: ["Bulk"] }],
+    [{ eleon: scoraptor, moves: ["Bulk"] }, { eleon: vinuki, moves: ["Bulk"] }],
+    { isPvP: true }
+  );
+  const bothSwitch = resolveShowdownPvPTurn(
+    battle,
+    { type: "switch", index: 1 },
+    { type: "switch", index: 1 },
+    50, null, () => 0.5
+  );
+  assert.equal(bothSwitch.left.activeIndex, 1);
+  assert.equal(bothSwitch.right.activeIndex, 1);
+  assert.equal(getActiveMember(bothSwitch.left).name, "Cascub");
+  assert.equal(getActiveMember(bothSwitch.right).name, "Vinuki");
+  assert.deepEqual(
+    bothSwitch.actionSnapshots.filter(snapshot => snapshot.kind === "switch").map(snapshot => snapshot.side),
+    ["left", "right"]
+  );
+  assert.equal(bothSwitch.turn, 2);
+
+  const rightOnlySwitch = resolveShowdownPvPTurn(
+    battle,
+    { type: "move", move: "Bulk" },
+    { type: "switch", index: 1 },
+    50, null, () => 0.5
+  );
+  assert.equal(rightOnlySwitch.right.activeIndex, 1);
+  assert.equal(getActiveMember(rightOnlySwitch.right).name, "Vinuki");
+  assert.ok(rightOnlySwitch.actionSnapshots.some(snapshot => snapshot.kind === "switch" && snapshot.side === "right"));
+});
+
 test("PvP keeps the knocked-out active Eleon on the field until its owner chooses a replacement", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, attack: 999, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };

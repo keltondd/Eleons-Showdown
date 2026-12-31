@@ -4411,9 +4411,10 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 /* Give the battle log the larger share of the right column, directly
    beneath the opponent roster, and let its history use all available height. */
 @media (min-width:901px) {
+  /* Restore the previous balanced battlefield and move-selector sizing. */
   .page:has(>.showdown-field),
   .online-battle.showdown-online-battle {
-    grid-template-rows:minmax(0,0.7fr) minmax(0,1.3fr)!important;
+    grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;
   }
   .page:has(>.showdown-field)>.battle-log,
   .online-battle.showdown-online-battle>.battle-log {

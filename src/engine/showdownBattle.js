@@ -1752,6 +1752,33 @@ function pvpSelectedMove(member, action) {
   return selected ?? null;
 }
 
+function applyPvPEndOfTurn(next, rng) {
+  applyEndTurnEffects(next, rng);
+  for (const side of ["left", "right"]) {
+    const active = next[side].team[next[side].activeIndex];
+    if (active?.forceSwitch && alive(next[side].team)) {
+      active.forceSwitch = false;
+      forceSwitchSide(next, side, "Spike Berry");
+    }
+    if (active?.passive === "Weasel Out" && active.hp > 0 && active.hp <= active.maxHp * 0.5 && alive(next[side].team)) {
+      const replacement = nextAlive(next[side].team, next[side].activeIndex);
+      if (replacement >= 0) {
+        next[side].activeIndex = replacement;
+        next.log.push(active.name + "'s Weasel Out sent out " + next[side].team[replacement].name + "!");
+        applyEntryHazards(next, side, next[side].team[replacement]);
+        activateEntryPassive(next, next[side].team[replacement]);
+      }
+    }
+  }
+  if (next.field?.turns > 0) {
+    next.field.turns -= 1;
+    if (next.field.turns === 0) {
+      next.log.push("The " + next.field.terrain + " battlefield condition ended.");
+      next.field.terrain = null;
+    }
+  }
+}
+
 export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 50, roll = null, rng = Math.random) {
   if (battle.finished) return battle;
   const next = structuredClone(battle);
@@ -1804,7 +1831,7 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
         }
       }
       if (moveExecuted) recordTurnActionSnapshot(next, side, actionLogStart, chosen.name);
-      applyEndTurnEffects(next, rng);
+      applyPvPEndOfTurn(next, rng);
     }
     for (const side of ["left", "right"]) {
       const active = next[side].team[next[side].activeIndex];
@@ -1889,27 +1916,7 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
     }
   }
 
-  applyEndTurnEffects(next, rng);
-  for (const side of ["left", "right"]) {
-    const active = next[side].team[next[side].activeIndex];
-    if (active?.forceSwitch && alive(next[side].team)) {
-      active.forceSwitch = false;
-      forceSwitchSide(next, side, "Spike Berry");
-    }
-    if (active?.passive === "Weasel Out" && active.hp > 0 && active.hp <= active.maxHp * 0.5 && alive(next[side].team)) {
-      const replacement = nextAlive(next[side].team, next[side].activeIndex);
-      if (replacement >= 0) {
-        next[side].activeIndex = replacement;
-        next.log.push(active.name + "'s Weasel Out sent out " + next[side].team[replacement].name + "!");
-        applyEntryHazards(next, side, next[side].team[replacement]);
-        activateEntryPassive(next, next[side].team[replacement]);
-      }
-    }
-  }
-  if (next.field?.turns > 0) {
-    next.field.turns -= 1;
-    if (next.field.turns === 0) { next.log.push("The " + next.field.terrain + " battlefield condition ended."); next.field.terrain = null; }
-  }
+  applyPvPEndOfTurn(next, rng);
   // In PvP, never choose a replacement automatically. Pause the match
   // and let the player whose active Eleon fainted select their own next team member.
   for (const side of ["left", "right"]) {

@@ -13062,6 +13062,18 @@
           "dataStatus": "community-recorded-egg-move",
           "level": null,
           "eggMove": true
+        },
+        {
+          "name": "Primal Breath",
+          "type": "Mystic",
+          "category": "special",
+          "power": 90,
+          "accuracy": 100,
+          "uses": 10,
+          "effect": "Deals damage and has no other effect.",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded",
+          "level": null
         }
       ],
       "source": "https://eleon.wiki/database/eleons/porcelagon",

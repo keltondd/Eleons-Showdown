@@ -1788,8 +1788,15 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
       const target = next[opposingSide].team[next[opposingSide].activeIndex];
       const chosen = pvpSelectedMove(actor, deferredPivotAction.action);
       const actionLogStart = next.log.length;
-      if (actor?.hp > 0 && target?.hp > 0 && chosen) useMove(next, side, chosen, level, roll, rng);
-      if (chosen) recordTurnActionSnapshot(next, side, actionLogStart, chosen.name);
+      let moveExecuted = false;
+      if (actor?.hp > 0 && target?.hp > 0 && chosen) {
+        if (actor.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(actor.name + " is taunted and must use an attacking move!");
+        else {
+          useMove(next, side, chosen, level, roll, rng);
+          moveExecuted = true;
+        }
+      }
+      if (moveExecuted) recordTurnActionSnapshot(next, side, actionLogStart, chosen.name);
       applyEndTurnEffects(next, rng);
     }
     for (const side of ["left", "right"]) {

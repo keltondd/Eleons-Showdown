@@ -4371,3 +4371,17 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .team-nature-control{margin-top:10px}
 .team-nature-control .nature-description span{display:block;margin-top:3px;color:#79cdb0}
 @media(max-width:520px){.team-stat-editor{padding:9px}.team-stat-row{grid-template-columns:minmax(40px,1fr) 38px 54px 45px;gap:5px;padding:4px}.team-stat-editor-foot{flex-direction:column;gap:2px}.team-stat-editor-head>span{font-size:7px}}
+
+
+/* Universal damage feedback: flash the damaged active Eleon red, including status damage. */
+.showdown-sprite.battle-damage-flash {
+  animation: eleon-damage-red-flash .68s ease-out both!important;
+}
+@keyframes eleon-damage-red-flash {
+  0%,100% { filter: drop-shadow(0 12px 12px #0009) }
+  14%,48% { filter: brightness(1.45) saturate(2.2) sepia(.85) hue-rotate(315deg) drop-shadow(0 0 17px rgba(255,35,35,.98)) }
+  30%,66% { filter: brightness(1.12) saturate(1.8) sepia(.7) hue-rotate(320deg) drop-shadow(0 0 10px rgba(255,35,35,.8)) }
+}
+@media(prefers-reduced-motion:reduce) {
+  .showdown-sprite.battle-damage-flash { animation:none!important; filter:brightness(1.35) saturate(2) sepia(.8) hue-rotate(315deg) drop-shadow(0 0 14px rgba(255,35,35,.95))!important; }
+}

@@ -671,20 +671,27 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   const replayRef=useRef({roomId:null,initialState:null,turns:[],lastLogLength:0,lastTurn:null});
   const animationLock=useRef(false);
   const animationTimer=useRef(null);
+  const animationResolve=useRef(null);
   const [arenaBattleOverride,setArenaBattleOverride]=useState(null);
   function playAnimation(name) {
     if (animationTimer.current) window.clearTimeout(animationTimer.current);
+    animationResolve.current?.();
     setBattleAnimation(name);
     return new Promise(resolve => {
+      animationResolve.current = resolve;
       animationTimer.current = window.setTimeout(() => {
         setBattleAnimation("");
         animationTimer.current = null;
+        animationResolve.current = null;
         resolve();
       }, getBattleAnimationDuration(name));
     });
   }
   useEffect(() => () => {
     if (animationTimer.current) window.clearTimeout(animationTimer.current);
+    animationTimer.current = null;
+    animationResolve.current?.();
+    animationResolve.current = null;
   }, []);
   const [replayViewer,setReplayViewer]=useState(null), [shareCopied,setShareCopied]=useState(false);
   const me=players.find(p=>p.user_id===userId), mySide=me?.seat===1?"left":"right", enemySide=mySide==="left"?"right":"left";
@@ -935,7 +942,16 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
       }
     };
     animate();
-    return () => { cancelled = true; animationLock.current=false; setBattleAnimating(false); setArenaBattleOverride(null); };
+    return () => {
+      cancelled = true;
+      if (animationTimer.current) window.clearTimeout(animationTimer.current);
+      animationTimer.current = null;
+      animationResolve.current?.();
+      animationResolve.current = null;
+      animationLock.current=false;
+      setBattleAnimating(false);
+      setArenaBattleOverride(null);
+    };
   }, [room.id, battle?.turn, battle?.log?.length]);
 
   useEffect(() => {

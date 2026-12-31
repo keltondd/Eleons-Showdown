@@ -166,6 +166,24 @@ function forceSwitchSide(state, side, source) {
   return true;
 }
 
+function requestPivotSwitch(state, side, source) {
+  const active = state[side].team[state[side].activeIndex];
+  const replacement = nextAlive(state[side].team, state[side].activeIndex);
+  if (replacement < 0 || !active || active.hp <= 0) return false;
+  if (state.deadlockTurns > 0 || active.cannotSwitch || active.bindTurns > 0 || active.soulBoundBy) {
+    state.log.push(active.name + " could not pivot out because switching is blocked!");
+    return false;
+  }
+  active.chargingMove = null;
+  active.chargeTurnsRemaining = 0;
+  active.maintenanceActive = false;
+  if (side === "left") state.needsSwitch = true;
+  else state.needsSwitchRight = true;
+  state.pivotPending = { side, source };
+  state.log.push(active.name + " used " + source + " and is ready to pivot out!");
+  return true;
+}
+
 function alive(team) {
   return team.some(member => member.hp > 0);
 }
@@ -1444,7 +1462,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(actor.name + " lost " + recoil + " HP to " + target.name + "'s Ricochet!");
   }
   if (!suppressSecondaryEffects && target.hp > 0 && move.name === "Hurl") forceSwitchSide(state, targetSide, "Hurl");
-  if (!suppressSecondaryEffects && target.hp > 0 && ["Round Trip","Vanishing Strike","Circuit"].includes(move.name)) forceSwitchSide(state, actorSide, move.name);
+  if (!suppressSecondaryEffects && actor.hp > 0 && ["Round Trip","Vanishing Strike","Circuit"].includes(move.name)) requestPivotSwitch(state, actorSide, move.name);
   if (target.hp > 0 && targetPassive === "Abrasive" && actor.passive !== "Arcane Veil" && move.category === "physical") {
     const chip = Math.max(1, Math.floor(actor.maxHp / 8));
     actor.hp = Math.max(0, actor.hp - chip);
@@ -1489,7 +1507,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
       state.needsSwitch = alive(state.left.team);
     }
   }
-  if (["Round Trip", "Vanishing Strike"].includes(move.name) && actor.hp > 0) forceSwitchSide(state, actorSide, move.name);
 }
 function chooseCpuMove(member, target, difficulty = "standard", rng = Math.random) {
   const available = (member?.moves ?? []).filter(move =>
@@ -1706,6 +1723,7 @@ function pvpSwitch(state, side, index) {
   if (active?.hp > 0 && active?.passive === "Shed Away") active.status = null;
   if (side === "left") state.needsSwitch = false;
   else state.needsSwitchRight = false;
+  if (state.pivotPending?.side === side) delete state.pivotPending;
   state.log.push("Come back, " + active.name + "! Go, " + replacement.name + "!");
   const snapshot = structuredClone(state);
   delete snapshot.actionSnapshots;
@@ -1760,6 +1778,19 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
       if (forcedAtStart[side] && !pvpSwitch(next, side, actions[side].index)) {
         throw new Error("That replacement is not legal. Choose a living Eleon on your bench.");
       }
+    }
+    const deferredPivotAction = next.pendingPivotAction;
+    delete next.pendingPivotAction;
+    if (deferredPivotAction?.side) {
+      const side = deferredPivotAction.side;
+      const opposingSide = side === "left" ? "right" : "left";
+      const actor = next[side].team[next[side].activeIndex];
+      const target = next[opposingSide].team[next[opposingSide].activeIndex];
+      const chosen = pvpSelectedMove(actor, deferredPivotAction.action);
+      const actionLogStart = next.log.length;
+      if (actor?.hp > 0 && target?.hp > 0 && chosen) useMove(next, side, chosen, level, roll, rng);
+      if (chosen) recordTurnActionSnapshot(next, side, actionLogStart, chosen.name);
+      applyEndTurnEffects(next, rng);
     }
     for (const side of ["left", "right"]) {
       const active = next[side].team[next[side].activeIndex];
@@ -1818,6 +1849,11 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
         else useMove(next, side, chosen, level, roll, rng);
       }
       recordTurnActionSnapshot(next, side, actionLogStart, chosen?.name);
+      // A pivoting move pauses for the user's replacement. Preserve the
+      // opponent's submitted move so it can hit the new entrant.
+      if (next.pivotPending?.side === side && selected[opposingSide] && next[opposingSide].team[next[opposingSide].activeIndex]?.hp > 0) {
+        next.pendingPivotAction = { side: opposingSide, action: structuredClone(actions[opposingSide]) };
+      }
       // A knocked-out active Eleon cannot use its already-selected move after being replaced.
       if (next[opposingSide].activeIndex !== opposingIndexBefore) break;
     }

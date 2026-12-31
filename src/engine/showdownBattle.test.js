@@ -1570,7 +1570,8 @@ test("Surprise Attack acts before a much faster normal attack", () => {
 });
 
 test("higher priority brackets outrun ordinary priority attacks", () => {
-  const slowPlayer = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 1 } };
+  // Use a type that is not immune to Fairy so this test isolates turn order.
+  const slowPlayer = { ...vinuki, types: ["Water"], baseStats: { ...vinuki.baseStats, speed: 1 } };
   const fastCpu = { ...cascub, baseStats: { ...cascub.baseStats, speed: 999 } };
   const battle = createShowdownBattle([{ eleon: slowPlayer, moves: ["Cnidoblast"] }], [{ eleon: fastCpu, moves: ["Pixie Prance"] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Cnidoblast" }, 50, 1, () => 0);

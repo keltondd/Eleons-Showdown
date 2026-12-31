@@ -1616,6 +1616,32 @@ test("PvP allows either player to make a voluntary switch, including simultaneou
   assert.ok(rightOnlySwitch.actionSnapshots.some(snapshot => snapshot.kind === "switch" && snapshot.side === "right"));
 });
 
+test("PvP forced replacement is a separate phase and does not let the opponent attack the new Eleon", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, attack: 999, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const reserve = { ...scoraptor, baseStats: { ...scoraptor.baseStats, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle(
+    [{ eleon: attacker, moves: ["Aerial Impact"] }, { eleon: reserve, moves: ["Bulk"] }],
+    [{ eleon: defender, moves: ["Bulk"] }, { eleon: vinuki, moves: ["Bulk"] }],
+    { isPvP: true }
+  );
+  battle.needsSwitch = true;
+  battle.left.team[0].hp = 0;
+  const opponentPp = battle.right.team[0].moves.find(move => move.name === "Bulk").pp;
+  const replacement = resolveShowdownPvPTurn(
+    battle,
+    { type: "switch", index: 1 },
+    { type: "wait" },
+    50, 1, () => 0.5
+  );
+  assert.equal(replacement.left.activeIndex, 1);
+  assert.equal(replacement.right.team[0].hp, battle.right.team[0].hp);
+  assert.equal(replacement.right.team[0].moves.find(move => move.name === "Bulk").pp, opponentPp);
+  assert.equal(replacement.turn, battle.turn + 1);
+  assert.deepEqual(replacement.actionSnapshots.map(snapshot => snapshot.kind), ["switch"]);
+  assert.equal(replacement.log.some(line => line.includes(" used Bulk!")), false);
+});
+
 test("PvP keeps the knocked-out active Eleon on the field until its owner chooses a replacement", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, attack: 999, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };

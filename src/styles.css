@@ -4348,3 +4348,26 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 /* Turn markers and unmistakable hit feedback across every battle format. */
 .battle-log-scroll p.battle-log-turn{margin:10px 0 5px;padding:6px 9px;border:1px solid #65528f;border-radius:6px;background:linear-gradient(90deg,#302344,#1a2030);color:#e7d9ff;font-size:10px;font-weight:900;letter-spacing:.13em;text-align:center;text-transform:uppercase;}
 .battle-move-callout{min-width:min(240px,80vw);border:2px solid #b69aff;background:linear-gradient(110deg,#38264ff7,#171d2bf7);box-shadow:0 0 0 2px #a78aff20,0 10px 30px #000b,0 0 22px #a78aff35;color:#fff;font-size:13px;font-weight:900;}
+
+
+/* Unified Team Builder stat editor: base stats, editable IVs and live Level 50 result */
+.team-stat-editor{width:100%;margin:13px 0 2px;padding:12px;border:1px solid #30374a;border-radius:9px;background:linear-gradient(145deg,#101622,#0d121c)}
+.team-stat-editor-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.team-stat-editor-head b{font-size:10px;letter-spacing:1.2px;color:#c5b1ff}
+.team-stat-editor-head>span{font-size:8px;letter-spacing:.8px;color:#7f8aa0}
+.team-stat-table{display:grid;gap:4px}
+.team-stat-row{display:grid;grid-template-columns:minmax(48px,1.1fr) minmax(42px,.8fr) minmax(58px,.9fr) minmax(48px,.8fr);align-items:center;gap:8px;min-height:34px;padding:4px 7px;border-radius:6px;background:#171e2b}
+.team-stat-row> b{font-size:10px;letter-spacing:.6px;color:#aeb8ca}
+.team-stat-row>span,.team-stat-row>strong{text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+.team-stat-labels{min-height:22px;background:transparent;padding-top:0;padding-bottom:2px}
+.team-stat-labels>span{font-size:8px;font-weight:700;letter-spacing:.8px;color:#79859b}
+.team-stat-labels small{font-size:7px;color:#626f85}
+.team-stat-base{color:#9ba6ba}
+.team-stat-iv{display:flex;justify-content:center;margin:0}
+.team-stat-iv input{width:48px;height:25px;padding:2px 4px;text-align:center;border:1px solid #494064;border-radius:5px;background:#0b1019;color:#d8caff;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;outline:none}
+.team-stat-iv input:focus{border-color:#a88aff;box-shadow:0 0 0 2px #9c75ff22}
+.team-stat-level50{color:#75d9ba;font-variant-numeric:tabular-nums}
+.team-stat-editor-foot{display:flex;justify-content:space-between;gap:8px;margin-top:9px;color:#68758c;font-size:8px;line-height:1.4}
+.team-nature-control{margin-top:10px}
+.team-nature-control .nature-description span{display:block;margin-top:3px;color:#79cdb0}
+@media(max-width:520px){.team-stat-editor{padding:9px}.team-stat-row{grid-template-columns:minmax(40px,1fr) 38px 54px 45px;gap:5px;padding:4px}.team-stat-editor-foot{flex-direction:column;gap:2px}.team-stat-editor-head>span{font-size:7px}}

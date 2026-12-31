@@ -21,6 +21,7 @@ function makeMember(entry) {
   return {
     eleon,
     name: eleon.name,
+    level: 50,
     missingMoves,
     passive: eleon.passive ?? "",
     hiddenPassive: eleon.hiddenPassive ?? "",

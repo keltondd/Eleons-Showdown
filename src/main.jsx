@@ -32,7 +32,7 @@ const NAV = [
 
 const EMPTY_TEAM = Array.from({ length: 6 }, (_, i) => ({ slot: i + 1, eleon: null }));
 const DEFAULT_MOVE = { name: "Custom move", power: 50, category: "physical", type: "Basic", accuracy: 100 };
-const PASSIVE_LOOKUP = new Map(passiveData.passives.map(passive => [passive.name, passive]));
+const PASSIVE_LOOKUP = new Map(passiveData.passives.map(passive => [passive.name.toLowerCase(), passive]));
 const ITEM_LOOKUP = new Map(heldItemData.items.map(item => [item.name, item]));
 const BATTLEFIELDS = [
   { id: "verdant", name: "Verdant Wilds", detail: "Ancient forest · drifting spores" },

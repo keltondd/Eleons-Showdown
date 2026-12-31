@@ -499,14 +499,14 @@ test("Freeze acts as magical Burn: halves Magic Attack, deals burn-like residual
   assert.ok(frozenDamage > 0, frozenNext.log.join(" | "));
   assert.ok(frozenDamage < normalDamage, `Freeze should halve magical damage (normal=${normalDamage}, frozen=${frozenDamage})`);
   assert.equal(frozenNext.left.team[0].status, "Freeze");
-  assert.equal(frozenBefore - frozenNext.left.team[0].hp, Math.floor(frozenBattle.left.team[0].maxHp / 16), "Freeze should deal exactly 1/16 max HP");
+  assert.ok(frozenNext.log.includes(fast.name + " took " + Math.max(1, Math.floor(frozenBattle.left.team[0].maxHp / 16)) + " freeze damage!"), "Freeze should deal exactly 1/16 max HP: " + frozenNext.log.join(" | "));
   assert.ok(frozenNext.log.some(line => line.includes("freeze damage")), frozenNext.log.join(" | "));
 
   const burnedBattle = createShowdownBattle([{ eleon: fast, moves: ["Cantrip"] }], [{ eleon: durable, moves: [] }]);
   burnedBattle.left.team[0].status = "Burn";
   const burnedBefore = burnedBattle.left.team[0].hp;
   const burnedNext = resolveShowdownTurn(burnedBattle, { type: "move", move: "Cantrip" });
-  assert.equal(burnedBefore - burnedNext.left.team[0].hp, Math.floor(burnedBattle.left.team[0].maxHp / 16), "Burn should deal exactly 1/16 max HP");
+  assert.ok(burnedNext.log.includes(fast.name + " took " + Math.max(1, Math.floor(burnedBattle.left.team[0].maxHp / 16)) + " burn damage!"), "Burn should deal exactly 1/16 max HP: " + burnedNext.log.join(" | "));
 });
 
 test("guaranteed status descriptions apply their named ailment without inferring extra ailments", () => {

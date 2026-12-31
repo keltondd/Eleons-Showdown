@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import starterData from "../data/eleons.json" with { type: "json" };
+import passiveData from "../data/passives.json" with { type: "json" };
 import { canonicalizeTeam } from "./canonicalTeam.js";
 import { createShowdownBattle } from "./showdownBattle.js";
 
@@ -47,8 +48,7 @@ test("canonical teams create a server-ready PvP battle with trusted stats and mo
 });
 
 
-test("canonical teams allow every catalogued passive on any Eleon and retain its native passive", async () => {
-  const { default: passiveData } = await import("../data/passives.json", { with: { type: "json" } });
+test("canonical teams allow every catalogued passive on any Eleon and retain its native passive", () => {
   const alternate = passiveData.passives.find(passive => passive.name !== vinuki.passive && passive.name !== vinuki.hiddenPassive);
   assert.ok(alternate, "test requires a passive not native to Vinuki");
   const [member] = canonicalizeTeam([{ eleon: vinuki, ability: alternate.name, moves: [] }]);

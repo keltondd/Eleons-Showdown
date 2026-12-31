@@ -35,3 +35,20 @@ test("online battle animation durations cover attacks, switches, casts, status, 
   assert.equal(getBattleAnimationDuration("opponent-status"), 600);
   assert.equal(getBattleAnimationDuration("both-faint"), 720);
 });
+
+
+test("move presentation snapshots preserve engine action order and repeated acting sides", async () => {
+  const { getMoveActionSnapshots } = await import("./battlePresentation.js");
+  const snapshots = [
+    { kind: "switch", side: "left" },
+    { kind: "move", side: "right", actorName: "Fast Eleon", moveName: "Quick Strike" },
+    { kind: "move", side: "left", actorName: "Player Eleon", moveName: "Heavy Hit" },
+    { kind: "move", side: "left", actorName: "Player Eleon", moveName: "Counter" },
+    { kind: "move", side: "right", actorName: "Fast Eleon", moveName: null }
+  ];
+  assert.deepEqual(getMoveActionSnapshots(snapshots).map(item => [item.side, item.actorName, item.moveName]), [
+    ["right", "Fast Eleon", "Quick Strike"],
+    ["left", "Player Eleon", "Heavy Hit"],
+    ["left", "Player Eleon", "Counter"]
+  ]);
+});

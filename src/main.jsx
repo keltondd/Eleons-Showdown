@@ -755,8 +755,7 @@ function App() {
         const faintedSides = getKnockedOutActiveSides(current, resolved);
         const actionSnapshots = resolved.actionSnapshots || [];
         const attackLines = actionSnapshots.filter(snapshot => snapshot.moveName).map(snapshot => {
-          const actor = snapshot.side === "left" ? current.left.team[current.left.activeIndex] : current.right.team[current.right.activeIndex];
-          return `${actor?.name || "Eleon"} used ${snapshot.moveName}!`;
+          return `${snapshot.actorName || "Eleon"} used ${snapshot.moveName}!`;
         });
         if (faintedSides.length) {
           // Keep each knocked-out active Eleon on screen until its faint animation finishes.

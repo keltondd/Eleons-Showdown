@@ -20,11 +20,11 @@ export function getBattleSpriteClass(animation, side) {
   return "";
 }
 export function getBattleAnimationDuration(animation) {
-  if (String(animation).includes("faint")) return 950;
-  if (String(animation).includes("status")) return 900;
-  if (String(animation).includes("cast")) return 560;
-  if (String(animation).includes("switch-out")) return 380;
-  if (String(animation).includes("switch-in")) return 560;
-  if (String(animation).includes("attack")) return 520;
+  if (String(animation).includes("faint")) return 720;
+  if (String(animation).includes("status")) return 600;
+  if (String(animation).includes("cast")) return 420;
+  if (String(animation).includes("switch-out")) return 280;
+  if (String(animation).includes("switch-in")) return 420;
+  if (String(animation).includes("attack")) return 420;
   return 500;
 }

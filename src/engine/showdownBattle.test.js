@@ -1864,3 +1864,15 @@ test("server-resolved PvP turns are deterministic for the same state, actions, a
   );
   assert.deepEqual(first, second);
 });
+
+test("Level 50 battles calculate stats from customizable IVs with a default of 31", () => {
+  const defaultBattle = createShowdownBattle([{ eleon: vinuki, moves: [] }], [{ eleon: cascub, moves: [] }]);
+  const expectedHp = Math.floor((2 * Number(vinuki.baseStats.hp) + 31) * 0.5) + 60;
+  const expectedAttack = Math.floor((Math.floor((2 * Number(vinuki.baseStats.attack) + 31) * 0.5) + 5));
+  assert.deepEqual(defaultBattle.left.team[0].ivs, { hp: 31, attack: 31, defense: 31, magicAttack: 31, magicDefense: 31, speed: 31 });
+  assert.equal(defaultBattle.left.team[0].maxHp, expectedHp);
+  assert.equal(defaultBattle.left.team[0].stats.attack, expectedAttack);
+  const custom = createShowdownBattle([{ eleon: vinuki, ivs: { hp: 0, attack: 0, defense: 31, magicAttack: 31, magicDefense: 31, speed: 31 }, moves: [] }], [{ eleon: cascub, moves: [] }]);
+  assert.ok(custom.left.team[0].maxHp < defaultBattle.left.team[0].maxHp);
+  assert.ok(custom.left.team[0].stats.attack < defaultBattle.left.team[0].stats.attack);
+});

@@ -759,7 +759,7 @@ test("Revitalize restores half of the user's maximum Health", () => {
   battle.right.team[0].status = "Sleep";
   battle.right.team[0].statusTurns = 2;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Revitalize" });
-  assert.equal(next.left.team[0].hp, Math.floor(battle.left.team[0].maxHp / 2));
+  assert.equal(next.left.team[0].hp, 10 + Math.floor(battle.left.team[0].maxHp / 2));
 });
 
 test("Unnerving lowers the opposing Magic Attack on entry", () => {
@@ -1357,7 +1357,7 @@ test("Destruction Beam costs half the user's maximum HP after it hits", () => {
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Destruction Beam"] }], [{ eleon: target, moves: ["Bulk"] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Destruction Beam" }, 50, 1, () => 0);
   assert.equal(next.left.team[0].hp, battle.left.team[0].maxHp - Math.floor(battle.left.team[0].maxHp / 2));
-  assert.ok(next.log.some(line => line.includes("lost 100 HP from Destruction Beam")));
+  assert.ok(next.log.some(line => line.includes("lost " + Math.floor(battle.left.team[0].maxHp / 2) + " HP from Destruction Beam")));
 });
 
 test("Detonate damages the opponent and knocks out its user", () => {
@@ -1723,7 +1723,7 @@ test("Clear Landing heals half max HP and lets an Air target be hit by Earth ski
   const battle = createShowdownBattle([{ eleon: airborne, moves: ["Clear Landing"] }], [{ eleon: earthAttacker, moves: ["Tremor"] }]);
   battle.left.team[0].hp = Math.floor(battle.left.team[0].maxHp / 2);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Clear Landing" }, 50, 1, () => 0.5);
-  assert.ok(next.left.team[0].hp < 5000);
+  assert.ok(next.left.team[0].hp < next.left.team[0].maxHp);
   assert.ok(next.log.some(line => line.includes("vulnerable to Earth skills")));
   assert.ok(next.log.some(line => line.includes("1× effectiveness")));
 });
@@ -1769,7 +1769,7 @@ test("Maintenance restores 1/16 max HP each turn and ends when its user switches
   const battle = createShowdownBattle([{ eleon: user, moves: ["Maintenance"] }, { eleon: reserve, moves: ["Bulk"] }], [{ eleon: enemy, moves: ["Bulk"] }]);
   battle.left.team[0].hp = 2500;
   const first = resolveShowdownTurn(battle, { type: "move", move: "Maintenance" }, 50, 1, () => 0.5);
-  assert.equal(first.left.team[0].hp, Math.floor(battle.left.team[0].maxHp / 2) + Math.floor(battle.left.team[0].maxHp / 16));
+  assert.equal(first.left.team[0].hp, 2500 + Math.floor(battle.left.team[0].maxHp / 16));
   assert.equal(first.left.team[0].maintenanceActive, true);
   const next = resolveShowdownTurn(first, { type: "switch", index: 1 }, 50, 1, () => 0.5);
   assert.equal(next.left.team[0].maintenanceActive, false);

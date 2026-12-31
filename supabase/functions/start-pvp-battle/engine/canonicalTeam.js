@@ -1,9 +1,11 @@
 import starterData from "../data/eleons.json" with { type: "json" };
 import heldItemCatalog from "../data/items.json" with { type: "json" };
+import passiveCatalog from "../data/passives.json" with { type: "json" };
 import { normalizeNatureName } from "../data/natures.js";
 
 const canonicalEleons = new Map(starterData.eleons.map(eleon => [eleon.id, eleon]));
 const validItems = new Set(heldItemCatalog.items.map(item => item.name));
+const validPassives = new Map(passiveCatalog.passives.map(passive => [passive.name.toLowerCase(), passive.name]));
 
 export function canonicalizeTeam(team, { min = 1, max = 6 } = {}) {
   if (!Array.isArray(team) || team.length < min || team.length > max) {
@@ -23,10 +25,14 @@ export function canonicalizeTeam(team, { min = 1, max = 6 } = {}) {
     if (moveNames.some(name => !legalMoves.has(name.toLowerCase()))) {
       throw new Error(canonical.name + " has a move outside its recorded learnset.");
     }
-    const requestedAbility = String(slot?.ability ?? supplied?.passive ?? canonical.passive ?? "");
-    const legalAbilities = [canonical.passive, canonical.hiddenPassive].filter(Boolean);
-    if (requestedAbility && !legalAbilities.includes(requestedAbility)) {
-      throw new Error(requestedAbility + " is not a recorded ability for " + canonical.name + ".");
+    const requestedAbility = String(slot?.ability ?? supplied?.passive ?? canonical.passive ?? "").trim();
+    const requestedAbilityKey = requestedAbility.toLowerCase();
+    const speciesAbilities = [canonical.passive, canonical.hiddenPassive].filter(Boolean);
+    const canonicalAbility = validPassives.get(requestedAbilityKey)
+      || speciesAbilities.find(name => name.toLowerCase() === requestedAbilityKey)
+      || "";
+    if (requestedAbility && !canonicalAbility) {
+      throw new Error(requestedAbility + " is not a recorded passive.");
     }
     const heldItem = String(slot?.heldItem ?? supplied?.heldItem ?? "");
     if (heldItem && !validItems.has(heldItem)) throw new Error(heldItem + " is not a recorded held item.");
@@ -37,7 +43,7 @@ export function canonicalizeTeam(team, { min = 1, max = 6 } = {}) {
       if (!Number.isInteger(raw) || raw < 0 || raw > 31) throw new Error(canonical.name + " has an invalid " + key + " IV (must be 0–31).");
       return [key, raw];
     }));
-    const eleon = { ...canonical, passive: requestedAbility || canonical.passive || "", heldItem, nature, ivs };
+    const eleon = { ...canonical, passive: canonicalAbility || canonical.passive || "", heldItem, nature, ivs };
     return { eleon, moves: moveNames, heldItem, nature, ivs };
   });
 }

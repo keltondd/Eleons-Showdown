@@ -875,7 +875,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
             if (cancelled) return;
             setArenaBattleOverride(actionState);
             await playAnimation(actorSide === "player" ? "player-status" : "opponent-status");
-            setBattleMoveCallout({ side: actorSide, text: effectLine || moveName });
+            setBattleMoveCallout({ side: actorSide, text: moveName });
             await wait(900);
           } else {
             await playAnimation(actorSide === "player" ? "player-attack" : "opponent-attack");

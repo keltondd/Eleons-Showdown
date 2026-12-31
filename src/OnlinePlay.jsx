@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./lib/supabase.js";
 import { Users, Trophy, Swords, LogIn, LogOut, UserPlus, Copy, RefreshCw, ShieldCheck, Wifi, DoorOpen, CheckCircle2, Clock3, ArrowLeftRight, Calculator, Download, Play, Upload, Share2, Eye } from "lucide-react";
-import { getActiveMember } from "./engine/showdownBattle.js";
+import { getActiveMember, getKnockedOutActiveSides } from "./engine/showdownBattle.js";
 import { getAtlasSpriteUrl } from "./data/atlasSprites.js";
 import ReplayViewer from "./ReplayViewer.jsx";
 import BattleArena from "./BattleArena.jsx";
@@ -836,18 +836,26 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
         if (actorSide === "player" && nextSnapshot && nextSnapshot.side !== mySide) await wait(1100);
       }
 
-      const faintLines = newLines.filter(line => line.includes("was knocked out") || line.includes("fainted"));
-      for (const line of faintLines) {
+      // Detect knockouts from actual side-specific HP transitions, not log-name
+      // matching. Names can overlap between teams, and a log line alone cannot
+      // tell which on-field sprite should faint.
+      let priorActionState = oldState;
+      const faintEvents = [];
+      for (const snapshot of actionSnapshots) {
+        const actionState = snapshot.state || battle;
+        const knockedOutSides = getKnockedOutActiveSides(priorActionState, actionState);
+        if (knockedOutSides.length) faintEvents.push({ state: actionState, sides: knockedOutSides });
+        priorActionState = actionState;
+      }
+      const finalKnockouts = getKnockedOutActiveSides(priorActionState, battle);
+      if (finalKnockouts.length) faintEvents.push({ state: battle, sides: finalKnockouts });
+      for (const event of faintEvents) {
         if (cancelled) return;
-        const faintName = line.split(" was knocked out")[0].split(" fainted")[0];
-        const faintSide = oldState[mySide]?.team?.some(member => member.name === faintName) ? "player" : "opponent";
-        const faintSideKey = faintSide === "player" ? mySide : enemySide;
-        const faintedView = structuredClone(battle);
-        if (oldState[faintSideKey]) faintedView[faintSideKey].activeIndex = oldState[faintSideKey].activeIndex;
-        setArenaBattleOverride(faintedView);
+        setArenaBattleOverride(event.state);
         setBattleMoveCallout(null);
-        setBattleActionLabel(line);
-        setBattleAnimation(faintSide === "player" ? "player-faint" : "enemy-faint");
+        const bothFainted = event.sides.length === 2;
+        setBattleActionLabel(bothFainted ? "Both active Eleons were knocked out!" : (event.sides[0] === mySide ? "Your active Eleon was knocked out!" : "The opposing Eleon was knocked out!"));
+        setBattleAnimation(bothFainted ? "both-faint" : event.sides[0] === mySide ? "player-faint" : "enemy-faint");
         await wait(900);
         if (cancelled) return;
       }

@@ -1601,6 +1601,12 @@ test("PvP keeps the knocked-out active Eleon on the field until its owner choose
   assert.equal(knockedOut.needsSwitchRight, true);
   assert.ok(knockedOut.actionSnapshots.some(snapshot => snapshot.kind === "move" && snapshot.state.right.activeIndex === 0 && snapshot.state.right.team[0].hp === 0));
 
+  // Forced replacements must remain legal even when the defeated active
+  // still carries switch-blocking statuses or the field is in Deadlock.
+  knockedOut.deadlockTurns = 3;
+  knockedOut.right.team[0].cannotSwitch = true;
+  knockedOut.right.team[0].bindTurns = 2;
+  knockedOut.right.team[0].soulBoundBy = "left";
   const chosen = resolveShowdownPvPTurn(
     knockedOut, { type: "move", move: "Bulk" }, { type: "switch", index: 1 }, 50, 1, () => 0.5
   );

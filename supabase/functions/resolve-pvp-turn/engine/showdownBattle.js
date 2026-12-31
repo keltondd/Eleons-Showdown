@@ -1745,7 +1745,9 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
 
   // Switching happens before attacks, so a move targets the newly entered Eleon.
   for (const side of ["left", "right"]) {
-    if (actions[side].type === "switch") pvpSwitch(next, side, actions[side].index);
+    if (actions[side].type === "switch" && !pvpSwitch(next, side, actions[side].index)) {
+      throw new Error("That switch is not legal. Choose a living Eleon on your bench.");
+    }
   }
 
   const selected = {};

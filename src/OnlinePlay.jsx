@@ -3,7 +3,7 @@ import { supabase } from "./lib/supabase.js";
 import { Users, Trophy, Swords, LogIn, LogOut, UserPlus, Copy, RefreshCw, ShieldCheck, Wifi, DoorOpen, CheckCircle2, Clock3, ArrowLeftRight, Calculator, Download, Play, Upload, Share2, Eye } from "lucide-react";
 import { getActiveMember, getKnockedOutActiveSides } from "./engine/showdownBattle.js";
 import { getBattleAnimationDuration } from "./engine/battlePresentation.js";
-import { getRankedQueueStateForMatchStatus } from "./engine/onlineMatchState.js";
+import { getRankedQueueStateForMatchStatus, getOnlineTurnSubmissionState } from "./engine/onlineMatchState.js";
 import { getAtlasSpriteUrl } from "./data/atlasSprites.js";
 import { getOnlineBattlefield } from "./data/battlefields.js";
 import ReplayViewer from "./ReplayViewer.jsx";
@@ -158,9 +158,10 @@ function OnlinePlay({ team, teamName, savedTeams = [], activeTeamId, onOpenDamag
       if (error || roomRefreshSequence.current[roomId] !== requestId) return;
       profiles = data || [];
     }
-    if (roomRefreshSequence.current[roomId] !== requestId) return;
+    if (roomRefreshSequence.current[roomId] !== requestId) return null;
     setRoom(current => !current || current.id === roomId ? roomData : current);
     setRoomPlayers(rows.map(row => ({ ...row, profile: profiles.find(item => item.id === row.user_id) })));
+    return roomData;
   }, []);
 
   useEffect(() => {
@@ -668,7 +669,7 @@ function OnlinePlay({ team, teamName, savedTeams = [], activeTeamId, onOpenDamag
 }
 
 function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalculator, mode = "friendly" }) {
-  const [actionBusy,setActionBusy]=useState(false), [battleError,setBattleError]=useState(""), [menuTab,setMenuTab]=useState("fight"), [selectedAction,setSelectedAction]=useState(null), [battleAnimating,setBattleAnimating]=useState(false);
+  const [actionBusy,setActionBusy]=useState(false), [battleError,setBattleError]=useState(""), [menuTab,setMenuTab]=useState("fight"), [selectedAction,setSelectedAction]=useState(null), [battleAnimating,setBattleAnimating]=useState(false), [localSubmission,setLocalSubmission]=useState(null);
   const isRanked = mode === "ranked";
   const resolvingTurn=useRef(null), resolveFailures=useRef({turn:null,count:0}), closingRoom=useRef(false), previousBattle=useRef(null), [closeSeconds,setCloseSeconds]=useState(20), [battleAnimation,setBattleAnimation]=useState(""), [battleActionLabel,setBattleActionLabel]=useState(""), [battleMoveCallout,setBattleMoveCallout]=useState(null), [fieldCueKey,setFieldCueKey]=useState(0), battle=room.battle_state, players=[...roomPlayers].sort((a,b)=>a.seat-b.seat);
   const replayRef=useRef({roomId:null,initialState:null,turns:[],lastLogLength:0,lastTurn:null});
@@ -701,8 +702,14 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   const opponentNeedsReplacement=Boolean((mySide==="left"?battle?.needsSwitchRight:battle?.needsSwitch)||battle?.pivotPending?.side===enemySide);
   const mustChooseReplacement=Boolean(mySide==="left"?battle?.needsSwitch:battle?.needsSwitchRight);
   const own=battle?.[mySide], enemy=battle?.[enemySide], active=own?getActiveMember(own):null, opposing=enemy?getActiveMember(enemy):null;
-  const submitted=Boolean(room.pending_actions?.[userId]), submittedCount=Object.keys(room.pending_actions||{}).length;
-  useEffect(()=>{setSelectedAction(null);},[room.id,battle?.turn]);
+  const currentTurn=Number(room.current_turn||battle?.turn||1);
+  const submissionState=getOnlineTurnSubmissionState(room.pending_actions,userId,currentTurn,localSubmission);
+  const submitted=submissionState.submitted, submittedCount=submissionState.submittedCount;
+  const displayedSelectedAction=submissionState.action||selectedAction;
+  useEffect(()=>{
+    setSelectedAction(null);
+    setLocalSubmission(current=>current?.turn===currentTurn?current:null);
+  },[room.id,currentTurn]);
   useEffect(()=>{
     if(!battle)return;
     const replay=replayRef.current;
@@ -799,16 +806,31 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   },[isRanked,room.id,room.status,room.current_turn,room.pending_actions,room.battle_state,submittedCount,players.length,players[0]?.user_id,players[1]?.user_id,refreshRoom]);
   async function submitAction(action){
     if(submitted||actionBusy||animationLock.current||room.status!=="active")return;
+    const turn=currentTurn;
     setSelectedAction(action);setActionBusy(true);setBattleError("");
     try{
       const {error}=await supabase.rpc(isRanked ? "es_submit_ranked_action" : "es_submit_room_action", isRanked
-        ? {p_match_id:room.id,p_turn:Number(room.current_turn||battle.turn||1),p_action:action}
-        : {p_room_id:room.id,p_turn:Number(room.current_turn||battle.turn||1),p_action:action});
+        ? {p_match_id:room.id,p_turn:turn,p_action:action}
+        : {p_room_id:room.id,p_turn:turn,p_action:action});
       if(error)throw error;
+      // Keep the local turn locked immediately. Realtime/polling will replace
+      // this optimistic acknowledgement with the authoritative pending action.
+      setLocalSubmission({turn,action});
       await refreshRoom(room.id);
     }catch(error){
-      setSelectedAction(null);
-      setBattleError(error?.message||"Your action could not be submitted. Please try again.");
+      // A timeout can happen after PostgreSQL committed the action. Read the
+      // authoritative room before allowing another submission for this turn.
+      const refreshedRoom=await refreshRoom(room.id);
+      const persistedAction=refreshedRoom?.pending_actions?.[userId];
+      if(persistedAction){
+        setLocalSubmission({turn,action:persistedAction});
+        setSelectedAction(persistedAction);
+        setBattleError("");
+      }else{
+        setLocalSubmission(current=>current?.turn===turn?null:current);
+        setSelectedAction(null);
+        setBattleError(error?.message||"Your action could not be submitted. Please try again.");
+      }
     }finally{
       setActionBusy(false);
     }
@@ -980,9 +1002,9 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
     <div className="opponent-team-strip"><small>OPPONENT TEAM</small>{enemyTeam.filter((m,i)=>i!==viewEnemy.activeIndex).map((m,i)=><div className={"team-chip "+(m.hp<=0?"fainted":"")} key={m.eleon.id||m.name+i}><span className="team-chip-art">{getAtlasSpriteUrl(m.eleon)?<img src={getAtlasSpriteUrl(m.eleon)} alt=""/>:"?"}</span><span className="team-chip-name">{m.eleon.name||m.name}</span><i><b style={{width:hp(m)+"%"}}/></i></div>)}<button type="button" className="btn secondary opponent-damage-calc" onClick={()=>onOpenDamageCalculator?.(viewBattle,mySide)} disabled={!onOpenDamageCalculator}><Calculator size={15}/> Damage Calculator</button></div>
     <div className="showdown-command panel"><div className="showdown-command-head"><div><span className="eyebrow">TURN {viewBattle.turn}</span><h3>{viewBattle.finished?"Battle over":mustChooseReplacement?"Choose a replacement!":opponentNeedsReplacement?"Opponent is choosing a replacement":viewActive.chargingMove?"Charging "+viewActive.chargingMove:"What will "+viewActive.name+" do?"}</h3></div><span className="command-hint">{viewBattle.finished?"Match complete":mustChooseReplacement?"Your active Eleon fainted":opponentNeedsReplacement?"Waiting for opponent's replacement":submitted?"Action submitted · waiting for opponent":submittedCount?"Opponent has submitted":"Choose one action this turn"}</span>{room.status==="active"&&!viewBattle.finished&&<button type="button" className="btn secondary small forfeit-button" onClick={forfeitBattle} disabled={actionBusy}>⚑ Forfeit</button>}</div>
       {!viewBattle.finished&&!mustChooseReplacement&&<><div className="turn-clock-track online-turn-status"><i className={submitted?"submitted":""} style={{width:submitted?"100%":submittedCount?"50%":"0%"}}/></div></>}
-      {!viewBattle.finished&&!mustChooseReplacement&&!opponentNeedsReplacement&&(viewActive.moves.some(move=>move.pp>0&&!(viewActive.tauntTurns>0&&(move.category==="status"||move.power==null)))?<div className="showdown-moves">{viewActive.moves.map((m,i)=><button key={m.name+i} data-type={(m.type||"Basic").toLowerCase().replace(/[^a-z0-9]+/g,"-")} className={"showdown-move"+(selectedAction?.type==="move"&&selectedAction.move===m.name?" selected":"")} title={m.effect||m.name} disabled={waiting||(m.pp<=0&&viewActive.chargingMove!==m.name)||(viewActive.chargingMove&&viewActive.chargingMove!==m.name)||(viewActive.tauntTurns>0&&(m.category==="status"||m.power==null))} onClick={()=>submitAction({type:"move",move:m.name})}><b>{m.name}</b><span>{m.type} · {m.category}</span><small>{m.category==="status"?"STATUS":"POWER "+(m.power??"—")} · ACC {m.accuracy??"—"} · PP {m.pp}/{m.maxPp}</small>{m.effect&&<em className="move-effect-preview">{m.effect}</em>}</button>)}</div>:viewActive.moves.length?<div className="showdown-moves"><button className="showdown-move struggle-move" data-type="basic" onClick={()=>submitAction({type:"struggle"})} disabled={waiting}><b>Struggle</b><span>Basic · physical</span><small>POWER 50 · ACC 100 · NO PP REQUIRED</small><em className="move-effect-preview">A last-resort attack. Deals recoil damage to its user.</em></button></div>:<div className="notice">{viewActive.name} has no recorded legal moves yet. Add this Eleon's verified learnset before using it in battle.</div>)}
+      {!viewBattle.finished&&!mustChooseReplacement&&!opponentNeedsReplacement&&(viewActive.moves.some(move=>move.pp>0&&!(viewActive.tauntTurns>0&&(move.category==="status"||move.power==null)))?<div className="showdown-moves">{viewActive.moves.map((m,i)=><button key={m.name+i} data-type={(m.type||"Basic").toLowerCase().replace(/[^a-z0-9]+/g,"-")} className={"showdown-move"+(displayedSelectedAction?.type==="move"&&displayedSelectedAction.move===m.name?" selected":"")} title={m.effect||m.name} disabled={waiting||(m.pp<=0&&viewActive.chargingMove!==m.name)||(viewActive.chargingMove&&viewActive.chargingMove!==m.name)||(viewActive.tauntTurns>0&&(m.category==="status"||m.power==null))} onClick={()=>submitAction({type:"move",move:m.name})}><b>{m.name}</b><span>{m.type} · {m.category}</span><small>{m.category==="status"?"STATUS":"POWER "+(m.power??"—")} · ACC {m.accuracy??"—"} · PP {m.pp}/{m.maxPp}</small>{m.effect&&<em className="move-effect-preview">{m.effect}</em>}</button>)}</div>:viewActive.moves.length?<div className="showdown-moves"><button className="showdown-move struggle-move" data-type="basic" onClick={()=>submitAction({type:"struggle"})} disabled={waiting}><b>Struggle</b><span>Basic · physical</span><small>POWER 50 · ACC 100 · NO PP REQUIRED</small><em className="move-effect-preview">A last-resort attack. Deals recoil damage to its user.</em></button></div>:<div className="notice">{viewActive.name} has no recorded legal moves yet. Add this Eleon's verified learnset before using it in battle.</div>)}
       
-    <div className="showdown-team-strip"><div><small>YOUR TEAM · TAP TO SWITCH</small>{replacementSide.team.map((m,i)=><button type="button" className={"team-chip team-chip-button "+(m.hp<=0?"fainted":i===replacementSide.activeIndex?"active":"")+(selectedAction?.type==="switch"&&selectedAction.index===i?" selected":"")} key={m.eleon.id||m.name+i} disabled={waiting||opponentNeedsReplacement||m.hp<=0||i===replacementSide.activeIndex||battle.finished} aria-label={"Switch to "+(m.eleon.name||m.name)} title={m.hp<=0?"Fainted":i===replacementSide.activeIndex?"Currently active":"Tap to switch to "+(m.eleon.name||m.name)} onClick={()=>submitAction({type:"switch",index:i})}><span className="team-chip-art">{getAtlasSpriteUrl(m.eleon)?<img src={getAtlasSpriteUrl(m.eleon)} alt=""/>:"?"}</span><span className="team-chip-name">{m.eleon.name||m.name}</span><i><b style={{width:hp(m)+"%"}}/></i></button>)}</div></div>
+    <div className="showdown-team-strip"><div><small>YOUR TEAM · TAP TO SWITCH</small>{replacementSide.team.map((m,i)=><button type="button" className={"team-chip team-chip-button "+(m.hp<=0?"fainted":i===replacementSide.activeIndex?"active":"")+(displayedSelectedAction?.type==="switch"&&displayedSelectedAction.index===i?" selected":"")} key={m.eleon.id||m.name+i} disabled={waiting||opponentNeedsReplacement||m.hp<=0||i===replacementSide.activeIndex||battle.finished} aria-label={"Switch to "+(m.eleon.name||m.name)} title={m.hp<=0?"Fainted":i===replacementSide.activeIndex?"Currently active":"Tap to switch to "+(m.eleon.name||m.name)} onClick={()=>submitAction({type:"switch",index:i})}><span className="team-chip-art">{getAtlasSpriteUrl(m.eleon)?<img src={getAtlasSpriteUrl(m.eleon)} alt=""/>:"?"}</span><span className="team-chip-name">{m.eleon.name||m.name}</span><i><b style={{width:hp(m)+"%"}}/></i></button>)}</div></div>
 
       {mustChooseReplacement&&!viewBattle.finished&&<div className="forced-switch-list">{ownBench.filter(m=>m.hp>0).map(m=><button key={m.index} className="btn secondary forced-switch-card" disabled={waiting} onClick={()=>submitAction({type:"switch",index:m.index})}><span className="forced-switch-art">{getAtlasSpriteUrl(m.eleon)?<img src={getAtlasSpriteUrl(m.eleon)} alt=""/>:"?"}</span><span className="forced-switch-info"><b>Send out {m.name}</b><small>{m.hp} / {m.maxHp} HP</small><i><em style={{width:hp(m)+"%"}}/></i><small>{(m.eleon.types||[]).join(" / ")}</small></span></button>)}</div>}
       {viewBattle.finished&&<div className="online-battle-result"><b>{viewBattle.forfeit?(viewBattle.winner===userId?"Victory!":"Defeat"):viewOwn.team.some(m=>m.hp>0)?"Victory!":"Defeat"}</b><span>{viewBattle.forfeit?"Opponent won by forfeit":isRanked?"Ranked match complete":"Room closes in "+closeSeconds+"s"}</span></div>}

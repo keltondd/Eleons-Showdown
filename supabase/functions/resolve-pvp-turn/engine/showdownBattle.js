@@ -1698,12 +1698,12 @@ function pvpSwitch(state, side, index) {
   }
   applyEntryHazards(state, side, replacement);
   activateEntryPassive(state, replacement);
-  if (active?.passive === "Recompose") {
+  if (active?.hp > 0 && active?.passive === "Recompose") {
     const healing = Math.min(active.maxHp - active.hp, Math.floor(active.maxHp / 3));
     active.hp += healing;
     if (healing > 0) state.log.push(active.name + "'s Recompose restored " + healing + " HP!");
   }
-  if (active?.passive === "Shed Away") active.status = null;
+  if (active?.hp > 0 && active?.passive === "Shed Away") active.status = null;
   if (side === "left") state.needsSwitch = false;
   else state.needsSwitchRight = false;
   state.log.push("Come back, " + active.name + "! Go, " + replacement.name + "!");

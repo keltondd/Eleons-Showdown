@@ -672,7 +672,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   const [arenaBattleOverride,setArenaBattleOverride]=useState(null);
   const [replayViewer,setReplayViewer]=useState(null), [shareCopied,setShareCopied]=useState(false);
   const me=players.find(p=>p.user_id===userId), mySide=me?.seat===1?"left":"right", enemySide=mySide==="left"?"right":"left";
-  const opponentNeedsReplacement=Boolean(mySide==="left"?battle?.needsSwitchRight:battle?.needsSwitch);
+  const opponentNeedsReplacement=Boolean((mySide==="left"?battle?.needsSwitchRight:battle?.needsSwitch)||battle?.pivotPending?.side===enemySide);
   const mustChooseReplacement=Boolean(mySide==="left"?battle?.needsSwitch:battle?.needsSwitchRight);
   const own=battle?.[mySide], enemy=battle?.[enemySide], active=own?getActiveMember(own):null, opposing=enemy?getActiveMember(enemy):null;
   const submitted=Boolean(room.pending_actions?.[userId]), submittedCount=Object.keys(room.pending_actions||{}).length;

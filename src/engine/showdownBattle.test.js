@@ -2019,12 +2019,12 @@ test("a fainted active Eleon does not get a move snapshot or attack callout", ()
     [{ eleon: defender, moves: ["Bulk"] }],
     { isPvP: true }
   );
-  battle.right.team[0].hp = 1;
+  battle.left.team[0].hp = 0;
   const resolved = resolveShowdownPvPTurn(
     battle, { type: "move", move: "Nature Beam" }, { type: "move", move: "Bulk" }, 50, 1, () => 0.5
   );
-  assert.equal(resolved.right.team[0].hp, 0);
-  assert.deepEqual(resolved.actionSnapshots.map(snapshot => snapshot.moveName), ["Nature Beam"]);
+  assert.equal(resolved.left.team[0].hp, 0);
+  assert.deepEqual(resolved.actionSnapshots, []);
 });
 
 test("server-resolved PvP turns are deterministic for the same state, actions, and seed", () => {

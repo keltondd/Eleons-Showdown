@@ -933,7 +933,6 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   // Replacement decisions must come from the latest server-confirmed battle state,
   // never the pre-turn animation snapshot shown temporarily in the arena.
   const replacementSide=battle[mySide]||own;
-  const mustChooseReplacement=Boolean(mySide==="left"?battle.needsSwitch:battle.needsSwitchRight);
   const hp=m=>Math.max(0,m.hp/Math.max(1,m.maxHp)*100), ownBench=replacementSide.team.map((m,index)=>({...m,index})).filter(m=>m.index!==replacementSide.activeIndex);
   const enemyTeam=viewEnemy.team||[], ownHazards=viewBattle.hazards?.[mySide]||{}, enemyHazards=viewBattle.hazards?.[enemySide]||{}, waiting=submitted||actionBusy||battleAnimating||animationLock.current;
   const hazard=h=><>{(Number(h.caltrops)||0)>0&&<span className="battle-card-hazard caltrops-counter">✣ Caltrops <b>{h.caltrops}×</b></span>}{h.tripwire&&<span className="battle-card-hazard">⌁ Tripwire</span>}{h.poisonShards&&<span className="battle-card-hazard poison-counter">◆ Poison Shards</span>}</>;

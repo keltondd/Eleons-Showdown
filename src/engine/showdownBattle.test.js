@@ -937,6 +937,38 @@ test("Shadow Step evades the first incoming damaging skill", () => {
   assert.equal(next.right.team[0].shadowStepAvailable, false);
 });
 
+test("switching a Dark-type Shadow Step Eleon into Psychic immunity does not consume Shadow Step", () => {
+  const psychicAttacker = {
+    ...vinuki,
+    baseStats: { ...vinuki.baseStats, speed: 999 },
+    learnset: [...vinuki.learnset, {
+      name: "Psychic Test",
+      type: "Psychic",
+      category: "special",
+      power: 60,
+      accuracy: 100,
+      uses: 10,
+      effect: ""
+    }]
+  };
+  const darkShadowStep = { ...cascub, name: "Dark Shadow Step", types: ["Dark"], passive: "Shadow Step" };
+  const battle = createShowdownBattle(
+    [{ eleon: psychicAttacker, moves: ["Psychic Test"] }],
+    [{ eleon: vinuki, moves: ["Bulk"] }, { eleon: darkShadowStep, moves: ["Bulk"] }],
+    { isPvP: true }
+  );
+  const next = resolveShowdownPvPTurn(
+    battle,
+    { type: "move", move: "Psychic Test" },
+    { type: "switch", index: 1 },
+    50, 1, () => 0.99
+  );
+  assert.equal(next.right.activeIndex, 1);
+  assert.equal(next.right.team[1].hp, next.right.team[1].maxHp);
+  assert.equal(next.right.team[1].shadowStepAvailable, true);
+  assert.ok(!next.log.some(line => line.includes("Shadow Step evaded")));
+});
+
 test("Hydro Absorber absorbs Water skills and restores HP", () => {
   const fast = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
   const target = { ...cascub, passive: "Hydro Absorber" };

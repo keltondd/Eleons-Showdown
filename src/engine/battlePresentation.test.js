@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getBattleSpriteClass } from "./battlePresentation.js";
+import { getBattleSpriteClass, getBattleAnimationDuration } from "./battlePresentation.js";
 
 test("ordinary attack and status reactions never use the faint animation", () => {
   for (const animation of ["player-attack", "opponent-attack", "player-cast", "opponent-cast", "player-status", "opponent-status", "player-windup", "player-switch-in", "enemy-switch-in"]) {
@@ -24,4 +24,14 @@ test("status moves animate the opposing target, not the acting Eleon", () => {
   assert.notEqual(getBattleSpriteClass("player-status", "player"), "battle-status-hit");
   assert.equal(getBattleSpriteClass("opponent-status", "player"), "battle-status-hit");
   assert.notEqual(getBattleSpriteClass("opponent-status", "opponent"), "battle-status-hit");
+});
+
+test("online battle animation durations cover attacks, switches, casts, status, and fainting", () => {
+  assert.equal(getBattleAnimationDuration("player-attack"), 520);
+  assert.equal(getBattleAnimationDuration("opponent-attack"), 520);
+  assert.equal(getBattleAnimationDuration("player-switch-out"), 380);
+  assert.equal(getBattleAnimationDuration("enemy-switch-in"), 560);
+  assert.equal(getBattleAnimationDuration("player-cast"), 560);
+  assert.equal(getBattleAnimationDuration("opponent-status"), 900);
+  assert.equal(getBattleAnimationDuration("both-faint"), 950);
 });

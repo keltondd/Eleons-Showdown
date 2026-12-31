@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getRankedQueueStateForMatchStatus } from "./onlineMatchState.js";
+import { getRankedQueueStateForMatchStatus, getOnlineTurnSubmissionState } from "./onlineMatchState.js";
 
 test("completed Ranked matches return the player to an idle queue state", () => {
   assert.equal(getRankedQueueStateForMatchStatus("completed"), "idle");
@@ -17,7 +17,6 @@ test("ready and active Ranked matches remain in the matched state", () => {
 
 
 test("online turn submission remains locked when the server response is recovered locally", async () => {
-  const { getOnlineTurnSubmissionState } = await import("./onlineMatchState.js");
   const pending = getOnlineTurnSubmissionState({}, "player-1", 4, {
     turn: 4,
     action: { type: "move", move: "Cantrip" }
@@ -28,7 +27,6 @@ test("online turn submission remains locked when the server response is recovere
 });
 
 test("online turn submission prefers the server-confirmed action without double counting", async () => {
-  const { getOnlineTurnSubmissionState } = await import("./onlineMatchState.js");
   const serverAction = { type: "switch", index: 2 };
   const pending = getOnlineTurnSubmissionState(
     { "player-1": serverAction, "player-2": { type: "move", move: "Cantrip" } },
@@ -42,7 +40,6 @@ test("online turn submission prefers the server-confirmed action without double 
 });
 
 test("online local submission state expires when the authoritative turn advances", async () => {
-  const { getOnlineTurnSubmissionState } = await import("./onlineMatchState.js");
   const pending = getOnlineTurnSubmissionState(
     {},
     "player-1",

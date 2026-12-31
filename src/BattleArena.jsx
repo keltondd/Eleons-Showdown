@@ -55,6 +55,7 @@ export default function BattleArena({
   const [damageFlash, setDamageFlash] = useState({ player: false, opponent: false });
   const previousHp = useRef(null);
   const flashTimer = useRef(null);
+  const hpSignature = ["left", "right"].map(side => (battle?.[side]?.team || []).map(member => Number(member?.hp) || 0).join(",") + ":" + String(battle?.[side]?.activeIndex ?? "")).join("|");
   useEffect(() => {
     if (!battle?.left?.team || !battle?.right?.team) return;
     const current = {};
@@ -74,7 +75,7 @@ export default function BattleArena({
       if (flashTimer.current) window.clearTimeout(flashTimer.current);
       flashTimer.current = window.setTimeout(() => setDamageFlash({ player: false, opponent: false }), 680);
     }
-  }, [battle, playerSide]);
+  }, [hpSignature, playerSide]);
   useEffect(() => () => { if (flashTimer.current) window.clearTimeout(flashTimer.current); }, []);
   const player = battle?.[playerSide]?.team?.[battle[playerSide].activeIndex];
   const enemy = battle?.[enemySide]?.team?.[battle[enemySide].activeIndex];

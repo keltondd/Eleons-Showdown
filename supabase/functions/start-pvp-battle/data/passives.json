@@ -1,0 +1,432 @@
+{
+  "source": "https://eleonsatlas.com/abilities/",
+  "attribution": "Community-recorded descriptions; Eleons Atlas is an unofficial fan reference. Mechanics not yet implemented are explicitly marked.",
+  "status": "community-recorded",
+  "passives": [
+    {
+      "name": "Abrasive",
+      "effect": "Damages contact attackers for 1/8 of their maximum HP.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Adrenaline Rush",
+      "effect": "After switching in because an ally fainted, deals double damage on the next turn.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Altruistic",
+      "effect": "Heals adjacent active allies by 5% of their maximum HP at turn end.",
+      "implementation": "catalogued-not-implemented"
+    },
+    {
+      "name": "Amplifier",
+      "effect": "Sound-based attacks deal 30% more damage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Ashfall",
+      "effect": "Sets the battlefield Burning for 5 turns on entry.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Blistering",
+      "effect": "Contact attackers have a 30% chance to be Burned.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Captivating",
+      "effect": "Reduces opposing move accuracy by 10 percentage points, down to a 30% floor.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Celestial Veil",
+      "effect": "At full HP, damage from skills is halved.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Cheerful",
+      "effect": "Takes 25% less damage from moves it is weak to.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Chunky",
+      "effect": "Fire and Frost moves deal half damage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Crystal Clear",
+      "effect": "Cannot receive status ailments from other Eleons.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Detox",
+      "effect": "Immune to Toxic moves and external Envenom; Toxic hits empower attacks to Envenom at 10%.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Drench",
+      "effect": "At 25% HP or less, Water moves deal 50% more damage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Emergency Rations",
+      "effect": "Once per battle, prevents item removal or restores a consumed item.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Empathy",
+      "effect": "Copies allies' stat-stage changes.",
+      "implementation": "catalogued-not-implemented"
+    },
+    {
+      "name": "Enlighten",
+      "effect": "Basic moves become Fairy-type and deal 30% more damage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Flame Absorber",
+      "effect": "Absorbs Fire moves and restores 25% maximum HP.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Floromancy",
+      "effect": "Magic moves deal 30% more damage on Overgrown terrain.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Flowerfall",
+      "effect": "Sets Overgrown terrain for 5 turns on entry.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Gale Glider",
+      "effect": "Immune to Air moves and gains 1 Speed stage when hit by one.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Gale Storm",
+      "effect": "Creates Gale Storm on entry; Air moves gain 50% damage and never miss.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Geospeed",
+      "effect": "Speed doubles on Rocky terrain.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Grow",
+      "effect": "At 25% HP or less, Flora moves deal 50% more damage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Growth Absorber",
+      "effect": "Absorbs Flora moves and restores 25% maximum HP.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Honor Guard",
+      "effect": "Allies take 10% less damage from attacks.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Hydrate",
+      "effect": "Immune to Water moves and restores 25% maximum HP when hit.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Hydrodynamic",
+      "effect": "Speed doubles on Flooded terrain.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Ill Fortune",
+      "effect": "Poisons opponents that use Status moves against it.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Incendiary",
+      "effect": "Absorbs Fire moves and boosts its Fire move damage by 50% until it leaves.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Incompatible",
+      "effect": "Stat-stage boosts and drops are reversed.",
+      "implementation": "catalogued-not-implemented"
+    },
+    {
+      "name": "Last Stand",
+      "effect": "A hit that would KO it from full HP leaves it at 1 HP.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Life Drainer",
+      "effect": "Contact moves heal the user by 25% of damage dealt.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Magic Rebound",
+      "effect": "Reflects reflectable Status moves back at their user.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Magnified",
+      "effect": "Fairy moves can hit Flora Eleons.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Mastery",
+      "effect": "Matching-type moves deal double damage but lose additional effects.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Menacing",
+      "effect": "Lowers adjacent opponents' Attack by 1 stage on entry.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Mirage",
+      "effect": "Priority moves fail when aimed at it or its allies.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Natures Aura",
+      "effect": "At half HP or less, gains Attack +1, Defense +1 and Magic Defense +2.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Observant",
+      "effect": "Reveals the opponent's held item.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Point Blank",
+      "effect": "Magic moves always hit.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Poisonous",
+      "effect": "Biting or draining attackers become Poisoned.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Quick Wit",
+      "effect": "Status moves gain increased priority.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Radiant Absorption",
+      "effect": "Immune to Fairy attacks.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Rainfall",
+      "effect": "Sets Flooded terrain for 5 turns on entry.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Raw Power",
+      "effect": "Moves deal 30% more damage, but secondary effects are negated.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Readjust",
+      "effect": "Cannot miss the same move twice in a row.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Recompose",
+      "effect": "Heals 1/3 maximum HP when switching out.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Rehydrate",
+      "effect": "Heals 1/8 maximum HP at turn end on Flooded terrain.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Resentment",
+      "effect": "When an opponent lowers its stats, raises Attack by 2 stages.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Savage",
+      "effect": "Contact moves deal 30% more damage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Scorch",
+      "effect": "At 25% HP or less, Fire moves deal 50% more damage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "See-through",
+      "effect": "Bypasses opposing resistances.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Sharp Teeth",
+      "effect": "Biting moves deal 30% more damage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Shed Away",
+      "effect": "Clears its status condition when switching out.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Shock",
+      "effect": "Contact attackers have a 30% chance to be Paralyzed.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Slasher",
+      "effect": "Slashing moves deal 30% more damage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Snatcher",
+      "effect": "Can steal an opponent's item on contact if it has no item.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Snowfall",
+      "effect": "Sets Icy terrain for 5 turns on entry.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Snowmend",
+      "effect": "Restores 1/16 maximum HP each turn on Icy terrain.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Soft Served",
+      "effect": "On fainting, restores all UP of its replacement.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Sound Veil",
+      "effect": "Unaffected by sound-based moves.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Starfall",
+      "effect": "Sets Enchanted terrain for 5 turns on entry.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Superconductor",
+      "effect": "Absorbs Electric moves and raises Magic Attack by 1 stage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Thermal Power",
+      "effect": "Physical moves deal 30% more damage on Burning terrain.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Tough Shell",
+      "effect": "Defense is increased by 30%.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Toxic Skin",
+      "effect": "Contact attackers may become Poisoned.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Two Heads",
+      "effect": "Deals an additional hit for 25% of the first hit's damage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Unfiltered",
+      "effect": "Ignores opponent item effects.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Unflappable",
+      "effect": "Cannot have its stat stages lowered.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Unnerving",
+      "effect": "Lowers adjacent opponents' Magic Attack by 1 stage on entry.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Versatile",
+      "effect": "Changes its type to match the move it is about to use.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Victory Lap",
+      "effect": "Raises Speed by 1 stage after defeating an opponent.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Weasel Out",
+      "effect": "Switches out at end of turn when below half HP.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Firepower",
+      "effect": "Turns Basic skills into Fire skills and boosts their damage by 30%.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Extremophile",
+      "effect": "Takes no damage from battlefield conditions.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Solid",
+      "effect": "Super-effective skills deal 25% less damage to this Eleon.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Arcane Veil",
+      "effect": "Protects this Eleon from residual and indirect damage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Slugger",
+      "effect": "Punching skills deal 30% more damage.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Agile",
+      "effect": "Prevents Paralysis and opposing Speed drops.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Tenacity",
+      "effect": "Attack is 50% higher while this Eleon has a status ailment.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Ricochet",
+      "effect": "Opponents that hit this Eleon with a blasting skill lose 1/8 of their maximum Health.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Ill Revital",
+      "effect": "While Poisoned, recovers 1/8 of maximum Health instead of losing Health.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Shadow Step",
+      "effect": "The first damaging skill that would hit this Eleon strikes its shadow instead.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Hydro Absorber",
+      "effect": "Absorbs Water-type skills aimed at this Eleon and heals 1/4 of maximum Health.",
+      "implementation": "implemented"
+    },
+    {
+      "name": "Brutality",
+      "effect": "Attacks always land a critical hit on a Poisoned target.",
+      "implementation": "implemented"
+    }
+  ]
+}

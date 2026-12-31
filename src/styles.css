@@ -3944,7 +3944,7 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
     height:100%!important;min-height:0!important;max-height:100%!important;
     overflow:hidden!important;gap:8px!important;
     grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr)!important;
-    grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,0.7fr) minmax(0,1.3fr)!important;
   }
   .page:has(>.showdown-field)>.battle-field-status,
   .online-battle.showdown-online-battle>.battle-field-status {display:none!important}

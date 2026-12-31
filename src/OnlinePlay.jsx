@@ -884,7 +884,7 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   if(!battle||!active||!opposing)return <div className="panel showdown-command"><p>Preparing the shared battle…</p></div>;
   const viewBattle=arenaBattleOverride||battle, viewOwn=viewBattle[mySide]||own, viewEnemy=viewBattle[enemySide]||enemy;
   const viewActive=getActiveMember(viewOwn), viewOpposing=getActiveMember(viewEnemy);
-  const mustChooseReplacement=Boolean(mySide==="left"?mustChooseReplacement:mustChooseReplacementRight);
+  const mustChooseReplacement=Boolean(mySide==="left"?viewBattle.needsSwitch:viewBattle.needsSwitchRight);
   const hp=m=>Math.max(0,m.hp/Math.max(1,m.maxHp)*100), ownBench=viewOwn.team.map((m,index)=>({...m,index})).filter(m=>m.index!==viewOwn.activeIndex);
   const enemyTeam=viewEnemy.team||[], ownHazards=viewBattle.hazards?.[mySide]||{}, enemyHazards=viewBattle.hazards?.[enemySide]||{}, waiting=submitted||actionBusy;
   const hazard=h=><>{(Number(h.caltrops)||0)>0&&<span className="battle-card-hazard caltrops-counter">✣ Caltrops <b>{h.caltrops}×</b></span>}{h.tripwire&&<span className="battle-card-hazard">⌁ Tripwire</span>}{h.poisonShards&&<span className="battle-card-hazard poison-counter">◆ Poison Shards</span>}</>;

@@ -1583,6 +1583,38 @@ test("PvP switching is synchronized and the opposing move targets the new Eleon"
   assert.equal(next.turn, 2);
 });
 
+test("PvP keeps the knocked-out active Eleon on the field until its owner chooses a replacement", () => {
+  const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, attack: 999, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const reserve = { ...scoraptor, baseStats: { ...scoraptor.baseStats, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle(
+    [{ eleon: attacker, moves: ["Aerial Impact"] }],
+    [{ eleon: defender, moves: ["Bulk"] }, { eleon: reserve, moves: ["Bulk"] }],
+    { isPvP: true }
+  );
+  battle.right.team[0].hp = 1;
+  const knockedOut = resolveShowdownPvPTurn(
+    battle, { type: "move", move: "Aerial Impact" }, { type: "move", move: "Bulk" }, 50, 1, () => 0.5
+  );
+  assert.equal(knockedOut.right.activeIndex, 0);
+  assert.equal(knockedOut.right.team[0].hp, 0);
+  assert.equal(knockedOut.needsSwitchRight, true);
+  assert.ok(knockedOut.actionSnapshots.some(snapshot => snapshot.kind === "move" && snapshot.state.right.activeIndex === 0 && snapshot.state.right.team[0].hp === 0));
+
+  const chosen = resolveShowdownPvPTurn(
+    knockedOut, { type: "move", move: "Bulk" }, { type: "switch", index: 1 }, 50, 1, () => 0.5
+  );
+  assert.equal(chosen.right.activeIndex, 1);
+  assert.equal(chosen.needsSwitchRight, false);
+  assert.ok(chosen.actionSnapshots.some(snapshot =>
+    snapshot.kind === "switch" && snapshot.side === "right" &&
+    snapshot.targetName === reserve.name &&
+    snapshot.beforeState.right.activeIndex === 0 &&
+    snapshot.state.right.activeIndex === 1
+  ));
+});
+
+
 
 test("Bully lowers the opposing Eleon's Defense and Magic Defense, not the user's", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999 } };

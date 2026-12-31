@@ -36,7 +36,7 @@ function ActiveCard({ member, isPlayer, hazards, opponentLabel }) {
     return known ? `${known.name} — ${known.pp}/${known.maxPp} energy remaining` : name;
   }).join("\n");
   return <div className={"showdown-active-card" + (!isPlayer ? " enemy-information-hover" : "")} title={!isPlayer ? revealedTitle : undefined}>
-    <div className="showdown-card-top"><b>{member.name}</b><span>{isPlayer ? "YOUR ACTIVE ELEON" : opponentLabel}</span></div>
+    <div className="showdown-card-top"><b>{member.name}</b><span className="battle-card-meta"><i className="battle-level-chip">LV. 50</i>{isPlayer ? "YOUR ACTIVE ELEON" : opponentLabel}</span></div>
     <div className="showdown-hp-track"><i className={hpPercent(member) <= 20 ? "low" : ""} style={{ width: hpPercent(member) + "%" }}/></div>
     <div className="showdown-hp-text">{member.hp} / {member.maxHp} HP · {hpPercent(member).toFixed(1)}%</div>
     <HazardBadges hazards={hazards}/>

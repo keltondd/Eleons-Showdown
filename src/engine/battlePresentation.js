@@ -15,6 +15,7 @@ export function getBattleSpriteClass(animation, side) {
   if (animation === "player-cast") return "battle-cast";
   if (animation === "player-status") return "battle-status-hit";
   if (animation === "enemy-faint" || animation === "both-faint") return "battle-faint";
+  if (animation === "enemy-switch-out") return "battle-switch-out";
   if (animation === "enemy-switch-in") return "battle-switch-in";
   return "";
 }

@@ -4386,26 +4386,31 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
   .showdown-sprite.battle-damage-flash { animation:none!important; filter:brightness(1.35) saturate(2) sepia(.8) hue-rotate(315deg) drop-shadow(0 0 14px rgba(255,35,35,.95))!important; }
 }
 
-/* Let the battle log occupy the open desktop column beneath the damage
-   calculator / opponent roster in every battle format. Keep scrolling inside
-   the log so the battle controls and arena never get pushed around. */
-@media (min-width:900px) and (min-height:760px) {
+/* Fill the full right-hand column below the damage calculator / opponent
+   roster in Battle Lab, Ranked and Friendly. Keep the log itself scrollable. */
+@media (min-width:901px) {
   .showdown-page>.battle-log,
   .online-battle.showdown-online-battle>.battle-log {
     display:flex!important;
     flex-direction:column!important;
     align-self:stretch!important;
-    min-height:clamp(420px,calc(100vh - 500px),760px)!important;
-    max-height:none!important;
     height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
     overflow:hidden!important;
   }
   .showdown-page>.battle-log .battle-log-scroll,
   .online-battle.showdown-online-battle>.battle-log .battle-log-scroll {
     flex:1 1 auto!important;
+    height:0!important;
     min-height:0!important;
     max-height:none!important;
     overflow-y:auto!important;
   }
+}
+/* High-contrast Eleon names on the light active-battle cards. */
+.showdown-active-card .showdown-card-top b {
+  color:#10283b!important;
+  text-shadow:0 1px 0 #ffffffb3!important;
 }
 

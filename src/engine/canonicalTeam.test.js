@@ -41,7 +41,7 @@ test("canonical teams create a server-ready PvP battle with trusted stats and mo
   const [right] = canonicalizeTeam([{ eleon: cascub, moves: [cascub.learnset[0].name] }]);
   const battle = createShowdownBattle([left], [right], { isPvP: true });
   assert.equal(battle.isPvP, true);
-  assert.equal(battle.left.team[0].maxHp, vinuki.baseStats.hp);
-  assert.equal(battle.right.team[0].maxHp, cascub.baseStats.hp);
+  assert.equal(battle.left.team[0].maxHp, Math.floor((2 * vinuki.baseStats.hp + 31) / 2) + 60);
+  assert.equal(battle.right.team[0].maxHp, Math.floor((2 * cascub.baseStats.hp + 31) / 2) + 60);
   assert.equal(battle.left.team[0].moves[0].name, vinuki.learnset[0].name);
 });

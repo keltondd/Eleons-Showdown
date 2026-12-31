@@ -1262,6 +1262,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(result.reason);
     return;
   }
+  if (result.effectiveness === 0) {
+    state.log.push(target.name + " is immune to " + effectiveType + " skills!");
+    return;
+  }
   if (move.name === "Devastation") {
     for (const member of state[targetSide].team) {
       member.shieldTurns = 0;

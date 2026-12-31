@@ -2080,3 +2080,24 @@ test("Level 50 battles calculate stats from customizable IVs with a default of 3
   assert.ok(custom.left.team[0].maxHp < defaultBattle.left.team[0].maxHp);
   assert.ok(custom.left.team[0].stats.attack < defaultBattle.left.team[0].stats.attack);
 });
+
+
+test("PvP pivot resolution completes shared end-of-turn cleanup and advances field duration", () => {
+  const pivotUser = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const reserve = { ...scoraptor, baseStats: { ...scoraptor.baseStats, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle(
+    [{ eleon: pivotUser, moves: ["Round Trip"] }, { eleon: reserve, moves: ["Bulk"] }],
+    [{ eleon: target, moves: ["Bulk"] }, { eleon: vinuki, moves: ["Bulk"] }],
+    { isPvP: true }
+  );
+  battle.field = { terrain: "Rocky", turns: 2 };
+  const waiting = resolveShowdownPvPTurn(
+    battle, { type: "move", move: "Round Trip" }, { type: "move", move: "Bulk" }, 50, 1, () => 0.5
+  );
+  assert.equal(waiting.field.turns, 2, "the turn remains paused while the pivoting player chooses a replacement");
+  const switched = resolveShowdownPvPTurn(
+    waiting, { type: "switch", index: 1 }, { type: "wait" }, 50, 1, () => 0.5
+  );
+  assert.equal(switched.field.turns, 1, "the deferred opponent action completes the turn and advances terrain duration");
+});

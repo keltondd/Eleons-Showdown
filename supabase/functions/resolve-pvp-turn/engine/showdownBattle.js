@@ -1471,12 +1471,17 @@ function useMove(state, actorSide, move, level, roll, rng) {
     state.log.push(`${target.name} was knocked out!`);
     if (state.field?.terrain === "Gale Storm" && state.field.sourceSide === targetSide) state.field = { terrain: null, turns: 0 };
     if (actor.passive === "Victory Lap") applyStatChange(state, actor, "Speed", 1, actor.passive);
-    if (targetSide === "right" || state.isPvP) {
+    if (state.isPvP) {
+      // Keep the defeated Eleon in its active slot until its owner chooses
+      // a replacement. Auto-switching here makes the wrong sprite appear to faint.
+      if (targetSide === "left") state.needsSwitch = alive(state.left.team);
+      else state.needsSwitchRight = alive(state.right.team);
+    } else if (targetSide === "right") {
       const replacement = nextAlive(state[targetSide].team, state[targetSide].activeIndex);
       if (replacement >= 0) {
         if (targetPassive === "Soft Served") restoreMemberPp(state[targetSide].team[replacement]);
         state[targetSide].activeIndex = replacement;
-        state.log.push((targetSide === "left" ? "You sent out " : "The opposing trainer sent out ") + state[targetSide].team[replacement].name + "!");
+        state.log.push("The opposing trainer sent out " + state[targetSide].team[replacement].name + "!");
         applyEntryHazards(state, targetSide, state[targetSide].team[replacement]);
         activateEntryPassive(state, state[targetSide].team[replacement]);
       }
@@ -1522,7 +1527,7 @@ function recordTurnActionSnapshot(state, side, logStart, moveName) {
   const snapshot = structuredClone(state);
   delete snapshot.actionSnapshots;
   const actor = state[side]?.team?.[state[side]?.activeIndex];
-  state.actionSnapshots.push({ side, actorName: actor?.name || null, moveName: moveName || null, log: state.log.slice(logStart), state: snapshot });
+  state.actionSnapshots.push({ kind: "move", side, actorName: actor?.name || null, moveName: moveName || null, log: state.log.slice(logStart), state: snapshot });
 }
 
 export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng = Math.random) {
@@ -1668,6 +1673,9 @@ function pvpSwitch(state, side, index) {
   const sideState = state[side];
   const active = sideState.team[sideState.activeIndex];
   const replacement = sideState.team[Number(index)];
+  const logStart = state.log.length;
+  const beforeState = structuredClone(state);
+  delete beforeState.actionSnapshots;
   if (!replacement || replacement.hp <= 0 || Number(index) === sideState.activeIndex) return false;
   if (state.deadlockTurns > 0 && active?.hp > 0) {
     state.log.push("Deadlock prevents switching!");
@@ -1699,6 +1707,12 @@ function pvpSwitch(state, side, index) {
   if (side === "left") state.needsSwitch = false;
   else state.needsSwitchRight = false;
   state.log.push("Come back, " + active.name + "! Go, " + replacement.name + "!");
+  const snapshot = structuredClone(state);
+  delete snapshot.actionSnapshots;
+  state.actionSnapshots.push({
+    kind: "switch", side, actorName: active?.name || null,
+    targetName: replacement.name, beforeState, log: state.log.slice(logStart), state: snapshot
+  });
   return true;
 }
 

@@ -2165,7 +2165,7 @@ test("Goading locks the target into its previous move and makes a different move
   assert.equal(next.right.team[0].goadedMove, "Tackle");
   assert.equal(next.right.team[0].goadingTurns, 2);
   assert.ok(next.log.some(line => line.includes("Bulk failed")));
-  assert.equal(next.right.team[0].moves.find(move => move.name === "Bulk").pp, battle.right.team[0].moves.find(move => move.name === "Water Gun").pp);
+  assert.equal(next.right.team[0].moves.find(move => move.name === "Bulk").pp, battle.right.team[0].moves.find(move => move.name === "Bulk").pp);
 });
 
 test("Goading fails if the target already used a move during that turn", () => {

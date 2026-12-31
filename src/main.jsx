@@ -176,6 +176,7 @@ function App() {
     const savedId = readSaved("es-battle-lab-team-id", readSaved("es-active-team-id", null));
     return savedTeams.some(item => item.id === savedId) ? savedId : savedTeams[0].id;
   });
+  const [battleLabLeadId, setBattleLabLeadId] = useState("");
   const [activeTeamId, setActiveTeamId] = useState(() => {
     const savedId = readSaved("es-active-team-id", null);
     return savedTeams.some(item => item.id === savedId) ? savedId : savedTeams[0].id;
@@ -942,6 +943,8 @@ function App() {
   const battleLabSelectedSlots = battleLabSelectedTeam?.id === activeTeamId
     ? team
     : (battleLabSelectedTeam?.slots || []);
+  const battleLabLeadOptions = battleLabSelectedSlots.filter(slot => slot.eleon?.baseStats && Array.isArray(slot.eleon.learnset));
+  const battleLabSelectedLead = battleLabLeadOptions.find(slot => slot.eleon.id === battleLabLeadId)?.eleon ?? battleLabLeadOptions[0]?.eleon ?? null;
 
   function resetBattle(difficulty = aiDifficulty) {
     const teams = buildBattleTeams();
@@ -954,6 +957,8 @@ function App() {
       return;
     }
     setBattleSetupError("");
+    const leadIndex = teams.playerTeam.findIndex(eleon => eleon.id === battleLabSelectedLead?.id);
+    if (leadIndex > 0) teams.playerTeam.unshift(teams.playerTeam.splice(leadIndex, 1)[0]);
     const freshBattle = createShowdownBattle(teams.playerTeam, teams.enemyTeam, { aiDifficulty: difficulty });
     setBattle(freshBattle);
     battleReplayRef.current = { version: 1, startedAt: new Date().toISOString(), initialState: structuredClone(freshBattle), turns: [] };
@@ -1122,7 +1127,7 @@ function App() {
         {page === "battle" && <section className="page showdown-page">
           <div className="page-title"><div><span className="eyebrow">LOCAL BATTLE SIMULATOR</span><h1>Battle Lab</h1><p>Turn-based team battles with move selection, switching, knockouts, and battle logs.</p></div><div className="battle-page-actions"><button className="btn secondary" onClick={openBattleDamageCalculator}><Calculator size={16}/> Damage Calc</button><button className="btn secondary" onClick={() => resetBattle()}><Activity size={16}/> New battle</button></div></div>
           <Notice>Choose any saved team for Battle Lab. Its selected moves, abilities, natures, and held items are used in the battle. The CPU generates a fresh six-Eleon team.</Notice>
-          <div className="panel battle-setup"><div className="panel-title"><span>BATTLE SETTINGS</span><Users size={16}/></div><div className="field-grid three"><label className="battle-selected-team"><small>TEAM TO USE IN NEXT BATTLE</small><select value={battleLabSelectedTeam?.id || ""} onChange={e => { setBattleLabTeamId(e.target.value); setBattleSetupError(""); }} aria-label="Choose the team for your next Battle Lab match">{savedTeams.map(item => <option key={item.id} value={item.id}>{item.name} · {((item.id === activeTeamId ? team : item.slots) || []).filter(slot => slot.eleon).length}/6</option>)}</select><span>{battleLabSelectedSlots.filter(slot => slot.eleon).map(slot => slot.eleon.name).join(" · ") || "No Eleons selected yet"}</span></label><label>AI difficulty<select value={aiDifficulty} onChange={e => setAiDifficulty(e.target.value)}><option value="easy">Easy</option><option value="standard">Standard</option><option value="expert">Expert</option></select></label><div className="battle-setup-action"><button className="btn primary" onClick={() => resetBattle()}><Activity size={16}/> Generate new battle</button></div></div>{battleSetupError && <div className="notice battle-setup-warning">{battleSetupError} <button className="text-button" onClick={() => changePage("team")}>Open Team Builder</button></div>}<p className="muted">Your selected saved team is used exactly as configured. The CPU chooses six different eligible Eleons from the remaining roster and assigns each a randomized held item and a legal four-move set.</p></div>
+          <div className="panel battle-setup"><div className="panel-title"><span>BATTLE SETTINGS</span><Users size={16}/></div><div className="field-grid three"><label className="battle-selected-team"><small>TEAM TO USE IN NEXT BATTLE</small><select value={battleLabSelectedTeam?.id || ""} onChange={e => { setBattleLabTeamId(e.target.value); setBattleLabLeadId(""); setBattleSetupError(""); }} aria-label="Choose the team for your next Battle Lab match">{savedTeams.map(item => <option key={item.id} value={item.id}>{item.name} · {((item.id === activeTeamId ? team : item.slots) || []).filter(slot => slot.eleon).length}/6</option>)}</select><span>{battleLabSelectedSlots.filter(slot => slot.eleon).map(slot => slot.eleon.name).join(" · ") || "No Eleons selected yet"}</span></label><label>CHOOSE YOUR LEAD<select value={battleLabSelectedLead?.id || ""} onChange={e => setBattleLabLeadId(e.target.value)} disabled={!battleLabLeadOptions.length} aria-label="Choose your starting Eleon for Battle Lab">{battleLabLeadOptions.map(slot => <option key={slot.eleon.id} value={slot.eleon.id}>{slot.eleon.name}</option>)}</select><small className="muted">This Eleon starts the next battle.</small></label><label>AI difficulty<select value={aiDifficulty} onChange={e => setAiDifficulty(e.target.value)}><option value="easy">Easy</option><option value="standard">Standard</option><option value="expert">Expert</option></select></label><div className="battle-setup-action"><button className="btn primary" onClick={() => resetBattle()}><Activity size={16}/> Generate new battle</button></div></div>{battleSetupError && <div className="notice battle-setup-warning">{battleSetupError} <button className="text-button" onClick={() => changePage("team")}>Open Team Builder</button></div>}<p className="muted">Your selected saved team is used exactly as configured. The CPU chooses six different eligible Eleons from the remaining roster and assigns each a randomized held item and a legal four-move set.</p></div>
           {!battleSetupError && (() => {
             const player = getActiveMember(battle.left);
             const enemy = getActiveMember(battle.right);

@@ -672,7 +672,8 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   const [replayViewer,setReplayViewer]=useState(null), [shareCopied,setShareCopied]=useState(false);
   const me=players.find(p=>p.user_id===userId), mySide=me?.seat===1?"left":"right", enemySide=mySide==="left"?"right":"left";
   const own=battle?.[mySide], enemy=battle?.[enemySide], active=own?getActiveMember(own):null, opposing=enemy?getActiveMember(enemy):null;
-  const submitted=Boolean(room.pending_actions?.[userId]), submittedCount=Object.keys(room.pending_actions||{}).length;\n  useEffect(()=>{setSelectedAction(null);},[room.id,battle?.turn]);
+  const submitted=Boolean(room.pending_actions?.[userId]), submittedCount=Object.keys(room.pending_actions||{}).length;
+  useEffect(()=>{setSelectedAction(null);},[room.id,battle?.turn]);
   useEffect(()=>{
     if(!battle)return;
     const replay=replayRef.current;

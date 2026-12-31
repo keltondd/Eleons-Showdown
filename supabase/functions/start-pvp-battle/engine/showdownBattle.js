@@ -1673,7 +1673,7 @@ function pvpSwitch(state, side, index) {
     state.log.push("Deadlock prevents switching!");
     return false;
   }
-  if (active?.bindTurns > 0 || active?.soulBoundBy || active?.cannotSwitch) {
+  if (active?.hp > 0 && (active?.bindTurns > 0 || active?.soulBoundBy || active?.cannotSwitch)) {
     state.log.push(active.name + " is trapped and cannot switch out!");
     return false;
   }

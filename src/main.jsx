@@ -34,16 +34,7 @@ const EMPTY_TEAM = Array.from({ length: 6 }, (_, i) => ({ slot: i + 1, eleon: nu
 const DEFAULT_MOVE = { name: "Custom move", power: 50, category: "physical", type: "Basic", accuracy: 100 };
 const PASSIVE_LOOKUP = new Map(passiveData.passives.map(passive => [passive.name.toLowerCase(), passive]));
 const ITEM_LOOKUP = new Map(heldItemData.items.map(item => [item.name, item]));
-const BATTLEFIELDS = [
-  { id: "verdant", name: "Verdant Wilds", detail: "Ancient forest · drifting spores" },
-  { id: "volcanic", name: "Ashen Caldera", detail: "Volcanic basin · falling embers" },
-  { id: "glacial", name: "Frostfall Expanse", detail: "Frozen plain · icy haze" },
-  { id: "ruins", name: "Forgotten Ruins", detail: "Overgrown temple · broken pillars" },
-  { id: "crystal", name: "Prism Cavern", detail: "Crystal grotto · refracted light" },
-  { id: "coastal", name: "Tidal Reach", detail: "Coastal shelf · rolling mist" },
-  { id: "sky", name: "Stormspire Summit", detail: "Skybound arena · distant lightning" },
-  { id: "abyss", name: "Abyssal Hollow", detail: "Shadowed wasteland · eerie glow" }
-];
+import { BATTLEFIELDS, nextBattlefield } from "./data/battlefields.js";
 const IV_STAT_KEYS = ["hp", "attack", "defense", "magicAttack", "magicDefense", "speed"];
 function getEleonIvs(eleon) { return Object.fromEntries(IV_STAT_KEYS.map(key => [key, Math.max(0, Math.min(31, Math.floor(Number(eleon?.ivs?.[key] ?? 31) || 0)))])); }
 function getLevel50Stats(eleon) {
@@ -59,10 +50,6 @@ function getBaseStatTotal(eleon) {
   const keys = ["hp", "attack", "defense", "magicAttack", "magicDefense", "speed"];
   if (!eleon?.baseStats || !keys.every(key => eleon.baseStats[key] !== null && eleon.baseStats[key] !== undefined && eleon.baseStats[key] !== "" && Number.isFinite(Number(eleon.baseStats[key])))) return null;
   return keys.reduce((total, key) => total + Number(eleon.baseStats[key]), 0);
-}
-function nextBattlefield(currentId) {
-  const choices = BATTLEFIELDS.filter(arena => arena.id !== currentId);
-  return choices[Math.floor(Math.random() * choices.length)] ?? BATTLEFIELDS[0];
 }
 function buildAiMoveset(eleon, heldItem = "") {
   const learnset = (eleon.learnset ?? []).filter(move => move && typeof move.name === "string");

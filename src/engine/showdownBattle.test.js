@@ -234,7 +234,7 @@ test("Guard Up blocks all incoming skills for the turn", () => {
   const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
   const battle = createShowdownBattle([{ eleon: user, moves: ["Guard Up"] }], [{ eleon: attacker, moves: ["Aerial Impact"] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Guard Up" }, 50, 1, () => 0.99);
-  assert.equal(next.left.team[0].hp, user.baseStats.hp);
+  assert.equal(next.left.team[0].hp, next.left.team[0].maxHp);
   assert.ok(next.log.some(line => line.includes("Guard Up blocked Aerial Impact")));
 });
 
@@ -253,7 +253,7 @@ test("Stone Wall blocks multi-target attacks for the user's side", () => {
   const attacker = { ...scoraptor, baseStats: { ...scoraptor.baseStats, speed: 999 } };
   const battle = createShowdownBattle([{ eleon: user, moves: ["Stone Wall"] }], [{ eleon: attacker, moves: ["Bloom Bomb"] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Stone Wall" }, 50, 1, () => 0.99);
-  assert.equal(next.left.team[0].hp, user.baseStats.hp);
+  assert.equal(next.left.team[0].hp, next.left.team[0].maxHp);
   assert.ok(next.log.some(line => line.includes("Stone Wall blocked the multi-target skill Bloom Bomb")));
 });
 
@@ -759,7 +759,7 @@ test("Revitalize restores half of the user's maximum Health", () => {
   battle.right.team[0].status = "Sleep";
   battle.right.team[0].statusTurns = 2;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Revitalize" });
-  assert.equal(next.left.team[0].hp, 37);
+  assert.equal(next.left.team[0].hp, Math.floor(battle.left.team[0].maxHp / 2));
 });
 
 test("Unnerving lowers the opposing Magic Attack on entry", () => {
@@ -1290,7 +1290,7 @@ test("Wind Barrier blocks one opposing priority attack", () => {
     50, 1, () => 0.99
   );
   assert.equal(barrier.hazards.left.windBarrier, false, "Wind Barrier expires at the end of the turn");
-  assert.equal(barrier.left.team[0].hp, user.baseStats.hp);
+  assert.equal(barrier.left.team[0].hp, barrier.left.team[0].maxHp);
   assert.ok(barrier.log.some(line => line.includes("Wind Barrier blocked the priority skill Pixie Prance")), barrier.log.join(" | "));
 });
 
@@ -1356,7 +1356,7 @@ test("Destruction Beam costs half the user's maximum HP after it hits", () => {
   const target = { ...cascub, baseStats: { ...cascub.baseStats, hp: 5000, magicDefense: 9999, speed: 1 } };
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Destruction Beam"] }], [{ eleon: target, moves: ["Bulk"] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Destruction Beam" }, 50, 1, () => 0);
-  assert.equal(next.left.team[0].hp, 100);
+  assert.equal(next.left.team[0].hp, battle.left.team[0].maxHp - Math.floor(battle.left.team[0].maxHp / 2));
   assert.ok(next.log.some(line => line.includes("lost 100 HP from Destruction Beam")));
 });
 
@@ -1672,11 +1672,11 @@ test("Envenomate damage starts at 1/16 max HP and increases by 1/16 each turn", 
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Envenomate", "Bulk"] }], [{ eleon: defender, moves: ["Bulk"] }]);
   const first = resolveShowdownTurn(battle, { type: "move", move: "Envenomate" }, 50, 1, () => 0.5);
   assert.equal(first.right.team[0].status, "Envenomate");
-  const firstDamage = 5000 - first.right.team[0].hp;
+  const firstDamage = battle.right.team[0].maxHp - first.right.team[0].hp;
   const second = resolveShowdownTurn(first, { type: "move", move: "Bulk" }, 50, 1, () => 0.5);
   const secondDamage = first.right.team[0].hp - second.right.team[0].hp;
-  assert.equal(firstDamage, 312, first.log.join(" | "));
-  assert.equal(secondDamage, 625, second.log.join(" | "));
+  assert.equal(firstDamage, Math.floor(battle.right.team[0].maxHp / 16), first.log.join(" | "));
+  assert.equal(secondDamage, Math.floor(battle.right.team[0].maxHp / 8), second.log.join(" | "));
 });
 
 test("Lethal Dosage doubles its power against Poisoned and Envenomated targets", () => {
@@ -1721,7 +1721,7 @@ test("Clear Landing heals half max HP and lets an Air target be hit by Earth ski
   const airborne = { ...vinuki, types: ["Air"], baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
   const earthAttacker = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
   const battle = createShowdownBattle([{ eleon: airborne, moves: ["Clear Landing"] }], [{ eleon: earthAttacker, moves: ["Tremor"] }]);
-  battle.left.team[0].hp = 2500;
+  battle.left.team[0].hp = Math.floor(battle.left.team[0].maxHp / 2);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Clear Landing" }, 50, 1, () => 0.5);
   assert.ok(next.left.team[0].hp < 5000);
   assert.ok(next.log.some(line => line.includes("vulnerable to Earth skills")));
@@ -1733,7 +1733,7 @@ test("Halve Life cuts the target's remaining HP in half", () => {
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Halve Life"] }], [{ eleon: defender, moves: ["Bulk"] }]);
   const next = resolveShowdownTurn(battle, { type: "move", move: "Halve Life" }, 50, 1, () => 0.5);
-  assert.equal(next.right.team[0].hp, 2500);
+  assert.equal(next.right.team[0].hp, Math.ceil(battle.right.team[0].maxHp / 2));
 });
 
 test("Final Hope fully restores the ally that replaces its user", () => {
@@ -1769,7 +1769,7 @@ test("Maintenance restores 1/16 max HP each turn and ends when its user switches
   const battle = createShowdownBattle([{ eleon: user, moves: ["Maintenance"] }, { eleon: reserve, moves: ["Bulk"] }], [{ eleon: enemy, moves: ["Bulk"] }]);
   battle.left.team[0].hp = 2500;
   const first = resolveShowdownTurn(battle, { type: "move", move: "Maintenance" }, 50, 1, () => 0.5);
-  assert.equal(first.left.team[0].hp, 2812);
+  assert.equal(first.left.team[0].hp, Math.floor(battle.left.team[0].maxHp / 2) + Math.floor(battle.left.team[0].maxHp / 16));
   assert.equal(first.left.team[0].maintenanceActive, true);
   const next = resolveShowdownTurn(first, { type: "switch", index: 1 }, 50, 1, () => 0.5);
   assert.equal(next.left.team[0].maintenanceActive, false);

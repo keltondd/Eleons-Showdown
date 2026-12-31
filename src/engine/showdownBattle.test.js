@@ -1667,7 +1667,7 @@ test("PvP keeps the knocked-out active Eleon on the field until its owner choose
   knockedOut.right.team[0].bindTurns = 2;
   knockedOut.right.team[0].soulBoundBy = "left";
   const chosen = resolveShowdownPvPTurn(
-    knockedOut, { type: "move", move: "Bulk" }, { type: "switch", index: 1 }, 50, 1, () => 0.5
+    knockedOut, { type: "wait" }, { type: "switch", index: 1 }, 50, 1, () => 0.5
   );
   assert.equal(chosen.right.activeIndex, 1);
   assert.equal(chosen.needsSwitchRight, false);

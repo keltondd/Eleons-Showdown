@@ -2113,6 +2113,9 @@ test("entry hazard type immunities: Air avoids Caltrops and Air/Poison avoid Poi
     const entrant = { ...cascub, types };
     const battle = createShowdownBattle([cascub, entrant], [vinuki]);
     battle.hazards.left = { caltrops: 1, poisonShards: true, poisonShardsLayers: 2, toxicMist: false, tripwire: true, windBarrier: false };
+    // Treat this as a forced replacement so the CPU does not attack after the switch;
+    // the assertion should measure entry-hazard effects only.
+    battle.needsSwitch = true;
     const before = battle.left.team[1].hp;
     const nextState = resolveShowdownTurn(battle, { type: "switch", index: 1 }, 50, 1, () => 0.5);
     assert.equal(nextState.left.team[1].hp < before, shouldTakeCaltrops, "Caltrops immunity should follow type");

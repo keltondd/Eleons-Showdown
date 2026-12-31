@@ -57,6 +57,9 @@ function makeMember(entry) {
     status: null,
     statusTurns: 0,
     tauntTurns: 0,
+    goadedMove: null,
+    goadingTurns: 0,
+    lastMoveTurn: null,
     stages: { attack: 0, defense: 0, magicAttack: 0, magicDefense: 0, speed: 0, accuracy: 0 },
     moves: learned.slice(0, 4).map(move => ({ ...move, pp: Number(move.uses) > 0 ? Number(move.uses) : 20, maxPp: Number(move.uses) > 0 ? Number(move.uses) : 20 }))
   };
@@ -826,6 +829,10 @@ function applyEndTurnEffects(state, rng = Math.random) {
       member.tauntTurns -= 1;
       if (member.tauntTurns === 0) state.log.push(member.name + " is no longer taunted.");
     }
+    if (member.goadingTurns > 0) {
+      member.goadingTurns -= 1;
+      if (member.goadingTurns === 0) { member.goadedMove = null; state.log.push(member.name + " is no longer goaded."); }
+    }
   }
   for (const side of ["left", "right"]) {
     for (const [index, member] of state[side].team.entries()) {
@@ -1058,6 +1065,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   }
   if (actor.scarletVowArmed && move.name !== "Scarlet Vow") actor.scarletVowArmed = false;
   actor.lastMove = move.name;
+  actor.lastMoveTurn = state.turn;
   actor.lastMoveMissed = false;
   const assistanceBoost = Number(actor.assistanceBoost ?? 1);
   actor.assistanceBoost = 1;
@@ -1145,7 +1153,10 @@ function useMove(state, actorSide, move, level, roll, rng) {
       }
     }
     const taunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\d+) turns|(?:Aggravated for) (\d+) turns/i);
-    if (taunt) { target.tauntTurns = Number(taunt[1] ?? taunt[2]) + 1; state.log.push(target.name + " was taunted!"); }
+    if (move.name === "Goading") {
+      if (!target.lastMove || target.lastMoveTurn === state.turn) state.log.push(target.name + " already used a move this turn; Goading failed!");
+      else { target.goadedMove = target.lastMove; target.goadingTurns = 4; state.log.push(target.name + " was goaded and must use " + target.goadedMove + " for 3 turns!"); }
+    } else if (taunt) { target.tauntTurns = Number(taunt[1] ?? taunt[2]) + 1; state.log.push(target.name + " was taunted!"); }
     applyDescriptionAilment(state, actor, target, move, rng);
     return;
   }
@@ -1488,7 +1499,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
 }
 function chooseCpuMove(member, target, difficulty = "standard", rng = Math.random) {
   const available = (member?.moves ?? []).filter(move =>
-    move.pp > 0 &&
+    move.pp > 0 && (!member.goadingTurns || move.name === member.goadedMove) &&
     !(member.tauntTurns > 0 && (move.category === "status" || move.power == null)) &&
     !(move.name === "Detonate" && target?.hp > target.maxHp * 0.35) &&
     !(move.name === "Destruction Beam" && member.hp <= member.maxHp * 0.5)
@@ -1605,7 +1616,8 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
       const opposing = next[opposingSide].team[next[opposingSide].activeIndex];
       const opposingIndexBefore = next[opposingSide].activeIndex;
       const actionLogStart = next.log.length;
-      if (active?.hp > 0 && opposing?.hp > 0 && chosen) { if (active.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(active.name + " is taunted and must use an attacking move!"); else useMove(next, side, chosen, level, roll, rng); }
+      if (active?.hp > 0 && opposing?.hp > 0 && chosen) { if (active.goadingTurns > 0 && chosen.name !== active.goadedMove) next.log.push(active.name + " is goaded; " + chosen.name + " failed! " + active.name + " must use " + active.goadedMove + ".");
+        else if (active.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(active.name + " is taunted and must use an attacking move!"); else useMove(next, side, chosen, level, roll, rng); }
       recordTurnActionSnapshot(next, side, actionLogStart, chosen?.name);
       // A replacement sent out after a knockout does not get to act in the same turn.
       if (side === "left" && next.right.activeIndex !== opposingIndexBefore) break;
@@ -1761,7 +1773,8 @@ export function resolveShowdownPvPTurn(battle, leftAction, rightAction, level = 
       const opposingIndexBefore = next[opposingSide].activeIndex;
       const actionLogStart = next.log.length;
       if (active?.hp > 0 && opposing?.hp > 0 && chosen) {
-        if (active.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(active.name + " is taunted and must use an attacking move!");
+        if (active.goadingTurns > 0 && chosen.name !== active.goadedMove) next.log.push(active.name + " is goaded; " + chosen.name + " failed! " + active.name + " must use " + active.goadedMove + ".");
+        else if (active.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(active.name + " is taunted and must use an attacking move!");
         else useMove(next, side, chosen, level, roll, rng);
       }
       recordTurnActionSnapshot(next, side, actionLogStart, chosen?.name);

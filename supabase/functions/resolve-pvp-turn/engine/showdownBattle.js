@@ -1117,6 +1117,18 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (move.category === "status" || move.power == null) {
   state.log.push(`${actor.name} used ${move.name}!`);
     if (targetPassive === "Ill Fortune") applyAilment(state, actor, "Poison", target.name + "'s Ill Fortune");
+    if (target.magicMirrorTurns > 0) {
+      target.magicMirrorTurns = 0;
+      state.log.push(target.name + "'s Magic Mirror reflected the Status move " + move.name + "!");
+      if (!applyEntryHazardMove(state, actorSide, move)) {
+        applyRecordedEffect(state, target, actor, move);
+        const reflectedTaunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\\d+) turns|(?:Aggravated for) (\\d+) turns/i);
+        if (reflectedTaunt) actor.tauntTurns = Number(reflectedTaunt[1] ?? reflectedTaunt[2]) + 1;
+      } else {
+        state.log.push("Magic Mirror sent " + move.name + " back onto " + actor.name + "'s side!");
+      }
+      return;
+    }
     if (targetPassive === "Magic Rebound") {
       state.log.push(target.name + " reflected the Status skill with Magic Rebound!");
       if (!applyEntryHazardMove(state, actorSide, move)) {

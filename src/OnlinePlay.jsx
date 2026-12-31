@@ -831,11 +831,17 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
           const switchSide = snapshot.side === mySide ? "player" : "opponent";
           const outgoing = snapshot.actorName || "Eleon";
           const incoming = snapshot.targetName || "Eleon";
-          setArenaBattleOverride(snapshot.beforeState || priorActionState);
+          const switchBeforeState = snapshot.beforeState || priorActionState;
+          const outgoingMember = switchBeforeState[snapshot.side]?.team?.[switchBeforeState[snapshot.side]?.activeIndex];
+          setArenaBattleOverride(switchBeforeState);
           setBattleMoveCallout(null);
-          setBattleActionLabel("Come back, " + outgoing + "!");
-          await playAnimation(switchSide === "player" ? "player-switch-out" : "enemy-switch-out");
-          await wait(320);
+          // A fainted Eleon has already left the field; do not play a second
+          // "return" animation when its owner chooses the replacement.
+          if (Number(outgoingMember?.hp) > 0) {
+            setBattleActionLabel("Come back, " + outgoing + "!");
+            await playAnimation(switchSide === "player" ? "player-switch-out" : "enemy-switch-out");
+            await wait(320);
+          }
           if (cancelled) return;
           setArenaBattleOverride(actionState);
           setBattleActionLabel("Go, " + incoming + "!");

@@ -2015,16 +2015,16 @@ test("a fainted active Eleon does not get a move snapshot or attack callout", ()
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
   const battle = createShowdownBattle(
-    [{ eleon: attacker, moves: ["Lay Waste"] }],
+    [{ eleon: attacker, moves: ["Nature Beam"] }],
     [{ eleon: defender, moves: ["Bulk"] }],
     { isPvP: true }
   );
   battle.right.team[0].hp = 1;
   const resolved = resolveShowdownPvPTurn(
-    battle, { type: "move", move: "Lay Waste" }, { type: "move", move: "Bulk" }, 50, 1, () => 0.5
+    battle, { type: "move", move: "Nature Beam" }, { type: "move", move: "Bulk" }, 50, 1, () => 0.5
   );
   assert.equal(resolved.right.team[0].hp, 0);
-  assert.deepEqual(resolved.actionSnapshots.map(snapshot => snapshot.moveName), ["Lay Waste"]);
+  assert.deepEqual(resolved.actionSnapshots.map(snapshot => snapshot.moveName), ["Nature Beam"]);
 });
 
 test("server-resolved PvP turns are deterministic for the same state, actions, and seed", () => {

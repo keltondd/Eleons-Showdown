@@ -1642,6 +1642,33 @@ test("PvP forced replacement is a separate phase and does not let the opponent a
   assert.equal(replacement.log.some(line => line.includes(" used Bulk!")), false);
 });
 
+test("PvP resolves simultaneous forced replacements without consuming moves", () => {
+  const battle = createShowdownBattle(
+    [{ eleon: vinuki, moves: ["Bulk"] }, { eleon: cascub, moves: ["Bulk"] }],
+    [{ eleon: scoraptor, moves: ["Bulk"] }, { eleon: vinuki, moves: ["Bulk"] }],
+    { isPvP: true }
+  );
+  battle.left.team[0].hp = 0;
+  battle.right.team[0].hp = 0;
+  battle.needsSwitch = true;
+  battle.needsSwitchRight = true;
+  const leftPp = battle.left.team[1].moves.find(move => move.name === "Bulk").pp;
+  const rightPp = battle.right.team[1].moves.find(move => move.name === "Bulk").pp;
+  const next = resolveShowdownPvPTurn(
+    battle,
+    { type: "switch", index: 1 },
+    { type: "switch", index: 1 },
+    50, null, () => 0.5
+  );
+  assert.equal(next.left.activeIndex, 1);
+  assert.equal(next.right.activeIndex, 1);
+  assert.equal(next.needsSwitch, false);
+  assert.equal(next.needsSwitchRight, false);
+  assert.equal(next.left.team[1].moves.find(move => move.name === "Bulk").pp, leftPp);
+  assert.equal(next.right.team[1].moves.find(move => move.name === "Bulk").pp, rightPp);
+  assert.deepEqual(next.actionSnapshots.map(snapshot => snapshot.kind), ["switch", "switch"]);
+});
+
 test("PvP keeps the knocked-out active Eleon on the field until its owner chooses a replacement", () => {
   const attacker = { ...vinuki, baseStats: { ...vinuki.baseStats, attack: 999, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
   const defender = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };

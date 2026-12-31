@@ -12953,6 +12953,17 @@
           "source": "https://eleonsatlas.com/moves/",
           "dataStatus": "community-recorded",
           "level": null
+        },
+        {
+          "name": "Destruction Beam",
+          "type": "Mystic",
+          "category": "special",
+          "power": 150,
+          "accuracy": 90,
+          "uses": 5,
+          "effect": "The user loses half of its maximum Health.",
+          "source": "https://eleonsatlas.com/moves/",
+          "dataStatus": "community-recorded"
         }
       ],
       "passive": "Tough Shell",

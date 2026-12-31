@@ -1627,8 +1627,15 @@ export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng
       const opposing = next[opposingSide].team[next[opposingSide].activeIndex];
       const opposingIndexBefore = next[opposingSide].activeIndex;
       const actionLogStart = next.log.length;
-      if (active?.hp > 0 && opposing?.hp > 0 && chosen) { if (active.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(active.name + " is taunted and must use an attacking move!"); else useMove(next, side, chosen, level, roll, rng); }
-      recordTurnActionSnapshot(next, side, actionLogStart, chosen?.name);
+      let moveExecuted = false;
+      if (active?.hp > 0 && opposing?.hp > 0 && chosen) {
+        if (active.tauntTurns > 0 && (chosen.category === "status" || chosen.power == null)) next.log.push(active.name + " is taunted and must use an attacking move!");
+        else {
+          useMove(next, side, chosen, level, roll, rng);
+          moveExecuted = true;
+        }
+      }
+      if (moveExecuted) recordTurnActionSnapshot(next, side, actionLogStart, chosen?.name);
       // A replacement sent out after a knockout does not get to act in the same turn.
       if (side === "left" && next.right.activeIndex !== opposingIndexBefore) break;
     }

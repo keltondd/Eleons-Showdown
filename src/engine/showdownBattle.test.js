@@ -1963,6 +1963,54 @@ test("Deadlock blocks switching and stat changes until Level Terrain clears it",
 });
 
 
+test("PvP pivot moves request the player's chosen replacement and preserve the opponent's pending move", () => {
+  const pivotUser = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const reserve = { ...scoraptor, baseStats: { ...scoraptor.baseStats, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle(
+    [{ eleon: pivotUser, moves: ["Round Trip"] }, { eleon: reserve, moves: ["Bulk"] }],
+    [{ eleon: target, moves: ["Bulk"] }, { eleon: vinuki, moves: ["Bulk"] }],
+    { isPvP: true }
+  );
+  const opponentHp = battle.right.team[0].hp;
+  const waiting = resolveShowdownPvPTurn(
+    battle, { type: "move", move: "Round Trip" }, { type: "move", move: "Bulk" }, 50, 1, () => 0.5
+  );
+  assert.equal(waiting.left.activeIndex, 0, "pivot must not auto-select a bench Eleon");
+  assert.equal(waiting.needsSwitch, true);
+  assert.equal(waiting.pivotPending.side, "left");
+  assert.equal(waiting.pendingPivotAction.side, "right", "the opponent's submitted move must be preserved");
+  assert.equal(waiting.right.team[0].moves.find(move => move.name === "Bulk").pp, battle.right.team[0].moves.find(move => move.name === "Bulk").pp);
+
+  const switched = resolveShowdownPvPTurn(
+    waiting, { type: "switch", index: 1 }, { type: "wait" }, 50, 1, () => 0.5
+  );
+  assert.equal(switched.left.activeIndex, 1, "the player-selected Eleon must enter");
+  assert.ok(switched.right.team[0].hp < opponentHp, "the opponent's stored move must resolve against the new Eleon");
+  assert.equal(switched.pendingPivotAction, undefined);
+  assert.equal(switched.pivotPending, undefined);
+});
+
+test("PvP pivot moves still offer a replacement when they knock out the target", () => {
+  const pivotUser = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 }, learnset: mechanicsLearnset };
+  const target = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: mechanicsLearnset };
+  const reserve = { ...scoraptor, baseStats: { ...scoraptor.baseStats, hp: 5000 }, learnset: mechanicsLearnset };
+  const battle = createShowdownBattle(
+    [{ eleon: pivotUser, moves: ["Round Trip"] }, { eleon: reserve, moves: ["Bulk"] }],
+    [{ eleon: target, moves: ["Bulk"] }, { eleon: vinuki, moves: ["Bulk"] }],
+    { isPvP: true }
+  );
+  battle.right.team[0].hp = 1;
+  const knockedOut = resolveShowdownPvPTurn(
+    battle, { type: "move", move: "Round Trip" }, { type: "move", move: "Bulk" }, 50, 1, () => 0.5
+  );
+  assert.equal(knockedOut.right.team[0].hp, 0);
+  assert.equal(knockedOut.needsSwitchRight, true);
+  assert.equal(knockedOut.needsSwitch, true);
+  assert.equal(knockedOut.pivotPending.side, "left");
+  assert.equal(knockedOut.pendingPivotAction, undefined, "a fainted opponent's move must not be carried forward");
+});
+
 test("server-resolved PvP turns are deterministic for the same state, actions, and seed", () => {
   const battle = createShowdownBattle(
     [{ eleon: vinuki, moves: ["Nature Beam"] }],

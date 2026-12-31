@@ -1,11 +1,9 @@
 import starterData from "../data/eleons.json" with { type: "json" };
 import heldItemCatalog from "../data/items.json" with { type: "json" };
-import passiveCatalog from "../data/passives.json" with { type: "json" };
 import { normalizeNatureName } from "../data/natures.js";
 
 const canonicalEleons = new Map(starterData.eleons.map(eleon => [eleon.id, eleon]));
 const validItems = new Set(heldItemCatalog.items.map(item => item.name));
-const validPassives = new Map(passiveCatalog.passives.map(passive => [passive.name.toLowerCase(), passive.name]));
 
 export function canonicalizeTeam(team, { min = 1, max = 6 } = {}) {
   if (!Array.isArray(team) || team.length < min || team.length > max) {

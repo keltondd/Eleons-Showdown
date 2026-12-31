@@ -1348,7 +1348,7 @@
     "power": null,
     "accuracy": null,
     "uses": 10,
-    "effect": "Taunts the target for 3 turns.",
+    "effect": "Locks the target into the last move it used for 3 turns. If the target already used a move this turn, Goading fails.",
     "source": "https://eleonsatlas.com/moves/",
     "dataStatus": "community-recorded"
   },

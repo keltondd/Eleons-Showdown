@@ -824,7 +824,7 @@ function applyEndTurnEffects(state, rng = Math.random) {
       const healing = Math.min(member.maxHp - member.hp, Math.max(1, Math.floor(member.maxHp / 8)));
       member.hp += healing;
       state.log.push(member.name + "'s Ill Revital restored " + healing + " HP!");
-    } else if ((member.status === "Burn" || member.status === "Poison") && member.passive !== "Arcane Veil") {
+    } else if ((member.status === "Burn" || member.status === "Freeze" || member.status === "Poison") && member.passive !== "Arcane Veil") {
       const damage = Math.max(1, Math.floor(member.maxHp / 8));
       member.hp = Math.max(0, member.hp - damage);
       state.log.push(member.name + " took " + damage + " " + member.status.toLowerCase() + " damage!");
@@ -1018,12 +1018,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (actor.statusTurns === 0) { actor.status = null; state.log.push(actor.name + " woke up!"); }
     return;
   }
-  if (actor.status === "Freeze") {
-    if (rng() >= 0.2) { state.log.push(actor.name + " is frozen solid and cannot move!"); return; }
-    actor.status = null;
-    state.log.push(actor.name + " thawed out!");
-  }
-  const chargeMatch = String(move.effect ?? "").match(/charges for (one|two) turns?/i);
+    const chargeMatch = String(move.effect ?? "").match(/charges for (one|two) turns?/i);
   if (releasingCharge) {
     actor.chargeTurnsRemaining = Math.max(0, Number(actor.chargeTurnsRemaining ?? 0) - 1);
     if (actor.chargeTurnsRemaining > 0) {
@@ -1222,6 +1217,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const special = move.category === "special" || move.category === "magic";
   const usePhysicalDefense = move.name === "Psycho Reversal";
   let attack = stageStat(actor, special ? "magicAttack" : "attack");
+  if (special && actor.status === "Freeze") attack *= 0.5;
   const defense = stageStat(target, usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense");
   if (actor.passive === "Floromancy" && special && state.field?.terrain === "Overgrown") attack *= 1.3;
   if (state.field?.terrain === "Overgrown" && effectiveType === "Flora") attack *= 1.25;

@@ -53,6 +53,7 @@ export default function BattleArena({
 }) {
   const enemySide = playerSide === "left" ? "right" : "left";
   const [damageFlash, setDamageFlash] = useState({ player: false, opponent: false });
+  const [damageFlashKey, setDamageFlashKey] = useState(0);
   const previousHp = useRef(null);
   const flashTimer = useRef(null);
   const hpSignature = ["left", "right"].map(side => (battle?.[side]?.team || []).map(member => Number(member?.hp) || 0).join(",") + ":" + String(battle?.[side]?.activeIndex ?? "")).join("|");
@@ -61,10 +62,13 @@ export default function BattleArena({
     const current = {};
     const damaged = { player: false, opponent: false };
     for (const side of ["left", "right"]) {
+      const team = battle[side]?.team || [];
       const activeIndex = battle[side]?.activeIndex;
-      const member = battle[side]?.team?.[activeIndex];
+      current[side] = team.map(item => Number(item?.hp) || 0);
+      // Detect HP loss regardless of whether it came from a move, recoil,
+      // status, hazards, weather, an ability, or a held item.
+      const member = team[activeIndex];
       const prior = previousHp.current?.[side]?.[activeIndex];
-      current[side] = (battle[side]?.team || []).map(item => Number(item?.hp) || 0);
       if (member && prior != null && Number(member.hp) < prior) {
         damaged[side === playerSide ? "player" : "opponent"] = true;
       }
@@ -72,11 +76,19 @@ export default function BattleArena({
     previousHp.current = current;
     if (damaged.player || damaged.opponent) {
       setDamageFlash(damaged);
+      // Restart the CSS animation when consecutive hits happen before timeout.
+      setDamageFlashKey(key => key + 1);
       if (flashTimer.current) window.clearTimeout(flashTimer.current);
-      flashTimer.current = window.setTimeout(() => setDamageFlash({ player: false, opponent: false }), 680);
+      flashTimer.current = window.setTimeout(() => {
+        setDamageFlash({ player: false, opponent: false });
+        flashTimer.current = null;
+      }, 680);
     }
   }, [hpSignature, playerSide]);
-  useEffect(() => () => { if (flashTimer.current) window.clearTimeout(flashTimer.current); }, []);
+  useEffect(() => () => {
+    if (flashTimer.current) window.clearTimeout(flashTimer.current);
+    flashTimer.current = null;
+  }, []);
   const player = battle?.[playerSide]?.team?.[battle[playerSide].activeIndex];
   const enemy = battle?.[enemySide]?.team?.[battle[enemySide].activeIndex];
   if (!player || !enemy) return <div className="showdown-field arena-abyss">Preparing the battle arena…</div>;
@@ -90,11 +102,11 @@ export default function BattleArena({
     <div className="showdown-side enemy-side">
       {battleMoveCallout?.side === "opponent" && <div className="battle-move-callout" key={battleMoveCallout.text}>{battleMoveCallout.text}</div>}
       <ActiveCard member={enemy} isPlayer={false} hazards={battle.hazards?.[enemySide]} opponentLabel={opponentLabel}/>
-      <div className={"showdown-sprite enemy-sprite " + enemySpriteClass + (damageFlash.opponent ? " battle-damage-flash" : "")}>{getAtlasSpriteUrl(enemy.eleon) ? <img src={getAtlasSpriteUrl(enemy.eleon)} alt={enemy.name}/> : <Shield size={58}/>}</div>
+      <div key={"enemy-" + damageFlashKey} className={"showdown-sprite enemy-sprite " + enemySpriteClass + (damageFlash.opponent ? " battle-damage-flash" : "")}>{getAtlasSpriteUrl(enemy.eleon) ? <img src={getAtlasSpriteUrl(enemy.eleon)} alt={enemy.name}/> : <Shield size={58}/>}</div>
     </div>
     <div className="showdown-side player-side">
       {battleMoveCallout?.side === "player" && <div className="battle-move-callout" key={battleMoveCallout.text}>{battleMoveCallout.text}</div>}
-      <div className={"showdown-sprite player-sprite " + playerSpriteClass + (damageFlash.player ? " battle-damage-flash" : "")}>{getAtlasSpriteUrl(player.eleon) ? <img src={getAtlasSpriteUrl(player.eleon)} alt={player.name}/> : <Sparkles size={58}/>}</div>
+      <div key={"player-" + damageFlashKey} className={"showdown-sprite player-sprite " + playerSpriteClass + (damageFlash.player ? " battle-damage-flash" : "")}>{getAtlasSpriteUrl(player.eleon) ? <img src={getAtlasSpriteUrl(player.eleon)} alt={player.name}/> : <Sparkles size={58}/>}</div>
       <ActiveCard member={player} isPlayer hazards={battle.hazards?.[playerSide]} opponentLabel={opponentLabel}/>
     </div>
   </div>;

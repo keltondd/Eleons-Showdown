@@ -1047,6 +1047,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
   const neverMisses = /never misses/i.test(move.effect ?? "") || rockySureHit;
   if (!isStartingCharge && accuracy > 0 && !neverMisses && !pointBlank && !galeAccuracy && !cofoSureHit && !readjusted && rng() * 100 >= Math.min(100, effectiveAccuracy * accuracyMultiplier)) {
     actor.lastMove = move.name;
+    actor.lastMoveTurn = state.turn;
     actor.lastMoveMissed = true;
     state.log.push(`${actor.name} used ${move.name}, but it missed!`);
     if (/if it misses, the user loses half its maximum HP/i.test(move.effect ?? "") || move.name === "Calamitous Kick") {
@@ -1155,7 +1156,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     const taunt = move.effect?.match(/(?:Taunts|Aggravates) the target for (\d+) turns|(?:Aggravated for) (\d+) turns/i);
     if (move.name === "Goading") {
       if (!target.lastMove || target.lastMoveTurn === state.turn) state.log.push(target.name + " already used a move this turn; Goading failed!");
-      else { target.goadedMove = target.lastMove; target.goadingTurns = 4; state.log.push(target.name + " was goaded and must use " + target.goadedMove + " for 3 turns!"); }
+      else { target.goadedMove = target.lastMove; target.goadingTurns = 3; state.log.push(target.name + " was goaded and must use " + target.goadedMove + " for 3 turns!"); }
     } else if (taunt) { target.tauntTurns = Number(taunt[1] ?? taunt[2]) + 1; state.log.push(target.name + " was taunted!"); }
     applyDescriptionAilment(state, actor, target, move, rng);
     return;

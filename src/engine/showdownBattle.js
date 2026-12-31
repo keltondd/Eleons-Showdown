@@ -21,6 +21,7 @@ function makeMember(entry) {
   return {
     eleon,
     name: eleon.name,
+    level: 50,
     missingMoves,
     passive: eleon.passive ?? "",
     hiddenPassive: eleon.hiddenPassive ?? "",
@@ -1502,7 +1503,8 @@ function chooseCpuMove(member, target, difficulty = "standard", rng = Math.rando
 function recordTurnActionSnapshot(state, side, logStart, moveName) {
   const snapshot = structuredClone(state);
   delete snapshot.actionSnapshots;
-  state.actionSnapshots.push({ side, moveName: moveName || null, log: state.log.slice(logStart), state: snapshot });
+  const actor = state[side]?.team?.[state[side]?.activeIndex];
+  state.actionSnapshots.push({ side, actorName: actor?.name || null, moveName: moveName || null, log: state.log.slice(logStart), state: snapshot });
 }
 
 export function resolveShowdownTurn(battle, action, level = 50, roll = null, rng = Math.random) {

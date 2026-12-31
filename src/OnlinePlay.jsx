@@ -667,7 +667,8 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
   const [actionBusy,setActionBusy]=useState(false), [battleError,setBattleError]=useState(""), [menuTab,setMenuTab]=useState("fight"), [selectedAction,setSelectedAction]=useState(null), [battleAnimating,setBattleAnimating]=useState(false);
   const isRanked = mode === "ranked";
   const resolvingTurn=useRef(null), resolveFailures=useRef({turn:null,count:0}), closingRoom=useRef(false), previousBattle=useRef(null), [closeSeconds,setCloseSeconds]=useState(20), [battleAnimation,setBattleAnimation]=useState(""), [battleActionLabel,setBattleActionLabel]=useState(""), [battleMoveCallout,setBattleMoveCallout]=useState(null), [fieldCueKey,setFieldCueKey]=useState(0), battle=room.battle_state, players=[...roomPlayers].sort((a,b)=>a.seat-b.seat);
-  const replayRef=useRef({roomId:null,initialState:null,turns:[],lastLogLength:0,lastTurn:null});\n  const animationLock=useRef(false);
+  const replayRef=useRef({roomId:null,initialState:null,turns:[],lastLogLength:0,lastTurn:null});
+  const animationLock=useRef(false);
   const [arenaBattleOverride,setArenaBattleOverride]=useState(null);
   const [replayViewer,setReplayViewer]=useState(null), [shareCopied,setShareCopied]=useState(false);
   const me=players.find(p=>p.user_id===userId), mySide=me?.seat===1?"left":"right", enemySide=mySide==="left"?"right":"left";
@@ -819,6 +820,8 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
     let cancelled = false;
     const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
     const animate = async () => {
+      animationLock.current=true;
+      setBattleAnimating(true);
       const actionSnapshots = battle.actionSnapshots || [];
       // Keep the full battle UI synchronized with each authoritative server snapshot.
       setArenaBattleOverride(oldState);
@@ -905,9 +908,11 @@ function OnlineBattle({ room, roomPlayers, userId, refreshRoom, onOpenDamageCalc
         setBattleActionLabel("");
         setBattleMoveCallout(null);
       }
+      animationLock.current=false;
+      setBattleAnimating(false);
     };
     animate();
-    return () => { cancelled = true; setArenaBattleOverride(null); };
+    return () => { cancelled = true; animationLock.current=false; setBattleAnimating(false); setArenaBattleOverride(null); };
   }, [room.id, battle?.turn, battle?.log?.length]);
 
   useEffect(() => {

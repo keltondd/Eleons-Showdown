@@ -3,6 +3,7 @@ import { Shield, Sparkles } from "lucide-react";
 import passiveData from "./data/passives.json";
 import itemData from "./data/items.json";
 import { getBattleSpriteClass } from "./engine/battlePresentation.js";
+import { getAtlasSpriteUrl } from "./data/atlasSprites.js";
 
 const PASSIVES = new Map(passiveData.passives.map(item => [item.name, item]));
 const ITEMS = new Map(itemData.items.map(item => [item.name, item]));
@@ -88,11 +89,11 @@ export default function BattleArena({
     <div className="showdown-side enemy-side">
       {battleMoveCallout?.side === "opponent" && <div className="battle-move-callout" key={battleMoveCallout.text}>{battleMoveCallout.text}</div>}
       <ActiveCard member={enemy} isPlayer={false} hazards={battle.hazards?.[enemySide]} opponentLabel={opponentLabel}/>
-      <div className={"showdown-sprite enemy-sprite " + enemySpriteClass + (damageFlash.opponent ? " battle-damage-flash" : "")}>{enemy.eleon?.sprite ? <img src={enemy.eleon.sprite} alt={enemy.name}/> : <Shield size={58}/>}</div>
+      <div className={"showdown-sprite enemy-sprite " + enemySpriteClass + (damageFlash.opponent ? " battle-damage-flash" : "")}>{getAtlasSpriteUrl(enemy.eleon) ? <img src={getAtlasSpriteUrl(enemy.eleon)} alt={enemy.name}/> : <Shield size={58}/>}</div>
     </div>
     <div className="showdown-side player-side">
       {battleMoveCallout?.side === "player" && <div className="battle-move-callout" key={battleMoveCallout.text}>{battleMoveCallout.text}</div>}
-      <div className={"showdown-sprite player-sprite " + playerSpriteClass + (damageFlash.player ? " battle-damage-flash" : "")}>{player.eleon?.sprite ? <img src={player.eleon.sprite} alt={player.name}/> : <Sparkles size={58}/>}</div>
+      <div className={"showdown-sprite player-sprite " + playerSpriteClass + (damageFlash.player ? " battle-damage-flash" : "")}>{getAtlasSpriteUrl(player.eleon) ? <img src={getAtlasSpriteUrl(player.eleon)} alt={player.name}/> : <Sparkles size={58}/>}</div>
       <ActiveCard member={player} isPlayer hazards={battle.hazards?.[playerSide]} opponentLabel={opponentLabel}/>
     </div>
   </div>;

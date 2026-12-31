@@ -745,7 +745,7 @@ function App() {
       } else {
         setBattleActionLabel("Get ready…");
         setBattleAnimation("player-switch-out");
-        await wait(300);
+        await wait(280);
       }
       const resolved = resolveShowdownTurn(current, action);
       const actionLines = resolved.log.slice(current.log.length);
@@ -794,23 +794,23 @@ function App() {
             setBattleActionLabel("");
             setBattleMoveCallout({ side: moveActorSide, text: moveName });
             setBattleAnimation(moveActorSide === "player" ? "player-attack" : "opponent-attack");
-            await wait(760);
+            await wait(420);
             const actionSnapshot = actionSnapshots.find(snapshot => snapshot.side === (moveActorSide === "player" ? "left" : "right"));
             if (actionSnapshot?.state) setBattle({ ...actionSnapshot.state, left: { ...actionSnapshot.state.left, activeIndex: current.left.activeIndex }, right: { ...actionSnapshot.state.right, activeIndex: current.right.activeIndex } });
             const nextActorName = attackLines[index + 1]?.split(" used ")[0];
             const nextActorIsOpponent = nextActorName && !current.left.team.some(member => member.name === nextActorName);
-            if (moveActorSide === "player" && nextActorIsOpponent) await wait(1100);
+            if (moveActorSide === "player" && nextActorIsOpponent) await wait(120);
           }
           setBattle(faintedView);
           setBattleActionLabel(actionLines.filter(line => line.includes("was knocked out")).join(" ") || attackLines.at(-1) || "An Eleon was knocked out!");
           setBattleAnimation(faintedSides.length > 1 ? "both-faint" : faintedSides[0] === "right" ? "enemy-faint" : "player-faint");
-          await wait(900);
+          await wait(720);
           setBattle(resolved);
           const replacementLine = actionLines.find(line => line.includes("sent out") || line.includes("Go,"));
           if (replacementLine) {
             setBattleActionLabel(replacementLine);
             setBattleAnimation(faintedSides.includes("right") ? "enemy-switch-in" : "player-switch-in");
-            await wait(520);
+            await wait(420);
           }
         } else {
           // Show the completed turn's HP and effects as soon as the first move
@@ -835,44 +835,44 @@ function App() {
               setBattleMoveCallout({ side: isPlayer ? "player" : "opponent", text: moveName });
               if (statusMove) {
                 setBattleAnimation(isPlayer ? "player-cast" : "opponent-cast");
-                await wait(720);
+                await wait(420);
                 setBattle(snapshotState);
                 setBattleAnimation(isPlayer ? "player-status" : "opponent-status");
                 setBattleMoveCallout({ side: isPlayer ? "player" : "opponent", text: moveName });
-                await wait(980);
+                await wait(600);
               } else {
                 setBattleAnimation(isPlayer ? "player-attack" : "opponent-attack");
-                await wait(760);
+                await wait(420);
                 if (actionSnapshot?.state) setBattle(actionSnapshot.state);
                 if (damage > 0) {
                   const staged = {...current,[targetSide]:{...current[targetSide],team:current[targetSide].team.map((member,index)=>index===current[targetSide].activeIndex?{...member,hp:afterTarget.hp}:member)}};
                   setBattle(staged);
                   const effectivenessMatch = line.match(/([0-9.]+)× effectiveness/i); const effectiveness = effectivenessMatch ? Number(effectivenessMatch[1]) : null; const abilityLine = actionLines.find(entry => entry !== line && /ability|passive|boosted|activated|prevented|shield|terrain/i.test(entry)); const moveCues = [line.includes("A critical hit!") ? "CRITICAL HIT" : "", effectiveness > 1 ? "SUPER EFFECTIVE" : effectiveness > 0 && effectiveness < 1 ? "NOT VERY EFFECTIVE" : effectiveness === 0 ? "IMMUNE" : ""].filter(Boolean); setBattleMoveCallout({ side: isPlayer ? "player" : "opponent", text: moveName });
-                  await wait(760);
+                  await wait(420);
                 } else {
                   const effectivenessMatch = line.match(/([0-9.]+)× effectiveness/i); const immune = (effectivenessMatch && Number(effectivenessMatch[1]) === 0) || actionLines.some(entry => /immune to/i.test(entry)); const blocked = actionLines.some(entry => /blocked|protected|prevented|shielded/i.test(entry)); const abilityLine = actionLines.find(entry => entry !== line && /ability|passive|boosted|activated|prevented|shield|terrain/i.test(entry)); setBattleMoveCallout({ side: isPlayer ? "player" : "opponent", text: moveName });
-                  await wait(650);
+                  await wait(420);
                 }
               }
               const nextAttackLine = attackLines[attackLines.indexOf(line) + 1];
               const nextActorName = nextAttackLine?.split(" used ")[0];
               const nextActorIsOpponent = nextActorName && !current.left.team.some(member => member.name === nextActorName);
-              if (isPlayer && Boolean(nextAttackLine) && nextActorIsOpponent) await wait(1100);
+              if (isPlayer && Boolean(nextAttackLine) && nextActorIsOpponent) await wait(120);
             }
             setBattle(resolved);
-            await wait(180);
+            await wait(100);
           } else {
             setBattle(resolved);
             setBattleActionLabel(actionLines.at(-1) || "The move had no effect.");
             setBattleAnimation("player-impact");
-            await wait(520);
+            await wait(420);
           }
         }
       } else {
         setBattle(resolved);
         setBattleActionLabel(actionLines.find(line => line.includes("Go,") || line.includes("Come back")) || "Eleon switched!");
         setBattleAnimation("player-switch-in");
-        await wait(700);
+        await wait(420);
       }
       setBattleAnimation("");
       setBattleActionLabel("");

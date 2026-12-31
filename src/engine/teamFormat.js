@@ -23,7 +23,13 @@ export function parseShowdownTeamText(value) {
       current.nature = line.split(":").slice(1).join(":").trim();
       continue;
     }
-    if (/^(level|tera type|evs|ivs)\s*:/i.test(line)) continue;
+    if (/^ivs\s*:/i.test(line) && current) {
+      const ivs = {};
+      for (const match of line.split(":").slice(1).join(":").matchAll(/(\d+)\s+(hp|attack|defense|magicAttack|magicDefense|speed)/gi)) ivs[match[2].toLowerCase()] = Number(match[1]);
+      current.ivs = ivs;
+      continue;
+    }
+    if (/^(level|tera type|evs)\s*:/i.test(line)) continue;
     if (current) sets.push(current);
     current = { moves: [] };
     const parts = line.split("@");

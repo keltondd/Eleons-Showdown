@@ -1186,11 +1186,6 @@ function useMove(state, actorSide, move, level, roll, rng) {
   if (effectiveType === "Earth" && target.earthSusceptibleTurns > 0) effectiveDefenderTypes = effectiveDefenderTypes.filter(type => type !== "Air");
   if (actor.passive === "See-through") effectiveDefenderTypes = effectiveDefenderTypes.filter(type => typeEffectiveness(effectiveType, [type]) >= 1);
   if (move.name === "Elemental Fury") effectiveDefenderTypes = [];
-  if (targetPassive === "Shadow Step" && target.shadowStepAvailable && move.category !== "status") {
-    target.shadowStepAvailable = false;
-    state.log.push(target.name + "'s Shadow Step evaded the attack!");
-    return;
-  }
   const result = resolveSimpleTurn({
     attacker: { ...effectiveAttacker, baseStats: { ...actor.stats, [special ? "magicAttack" : "attack"]: attack } },
     defender: { ...target.eleon, types: effectiveDefenderTypes, baseStats: { ...target.stats, [usePhysicalDefense ? "defense" : special ? "magicDefense" : "defense"]: critical ? Math.min(effectiveDefense, baseDefense) : effectiveDefense } },
@@ -1309,6 +1304,11 @@ function useMove(state, actorSide, move, level, roll, rng) {
     if (target.hardShellTurns > 0 && target.hp - hitDamage <= 0) {
       hitDamage = Math.max(0, target.hp - 1);
       state.log.push(target.name + "'s Hard Shell kept it standing!");
+    }
+    if (targetPassive === "Shadow Step" && target.shadowStepAvailable && hitDamage > 0) {
+      target.shadowStepAvailable = false;
+      state.log.push(target.name + "'s Shadow Step evaded the attack!");
+      return;
     }
     if (targetPassive === "Last Stand" && target.hp === target.maxHp && hitDamage >= target.hp) {
       target.hp = 1;

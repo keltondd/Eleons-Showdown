@@ -485,6 +485,24 @@ test("Floral Hex selects one of its four documented ailments", () => {
   assert.equal(next.right.team[0].status, "Poison", next.log.join(" | "));
 });
 
+test("Freeze acts as magical Burn: halves Magic Attack, deals burn-like residual damage, and never blocks actions", () => {
+  const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, magicAttack: 200 } };
+  const durable = { ...cascub, baseStats: { ...cascub.baseStats, hp: 8000, magicDefense: 200, speed: 1 }, learnset: [] };
+  const normalBattle = createShowdownBattle([{ eleon: fast, moves: ["Water Gun"] }], [{ eleon: durable, moves: [] }]);
+  const frozenBattle = createShowdownBattle([{ eleon: fast, moves: ["Water Gun"] }], [{ eleon: durable, moves: [] }]);
+  frozenBattle.left.team[0].status = "Freeze";
+  const normalDamage = normalBattle.right.team[0].hp - resolveShowdownTurn(normalBattle, { type: "move", move: "Water Gun" }).right.team[0].hp;
+  const frozenBefore = frozenBattle.left.team[0].hp;
+  const frozenTargetBefore = frozenBattle.right.team[0].hp;
+  const frozenNext = resolveShowdownTurn(frozenBattle, { type: "move", move: "Water Gun" });
+  const frozenDamage = frozenTargetBefore - frozenNext.right.team[0].hp;
+  assert.ok(frozenDamage > 0, frozenNext.log.join(" | "));
+  assert.ok(frozenDamage < normalDamage, `Freeze should halve magical damage (normal=${normalDamage}, frozen=${frozenDamage})`);
+  assert.equal(frozenNext.left.team[0].status, "Freeze");
+  assert.ok(frozenNext.left.team[0].hp < frozenBefore, "Freeze should deal end-of-turn damage");
+  assert.ok(frozenNext.log.some(line => line.includes("freeze damage")), frozenNext.log.join(" | "));
+});
+
 test("guaranteed status descriptions apply their named ailment without inferring extra ailments", () => {
   const fast = { ...vinuki, baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 } };
   const slow = { ...cascub, baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 }, learnset: [] };

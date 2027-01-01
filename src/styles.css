@@ -4490,17 +4490,3 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .battle-faint,.battle-faint img{animation-duration:.72s}
 .battle-switch-in,.showdown-sprite.battle-switch-in,.battle-switch-in img{animation-duration:.42s}
 .showdown-sprite.battle-switch-out{animation-duration:.28s}
-
-/* Embedded community Eleons damage calculator */
-.external-damage-calculator-page { min-width: 0; }
-.external-damage-calculator-page .page-title { gap: 1rem; flex-wrap: wrap; }
-.external-damage-calculator-page .calc-page-actions { display: flex; align-items: center; justify-content: flex-end; gap: .65rem; flex-wrap: wrap; }
-.external-calc-attribution { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; margin: 0 0 .75rem; color: var(--muted, #9aa4b2); font-size: .82rem; }
-.external-calc-attribution a { color: var(--accent, #7c9cff); }
-.external-calc-frame-wrap { width: 100%; min-height: 1100px; overflow: auto; border: 1px solid var(--border, rgba(148,163,184,.22)); border-radius: 14px; background: #fff; }
-.external-calc-frame { display: block; width: 100%; min-width: 0; height: 1550px; border: 0; background: #fff; }
-@media (max-width: 700px) {
-  .external-damage-calculator-page .calc-page-actions { justify-content: flex-start; width: 100%; }
-  .external-calc-frame-wrap { border-radius: 10px; }
-  .external-calc-frame { height: 1650px; }
-}

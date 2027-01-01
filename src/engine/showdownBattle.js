@@ -8,12 +8,23 @@ const IV_KEYS = ["hp", "attack", "defense", "magicAttack", "magicDefense", "spee
 function normalizeIvs(value) {
   return Object.fromEntries(IV_KEYS.map(key => [key, Math.max(0, Math.min(31, Math.floor(Number(value?.[key] ?? 31) || 0)))]));
 }
-function calculateLevel50Stats(eleon, ivs) {
+function normalizeTrainingPoints(value) {
+  const result = {};
+  let remaining = 60;
+  for (const key of IV_KEYS) {
+    const requested = Math.max(0, Math.min(28, Math.floor(Number(value?.[key] ?? 0) || 0)));
+    result[key] = Math.min(requested, remaining);
+    remaining -= result[key];
+  }
+  return result;
+}
+function calculateLevel50Stats(eleon, ivs, trainingPoints) {
   const stats = {};
   for (const key of IV_KEYS) {
     const base = Number(eleon.baseStats[key]) || 1;
     const core = Math.floor((2 * base + ivs[key]) * 50 / 100);
-    stats[key] = key === "hp" ? core + 50 + 10 : Math.floor((core + 5) * getNatureMultiplier(eleon.nature || "Steady", key));
+    const baseStat = key === "hp" ? core + 50 + 10 : Math.floor((core + 5) * getNatureMultiplier(eleon.nature || "Steady", key));
+    stats[key] = baseStat + trainingPoints[key];
   }
   return stats;
 }
@@ -25,7 +36,8 @@ function makeMember(entry) {
   if (!eleon?.baseStats || !Array.isArray(eleon.learnset)) return null;
   const chosen = Array.isArray(entry?.moves) ? entry.moves.filter(Boolean) : [];
   const ivs = normalizeIvs(entry?.ivs ?? eleon.ivs);
-  const stats = calculateLevel50Stats(eleon, ivs);
+  const trainingPoints = normalizeTrainingPoints(entry?.trainingPoints ?? eleon.trainingPoints);
+  const stats = calculateLevel50Stats(eleon, ivs, trainingPoints);
   // A set may only contain moves in this Eleon's own recorded learnset.
   // Resolve names case-insensitively so older saved teams do not silently lose moves.
   const legalLearnset = eleon.learnset.filter(move => move && typeof move.name === "string");
@@ -39,6 +51,7 @@ function makeMember(entry) {
     name: eleon.name,
     level: 50,
     ivs,
+    trainingPoints,
     stats,
     missingMoves,
     passive: eleon.passive ?? "",

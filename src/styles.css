@@ -4683,3 +4683,138 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
     gap: 3px;
   }
 }
+
+
+/* Damage calculator: compact side-by-side matchup controls on desktop. */
+@media (min-width: 901px) {
+  .damage-calculator-page .calc-matchup-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+  }
+  .damage-calculator-page .calc-side {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 9px 10px !important;
+    padding: 13px !important;
+  }
+  .damage-calculator-page .calc-side > .panel-title,
+  .damage-calculator-page .calc-side > .calc-stat-table,
+  .damage-calculator-page .calc-side > .calc-tp-editor,
+  .damage-calculator-page .calc-side > .calc-stage-controls,
+  .damage-calculator-page .calc-side > .calc-moves-heading {
+    grid-column: 1 / -1;
+  }
+  .damage-calculator-page .calc-side > label {
+    min-width: 0;
+    margin: 0 !important;
+  }
+  .damage-calculator-page .calc-side > label .searchable-select,
+  .damage-calculator-page .calc-side > label select,
+  .damage-calculator-page .calc-side > label input {
+    min-width: 0;
+    width: 100%;
+  }
+  .damage-calculator-page .calc-side > .calc-eleon-identity {
+    min-height: 70px;
+    padding: 7px 9px;
+  }
+  .damage-calculator-page .calc-side > .calc-eleon-identity .calc-eleon-art {
+    width: 58px;
+    height: 58px;
+  }
+  .damage-calculator-page .calc-side > .calc-stat-table.calc-stat-comparison {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 !important;
+  }
+  .damage-calculator-page .calc-stat-comparison .calc-stat-head,
+  .damage-calculator-page .calc-stat-comparison .calc-stat-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+  }
+  .damage-calculator-page .calc-stat-comparison .calc-stat-head {
+    background: #1b2231;
+    color: #8f9bb1;
+    font-size: 8px;
+    letter-spacing: .8px;
+  }
+  .damage-calculator-page .calc-stat-comparison .calc-stat-row {
+    border-bottom: 1px solid #252e3e;
+    font-size: 10px;
+  }
+  .damage-calculator-page .calc-side .calc-tp-editor {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .damage-calculator-page .calc-tp-editor > div:first-child {
+    display: grid;
+    gap: 4px;
+  }
+  .damage-calculator-page .calc-tp-editor > div:first-child small {
+    font-size: 9px;
+    color: #8995aa;
+  }
+  .damage-calculator-page .calc-tp-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    min-width: 0;
+  }
+  .damage-calculator-page .calc-tp-grid label {
+    min-width: 0;
+    margin: 0;
+    gap: 3px;
+    font-size: 8px;
+  }
+  .damage-calculator-page .calc-tp-grid input {
+    padding: 6px 5px;
+    text-align: center;
+  }
+  .damage-calculator-page .calc-stage-controls {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    min-width: 0;
+  }
+  .damage-calculator-page .calc-stage-controls > b {
+    grid-column: 1 / -1;
+  }
+  .damage-calculator-page .calc-stage-controls label {
+    min-width: 0;
+    margin: 0;
+    gap: 3px;
+    font-size: 8px;
+  }
+  .damage-calculator-page .calc-stage-controls select {
+    padding: 6px 5px;
+  }
+  .damage-calculator-page .calc-side > .calc-move-slot {
+    display: grid !important;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 6px !important;
+    min-width: 0;
+    margin: 0 !important;
+  }
+  .damage-calculator-page .calc-side > .calc-move-slot .searchable-select input {
+    padding: 7px 8px;
+  }
+  .damage-calculator-page .calc-side > label .nature-description {
+    font-size: 8px;
+    line-height: 1.35;
+  }
+}
+@media (max-width: 900px) {
+  .damage-calculator-page .calc-side {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}

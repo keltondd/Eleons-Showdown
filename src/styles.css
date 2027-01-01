@@ -4818,3 +4818,74 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
     flex-direction: column !important;
   }
 }
+
+
+/* Keep stat comparisons and their editable TP/IV values side by side. */
+@media (min-width: 901px) {
+  .damage-calculator-page .calc-stat-training-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(210px, .95fr);
+    align-items: start;
+    gap: 10px;
+    min-width: 0;
+  }
+  .damage-calculator-page .calc-stat-training-row > *,
+  .damage-calculator-page .calc-stat-editors,
+  .damage-calculator-page .calc-tp-editor,
+  .damage-calculator-page .calc-iv-editor { min-width: 0; }
+  .damage-calculator-page .calc-stat-editors {
+    display: grid;
+    gap: 10px;
+  }
+  .damage-calculator-page .calc-tp-editor,
+  .damage-calculator-page .calc-iv-editor {
+    display: grid;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid #30394d;
+    border-radius: 8px;
+    background: rgba(9,14,23,.42);
+  }
+  .damage-calculator-page .calc-tp-editor > div:first-child,
+  .damage-calculator-page .calc-iv-editor > div:first-child {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .damage-calculator-page .calc-tp-editor small,
+  .damage-calculator-page .calc-iv-editor small {
+    color: #8995aa;
+    font-size: 8px;
+  }
+  .damage-calculator-page .calc-tp-grid,
+  .damage-calculator-page .calc-iv-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 6px;
+  }
+  .damage-calculator-page .calc-tp-grid label,
+  .damage-calculator-page .calc-iv-grid label {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+    margin: 0;
+    font-size: 8px;
+  }
+  .damage-calculator-page .calc-tp-grid input,
+  .damage-calculator-page .calc-iv-grid input {
+    width: 100%;
+    min-width: 0;
+    padding: 6px 5px;
+    text-align: center;
+  }
+}
+@media (max-width: 900px) {
+  .damage-calculator-page .calc-stat-training-row { display: grid; gap: 9px; }
+  .damage-calculator-page .calc-stat-editors { display: grid; gap: 9px; }
+  .damage-calculator-page .calc-tp-editor,
+  .damage-calculator-page .calc-iv-editor { display: grid; gap: 7px; }
+  .damage-calculator-page .calc-tp-grid,
+  .damage-calculator-page .calc-iv-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+}

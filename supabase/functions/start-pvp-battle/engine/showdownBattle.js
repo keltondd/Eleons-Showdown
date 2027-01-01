@@ -1377,8 +1377,8 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.hp += boostedHealing;
     if (boostedHealing > 0) state.log.push(actor.name + "'s Life Drainer restored " + boostedHealing + " HP!");
   }
-  if (!suppressSecondaryEffects && /heals? the user by half the damage dealt/i.test(move.effect ?? "")) {
-    const healing = Math.min(actor.maxHp - actor.hp, Math.floor(result.damage / 2));
+  if (/heals? the user by half the damage dealt/i.test(move.effect ?? "")) {
+    const healing = Math.min(actor.maxHp - actor.hp, Math.floor(finalDamage / 2));
     actor.hp += healing;
     if (healing > 0) state.log.push(actor.name + " drained " + healing + " HP!");
   }

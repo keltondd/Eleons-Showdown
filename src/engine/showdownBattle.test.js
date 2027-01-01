@@ -16,6 +16,29 @@ const vinuki = { ...rawVinuki, learnset: mechanicsLearnset };
 const cascub = { ...rawCascub, learnset: mechanicsLearnset };
 const scoraptor = { ...rawScoraptor, learnset: mechanicsLearnset };
 
+test("training points add one point to each allocated Level 50 stat", () => {
+  const baseline = createShowdownBattle([{ eleon: vinuki, moves: [] }], [cascub]);
+  const trainedEleon = {
+    ...vinuki,
+    trainingPoints: { hp: 3, attack: 7, defense: 2, magicAttack: 11, magicDefense: 4, speed: 5 }
+  };
+  const trained = createShowdownBattle([{ eleon: trainedEleon, moves: [] }], [cascub]);
+  for (const key of ["hp", "attack", "defense", "magicAttack", "magicDefense", "speed"]) {
+    assert.equal(trained.left.team[0].stats[key], baseline.left.team[0].stats[key] + trainedEleon.trainingPoints[key], key);
+  }
+  assert.equal(trained.left.team[0].maxHp, baseline.left.team[0].maxHp + 3);
+});
+
+test("battle training point normalization enforces 28 per stat and 60 total", () => {
+  const trained = createShowdownBattle([{
+    eleon: { ...vinuki, trainingPoints: { hp: 28, attack: 28, defense: 28, magicAttack: 28, magicDefense: 28, speed: 28 } },
+    moves: []
+  }], [cascub]);
+  const values = Object.values(trained.left.team[0].trainingPoints);
+  assert.ok(values.every(value => value >= 0 && value <= 28));
+  assert.equal(values.reduce((sum, value) => sum + value, 0), 60);
+});
+
 
 
 

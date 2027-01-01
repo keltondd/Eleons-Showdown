@@ -37,6 +37,21 @@ const PASSIVE_LOOKUP = new Map(passiveData.passives.map(passive => [passive.name
 const ITEM_LOOKUP = new Map(heldItemData.items.map(item => [item.name, item]));
 import { BATTLEFIELDS, nextBattlefield } from "./data/battlefields.js";
 const IV_STAT_KEYS = ["hp", "attack", "defense", "magicAttack", "magicDefense", "speed"];
+const MAX_TRAINING_POINTS = 60;
+const MAX_TRAINING_POINTS_PER_STAT = 28;
+function getEleonTrainingPoints(eleon) {
+  const result = {};
+  let remaining = MAX_TRAINING_POINTS;
+  for (const key of IV_STAT_KEYS) {
+    const requested = Math.max(0, Math.min(MAX_TRAINING_POINTS_PER_STAT, Math.floor(Number(eleon?.trainingPoints?.[key] ?? 0) || 0)));
+    result[key] = Math.min(requested, remaining);
+    remaining -= result[key];
+  }
+  return result;
+}
+function getTrainingPointTotal(eleon) {
+  return Object.values(getEleonTrainingPoints(eleon)).reduce((total, value) => total + value, 0);
+}
 function getEleonIvs(eleon) { return Object.fromEntries(IV_STAT_KEYS.map(key => [key, Math.max(0, Math.min(31, Math.floor(Number(eleon?.ivs?.[key] ?? 31) || 0)))])); }
 function getLevel50Stats(eleon) {
   if (!eleon?.baseStats) return {};
@@ -44,7 +59,7 @@ function getLevel50Stats(eleon) {
   return Object.fromEntries(IV_STAT_KEYS.map(key => {
     const core = Math.floor((2 * Number(eleon.baseStats[key] || 1) + ivs[key]) / 2);
     const value = key === "hp" ? core + 60 : Math.floor((core + 5) * getNatureMultiplier(eleon.nature || "Steady", key));
-    return [key, value];
+    return [key, value + getEleonTrainingPoints(eleon)[key]];
   }));
 }
 function getStageAdjustedStat(value, stage = 0) {
@@ -549,7 +564,7 @@ function App() {
     }
   }
   function updateSlot(slot, eleon) {
-    setTeam(old => old.map(s => s.slot === slot ? { ...s, eleon: eleon ? { ...eleon, nature: s.eleon?.id === eleon.id ? (s.eleon.nature || "Steady") : "Steady", ivs: s.eleon?.id === eleon.id ? getEleonIvs(s.eleon) : Object.fromEntries(IV_STAT_KEYS.map(key => [key, 31])) } : null, moves: s.eleon?.id === eleon?.id ? (s.moves ?? []) : [] } : s));
+    setTeam(old => old.map(s => s.slot === slot ? { ...s, eleon: eleon ? { ...eleon, nature: s.eleon?.id === eleon.id ? (s.eleon.nature || "Steady") : "Steady", ivs: s.eleon?.id === eleon.id ? getEleonIvs(s.eleon) : Object.fromEntries(IV_STAT_KEYS.map(key => [key, 31])), trainingPoints: s.eleon?.id === eleon.id ? getEleonTrainingPoints(s.eleon) : Object.fromEntries(IV_STAT_KEYS.map(key => [key, 0])) } : null, moves: s.eleon?.id === eleon?.id ? (s.moves ?? []) : [] } : s));
     setEditingSlot(null);
   }
   function updateMoveset(slotNumber, moveIndex, moveName) {
@@ -569,6 +584,15 @@ function App() {
   function updateIvs(slotNumber, statKey, value) {
     const iv = Math.max(0, Math.min(31, Math.floor(Number(value) || 0)));
     setTeam(old => old.map(slot => slot.slot === slotNumber && slot.eleon ? { ...slot, eleon: { ...slot.eleon, ivs: { ...getEleonIvs(slot.eleon), [statKey]: iv } } } : slot));
+  }
+  function updateTrainingPoints(slotNumber, statKey, value) {
+    setTeam(old => old.map(slot => {
+      if (slot.slot !== slotNumber || !slot.eleon) return slot;
+      const current = getEleonTrainingPoints(slot.eleon);
+      const otherPoints = Object.entries(current).reduce((sum, [key, points]) => sum + (key === statKey ? 0 : points), 0);
+      const points = Math.max(0, Math.min(MAX_TRAINING_POINTS_PER_STAT, MAX_TRAINING_POINTS - otherPoints, Math.floor(Number(value) || 0)));
+      return { ...slot, eleon: { ...slot.eleon, trainingPoints: { ...current, [statKey]: points } } };
+    }));
   }
   function updateNature(slotNumber, natureName) {
     setTeam(old => old.map(slot => slot.slot === slotNumber && slot.eleon ? { ...slot, eleon: { ...slot.eleon, nature: natureName } } : slot));
@@ -634,6 +658,8 @@ function App() {
       lines.push("Nature: " + (eleon.nature || "Steady"));
       const ivs = getEleonIvs(eleon);
       lines.push("IVs: " + IV_STAT_KEYS.map(key => `${ivs[key]} ${key}`).join(" / "));
+      const trainingPoints = getEleonTrainingPoints(eleon);
+      lines.push("Training Points: " + IV_STAT_KEYS.map(key => `${trainingPoints[key]} ${key}`).join(" / "));
       (slot.moves ?? []).filter(Boolean).forEach(name => lines.push("- " + name));
       return lines.join("\n");
     }).join("\n\n");
@@ -682,7 +708,8 @@ function App() {
       const item = requestedItem ? heldItemData.items.find(entry => entry.name.toLowerCase() === String(requestedItem).toLowerCase())?.name : "";
       if (requestedItem && !item) throw new Error("Unknown held item: " + requestedItem);
       const ivs = getEleonIvs(set.ivs ?? source.ivs);
-      return { slot: index + 1, eleon: { ...eleon, passive: ability, heldItem: item || "", nature: NATURES.some(entry => entry.name === (set.nature ?? source.nature)) ? (set.nature ?? source.nature) : "Steady", ivs }, moves };
+      const trainingPoints = getEleonTrainingPoints({ trainingPoints: set.trainingPoints ?? source.trainingPoints });
+      return { slot: index + 1, eleon: { ...eleon, passive: ability, heldItem: item || "", nature: NATURES.some(entry => entry.name === (set.nature ?? source.nature)) ? (set.nature ?? source.nature) : "Steady", ivs, trainingPoints }, moves };
     });
     setTeam([...imported, ...EMPTY_TEAM.slice(imported.length)]);
     setTeamName(importedName || "Imported Team");
@@ -1048,15 +1075,16 @@ function App() {
           <div className="team-grid">{team.map(slot => <div className="team-slot" key={slot.slot}>{slot.eleon ? <><div className="slot-number">SLOT {String(slot.slot).padStart(2,"0")}</div><div className="eleon-placeholder">{getAtlasSpriteUrl(slot.eleon) ? <img src={getAtlasSpriteUrl(slot.eleon)} alt={slot.eleon.name} /> : <Sparkles size={28}/>}</div><h3>{slot.eleon.name}</h3><div className="type-row">{(slot.eleon.types || []).map(t => <span className={`type-chip type-${t.toLowerCase()}`} key={t}>{t}</span>)}</div><div className="slot-meta">{slot.eleon.rarity || "Rarity unknown"}</div><section className="team-stat-editor">
   <div className="team-stat-editor-head"><b>STAT PROFILE</b><span>BASE → LEVEL 50 BATTLE STATS</span></div>
   <div className="team-stat-table">
-    <div className="team-stat-row team-stat-labels"><span>STAT</span><span>BASE</span><span>IV <small>/ 31</small></span><span>LV. 50</span></div>
+    <div className="team-stat-row team-stat-labels"><span>STAT</span><span>BASE</span><span>IV <small>/ 31</small></span><span>TP <small>/ 28</small></span><span>LV. 50</span></div>
     {[[ "HP","hp"],["ATK","attack"],["DEF","defense"],["M.ATK","magicAttack"],["M.DEF","magicDefense"],["SPD","speed"]].map(([label,key]) => <div className={"team-stat-row stat-" + key} key={key}>
       <b>{label}</b>
       <span className="team-stat-base">{slot.eleon.baseStats?.[key] ?? "—"}</span>
       <label className="team-stat-iv"><input aria-label={slot.eleon.name + " " + label + " IV"} type="number" inputMode="numeric" min="0" max="31" step="1" value={getEleonIvs(slot.eleon)[key]} onChange={e=>updateIvs(slot.slot,key,e.target.value)}/></label>
+      <label className="team-stat-tp"><input aria-label={slot.eleon.name + " " + label + " Training Points"} type="number" inputMode="numeric" min="0" max="28" step="1" value={getEleonTrainingPoints(slot.eleon)[key]} onChange={e=>updateTrainingPoints(slot.slot,key,e.target.value)}/></label>
       <strong className="team-stat-level50">{getLevel50Stats(slot.eleon)[key] ?? "—"}</strong>
     </div>)}
   </div>
-  <div className="team-stat-editor-foot"><span>Base stats are fixed for this Eleon.</span><span>IVs update Level 50 stats instantly.</span></div>
+  <div className="team-stat-editor-foot"><span>Base stats are fixed for this Eleon.</span><span>IVs and TP update Level 50 stats instantly.</span></div><div className="team-training-total"><b>TRAINING POINTS</b><strong>{getTrainingPointTotal(slot.eleon)} / 60</strong><span>28 maximum per stat · 1 TP = +1 stat point</span></div>
 </section>
 <label className="passive-select team-nature-control">NATURE<select value={slot.eleon.nature || "Steady"} onChange={e => updateNature(slot.slot, e.target.value)}>{NATURES.map(n=><option key={n.name} value={n.name}>{n.name} · {getNatureShortDescription(n.name)}</option>)}</select><small className="nature-description">{getNatureDescription(slot.eleon.nature || "Steady")} <span>Level 50 stats above reflect this nature.</span></small></label><label className="passive-select">PASSIVE<AbilitySelect value={slot.eleon.passive ?? ""} options={[{value:"",label:"No passive recorded",effect:""}, ...Array.from(new Set([slot.eleon.passive,slot.eleon.hiddenPassive].filter(Boolean))).map(name=>({value:name,label:name,effect:PASSIVE_LOOKUP.get(name.toLowerCase())?.effect || "Species-native passive."}))]} onChange={value => updatePassive(slot.slot, value)}/></label><div className="passive-select item-select-label"><span className="item-select-heading">HELD ITEM</span><SearchableSelect value={slot.eleon.heldItem ?? ""} options={[{value:"",label:"No held item",detail:"No item equipped."}, ...heldItemData.items.map(item => ({value:item.name,label:item.name,detail:item.effect || "No verified description recorded."}))]} onChange={value => updateHeldItem(slot.slot, value)} placeholder="Search held items…" className="held-item-select"/></div><div className="moveset-preview"><b>MOVESET</b>{(slot.moves ?? []).filter(Boolean).length ? (slot.moves ?? []).filter(Boolean).map((name, i) => { const moveData = (slot.eleon.learnset ?? []).find(move => move.name === name); const type = String(moveData?.type || "Basic"); return <span key={`${name}-${i}`} className={`move-type-pill type-border-${type.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`} title={type}>{name}</span>; }) : <small>No moves selected</small>}</div><div className="slot-actions"><button onClick={() => setEditingSlot(slot.slot)}>Change</button><button onClick={() => {setEditingMovesSlot(slot.slot);setActiveMoveSlot(0);setTeamMoveSearch("");setTeamMoveCategory("All categories");}}>Moveset</button><button className="icon-button danger" onClick={() => updateSlot(slot.slot, null)} aria-label="Remove Eleon"><Trash2 size={15}/></button></div></> : <><div className="slot-number">SLOT {String(slot.slot).padStart(2,"0")}</div><div className="add-circle"><Plus size={25}/></div><h3>Empty slot</h3><p>Add an Eleon to your team</p><button className="btn small secondary" onClick={() => setEditingSlot(slot.slot)}>Select Eleon</button></>}</div>)}</div>
           <section className="team-defense-panel panel">

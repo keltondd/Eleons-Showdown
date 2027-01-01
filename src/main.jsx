@@ -526,8 +526,8 @@ function App() {
       const special = move.category === "magic" || move.category === "special";
       const attackKey = special ? "magicAttack" : "attack";
       const defenseKey = special ? "magicDefense" : "defense";
-      const attack = (Number(enemy.eleon.baseStats?.[attackKey]) || 1) * getNatureMultiplier(enemy.eleon.nature || "Steady", attackKey) * stageMultiplier(enemy.stages?.[attackKey] ?? 0);
-      const defense = (Number(target.eleon.baseStats?.[defenseKey]) || 1) * getNatureMultiplier(target.eleon.nature || "Steady", defenseKey) * stageMultiplier(target.stages?.[defenseKey] ?? 0);
+      const attack = (Number(enemy.stats?.[attackKey]) || (Number(enemy.eleon.baseStats?.[attackKey]) || 1) * getNatureMultiplier(enemy.eleon.nature || "Steady", attackKey)) * stageMultiplier(enemy.stages?.[attackKey] ?? 0);
+      const defense = (Number(target.stats?.[defenseKey]) || (Number(target.eleon.baseStats?.[defenseKey]) || 1) * getNatureMultiplier(target.eleon.nature || "Steady", defenseKey)) * stageMultiplier(target.stages?.[defenseKey] ?? 0);
       const stab = (enemy.eleon.types ?? []).includes(move.type) ? 1.5 : 1;
       const effectiveness = typeEffectiveness(move.type, target.eleon.types ?? []);
       const terrain = battle.field?.terrain === "Overgrown" ? (move.type === "Flora" ? 1.25 : move.type === "Water" ? 0.75 : 1) : 1;

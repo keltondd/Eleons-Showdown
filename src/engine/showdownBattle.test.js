@@ -146,11 +146,12 @@ test("Parasite Fangs heals half of the damage actually dealt, including with dam
   const battle = createShowdownBattle([{ eleon: attacker, moves: ["Parasite Fangs"] }], [{ eleon: defender, moves: [] }]);
   const user = battle.left.team[0];
   user.hp = Math.floor(user.maxHp / 2);
-  const beforeHp = user.hp;
+  battle.right.team[0].shieldTurns = 1;
   const beforeTargetHp = battle.right.team[0].hp;
   const next = resolveShowdownTurn(battle, { type: "move", move: "Parasite Fangs" }, 50, 1, () => 0.5);
   const dealt = beforeTargetHp - next.right.team[0].hp;
-  const restored = next.left.team[0].hp - beforeHp;
+  const drainLog = next.log.find(line => line.includes(" drained ") && line.includes(" HP!"));
+  const restored = Number(drainLog?.match(/drained (\\d+) HP/)?.[1] ?? 0);
   assert.ok(dealt > 0, next.log.join(" | "));
   assert.equal(restored, Math.floor(dealt / 2), next.log.join(" | "));
 });

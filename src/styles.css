@@ -4502,3 +4502,107 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .team-training-total strong{font-size:12px;color:#c0f6e7;font-variant-numeric:tabular-nums}
 .team-training-total span{margin-left:auto;font-size:8px;color:#789b92}
 @media(max-width:520px){.team-stat-row{grid-template-columns:minmax(34px,1fr) 30px 42px 42px 42px;gap:4px;padding:4px 3px}.team-stat-tp input{width:40px}.team-training-total{gap:6px}.team-training-total span{width:100%;margin-left:0}}
+
+
+/* Damage calculator layout and training point controls */
+.damage-calculator-page {
+  height: auto !important;
+  min-height: 0;
+  overflow: visible !important;
+  width: 100%;
+  gap: 12px !important;
+}
+.damage-calculator-page .calc-matchup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: start;
+  gap: 12px !important;
+}
+.damage-calculator-page .calc-side {
+  min-width: 0;
+  overflow: visible;
+  padding: 14px !important;
+  gap: 10px !important;
+}
+.damage-calculator-page .calc-tp-editor {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #2d554e;
+  border-radius: 8px;
+  background: #0e191a;
+}
+.damage-calculator-page .calc-tp-editor > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.damage-calculator-page .calc-tp-editor > div:first-child b {
+  color: #9be5d1;
+  font-size: 9px;
+  letter-spacing: .09em;
+}
+.damage-calculator-page .calc-tp-editor > div:first-child small {
+  color: #83b8aa;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.damage-calculator-page .calc-tp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.damage-calculator-page .calc-tp-grid label {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  color: #9eabbc;
+  font-size: 9px;
+}
+.damage-calculator-page .calc-tp-grid input {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  padding: 7px 4px !important;
+  border-color: #356b61 !important;
+  color: #baf3e5 !important;
+  font-size: 11px !important;
+  font-weight: 700;
+}
+.damage-calculator-page .calc-stat-table {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.damage-calculator-page .calc-stat-table > div {
+  min-width: 0;
+}
+.damage-calculator-page .calc-stage-controls {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+}
+.damage-calculator-page .calc-stage-controls > label {
+  min-width: 0;
+}
+.damage-calculator-page .calc-result-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  .damage-calculator-page .calc-matchup-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 560px) {
+  .damage-calculator-page .calc-tp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .damage-calculator-page .calc-stage-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .damage-calculator-page .calc-result-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -156,6 +156,23 @@ test("Parasite Fangs heals half of the damage actually dealt, including with dam
   assert.equal(restored, Math.floor(dealt / 2), next.log.join(" | "));
 });
 
+test("Parasite Fangs does not stack its 50% drain with Life Drainer", () => {
+  const attacker = { ...vinuki, passive: "Life Drainer", baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 } };
+  const defender = { ...cascub, passive: "", hiddenPassive: "", baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Parasite Fangs"] }], [{ eleon: defender, moves: [] }]);
+  const user = battle.left.team[0];
+  user.hp = Math.floor(user.maxHp / 2);
+  battle.right.team[0].shieldTurns = 1;
+  const beforeTargetHp = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Parasite Fangs" }, 50, 1, () => 0.5);
+  const dealt = beforeTargetHp - next.right.team[0].hp;
+  const drainLog = next.log.find(line => line.includes(" drained ") && line.includes(" HP!"));
+  const restored = Number(drainLog?.match(/drained (\\d+) HP/)?.[1] ?? 0);
+  assert.ok(dealt > 0, next.log.join(" | "));
+  assert.equal(restored, Math.floor(dealt / 2), next.log.join(" | "));
+  assert.ok(!next.log.some(line => line.includes("Life Drainer restored")), next.log.join(" | "));
+});
+
 test("Frostlash doubles its damage only when the target was hurt earlier that turn", () => {
   const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Frostlash"] }], [{ eleon: cascub, moves: [] }]);
   const normal = resolveShowdownTurn(battle, { type: "move", move: "Frostlash" }, 50, 0.99, () => 0.99);

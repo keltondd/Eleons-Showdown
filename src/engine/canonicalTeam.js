@@ -39,7 +39,18 @@ export function canonicalizeTeam(team, { min = 1, max = 6 } = {}) {
       if (!Number.isInteger(raw) || raw < 0 || raw > 31) throw new Error(canonical.name + " has an invalid " + key + " IV (must be 0–31).");
       return [key, raw];
     }));
-    const eleon = { ...canonical, passive: canonicalAbility || canonical.passive || "", heldItem, nature, ivs };
-    return { eleon, moves: moveNames, heldItem, nature, ivs };
+    const trainingPointSource = slot?.trainingPoints ?? supplied?.trainingPoints ?? {};
+    const trainingPoints = Object.fromEntries(["hp", "attack", "defense", "magicAttack", "magicDefense", "speed"].map(key => {
+      const raw = Number(trainingPointSource[key] ?? 0);
+      if (!Number.isInteger(raw) || raw < 0 || raw > 28) {
+        throw new Error(canonical.name + " has an invalid " + key + " training point allocation (must be 0–28).");
+      }
+      return [key, raw];
+    }));
+    if (Object.values(trainingPoints).reduce((sum, value) => sum + value, 0) > 60) {
+      throw new Error(canonical.name + " exceeds the 60 total training point limit.");
+    }
+    const eleon = { ...canonical, passive: canonicalAbility || canonical.passive || "", heldItem, nature, ivs, trainingPoints };
+    return { eleon, moves: moveNames, heldItem, nature, ivs, trainingPoints };
   });
 }

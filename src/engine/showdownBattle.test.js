@@ -16,6 +16,11 @@ const vinuki = { ...rawVinuki, learnset: mechanicsLearnset };
 const cascub = { ...rawCascub, learnset: mechanicsLearnset };
 const scoraptor = { ...rawScoraptor, learnset: mechanicsLearnset };
 
+test("team text imports preserve Training Points for all six stats", () => {
+  const [set] = parseShowdownTeamText("Vinuki\nTraining Points: 3 hp / 8 attack / 4 defense / 12 magicAttack / 5 magicDefense / 7 speed");
+  assert.deepEqual(set.trainingPoints, { hp: 3, attack: 8, defense: 4, magicAttack: 12, magicDefense: 5, speed: 7 });
+});
+
 test("training points add one point to each allocated Level 50 stat", () => {
   const baseline = createShowdownBattle([{ eleon: vinuki, moves: [] }], [cascub]);
   const trainedEleon = {

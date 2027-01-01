@@ -21,6 +21,22 @@ test("canonical team data ignores client-supplied stat, type, sprite, and learns
   assert.equal(member.nature, "Steady");
 });
 
+test("canonical teams preserve legal training points and include them in battle stats", () => {
+  const [member] = canonicalizeTeam([{
+    eleon: vinuki,
+    moves: [],
+    trainingPoints: { hp: 4, attack: 12, defense: 3, magicAttack: 9, magicDefense: 7, speed: 8 }
+  }]);
+  assert.deepEqual(member.trainingPoints, { hp: 4, attack: 12, defense: 3, magicAttack: 9, magicDefense: 7, speed: 8 });
+  const battle = createShowdownBattle([member], [member], { isPvP: true });
+  assert.equal(battle.left.team[0].stats.attack, Math.floor((2 * vinuki.baseStats.attack + 31) / 2) + 5 + 12);
+});
+
+test("canonical teams reject training point allocations above either limit", () => {
+  assert.throws(() => canonicalizeTeam([{ eleon: vinuki, moves: [], trainingPoints: { attack: 29 } }]), /must be 0–28/);
+  assert.throws(() => canonicalizeTeam([{ eleon: vinuki, moves: [], trainingPoints: { hp: 28, attack: 28, defense: 5 } }]), /exceeds the 60 total training point limit/);
+});
+
 test("canonical teams reject moves outside the Eleon's recorded learnset", () => {
   assert.throws(() => canonicalizeTeam([{ eleon: vinuki, moves: ["Made Up Move"] }]), /outside its recorded learnset/);
 });

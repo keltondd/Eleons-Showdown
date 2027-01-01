@@ -246,8 +246,8 @@ function App() {
   const [calcMoveNames, setCalcMoveNames] = useState(["","","",""]);
   const [calcDefenderMoveNames, setCalcDefenderMoveNames] = useState(["","","",""]);
   const [calcMoveDetail, setCalcMoveDetail] = useState("");
-  const [calcAttackerNature, setCalcAttackerNature] = useState("Steady");
-  const [calcDefenderNature, setCalcDefenderNature] = useState("Steady");
+  const [calcAttackerNature, setCalcAttackerNature] = useState(() => team.find(slot => slot.eleon?.id === calcAttackerId)?.eleon?.nature || "Steady");
+  const [calcDefenderNature, setCalcDefenderNature] = useState(() => team.find(slot => slot.eleon?.id === calcDefenderId)?.eleon?.nature || "Steady");
   const [calcAttackerTrainingPoints, setCalcAttackerTrainingPoints] = useState(() => getEleonTrainingPoints(team.find(slot => slot.eleon?.id === calcAttackerId)?.eleon));
   const [calcDefenderTrainingPoints, setCalcDefenderTrainingPoints] = useState(() => getEleonTrainingPoints(team.find(slot => slot.eleon?.id === calcDefenderId)?.eleon));
   const [calcLevel, setCalcLevel] = useState(50);

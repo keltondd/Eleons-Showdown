@@ -25,13 +25,15 @@ export function parseShowdownTeamText(value) {
     }
     if (/^ivs\s*:/i.test(line) && current) {
       const ivs = {};
-      for (const match of line.split(":").slice(1).join(":").matchAll(/(\d+)\s+(hp|attack|defense|magicAttack|magicDefense|speed)/gi)) ivs[match[2].toLowerCase()] = Number(match[1]);
+      const statKeys = { hp: "hp", attack: "attack", defense: "defense", magicattack: "magicAttack", magicdefense: "magicDefense", speed: "speed" };
+      for (const match of line.split(":").slice(1).join(":").matchAll(/(\d+)\s+(hp|attack|defense|magicAttack|magicDefense|speed)/gi)) ivs[statKeys[match[2].toLowerCase()]] = Number(match[1]);
       current.ivs = ivs;
       continue;
     }
     if (/^training\s*points?\s*:/i.test(line) && current) {
       const trainingPoints = {};
-      for (const match of line.split(":").slice(1).join(":").matchAll(/(\d+)\s+(hp|attack|defense|magicAttack|magicDefense|speed)/gi)) trainingPoints[match[2].toLowerCase()] = Number(match[1]);
+      const statKeys = { hp: "hp", attack: "attack", defense: "defense", magicattack: "magicAttack", magicdefense: "magicDefense", speed: "speed" };
+      for (const match of line.split(":").slice(1).join(":").matchAll(/(\d+)\s+(hp|attack|defense|magicAttack|magicDefense|speed)/gi)) trainingPoints[statKeys[match[2].toLowerCase()]] = Number(match[1]);
       current.trainingPoints = trainingPoints;
       continue;
     }

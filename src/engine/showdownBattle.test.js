@@ -140,6 +140,21 @@ test("Toughen Up lowers Speed and raises Attack and Defense", () => {
   assert.equal(next.left.team[0].stages.defense, 1);
 });
 
+test("Parasite Fangs heals half of the damage actually dealt, including with damage-boosting passives", () => {
+  const attacker = { ...vinuki, passive: "Raw Power", baseStats: { ...vinuki.baseStats, speed: 999, hp: 5000 } };
+  const defender = { ...cascub, passive: "", hiddenPassive: "", baseStats: { ...cascub.baseStats, speed: 1, hp: 5000 } };
+  const battle = createShowdownBattle([{ eleon: attacker, moves: ["Parasite Fangs"] }], [{ eleon: defender, moves: [] }]);
+  const user = battle.left.team[0];
+  user.hp = Math.floor(user.maxHp / 2);
+  const beforeHp = user.hp;
+  const beforeTargetHp = battle.right.team[0].hp;
+  const next = resolveShowdownTurn(battle, { type: "move", move: "Parasite Fangs" }, 50, 1, () => 0.5);
+  const dealt = beforeTargetHp - next.right.team[0].hp;
+  const restored = next.left.team[0].hp - beforeHp;
+  assert.ok(dealt > 0, next.log.join(" | "));
+  assert.equal(restored, Math.floor(dealt / 2), next.log.join(" | "));
+});
+
 test("Frostlash doubles its damage only when the target was hurt earlier that turn", () => {
   const battle = createShowdownBattle([{ eleon: vinuki, moves: ["Frostlash"] }], [{ eleon: cascub, moves: [] }]);
   const normal = resolveShowdownTurn(battle, { type: "move", move: "Frostlash" }, 50, 0.99, () => 0.99);

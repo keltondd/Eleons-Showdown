@@ -167,7 +167,7 @@ test("Parasite Fangs does not stack its 50% drain with Life Drainer", () => {
   const next = resolveShowdownTurn(battle, { type: "move", move: "Parasite Fangs" }, 50, 1, () => 0.5);
   const dealt = beforeTargetHp - next.right.team[0].hp;
   const drainLog = next.log.find(line => line.includes(" drained ") && line.includes(" HP!"));
-  const restored = Number(drainLog?.match(/drained (\\d+) HP/)?.[1] ?? 0);
+  const restored = Number(drainLog?.match(/drained (\d+) HP/)?.[1] ?? 0);
   assert.ok(dealt > 0, next.log.join(" | "));
   assert.equal(restored, Math.floor(dealt / 2), next.log.join(" | "));
   assert.ok(!next.log.some(line => line.includes("Life Drainer restored")), next.log.join(" | "));

@@ -5230,3 +5230,17 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
     padding: 12px;
   }
 }
+
+
+/* Give the six stat rows their own full-width lane instead of squeezing them beside TP/IV controls. */
+.damage-calculator-page .calc-stat-training-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;align-items:stretch!important}
+.damage-calculator-page .calc-stat-comparison{width:100%;min-width:0}
+.damage-calculator-page .calc-stat-comparison .calc-stat-head,.damage-calculator-page .calc-stat-comparison .calc-stat-row{display:grid!important;grid-template-columns:minmax(105px,1.5fr) repeat(3,minmax(48px,.7fr))!important;align-items:center;column-gap:12px;padding:10px 14px!important}
+.damage-calculator-page .calc-stat-comparison .calc-stat-head span:not(:first-child),.damage-calculator-page .calc-stat-comparison .calc-stat-row b,.damage-calculator-page .calc-stat-comparison .calc-stat-row strong,.damage-calculator-page .calc-stat-comparison .calc-stat-row em{text-align:right;justify-self:stretch}
+.damage-calculator-page .calc-stat-comparison .calc-stat-row span{white-space:nowrap}
+.damage-calculator-page .calc-stat-editors{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;min-width:0}
+.damage-calculator-page .calc-tp-editor,.damage-calculator-page .calc-iv-editor{min-width:0;padding:10px!important}
+.damage-calculator-page .calc-tp-grid,.damage-calculator-page .calc-iv-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.damage-calculator-page .calc-tp-grid label,.damage-calculator-page .calc-iv-grid label{min-width:0}
+.damage-calculator-page .calc-tp-grid input,.damage-calculator-page .calc-iv-grid input{min-width:0;padding:7px 5px!important;text-align:center}
+@media(max-width:560px){.damage-calculator-page .calc-stat-comparison .calc-stat-head,.damage-calculator-page .calc-stat-comparison .calc-stat-row{grid-template-columns:minmax(78px,1.2fr) repeat(3,minmax(38px,.7fr))!important;column-gap:6px;padding:8px 9px!important}.damage-calculator-page .calc-stat-editors{grid-template-columns:minmax(0,1fr)!important}}

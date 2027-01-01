@@ -4606,3 +4606,80 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Compact, readable base-to-build stat comparison in the damage calculator */
+.damage-calculator-page .calc-stat-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(42px, .65fr));
+  overflow: hidden;
+  border: 1px solid #303c50;
+  border-radius: 10px;
+  background: #101722;
+  font-variant-numeric: tabular-nums;
+}
+.damage-calculator-page .calc-stat-comparison .calc-stat-head,
+.damage-calculator-page .calc-stat-comparison .calc-stat-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(42px, .65fr));
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px 10px;
+}
+.damage-calculator-page .calc-stat-comparison .calc-stat-head {
+  background: #1b2635;
+  border-bottom: 1px solid #34445a;
+  color: #899bb1;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+.damage-calculator-page .calc-stat-comparison .calc-stat-head span:not(:first-child),
+.damage-calculator-page .calc-stat-comparison .calc-stat-row b,
+.damage-calculator-page .calc-stat-comparison .calc-stat-row strong,
+.damage-calculator-page .calc-stat-comparison .calc-stat-row em {
+  text-align: right;
+}
+.damage-calculator-page .calc-stat-comparison .calc-stat-row {
+  border-bottom: 1px solid #252f3e;
+  color: #c5cfdd;
+  font-size: 10px;
+}
+.damage-calculator-page .calc-stat-comparison .calc-stat-row:last-child { border-bottom: 0; }
+.damage-calculator-page .calc-stat-comparison .calc-stat-row b {
+  color: #8998ad;
+  font-size: 10px;
+  font-weight: 600;
+}
+.damage-calculator-page .calc-stat-comparison .calc-stat-row strong {
+  color: #e7f1ff;
+  font-size: 12px;
+  font-weight: 800;
+}
+.damage-calculator-page .calc-stat-comparison .calc-stat-row em {
+  color: #9aa7b9;
+  font-size: 9px;
+  font-style: normal;
+}
+.damage-calculator-page .calc-stat-comparison .calc-stat-row em.positive { color: #67d5a3; }
+.damage-calculator-page .calc-stat-comparison .calc-stat-row em.negative { color: #f18b91; }
+.damage-calculator-page .calc-side .searchable-select-menu {
+  z-index: 80;
+  max-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.damage-calculator-page .calc-side .searchable-select-option {
+  width: 100%;
+  text-align: left;
+}
+@media (max-width: 420px) {
+  .damage-calculator-page .calc-stat-comparison .calc-stat-head,
+  .damage-calculator-page .calc-stat-comparison .calc-stat-row {
+    grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(34px, .6fr));
+    padding: 7px 6px;
+    gap: 3px;
+  }
+}

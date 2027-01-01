@@ -5641,3 +5641,55 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
     padding:7px 5px!important;
   }
 }
+
+
+/* Make TP/IV values unmistakable at a glance. */
+.damage-calculator-page .calc-tp-editor,
+.damage-calculator-page .calc-iv-editor {
+  border:1px solid #52627b!important;
+  background:#121d2c!important;
+}
+.damage-calculator-page .calc-tp-grid label,
+.damage-calculator-page .calc-iv-grid label {
+  color:#d6e0ef!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  letter-spacing:.025em!important;
+  gap:6px!important;
+}
+.damage-calculator-page .calc-tp-grid input,
+.damage-calculator-page .calc-iv-grid input {
+  appearance:textfield!important;
+  -moz-appearance:textfield!important;
+  display:block!important;
+  height:42px!important;
+  min-height:42px!important;
+  padding:7px 5px!important;
+  border:1px solid #7186a5!important;
+  border-radius:8px!important;
+  background:#202f43!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  opacity:1!important;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace!important;
+  font-size:16px!important;
+  line-height:1!important;
+  font-weight:900!important;
+  text-align:center!important;
+  text-shadow:0 1px 1px #000!important;
+  caret-color:#ffffff!important;
+  box-shadow:inset 0 1px 2px #0008,0 1px 0 #ffffff0d!important;
+}
+.damage-calculator-page .calc-tp-grid input:focus,
+.damage-calculator-page .calc-iv-grid input:focus {
+  outline:2px solid #a78bfa!important;
+  outline-offset:1px!important;
+  border-color:#c4b5fd!important;
+  background:#293b55!important;
+}
+.damage-calculator-page .calc-tp-editor>div:first-child small,
+.damage-calculator-page .calc-iv-editor>div:first-child small {
+  color:#c2cfe0!important;
+  font-size:10px!important;
+  font-weight:700!important;
+}

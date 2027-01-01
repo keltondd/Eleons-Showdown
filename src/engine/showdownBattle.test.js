@@ -34,6 +34,30 @@ test("training points add one point to each allocated Level 50 stat", () => {
   assert.equal(trained.left.team[0].maxHp, baseline.left.team[0].maxHp + 3);
 });
 
+test("both PvP sides retain their Training Point-adjusted stats through turn resolution", () => {
+  const leftPoints = { hp: 2, attack: 9, defense: 3, magicAttack: 0, magicDefense: 0, speed: 0 };
+  const rightPoints = { hp: 0, attack: 0, defense: 0, magicAttack: 8, magicDefense: 10, speed: 4 };
+  const battle = createShowdownBattle(
+    [{ eleon: { ...vinuki, trainingPoints: leftPoints }, moves: ["Toughen Up"] }],
+    [{ eleon: { ...cascub, trainingPoints: rightPoints }, moves: ["Toughen Up"] }],
+    { isPvP: true }
+  );
+  const next = resolveShowdownPvPTurn(
+    battle,
+    { type: "move", move: "Toughen Up" },
+    { type: "move", move: "Toughen Up" },
+    50, 1, () => 0.5
+  );
+  assert.equal(next.turn, battle.turn + 1);
+  assert.equal(next.isPvP, true);
+  assert.deepEqual(next.left.team[0].trainingPoints, leftPoints);
+  assert.deepEqual(next.right.team[0].trainingPoints, rightPoints);
+  for (const key of Object.keys(leftPoints)) {
+    assert.equal(next.left.team[0].stats[key], battle.left.team[0].stats[key], "left " + key);
+    assert.equal(next.right.team[0].stats[key], battle.right.team[0].stats[key], "right " + key);
+  }
+});
+
 test("battle training point normalization enforces 28 per stat and 60 total", () => {
   const trained = createShowdownBattle([{
     eleon: { ...vinuki, trainingPoints: { hp: 28, attack: 28, defense: 28, magicAttack: 28, magicDefense: 28, speed: 28 } },

@@ -4492,3 +4492,13 @@ h1,h2,h3,h4,.brand-wordmark b,.brand-wordmark span,.command-logo-lockup b,.start
 .showdown-sprite.battle-switch-out{animation-duration:.28s}
 
 .calc-stage-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;border:1px solid #2b3445;border-radius:8px;background:#0d131e}.calc-stage-controls>b{grid-column:1/-1;color:#aebbd0;font-size:10px;letter-spacing:.09em}.calc-stage-controls>label{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#aebbd0;font-size:11px}.calc-stage-controls select{width:66px;min-width:66px;padding:6px 8px}@media(max-width:560px){.calc-stage-controls{grid-template-columns:1fr}.calc-stage-controls>b{grid-column:auto}}
+
+/* Training point allocation controls in Team Builder. */
+.team-stat-row{grid-template-columns:minmax(36px,1fr) minmax(30px,.7fr) minmax(42px,.85fr) minmax(42px,.85fr) minmax(42px,.8fr)}
+.team-stat-tp{display:flex;justify-content:center;margin:0}
+.team-stat-tp input{width:42px;height:25px;padding:2px 3px;text-align:center;border:1px solid #356b61;border-radius:5px;background:#0b1019;color:#9de8d3;font-size:11px;font-weight:700}
+.team-training-total{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px;padding:8px 9px;border:1px solid #28564d;border-radius:6px;background:#0d1b1a}
+.team-training-total b{font-size:9px;letter-spacing:.9px;color:#8adac4}
+.team-training-total strong{font-size:12px;color:#c0f6e7;font-variant-numeric:tabular-nums}
+.team-training-total span{margin-left:auto;font-size:8px;color:#789b92}
+@media(max-width:520px){.team-stat-row{grid-template-columns:minmax(34px,1fr) 30px 42px 42px 42px;gap:4px;padding:4px 3px}.team-stat-tp input{width:40px}.team-training-total{gap:6px}.team-training-total span{width:100%;margin-left:0}}

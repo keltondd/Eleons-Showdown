@@ -1370,7 +1370,7 @@ function useMove(state, actorSide, move, level, roll, rng) {
     actor.hp = Math.max(0, actor.hp - recoil);
     state.log.push(actor.name + " took " + recoil + " recoil from Power Hammer!");
   }
-  if (actor.passive === "Life Drainer" && move.category === "physical") {
+  if (actor.passive === "Life Drainer" && move.category === "physical" && !/heals? the user by half the damage dealt/i.test(move.effect ?? "")) {
     const healing = Math.min(actor.maxHp - actor.hp, Math.max(1, Math.floor(finalDamage * 0.25)));
     const itemBoost = itemActive(actor, "Drain Fang") ? 1.2 : 1;
     const boostedHealing = Math.min(actor.maxHp - actor.hp, Math.floor(healing * itemBoost));
